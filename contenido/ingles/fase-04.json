@@ -1,0 +1,480 @@
+{
+  "id": "f04",
+  "numero": 4,
+  "titulo": "Ahora mismo: presente continuo",
+  "resumen": "Aprenderás a describir lo que pasa ahora mismo, a distinguir el presente simple del continuo, a moverte por una ciudad y a hablar de planes ya organizados.",
+  "modulos": [
+    {
+      "id": "f04-m1",
+      "titulo": "Presente continuo",
+      "lecciones": [
+        {
+          "id": "f04-m1-l1",
+          "titulo": "am/is/are + -ing: acciones de ahora",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás describir lo que está pasando en este momento usando am, is o are seguido de -ing.",
+          "contenido": [
+            {"t":"p","x":"El **presente continuo** habla de una acción que está en marcha **ahora mismo**. Se forma con el verbo **to be** en presente (am, is, are) y el verbo principal terminado en **-ing**. Es como el «estoy leyendo» o «está lloviendo» del español, pero en inglés se usa con mucha más frecuencia."},
+            {"t":"tabla","cab":["Pronombre","Forma de to be","Ejemplo","Traducción"],"filas":[["I","am","I am reading.","Estoy leyendo."],["you / we / they","are","They are running.","Están corriendo."],["he / she / it","is","She is cooking.","Ella está cocinando."]]},
+            {"t":"h","x":"Cuándo se usa"},
+            {"t":"p","x":"Úsalo para acciones que pasan **ahora**, en este momento: **now** (ahora), **right now** (ahora mismo) o **at the moment** (en este momento). También sirve para describir una situación que ves en una foto o en la ventana."},
+            {"t":"ejemplos","x":[
+              {"en":"I am reading a book right now.","es":"Ahora mismo estoy leyendo un libro."},
+              {"en":"She is cooking dinner.","es":"Ella está cocinando la cena."},
+              {"en":"They are watching TV.","es":"Están viendo la tele."},
+              {"en":"We are waiting for the bus.","es":"Estamos esperando el autobús."},
+              {"en":"He is sleeping, so be quiet.","es":"Está durmiendo, así que haz silencio."},
+              {"en":"It is raining at the moment.","es":"En este momento está lloviendo."}
+            ]},
+            {"t":"aviso","x":"Error típico: olvidar to be. «I reading» ✗ → «I am reading» ✓. Y no uses el presente simple para una acción que pasa ahora: «I read a book right now» suena mal. Si la acción pasa ahora, es continuo."},
+            {"t":"nota","x":"Al hablar, casi siempre se usan las contracciones: I'm reading, she's cooking, they're watching. La forma completa es útil al escribir o para practicar."},
+            {"t":"p","x":"Fíjate en la estructura: el verbo to be indica el momento y el -ing indica que la acción está en marcha. Si ya conoces el verbo to be del curso, este tiempo es fácil: solo añades -ing al verbo principal."}
+          ],
+          "practica": {
+            "titulo": "Describe lo que pasa ahora",
+            "pasos": [
+              "Mira a tu alrededor y escribe 5 frases sobre lo que pasa ahora mismo, usando am, is o are + -ing (por ejemplo: «I am sitting»).",
+              "Di en voz alta tres frases con contracciones: I'm, he's, they're.",
+              "Traduce al inglés: «Mi hermana está leyendo. Estamos esperando el autobús. ¿Está lloviendo?»"
+            ],
+            "comprobacion": "Traducción de referencia: «My sister is reading. We are waiting for the bus. Is it raining?» Revisa que cada frase lleve to be y un verbo terminado en -ing, y que no uses el presente simple para una acción en marcha."
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f04-m1-l2",
+          "titulo": "Ortografía del -ing",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás escribir correctamente la forma -ing de cualquier verbo regular, con sus cambios de ortografía.",
+          "contenido": [
+            {"t":"p","x":"Para escribir el **-ing** de un verbo hay pocas reglas, pero conviene conocerlas para no cometer errores de ortografía. Lo más común es añadir -ing sin más, pero algunos verbos cambian su forma antes de recibirla."},
+            {"t":"tabla","cab":["Regla","Verbo base","Forma -ing"],"filas":[["Añadir -ing (la mayoría)","play / read / work","playing / reading / working"],["Quitar la -e final","make / write / come","making / writing / coming"],["Doblar la consonante (verbo corto, una vocal)","run / sit / swim / stop","running / sitting / swimming / stopping"],["-ie se cambia por -y","lie / die","lying / dying"],["Los verbos en -ee no cambian","see / agree","seeing / agreeing"]]},
+            {"t":"h","x":"Las reglas, una a una"},
+            {"t":"p","x":"La más importante es la de **doblar la consonante**: se hace cuando el verbo es corto, termina en consonante y tiene una sola vocal antes, como en **run**. Si el verbo termina en -w, -x o -y, no se dobla: **playing**, **fixing**, **showing**."},
+            {"t":"ejemplos","x":[
+              {"en":"I am making a cake.","es":"Estoy haciendo un pastel."},
+              {"en":"He is running to the station.","es":"Va corriendo a la estación."},
+              {"en":"They are sitting in the garden.","es":"Están sentados en el jardín."},
+              {"en":"She is lying on the sofa.","es":"Ella está tumbada en el sofá."},
+              {"en":"It is snowing.","es":"Está nevando."},
+              {"en":"We are seeing the new house today.","es":"Hoy vamos a ver la casa nueva."}
+            ]},
+            {"t":"aviso","x":"Errores típicos: «playying» ✗ → «playing» ✓, «writting» ✗ → «writing» ✓, «writeing» ✗ → «writing» ✓. Recuerda: se quita la -e de write y make, pero no de see ni de agree."},
+            {"t":"nota","x":"Hay excepciones poco frecuentes, como «travelling» (británico) o «traveling» (americano). Para empezar, aplica las reglas de la tabla y no te preocupes por las excepciones."}
+          ],
+          "practica": {
+            "titulo": "Escribe el -ing correcto",
+            "pasos": [
+              "Escribe la forma -ing de estos verbos: 1) make 2) run 3) see 4) lie 5) play 6) write.",
+              "Escribe 3 frases con verbos de la tabla en presente continuo (por ejemplo: «I am writing a letter»).",
+              "Di en voz alta el -ing de cada verbo, deletreando las letras dobles, y comprueba si tienes dudas."
+            ],
+            "comprobacion": "Respuestas: 1) making 2) running 3) seeing 4) lying 5) playing 6) writing. Revisa que make y write pierdan la -e, que run doble la n y que see mantenga la e."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f04-m1-l3",
+          "titulo": "Negativo y preguntas en presente continuo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás negar una acción en curso y hacer preguntas sobre lo que pasa ahora con el presente continuo.",
+          "contenido": [
+            {"t":"p","x":"Para hacer el **negativo** añades **not** después de to be: **am not**, **is not** (isn't), **are not** (aren't). Para hacer una **pregunta**, pones to be delante del sujeto. Así el orden es el mismo que en las preguntas de la lección sobre there is."},
+            {"t":"tabla","cab":["Tipo","Forma","Ejemplo","Traducción"],"filas":[["Afirmativa","sujeto + am/is/are + -ing","She is working.","Ella está trabajando."],["Negativa","sujeto + am/is/are + not + -ing","She isn't working.","Ella no está trabajando."],["Pregunta","Am/Is/Are + sujeto + -ing?","Is she working?","¿Está trabajando ella?"],["Pregunta con wh-","palabra wh- + am/is/are + sujeto + -ing?","What is she doing?","¿Qué está haciendo?"]]},
+            {"t":"h","x":"Respuestas cortas"},
+            {"t":"p","x":"Para responder a una pregunta sí/no repites el verbo to be: **Yes, I am** / **No, I'm not**; **Yes, he is** / **No, he isn't**; **Yes, they are** / **No, they aren't**."},
+            {"t":"ejemplos","x":[
+              {"en":"I'm not working today.","es":"Hoy no estoy trabajando."},
+              {"en":"She isn't listening to me.","es":"Ella no me está escuchando."},
+              {"en":"We aren't going out tonight.","es":"Esta noche no salimos."},
+              {"en":"Are you studying English?","es":"¿Estás estudiando inglés?"},
+              {"en":"Is it raining?","es":"¿Está lloviendo?"},
+              {"en":"What are you doing?","es":"¿Qué estás haciendo?"},
+              {"en":"Where is he going?","es":"¿A dónde va?"}
+            ]},
+            {"t":"aviso","x":"Error típico: colocar not o el sujeto en el sitio equivocado. «I no am working» ✗ → «I am not working» ✓. En preguntas, to be va delante del sujeto: «Is she working?» ✓, no «She is working?» en una pregunta escrita."},
+            {"t":"nota","x":"En la conversación informal también se oye «You're working?» con voz subiendo, pero al escribir y en exámenes usa la forma completa: Are you working?"}
+          ],
+          "practica": {
+            "titulo": "Niega y pregunta",
+            "pasos": [
+              "Pasa a negativo: 1) She is sleeping. 2) They are playing football. 3) I am working now.",
+              "Pasa a pregunta: 1) He is reading. 2) You are listening. 3) We are eating.",
+              "Responde en voz alta con respuestas cortas a las preguntas del paso anterior, en afirmativa y en negativa."
+            ],
+            "comprobacion": "Respuestas: 1) She isn't sleeping. 2) They aren't playing football. 3) I'm not working now. Preguntas: 1) Is he reading? 2) Are you listening? 3) Are we eating? Respuestas cortas: Yes, he is / No, he isn't…"
+          },
+          "recursos": ["britishcouncil-grammar","test-english"]
+        }
+      ],
+      "quiz": [
+        {"p":"Completa: She ___ dinner right now. (está cocinando la cena)","o":["cooks","is cooking","cooking is","cook"],"c":1,"e":"Para una acción que pasa ahora se usa el presente continuo: is + cooking."},
+        {"p":"¿Cómo se escribe la forma -ing de «make»?","o":["making","makeing","maked","makking"],"c":0,"e":"Con verbos que terminan en -e muda, se quita la e antes de -ing: make → making."},
+        {"p":"Elige la forma correcta: They ___ running in the park.","o":["is","am","are","be"],"c":2,"e":"Con they se usa are: They are running."},
+        {"p":"Completa: I ___ a book now. (estoy leyendo ahora)","o":["reads","I reading","read","am reading"],"c":3,"e":"Con I se usa am, más -ing: I am reading. «I reading» olvida el verbo to be."},
+        {"p":"¿Qué frase está en presente continuo?","o":["We play football on Sundays.","She is sleeping at the moment.","He likes coffee.","They work in Madrid."],"c":1,"e":"«Is sleeping» con at the moment indica una acción en marcha. Las otras frases son del presente simple."}
+      ],
+      "tarjetas": [
+        {"f":"Estoy leyendo ahora mismo.","r":"I am reading right now."},
+        {"f":"Ella está cocinando.","r":"She is cooking."},
+        {"f":"Forma -ing de run (correr)","r":"running (se dobla la n)"},
+        {"f":"Forma -ing de make (hacer)","r":"making (se quita la e)"},
+        {"f":"Ellos están esperando.","r":"They are waiting."},
+        {"f":"Estamos viendo la tele.","r":"We are watching TV."}
+      ]
+    },
+    {
+      "id": "f04-m2",
+      "titulo": "Simple vs continuo",
+      "lecciones": [
+        {
+          "id": "f04-m2-l1",
+          "titulo": "Presente simple vs continuo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás elegir entre el presente simple (rutinas y hechos) y el presente continuo (acciones de ahora o temporales).",
+          "contenido": [
+            {"t":"p","x":"Ahora que conoces los dos tiempos, toca distinguirlos. El **presente simple** habla de **rutinas**, hábitos y hechos generales. El **presente continuo** habla de algo que pasa **ahora** o de algo **temporal**. En español usamos casi siempre «trabajo» para ambos casos, así que el inglés te obliga a pensar qué quieres decir."},
+            {"t":"tabla","cab":["Uso","Presente simple","Presente continuo"],"filas":[["Rutina o hábito","I work in a bank.","—"],["Ahora mismo","—","I'm working at home now."],["Hecho general","Water boils at 100 degrees.","—"],["Situación temporal","—","I'm staying with my aunt this week."],["Pregunta típica","Do you work on Sundays?","Are you working today?"]]},
+            {"t":"h","x":"Palabras que te avisan"},
+            {"t":"p","x":"Si ves **every day**, **usually**, **always** o **on Mondays**, usa el simple. Si ves **now**, **right now** o **at the moment**, usa el continuo. Aunque la frase tenga otro significado, estas palabras suelen decirte qué tiempo necesitas."},
+            {"t":"ejemplos","x":[
+              {"en":"I usually walk to work.","es":"Normalmente voy andando al trabajo."},
+              {"en":"I'm walking to work today because the bus is closed.","es":"Hoy voy andando al trabajo porque el autobús está cerrado."},
+              {"en":"The sun rises in the east.","es":"El sol sale por el este."},
+              {"en":"Look! The sun is rising.","es":"¡Mira! El sol está saliendo."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar el continuo para una rutina. «I am work in a bank» ✗ → «I work in a bank» ✓ si es tu trabajo habitual. Y al revés: «I work at home today» significa que trabajas en casa hoy como rutina; si es algo puntual, usa «I'm working at home today»."},
+            {"t":"nota","x":"Pregúntate: ¿es algo que pasa siempre o normalmente? Simple. ¿Es algo que pasa ahora o solo por un tiempo? Continuo."}
+          ],
+          "practica": {
+            "titulo": "Elige el tiempo correcto",
+            "pasos": [
+              "Elige la forma correcta: 1) I (work / am working) in a school every day. 2) Look! The baby (sleeps / is sleeping). 3) We (have / are having) lunch at one o'clock every day.",
+              "Escribe 3 frases sobre tu rutina (presente simple) y 2 sobre lo que haces ahora mismo (presente continuo).",
+              "Di en voz alta: «I usually…» y «I'm… now» con cuatro verbos distintos."
+            ],
+            "comprobacion": "Respuestas: 1) work 2) is sleeping 3) have. Revisa que en las frases de rutina uses el simple (I get up at seven) y en las de ahora, am/is/are + -ing."
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f04-m2-l2",
+          "titulo": "Verbos de estado (know, want, like)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás reconocer los verbos de estado (know, want, like…) y usarlos siempre en presente simple.",
+          "contenido": [
+            {"t":"p","x":"Los **verbos de estado** describen algo que **es o existe**, una opinión, un sentimiento, un conocimiento o una posesión, no una acción. Los más comunes son **know** (saber o conocer), **want** (querer), **like** (gustar), **love** (encantar), **hate** (odiar), **need** (necesitar), **believe** (creer), **understand** (entender), **prefer** (preferir) y **seem** (parecer)."},
+            {"t":"tabla","cab":["Verbo","Significado","Ejemplo","Traducción"],"filas":[["know","saber, conocer","I know her.","La conozco."],["want","querer","She wants to travel.","Ella quiere viajar."],["like","gustar","Do you like this song?","¿Te gusta esta canción?"],["need","necesitar","We need more time.","Necesitamos más tiempo."],["understand","entender","I don't understand the question.","No entiendo la pregunta."]]},
+            {"t":"h","x":"Cuidado con have"},
+            {"t":"p","x":"**Have** es un caso especial. Cuando significa **tener** (posesión), es verbo de estado y va en simple: «He has a new car» (tiene un coche nuevo). Pero cuando significa **comer**, **beber**, **pasar un rato** o **tomar algo** es una acción y puede ir en continuo: «He is having a shower» (se está duchando)."},
+            {"t":"ejemplos","x":[
+              {"en":"He has a new car.","es":"Tiene un coche nuevo."},
+              {"en":"He is having a shower.","es":"Se está duchando."},
+              {"en":"I'm having lunch now.","es":"Ahora estoy comiendo."},
+              {"en":"We are having a great time!","es":"¡Lo estamos pasando genial!"},
+              {"en":"I really like this idea.","es":"Me gusta mucho esta idea."}
+            ]},
+            {"t":"aviso","x":"Error típico: poner el verbo de estado en continuo. «I'm liking this» ✗ → «I like this» ✓. Lo mismo con «I'm knowing» ✗ → «I know» ✓, y «I'm wanting a coffee» ✗ → «I want a coffee» ✓."},
+            {"t":"nota","x":"Aunque en español usamos «estoy queriendo» o «estoy sabiendo», en inglés estas formas no existen. Si el verbo es de estado, no lleva -ing: sé que la idea es rara al principio, pero es una regla fija."}
+          ],
+          "practica": {
+            "titulo": "Verbos de estado en acción",
+            "pasos": [
+              "Corrige estas frases: 1) I'm knowing the answer. 2) She is liking coffee. 3) We're wanting a new house.",
+              "Escribe 4 frases con verbos de estado: know, want, like y need, en presente simple.",
+              "Escribe 2 frases con have: una con posesión (tener) y otra con comida (comer, en continuo)."
+            ],
+            "comprobacion": "Correcciones: 1) I know the answer. 2) She likes coffee. 3) We want a new house. En el paso 3, ejemplos: «I have a new bike» (posesión) y «I'm having dinner» (comer, en continuo)."
+          },
+          "recursos": ["englishclub","britishcouncil-grammar"]
+        },
+        {
+          "id": "f04-m2-l3",
+          "titulo": "Expresiones de tiempo (now, today, these days)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás situar tus acciones en el tiempo con expresiones como now, today, these days, still y nowadays.",
+          "contenido": [
+            {"t":"p","x":"Las **expresiones de tiempo** te ayudan a decidir el tiempo verbal y a dar contexto. Algunas indican que algo pasa **ahora** (continuo); otras hablan de lo que pasa **normalmente** o en general (simple). Con **today**, **this week** o **these days** puedes tener ambos casos."},
+            {"t":"tabla","cab":["Expresión","Significado","Tiempo habitual","Ejemplo"],"filas":[["now / right now","ahora / ahora mismo","continuo","I'm learning now."],["at the moment","en este momento","continuo","She is busy at the moment."],["still","todavía","continuo","He is still sleeping."],["these days","estos días","continuo","These days I'm studying a lot."],["nowadays","hoy en día","simple","Nowadays people use phones a lot."],["today","hoy","simple o continuo","Today I'm working from home."]]},
+            {"t":"h","x":"Matices con today y this week"},
+            {"t":"p","x":"Con **today** puedes usar los dos tiempos: si hablas de un hábito de hoy, usa el simple («I drink coffee today»); si hablas de lo que pasa hoy en ese momento, usa el continuo («I'm drinking coffee now»)."},
+            {"t":"ejemplos","x":[
+              {"en":"These days I'm learning English.","es":"Estos días estoy aprendiendo inglés."},
+              {"en":"Nowadays many people work from home.","es":"Hoy en día mucha gente trabaja desde casa."},
+              {"en":"He is still sleeping.","es":"Todavía está durmiendo."},
+              {"en":"Today we are visiting my grandmother.","es":"Hoy visitamos a mi abuela."},
+              {"en":"I usually walk to work, but today I'm taking the bus.","es":"Normalmente voy andando al trabajo, pero hoy voy en autobús."}
+            ]},
+            {"t":"aviso","x":"Falso amigo: actually significa «en realidad», no «actualmente». Para «actualmente» usa currently o nowadays. «Actually, I'm learning English» = «En realidad, estoy aprendiendo inglés»."},
+            {"t":"nota","x":"Still puede ir con continuo (todavía está pasando) y con negativas: «I still don't understand» (todavía no lo entiendo). Su posición es antes del verbo principal."}
+          ],
+          "practica": {
+            "titulo": "Sitúa tus acciones en el tiempo",
+            "pasos": [
+              "Escribe 3 frases con these days o nowadays que describan tu vida actual.",
+              "Escribe una frase con still y otra con at the moment.",
+              "Traduce: «Hoy en día mucha gente aprende inglés por internet. Estos días estoy estudiando mucho. Todavía no entiendo esta regla.»"
+            ],
+            "comprobacion": "Traducción de referencia: «Nowadays many people learn English online. These days I'm studying a lot. I still don't understand this rule.» Revisa que nowadays vaya con simple, these days con continuo y que still vaya antes del verbo."
+          },
+          "recursos": ["wordreference","cambridge-dic"]
+        }
+      ],
+      "quiz": [
+        {"p":"Elige: I ___ to work by bus every day. (rutina)","o":["am going","go","am go","going"],"c":1,"e":"Una rutina diaria va en presente simple: I go to work every day."},
+        {"p":"Completa: Look! It ___ . (está lloviendo ahora)","o":["rains","raining","is raining","rain"],"c":2,"e":"Ahora mismo, en curso: presente continuo. Look! indica que pasa en este momento."},
+        {"p":"¿Cuál es la frase correcta?","o":["I like this song.","I'm liking this song.","I am like this song.","I liking this song."],"c":0,"e":"Like es un verbo de estado: no se usa en continuo. Por eso es I like y no I'm liking."},
+        {"p":"En «I'm having lunch», have significa…","o":["tener","comer","beber","hacer"],"c":1,"e":"Have con comida o bebida significa tomar o comer. Con posesión (have a car) sería tener."},
+        {"p":"Completa: He ___ a new car. (tiene un coche nuevo)","o":["is have","is having","having","has"],"c":3,"e":"Tener (posesión) es verbo de estado: has en presente simple. «Is having» sería una acción en curso."}
+      ],
+      "tarjetas": [
+        {"f":"Trabajo en un banco (algo habitual).","r":"I work in a bank."},
+        {"f":"Estoy trabajando en casa esta semana.","r":"I'm working at home this week."},
+        {"f":"Yo la conozco (verbo de estado).","r":"I know her. (no se usa I'm knowing)"},
+        {"f":"actually (falso amigo)","r":"en realidad (no «actualmente»)"},
+        {"f":"Tengo un coche nuevo (posesión).","r":"I have a new car."},
+        {"f":"Estoy desayunando.","r":"I'm having breakfast."}
+      ]
+    },
+    {
+      "id": "f04-m3",
+      "titulo": "Moverte por la ciudad",
+      "lecciones": [
+        {
+          "id": "f04-m3-l1",
+          "titulo": "Pedir y dar direcciones",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás preguntar cómo llegar a un sitio y dar indicaciones sencillas en inglés.",
+          "contenido": [
+            {"t":"p","x":"Cuando estás en una ciudad extranjera, lo más útil es saber **preguntar** y **entender** indicaciones. Para pedir una dirección empiezas por **Excuse me** (perdone) y sigues con la pregunta. La estructura más habitual es **Where is the…?** (¿dónde está…?) o **How do I get to…?** (¿cómo llego a…?)."},
+            {"t":"tabla","cab":["Función","Frase","Traducción"],"filas":[["Pedir un lugar","Excuse me, where is the museum?","Perdone, ¿dónde está el museo?"],["Pedir cómo llegar","How do I get to the station?","¿Cómo llego a la estación?"],["Indicar seguir recto","Go straight ahead.","Siga recto."],["Indicar girar","Turn left / turn right.","Gire a la izquierda / a la derecha."],["Indicar la calle","Take the first street on the right.","Tome la primera calle a la derecha."],["Lugar relativo","It's on your left.","Está a su izquierda."]]},
+            {"t":"h","x":"Palabras de posición en la calle"},
+            {"t":"p","x":"Para describir dónde está algo, usa **next to** (al lado de), **opposite** (enfrente de), **behind** (detrás de) y **between** (entre). Si quieres decir cuánto tardas, usa **on foot** (a pie) con un tiempo: «It's about five minutes on foot» (son unos cinco minutos a pie)."},
+            {"t":"ejemplos","x":[
+              {"en":"Excuse me, where is the bank?","es":"Perdone, ¿dónde está el banco?"},
+              {"en":"Go straight ahead and turn right at the church.","es":"Siga recto y gire a la derecha en la iglesia."},
+              {"en":"The pharmacy is next to the bakery.","es":"La farmacia está al lado de la panadería."},
+              {"en":"It's opposite the park.","es":"Está enfrente del parque."},
+              {"en":"It's about five minutes on foot.","es":"Son unos cinco minutos a pie."}
+            ]},
+            {"t":"aviso","x":"Falso amigo: library es «biblioteca», no «librería», que en inglés es bookshop. Y confunde left (izquierda) y right (derecha) al escuchar: es el error más frecuente en las indicaciones."},
+            {"t":"nota","x":"Para confirmar que has entendido, repite la indicación: «So, straight ahead and then left?». Es educado y evita errores."}
+          ],
+          "practica": {
+            "titulo": "Pregunta y da indicaciones",
+            "pasos": [
+              "Escribe 3 preguntas para pedir un lugar: el banco, la estación y el hospital.",
+              "Escribe 3 indicaciones con go, turn y take: una recta, una a la izquierda y una a la derecha.",
+              "Traduce: «Perdone, ¿cómo llego al museo? Siga recto y gire a la izquierda. Está al lado de la biblioteca.»"
+            ],
+            "comprobacion": "Traducción de referencia: «Excuse me, how do I get to the museum? Go straight ahead and turn left. It's next to the library.» Revisa que after go, turn o take no lleve to y que left y right no estén cambiados."
+          },
+          "recursos": ["wordreference","britishcouncil"]
+        },
+        {
+          "id": "f04-m3-l2",
+          "titulo": "Transporte y compras",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás comprar un billete, preguntar precios y pedir una talla en una tienda en inglés.",
+          "contenido": [
+            {"t":"p","x":"En una ciudad usarás el transporte y las tiendas casi cada día. El vocabulario básico es sencillo: **bus** (autobús), **train** (tren), **taxi**, **ticket** (billete o entrada), **platform** (andén) y **bus stop** (parada de autobús). Para comprar, las frases más útiles son sobre precio, talla y probador."},
+            {"t":"tabla","cab":["Situación","Frase","Traducción"],"filas":[["Billete de tren","A return ticket to Bristol, please.","Un billete de ida y vuelta a Bristol, por favor."],["Andén","Which platform is the train for Bristol?","¿De qué andén sale el tren a Bristol?"],["Precio","How much is it?","¿Cuánto cuesta?"],["Probarse algo","Can I try it on?","¿Puedo probármelo?"],["Otra talla","Do you have this in a smaller size?","¿Tiene esto en una talla más pequeña?"],["Solo mirar","I'm just looking, thanks.","Solo estoy mirando, gracias."]]},
+            {"t":"h","x":"Palabras de transporte en Reino Unido y Estados Unidos"},
+            {"t":"p","x":"En Reino Unido el metro se llama **the underground** o **the tube** (en Londres). En Estados Unidos se dice **subway**. El billete de ida se dice **one-way ticket** y el de ida y vuelta, **return ticket** (británico) o **round-trip ticket** (americano)."},
+            {"t":"ejemplos","x":[
+              {"en":"Where is the bus stop?","es":"¿Dónde está la parada del autobús?"},
+              {"en":"How much is a ticket to the city centre?","es":"¿Cuánto cuesta un billete al centro de la ciudad?"},
+              {"en":"Can I try these shoes on?","es":"¿Puedo probarme estos zapatos?"},
+              {"en":"Do you have a bigger size?","es":"¿Tienen una talla más grande?"},
+              {"en":"Can I pay by card?","es":"¿Puedo pagar con tarjeta?"}
+            ]},
+            {"t":"aviso","x":"Error típico: no digas «How much cost?» ✗. La forma correcta es «How much is it?» (¿cuánto es?) o «How much does it cost?» (¿cuánto cuesta?). Y para la talla de ropa o de zapatos se usa size: «What size are you?» (¿qué talla usas?)."},
+            {"t":"nota","x":"Si la tienda no tiene lo que buscas, puedes decir: «Do you have any others?» (¿tienen otros?). Usa any porque la pregunta es general."}
+          ],
+          "practica": {
+            "titulo": "Compra y viaja",
+            "pasos": [
+              "Escribe 3 frases para pedir un billete: uno de ida, uno de ida y vuelta y uno para el centro.",
+              "Escribe 3 frases de tienda: preguntar el precio, pedir probarte algo y pedir otra talla.",
+              "Di en voz alta «I'm just looking, thanks» y «How much is it?» hasta que te salgan con naturalidad."
+            ],
+            "comprobacion": "Ejemplos correctos: «A one-way ticket to the airport, please.», «How much is it?», «Can I try it on?», «Do you have this in a bigger size?». Revisa que how much vaya seguido de is o does it cost, nunca de cost sin does."
+          },
+          "recursos": ["cambridge-dic","spanishdict"]
+        },
+        {
+          "id": "f04-m3-l3",
+          "titulo": "En el restaurante: pedir comida",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás reservar mesa, pedir la comida y la cuenta de forma educada en un restaurante.",
+          "contenido": [
+            {"t":"p","x":"En un restaurante, la forma más educada de pedir es con **I'd like…** (me gustaría…), que es la contracción de **I would like**. Sustituye a «I want» (quiero), que suena brusco en un restaurante. Para preguntar, usa **Could I have…?** o **Can I have…?**."},
+            {"t":"tabla","cab":["Situación","Frase","Traducción"],"filas":[["Pedir mesa","Table for two, please.","Una mesa para dos, por favor."],["Pedir la carta","Could I see the menu, please?","¿Me trae la carta, por favor?"],["Pedir un plato","I'd like the chicken, please.","Quisiera el pollo, por favor."],["Preguntar por un plato","What do you recommend?","¿Qué nos recomienda?"],["Preguntar si pica","Is this dish spicy?","¿Este plato pica?"],["Pedir la cuenta","Can I have the bill, please?","¿Me trae la cuenta, por favor?"]]},
+            {"t":"h","x":"Preguntas típicas del camarero"},
+            {"t":"p","x":"Es útil reconocer lo que te pregunta el camarero. «Are you ready to order?» significa «¿Están listos para pedir?». «Would you like anything to drink?» significa «¿Quieren algo de beber?». Puedes responder con **Yes, please** o **No, thank you**."},
+            {"t":"ejemplos","x":[
+              {"en":"Are you ready to order?","es":"¿Están listos para pedir?"},
+              {"en":"I'm vegetarian, so no meat, please.","es":"Soy vegetariano, así que sin carne, por favor."},
+              {"en":"Water, no ice, please.","es":"Agua, sin hielo, por favor."},
+              {"en":"Is service included?","es":"¿El servicio está incluido?"},
+              {"en":"Keep the change.","es":"Quédese con el cambio."}
+            ]},
+            {"t":"aviso","x":"Error típico: «I am wanting the soup» ✗ → «I'd like the soup» ✓. Recuerda que want es un verbo de estado y no va en -ing. Y «Give me the soup» suena muy directo: en un restaurante es mejor I'd like o Could I have."},
+            {"t":"nota","x":"En Reino Unido se dice «the bill» para la cuenta; en Estados Unidos, «the check». Ambas se entienden en cualquier país de habla inglesa."}
+          ],
+          "practica": {
+            "titulo": "Simula un pedido",
+            "pasos": [
+              "Escribe las frases para reservar mesa para cuatro y pedir la carta.",
+              "Escribe un pedido completo: el plato, la bebida sin hielo y la cuenta. Usa I'd like y Can I have.",
+              "Di en voz alta un diálogo corto con un compañero (o contigo mismo): camarero y cliente."
+            ],
+            "comprobacion": "Ejemplos correctos: «Table for four, please.», «Could I see the menu, please?», «I'd like the fish, please.», «Water, no ice, please.», «Can I have the bill, please?». Revisa que I'd like no lleve to detrás y que no uses want."
+          },
+          "recursos": ["britishcouncil","spanishdict"]
+        }
+      ],
+      "quiz": [
+        {"p":"Traduce: «Gire a la izquierda».","o":["Turn to left.","Go left the.","Turn left.","Turn right."],"c":2,"e":"Turn left significa gire a la izquierda. Turn right es a la derecha, y las demás tienen errores de gramática."},
+        {"p":"¿Cuál pregunta es correcta para «¿Dónde está la estación?»?","o":["Where the station is?","Where is the station?","Is where the station?","Where station is?"],"c":1,"e":"En una pregunta con where se usa Where is + sujeto. «Where the station is?» no sigue el orden correcto."},
+        {"p":"Completa: The post office is ___ the bank. (al lado del banco)","o":["on","next of","near of","next to"],"c":3,"e":"Next to significa al lado de. Next of y near of son errores; near va sin of."},
+        {"p":"¿Cómo se dice «¿Tiene esto en una talla más pequeña?»?","o":["Do you have this in a smaller size?","You have this in smaller size?","Have you this smaller?","Do you have this smaller size?"],"c":0,"e":"La forma correcta es Do you have this in a smaller size? Hace falta el do y la preposición in."},
+        {"p":"En el restaurante, ¿cuál es la forma más educada de pedir algo?","o":["I want the soup.","Give me the soup.","I'd like the soup, please.","The soup, now."],"c":2,"e":"I'd like… es cortés. I want suena brusco, give me es muy directo y la última no es una frase completa."}
+      ],
+      "tarjetas": [
+        {"f":"Gire a la derecha.","r":"Turn right."},
+        {"f":"al lado de","r":"next to"},
+        {"f":"biblioteca (falso amigo)","r":"library"},
+        {"f":"¿Cuánto cuesta un billete?","r":"How much is a ticket?"},
+        {"f":"Solo estoy mirando, gracias.","r":"I'm just looking, thanks."},
+        {"f":"Quisiera el pollo, por favor.","r":"I'd like the chicken, please."}
+      ]
+    },
+    {
+      "id": "f04-m4",
+      "titulo": "Planes con presente continuo",
+      "lecciones": [
+        {
+          "id": "f04-m4-l1",
+          "titulo": "Presente continuo para el futuro cercano",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar de planes ya organizados para el futuro cercano usando el presente continuo con una expresión de tiempo.",
+          "contenido": [
+            {"t":"p","x":"Además de lo que pasa ahora, el **presente continuo** sirve para hablar de **planes ya organizados** en el futuro cercano. La idea es que ya has decidido o reservado algo. Por eso casi siempre aparece con una **expresión de tiempo** de futuro: **tomorrow**, **on Friday**, **next week**, **tonight** o **at six**."},
+            {"t":"tabla","cab":["Tipo","Frase","Traducción"],"filas":[["Afirmativa","I'm meeting Ana at six.","Quedo con Ana a las seis."],["Afirmativa","We are flying to Rome on Friday.","Volamos a Roma el viernes."],["Negativa","She isn't working tomorrow.","Mañana no trabaja."],["Pregunta","Are you doing anything this weekend?","¿Haces algo este fin de semana?"],["Pregunta con wh-","What are you doing tonight?","¿Qué haces esta noche?"]]},
+            {"t":"h","x":"Cuándo usarlo"},
+            {"t":"p","x":"Úsalo cuando ya tienes una cita, un viaje reservado o un plan con otra persona. Si la decisión es espontánea, en el momento de hablar, se usa otra forma de futuro que verás en la fase 8: «I'll call you later» (te llamo luego)."},
+            {"t":"ejemplos","x":[
+              {"en":"I'm meeting my friends tonight.","es":"Esta noche quedo con mis amigos."},
+              {"en":"They are leaving on Monday morning.","es":"Se van el lunes por la mañana."},
+              {"en":"Are you visiting your parents next week?","es":"¿Visitas a tus padres la semana que viene?"},
+              {"en":"She isn't coming to the party.","es":"Ella no viene a la fiesta."}
+            ]},
+            {"t":"aviso","x":"Error típico: en un plan organizado, no uses will (lo verás en la fase 8). «I will meet Ana at six» suena a decisión de último momento. Y no omitas el momento: «I'm meeting Ana» sin hora ni día suena incompleto."},
+            {"t":"nota","x":"Para planes no organizados puedes oír «I'm going to…» (voy a…). Ambas formas son correctas, pero el continuo es más frecuente cuando el plan ya tiene día y hora."}
+          ],
+          "practica": {
+            "titulo": "Habla de tus planes de la semana",
+            "pasos": [
+              "Escribe 4 planes para esta semana con presente continuo y una expresión de tiempo (tomorrow, on Friday, at six…).",
+              "Escribe 2 preguntas a un compañero sobre sus planes con Are you…? y What are you doing…?",
+              "Di en voz alta tus planes, pronunciando bien las horas (seven, six) y los días."
+            ],
+            "comprobacion": "Ejemplos: «I'm meeting Ana on Thursday.», «We are going to the cinema on Saturday.», «Are you working tomorrow?», «What are you doing tonight?». Revisa que cada plan tenga una expresión de tiempo y que no uses will."
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f04-m4-l2",
+          "titulo": "Hacer planes y citas (let's, how about)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás proponer planes, aceptarlos o rechazarlos con let's, how about y frases de cortesía.",
+          "contenido": [
+            {"t":"p","x":"Para **proponer** algo a otra persona, en inglés tienes varias fórmulas. La más sencilla es **Let's** (vamos a…) seguido del verbo sin to: «Let's go» (vamos). Otra forma muy natural es **How about…?** (¿y si…?) seguido de -ing: «How about going out?» (¿y si salimos?)."},
+            {"t":"tabla","cab":["Función","Frase","Traducción"],"filas":[["Proponer","Let's go to the cinema.","Vamos al cine."],["Sugerir un día","How about Saturday?","¿Qué tal el sábado?"],["Preguntar la hora","Shall we meet at seven?","¿Quedamos a las siete?"],["Preguntar disponibilidad","Are you free on Friday?","¿Estás libre el viernes?"],["Aceptar","Sounds good!","¡Suena bien!"],["Rechazar con educación","Sorry, I can't make it.","Lo siento, no puedo ir."]]},
+            {"t":"h","x":"Cómo cerrar el plan"},
+            {"t":"p","x":"Para confirmar, suele bastar con **See you on Saturday!** (¡nos vemos el sábado!) o **Great, see you then!** (¡genial, nos vemos entonces!). Si no puedes ir, es educado decir **Sorry, I can't make it** y, si quieres, proponer otra fecha con **How about…** o **Let's do it next week**."},
+            {"t":"ejemplos","x":[
+              {"en":"Let's have dinner together on Friday.","es":"Quedemos a cenar juntos el viernes."},
+              {"en":"How about meeting at the cafe at five?","es":"¿Y si quedamos en la cafetería a las cinco?"},
+              {"en":"Shall we go for a walk?","es":"¿Damos un paseo?"},
+              {"en":"Sorry, I can't make it this time.","es":"Lo siento, esta vez no puedo ir."},
+              {"en":"See you on Saturday!","es":"¡Nos vemos el sábado!"}
+            ]},
+            {"t":"aviso","x":"Error típico: «Let's to go» ✗ → «Let's go» ✓. Let's va seguido del verbo sin to. Y después de How about va -ing, no el verbo base: «How about to go?» ✗ → «How about going?» ✓."},
+            {"t":"nota","x":"Sounds good es una respuesta muy natural en el día a día, y va bien en cualquier situación informal."}
+          ],
+          "practica": {
+            "titulo": "Propón y acepta un plan",
+            "pasos": [
+              "Escribe 3 propuestas con let's o how about: una para comer, una para ver una película y una para pasear.",
+              "Escribe una respuesta de aceptación y una de rechazo con educación.",
+              "Traduce: «¿Quedamos el sábado a las siete? Lo siento, no puedo ir. ¿Y si quedamos el domingo?»"
+            ],
+            "comprobacion": "Traducción de referencia: «Shall we meet on Saturday at seven? Sorry, I can't make it. How about meeting on Sunday?» Revisa que let's vaya sin to, que how about lleve -ing y que la respuesta de rechazo sea educada."
+          },
+          "recursos": ["englishclub","britishcouncil"]
+        },
+        {
+          "id": "f04-m4-l3",
+          "titulo": "Preposiciones de tiempo (at, in, on)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar at, in y on con horas, partes del día, días, fechas, meses y años.",
+          "contenido": [
+            {"t":"p","x":"Las preposiciones de tiempo indican **cuándo** pasa algo. Las tres más usadas son **at**, **in** y **on**. Aunque en español usamos «a», «en» y «el», en inglés la elección depende de la unidad de tiempo, así que conviene memorizar las reglas por bloques."},
+            {"t":"tabla","cab":["Preposición","Se usa con","Ejemplo","Traducción"],"filas":[["at","horas exactas, momentos del día y fines de semana","at six o'clock / at night / at the weekend","a las seis / por la noche / el fin de semana"],["in","partes del día, meses, estaciones y años","in the morning / in July / in winter / in 2026","por la mañana / en julio / en invierno / en 2026"],["on","días de la semana y fechas concretas","on Monday / on 25 December","el lunes / el 25 de diciembre"]]},
+            {"t":"h","x":"Expresiones sin preposición"},
+            {"t":"p","x":"Algunas expresiones de tiempo no llevan preposición: **today**, **tomorrow**, **yesterday**, **next week**, **last year** y **this morning**. Si las pones detrás de una preposición, es un error: «on tomorrow» ✗ → «tomorrow» ✓."},
+            {"t":"ejemplos","x":[
+              {"en":"I get up at seven o'clock.","es":"Me levanto a las siete en punto."},
+              {"en":"We go out at night.","es":"Salimos por la noche."},
+              {"en":"I study in the morning.","es":"Estudio por la mañana."},
+              {"en":"The party is on Saturday night.","es":"La fiesta es el sábado por la noche."},
+              {"en":"I was born in 1990.","es":"Nací en 1990."},
+              {"en":"I'm free tomorrow.","es":"Estoy libre mañana."}
+            ]},
+            {"t":"aviso","x":"Errores típicos: «on the morning» ✗ → «in the morning» ✓; «in Monday» ✗ → «on Monday» ✓; «at the Monday» ✗ → «on Monday» ✓. Y ojo con at the weekend: en inglés británico se dice así, y en el americano se dice on the weekend."},
+            {"t":"nota","x":"Para la noche se usa la expresión fija at night (por la noche), pero para la tarde-noche se dice in the evening. Memorízalas como bloques."}
+          ],
+          "practica": {
+            "titulo": "Sitúa tus planes en el tiempo",
+            "pasos": [
+              "Completa con at, in u on: 1) I work ___ Monday. 2) We meet ___ six o'clock. 3) She was born ___ May. 4) The class is ___ the morning. 5) We travel ___ summer.",
+              "Escribe 4 frases con planes y su momento: una con at, una con in, una con on y una con tomorrow (sin preposición).",
+              "Di en voz alta las frases de ejemplo de la lección, marcando la preposición con un tono más fuerte."
+            ],
+            "comprobacion": "Respuestas: 1) on 2) at 3) in 4) in 5) in. En el paso 2, ejemplos: «I'm meeting Ana at six.», «The concert is in July.», «My exam is on Monday.», «I'm busy tomorrow.»"
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cómo se dice «Quedo con Ana el viernes»?","o":["I meet Ana on Friday.","I am meeting Ana on Friday.","I am meet Ana on Friday.","I'm meeting Ana at Friday."],"c":1,"e":"Es un plan ya organizado: presente continuo, I am meeting, y el día va con on."},
+        {"p":"Completa: ___ go to the cinema tonight? (¿Vamos al cine?)","o":["Let's","Lets' we","Let us to","Let's to"],"c":0,"e":"Let's + verbo sin to: Let's go to the cinema tonight. Las demás no son formas correctas."},
+        {"p":"Elige la preposición: The party is ___ Saturday night.","o":["at","in","on","by"],"c":2,"e":"Con días de la semana se usa on: on Saturday night (el sábado por la noche)."},
+        {"p":"Completa: I get up ___ seven o'clock.","o":["in","on","for","at"],"c":3,"e":"Las horas exactas van con at: at seven o'clock."},
+        {"p":"¿Cómo se dice «en la mañana»?","o":["on the morning","at the morning","in the morning","in morning"],"c":2,"e":"Las partes del día (morning, afternoon, evening) van con in: in the morning."}
+      ],
+      "tarjetas": [
+        {"f":"Quedo con Ana a las seis.","r":"I'm meeting Ana at six."},
+        {"f":"¿Y si salimos? (sugerencia)","r":"How about going out?"},
+        {"f":"Vamos al cine.","r":"Let's go to the cinema."},
+        {"f":"por la noche","r":"at night"},
+        {"f":"el viernes por la mañana","r":"on Friday morning"},
+        {"f":"en julio","r":"in July"}
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "¿Qué está pasando?",
+    "descripcion": "Describe una foto o una escena de tu entorno con el presente continuo, y escribe tus planes de la semana con el presente continuo y preposiciones de tiempo. Explica también una rutina con el presente simple para practicar la diferencia.",
+    "criterios": [
+      "Usa am, is o are + -ing correctamente en al menos 4 frases sobre lo que pasa ahora.",
+      "Incluye al menos una frase en negativo y una pregunta con presente continuo.",
+      "Distingue presente simple (rutinas) y presente continuo (acciones de ahora) en el mismo texto.",
+      "Escribe 3 planes de la semana con presente continuo y un momento con at, in u on.",
+      "No usa formas -ing de verbos de estado (know, want, like).",
+      "Cada frase en inglés lleva su traducción al español natural."
+    ]
+  }
+}

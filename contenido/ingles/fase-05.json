@@ -1,0 +1,2490 @@
+{
+  "id": "f05",
+  "numero": 5,
+  "titulo": "El pasado: past simple",
+  "resumen": "Aprenderás a contar lo que pasó: was y were para cómo eras o estabas, el pasado regular con -ed, los irregulares más usados, las negaciones y preguntas con didn't y did, y las expresiones de tiempo para situar tus historias.",
+  "modulos": [
+    {
+      "id": "f05-m1",
+      "titulo": "was / were",
+      "lecciones": [
+        {
+          "id": "f05-m1-l1",
+          "titulo": "El pasado de to be: was y were",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar was y were para decir cómo eras o cómo estabas en el pasado, y dónde estuviste.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Hasta ahora has usado **am, is y are** para hablar del presente. Para hablar de algo que ya pasó, el verbo **to be** tiene dos formas nuevas: **was** y **were**. Igual que en presente, la forma cambia según quién hace la acción. Fíjate en que **was** es singular (I, he, she, it) y **were** es plural (you, we, they)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Pronombre",
+                "Presente",
+                "Pasado",
+                "Ejemplo en pasado"
+              ],
+              "filas": [
+                [
+                  "I",
+                  "am",
+                  "was",
+                  "I was tired."
+                ],
+                [
+                  "he / she / it",
+                  "is",
+                  "was",
+                  "She was at home."
+                ],
+                [
+                  "you / we / they",
+                  "are",
+                  "were",
+                  "They were happy."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usarlo"
+            },
+            {
+              "t": "p",
+              "x": "Usa **was** y **were** para decir cómo era algo, dónde estaba alguien o qué sentía en un momento concreto del pasado. Con **yesterday** (ayer), **last week** (la semana pasada) o **in 2015** (en 2015) casi siempre verás una de estas dos formas. En español, **era** y **estaba** se traducen con las mismas palabras, así que el contexto te dirá cuál usar."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I was a little shy as a child.",
+                  "es": "Era un poco tímido de pequeño."
+                },
+                {
+                  "en": "My sister was at the library yesterday.",
+                  "es": "Mi hermana estuvo en la biblioteca ayer."
+                },
+                {
+                  "en": "We were very hungry after the trip.",
+                  "es": "Estábamos muy hambrientos después del viaje."
+                },
+                {
+                  "en": "The shop was closed last Sunday.",
+                  "es": "La tienda estaba cerrada el domingo pasado."
+                },
+                {
+                  "en": "They were my best friends at school.",
+                  "es": "Eran mis mejores amigos en el colegio."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar was con you. «You was happy» ✗ → «You were happy» ✓. Con you, aunque hables con una sola persona, siempre va were. Y no digas «I were»: con I va siempre was."
+            },
+            {
+              "t": "nota",
+              "x": "En inglés hablado, was y were se pronuncian muy rápido y casi siempre sin acento fuerte: «uas» y «uer». No te preocupes por la pronunciación exacta; céntrate en elegir la forma correcta según el pronombre."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige was o were",
+            "pasos": [
+              "Copia estas frases y rellena el hueco con was o were: 1) I ___ at school yesterday. 2) She ___ my teacher last year. 3) We ___ in Madrid in 2020. 4) They ___ tired after the trip. 5) It ___ cold this morning.",
+              "Escribe 3 frases sobre tu infancia con I was / You were / We were (por ejemplo: «I was small», «We were happy»).",
+              "Di en voz alta las 5 frases de la primera parte, cada una dos veces, sin mirar el libro."
+            ],
+            "comprobacion": "Respuestas: 1) was, 2) was, 3) were, 4) were, 5) was. En las frases de tu infancia, cada una debe empezar por I was, you were o we were, y debes usar was con I y were con you o we."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f05-m1-l2",
+          "titulo": "Negativo y preguntas con was y were",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hacer frases negativas y preguntas con was y were, y responder con respuestas cortas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para negar, añade **not** después de **was** o **were**. En la práctica casi siempre se contrae: **wasn't** y **weren't**. Para preguntar, **was** o **were** pasan delante del sujeto, igual que hacías con **am, is y are** en presente."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Forma",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Negativa",
+                  "was not / wasn't",
+                  "She wasn't at school.",
+                  "Ella no estuvo en el colegio."
+                ],
+                [
+                  "Negativa",
+                  "were not / weren't",
+                  "They weren't ready.",
+                  "Ellos no estaban listos."
+                ],
+                [
+                  "Pregunta",
+                  "Was + sujeto?",
+                  "Was he late?",
+                  "¿Llegó tarde él?"
+                ],
+                [
+                  "Pregunta",
+                  "Were + sujeto?",
+                  "Were you tired?",
+                  "¿Estabas cansado?"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Respuestas cortas"
+            },
+            {
+              "t": "p",
+              "x": "Las respuestas cortas repiten **was** o **were**. Así que no digas «Yes, I am» si la pregunta está en pasado: responde **Yes, I was** o **No, I wasn't**."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Were you at home last night?",
+                  "es": "¿Estuviste en casa anoche?"
+                },
+                {
+                  "en": "Yes, I was. I watched a film.",
+                  "es": "Sí, estuve. Vi una película."
+                },
+                {
+                  "en": "Was your brother at the party?",
+                  "es": "¿Estuvo tu hermano en la fiesta?"
+                },
+                {
+                  "en": "No, he wasn't. He was sick.",
+                  "es": "No, no estuvo. Estaba enfermo."
+                },
+                {
+                  "en": "Were the tickets expensive?",
+                  "es": "¿Eran caros los billetes?"
+                },
+                {
+                  "en": "No, they weren't. They were cheap.",
+                  "es": "No, no lo eran. Eran baratos."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner did delante de was. «Did you was there?» ✗ → «Were you there?» ✓. Con was y were no se usa did ni do. Y «Was I right?» (¿tenía razón?) va sin did."
+            },
+            {
+              "t": "nota",
+              "x": "Para las negativas, wasn't y weren't son las formas que más se usan. La forma completa was not o were not suena muy formal o se usa para enfatizar."
+            }
+          ],
+          "practica": {
+            "titulo": "Transforma la frase",
+            "pasos": [
+              "Pasa a negativo: 1) She was happy. 2) They were at work. 3) I was ready.",
+              "Pasa a pregunta: 1) You were at the beach. 2) He was angry. 3) They were late.",
+              "Responde en afirmativo y en negativo a: «Was the film good?» y «Were you hungry?»."
+            ],
+            "comprobacion": "Negativo: 1) She wasn't happy. 2) They weren't at work. 3) I wasn't ready. Pregunta: 1) Were you at the beach? 2) Was he angry? 3) Were they late? Respuestas: «Yes, it was. / No, it wasn't.» y «Yes, I was. / No, I wasn't.»."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f05-m1-l3",
+          "titulo": "there was y there were",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir qué había en un lugar en el pasado, en singular o en plural, y negarlo o preguntarlo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ya sabes que **there is** y **there are** significan «hay». Para decir «había» o «hubo» en el pasado, usa **there was** (si es uno o algo incontable) y **there were** (si son varios). Como en presente, **there** no significa «allí»: es solo la palabra que introduce la frase."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Forma",
+                "Uso",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "there was",
+                  "uno o incontable",
+                  "There was a storm last night.",
+                  "Hubo una tormenta anoche."
+                ],
+                [
+                  "there were",
+                  "varios",
+                  "There were many people at the concert.",
+                  "Había mucha gente en el concierto."
+                ],
+                [
+                  "there wasn't",
+                  "negativo singular",
+                  "There wasn't any milk.",
+                  "No había nada de leche."
+                ],
+                [
+                  "there weren't",
+                  "negativo plural",
+                  "There weren't any seats.",
+                  "No había ningún asiento."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Preguntas"
+            },
+            {
+              "t": "p",
+              "x": "Para preguntar, **there** pasa detrás de **was** o **were**: **Was there…?** (¿había…?) y **Were there…?** (¿había…? en plural). Las respuestas cortas son **Yes, there was** / **No, there wasn't** y **Yes, there were** / **No, there weren't**."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "There was a big park near my old house.",
+                  "es": "Había un parque grande cerca de mi antigua casa."
+                },
+                {
+                  "en": "There were three cats in the garden.",
+                  "es": "Había tres gatos en el jardín."
+                },
+                {
+                  "en": "Was there a bank in the town?",
+                  "es": "¿Había un banco en el pueblo?"
+                },
+                {
+                  "en": "Yes, there was. It was next to the school.",
+                  "es": "Sí, había uno. Estaba al lado del colegio."
+                },
+                {
+                  "en": "Were there any problems with the trip?",
+                  "es": "¿Hubo algún problema con el viaje?"
+                },
+                {
+                  "en": "No, there weren't any problems.",
+                  "es": "No, no hubo ningún problema."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar there was con un plural. «There was two people» ✗ → «There were two people» ✓. Fíjate en lo que sigue a there, no en lo que parece más importante en la frase."
+            },
+            {
+              "t": "nota",
+              "x": "Recuerda: any se usa en negativas y preguntas (There weren't any buses), y some en afirmativas (There were some buses). Esto es igual que en presente."
+            }
+          ],
+          "practica": {
+            "titulo": "Describe tu antiguo barrio",
+            "pasos": [
+              "Escribe 4 frases sobre cómo era tu barrio de pequeño, usando there was o there were (por ejemplo: «There was a bakery»).",
+              "Escribe 2 frases en negativo con there wasn't o there weren't, y 1 pregunta con Was there… o Were there…?",
+              "Di en voz alta todas las frases y responde tú mismo a la pregunta con una respuesta corta."
+            ],
+            "comprobacion": "Revisa que cada frase con uno o algo incontable use there was, y con varios use there were. En negativo, la forma correcta es wasn't o weren't. En la pregunta, empieza por Was there o Were there, y la respuesta corta debe repetir was o were."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "___ you at the party last night?",
+          "o": [
+            "Was you",
+            "Were you",
+            "Are you",
+            "Did you be"
+          ],
+          "c": 1,
+          "e": "Con you se usa siempre were en pasado, aunque sea una sola persona. «Was you» es incorrecto y «Are you» está en presente."
+        },
+        {
+          "p": "There ___ three cats in the garden last summer.",
+          "o": [
+            "is",
+            "was",
+            "were",
+            "are"
+          ],
+          "c": 2,
+          "e": "Three cats es plural, así que en pasado se usa there were. There was se usa solo con uno o algo incontable."
+        },
+        {
+          "p": "¿Cuál es la forma negativa correcta de «I was tired»?",
+          "o": [
+            "I wasn't tired.",
+            "I didn't tired.",
+            "I not was tired.",
+            "I weren't tired."
+          ],
+          "c": 0,
+          "e": "Con I va was, así que el negativo es wasn't. «I weren't» usa una forma de plural y no es correcta con I."
+        },
+        {
+          "p": "Pregunta: «Were they happy?». Respuesta corta afirmativa:",
+          "o": [
+            "Yes, they was.",
+            "Yes, they did.",
+            "Yes, they are.",
+            "Yes, they were."
+          ],
+          "c": 3,
+          "e": "La respuesta corta repite el verbo de la pregunta en pasado: Yes, they were. Did y are no sirven aquí."
+        },
+        {
+          "p": "Completa: She ___ at home yesterday.",
+          "o": [
+            "are",
+            "were",
+            "is",
+            "was"
+          ],
+          "c": 3,
+          "e": "Con she en pasado va was. Were va con you, we y they, así que no sirve aquí."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Yo era / yo estaba (pasado)",
+          "r": "I was"
+        },
+        {
+          "f": "Tú eras / estabas (pasado)",
+          "r": "You were"
+        },
+        {
+          "f": "Ella estuvo en casa",
+          "r": "She was at home."
+        },
+        {
+          "f": "Nosotros estábamos cansados",
+          "r": "We were tired."
+        },
+        {
+          "f": "No estaba listo",
+          "r": "I wasn't ready."
+        },
+        {
+          "f": "¿Estaban ellos en la playa?",
+          "r": "Were they at the beach?"
+        },
+        {
+          "f": "Había un banco cerca",
+          "r": "There was a bank nearby."
+        },
+        {
+          "f": "Había muchos niños",
+          "r": "There were a lot of children."
+        }
+      ]
+    },
+    {
+      "id": "f05-m2",
+      "titulo": "Pasado simple regular",
+      "lecciones": [
+        {
+          "id": "f05-m2-l1",
+          "titulo": "El pasado regular: -ed",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pasar a pasado los verbos regulares añadiendo -ed y usarlos para contar acciones terminadas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **pasado simple** se usa para hablar de acciones que ya terminaron, en un momento concreto del pasado: ayer, el año pasado, cuando eras niño. La mayoría de los verbos son **regulares**: para pasarlos a pasado solo añades **-ed** al final. Y lo mejor es que la forma es la misma para **todas las personas**: I, you, he, she, we, they. No cambia nunca."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "work",
+                  "worked",
+                  "trabajar / trabajó"
+                ],
+                [
+                  "play",
+                  "played",
+                  "jugar / jugó"
+                ],
+                [
+                  "walk",
+                  "walked",
+                  "caminar / caminó"
+                ],
+                [
+                  "live",
+                  "lived",
+                  "vivir / vivió"
+                ],
+                [
+                  "open",
+                  "opened",
+                  "abrir / abrió"
+                ],
+                [
+                  "visit",
+                  "visited",
+                  "visitar / visitó"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se usa"
+            },
+            {
+              "t": "p",
+              "x": "Con el pasado simple cuentas lo que hiciste. Muchas veces aparece una palabra de tiempo: **yesterday**, **last night**, **two days ago**. En español, el pretérito indefinido («trabajé», «jugó») y el pretérito perfecto («he trabajado») se traducen distinto según el contexto; en inglés, para acciones terminadas con un momento concreto, usas siempre el pasado simple."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I worked in a bank for five years.",
+                  "es": "Trabajé en un banco durante cinco años."
+                },
+                {
+                  "en": "She played tennis yesterday.",
+                  "es": "Ella jugó al tenis ayer."
+                },
+                {
+                  "en": "We walked to the station.",
+                  "es": "Caminamos hasta la estación."
+                },
+                {
+                  "en": "My grandparents lived in a small village.",
+                  "es": "Mis abuelos vivían en un pueblo pequeño."
+                },
+                {
+                  "en": "The shop opened at nine.",
+                  "es": "La tienda abrió a las nueve."
+                },
+                {
+                  "en": "They visited Paris last summer.",
+                  "es": "Visitaron París el verano pasado."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: mantener el presente. «I work yesterday» ✗ → «I worked yesterday» ✓. Y no pongas -ed en la forma de pasado: «I workeded» ✗. El verbo ya tiene su forma de pasado, solo cambia la terminación una vez."
+            },
+            {
+              "t": "nota",
+              "x": "Hay muchos verbos regulares. Para saber si un verbo es regular, mira si su pasado acaba en -ed. Los irregulares (go → went, have → had) los verás en las lecciones siguientes y hay que aprenderlos de memoria."
+            }
+          ],
+          "practica": {
+            "titulo": "Pasa el verbo a pasado",
+            "pasos": [
+              "Escribe el pasado de estos verbos: 1) cook 2) talk 3) watch 4) start 5) need.",
+              "Escribe 4 frases sobre lo que hiciste ayer usando verbos regulares con -ed (por ejemplo: «I cooked pasta»).",
+              "Di en voz alta cada frase dos veces, y di la traducción en español."
+            ],
+            "comprobacion": "Pasados: 1) cooked, 2) talked, 3) watched, 4) started, 5) needed. En tus frases, cada verbo debe llevar -ed y no debe quedar en presente. Revisa que no hayas escrito un verbo irregular con -ed (por ejemplo «goed» ✗)."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f05-m2-l2",
+          "titulo": "Ortografía del -ed",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás escribir correctamente el pasado de verbos que acaban en -e, en consonante + y o en vocal y consonante.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Al añadir **-ed** cambia a veces la escritura del verbo. No es un capricho: hay tres reglas muy sencillas que cubren casi todos los casos. Aprenderlas te evitará errores muy comunes en los textos escritos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Regla",
+                "Infinitivo",
+                "Pasado",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Verbo que acaba en -e: solo -d",
+                  "love / live",
+                  "loved / lived",
+                  "I loved the film."
+                ],
+                [
+                  "Consonante + y: y cambia a -ied",
+                  "study / carry",
+                  "studied / carried",
+                  "She studied English."
+                ],
+                [
+                  "Vocal + consonante final: se dobla la consonante",
+                  "stop / plan",
+                  "stopped / planned",
+                  "We stopped at the café."
+                ],
+                [
+                  "Lo normal: -ed",
+                  "talk / clean",
+                  "talked / cleaned",
+                  "He cleaned his room."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Las tres reglas"
+            },
+            {
+              "t": "p",
+              "x": "1) Si el verbo ya acaba en **-e**, solo añades **-d**: love → loved. 2) Si acaba en **consonante + y**, cambias la **y** por **-ied**: study → studied. Pero si la y va detrás de vocal, no cambia: play → played. 3) Si acaba en **una vocal + una consonante** y el acento cae en la última sílaba, doblas la consonante: stop → stopped. Por eso no doblas en open (opened) ni en visit (visited): en esas palabras el acento cae en la primera sílaba (OPen, VISit), no en la última."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I hoped you would come.",
+                  "es": "Esperaba que vinieras."
+                },
+                {
+                  "en": "He tried very hard.",
+                  "es": "Se esforzó mucho."
+                },
+                {
+                  "en": "They shopped all day.",
+                  "es": "Compraron todo el día."
+                },
+                {
+                  "en": "The baby cried all night.",
+                  "es": "El bebé lloró toda la noche."
+                },
+                {
+                  "en": "We planned the trip in June.",
+                  "es": "Planeamos el viaje en junio."
+                },
+                {
+                  "en": "The bus stopped near the park.",
+                  "es": "El autobús paró cerca del parque."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: escribir «studyed» ✗ o «studied» con dos «d» mal colocadas. La forma correcta es studied. Otro error habitual es «stoped» ✗ → «stopped» ✓: en stop sí se dobla la p. Y «playd» ✗ → «played» ✓, porque la y va detrás de vocal."
+            },
+            {
+              "t": "nota",
+              "x": "Cuando dudes, escribe el verbo en pasado y pregúntate: ¿acaba en e? ¿en consonante + y? ¿en vocal + consonante? Con esa pregunta casi siempre acertarás. Un buen diccionario, como Cambridge, muestra la forma del pasado."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe el pasado sin errores",
+            "pasos": [
+              "Escribe el pasado de: 1) dance 2) carry 3) plan 4) enjoy 5) stop 6) try.",
+              "Ordena los verbos del paso anterior en tres grupos: los que solo llevan -d, los que cambian la y, y los que doblan la consonante.",
+              "Escribe 3 frases con verbos de grupos distintos (por ejemplo: «We danced all night»)."
+            ],
+            "comprobacion": "Respuestas: 1) danced, 2) carried, 3) planned, 4) enjoyed, 5) stopped, 6) tried. Grupos: solo -d (dance, enjoy), cambian la y (carry, try), doblan la consonante (plan, stop). Enjoy no cambia la y porque va detrás de vocal (enjoyed)."
+          },
+          "recursos": [
+            "perfect-english",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f05-m2-l3",
+          "titulo": "Pronunciación del -ed: /t/, /d/, /ɪd/",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pronunciar el final -ed de forma natural, como /t/, /d/ o /ɪd/, según el sonido anterior.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En inglés, la **pronunciación** del final -ed no siempre es la misma. Lo que escribes igual puede sonar de tres formas. La buena noticia es que la regla depende del último sonido del verbo, y es fácil de recordar."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sonido final del verbo",
+                "Se pronuncia el -ed como",
+                "Ejemplos"
+              ],
+              "filas": [
+                [
+                  "Sonido sordo: p, k, f, s, sh, ch (se dice sin vibrar la garganta)",
+                  "/t/ (como una t suave)",
+                  "worked, asked, stopped, helped, watched"
+                ],
+                [
+                  "Sonido sonoro: vocales y b, g, l, m, n, v, z… (la garganta vibra)",
+                  "/d/ (como una d suave)",
+                  "played, lived, called, opened, cleaned"
+                ],
+                [
+                  "Sonido en t o d",
+                  "/ɪd/ (como «íd», con sílaba propia)",
+                  "wanted, needed, started, visited, decided"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo practicarlo"
+            },
+            {
+              "t": "p",
+              "x": "Para el sonido /t/ la lengua toca los dientes de arriba y sale un soplo, como una «t» de «tomate» pero más suave. Para /d/ la garganta vibra, como una «d» suave de «dedo». Para /ɪd/ añades una sílaba corta: «wan-ted» se pronuncia como «uón-tid». Si no te sale perfecto, no pasa nada: se entiende igual, pero intenta distinguirlo."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I asked for help. (/t/)",
+                  "es": "Pedí ayuda."
+                },
+                {
+                  "en": "We lived in London. (/d/)",
+                  "es": "Vivimos en Londres."
+                },
+                {
+                  "en": "She wanted a new bike. (/ɪd/)",
+                  "es": "Ella quería una bici nueva."
+                },
+                {
+                  "en": "He started at seven. (/ɪd/)",
+                  "es": "Empezó a las siete."
+                },
+                {
+                  "en": "They cleaned the kitchen. (/d/)",
+                  "es": "Limpiaron la cocina."
+                },
+                {
+                  "en": "I watched a film. (/t/)",
+                  "es": "Vi una película."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: pronunciar todos los -ed igual que la «d» española o decir «wanted» como «uan-ted». Lo importante es que después de t o d siempre hay una sílaba extra: «want-ed» tiene dos sílabas. Y aunque la ortografía sea la misma, la pronunciación cambia."
+            },
+            {
+              "t": "nota",
+              "x": "Truco práctico: escucha un verbo en un audio, como en BBC Learning English, y dilo en voz alta junto con la persona que habla. La práctica de repetir (shadowing) es una de las mejores formas de sonar natural."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasifica y repite",
+            "pasos": [
+              "Clasifica en /t/, /d/ o /ɪd/: asked, lived, needed, cooked, played, painted, visited, closed.",
+              "Di en voz alta cada verbo del paso anterior tres veces, marcando el final con claridad.",
+              "Escribe 3 frases con un verbo de cada grupo y léelas en voz alta."
+            ],
+            "comprobacion": "Respuestas: /t/ → asked, cooked (acaban en sonido sordo: s, k). /d/ → lived, played, closed (acaban en sonido sonoro: v, y, z). /ɪd/ → needed, painted, visited (acaban en t o d). Regla: t o d → /ɪd/; sordo → /t/; sonoro → /d/."
+          },
+          "recursos": [
+            "forvo",
+            "youglish"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál es el pasado correcto de «play»?",
+          "o": [
+            "plaid",
+            "played",
+            "playd",
+            "playing"
+          ],
+          "c": 1,
+          "e": "Play acaba en vocal + y, así que no cambia la y y solo añade -ed: played. «Playd» y «plaid» son errores comunes."
+        },
+        {
+          "p": "¿Cuál es el pasado de «study»?",
+          "o": [
+            "studyed",
+            "studied",
+            "studed",
+            "studing"
+          ],
+          "c": 1,
+          "e": "Study acaba en consonante + y. Se cambia la y por -ied: studied."
+        },
+        {
+          "p": "¿Cuál es la forma correcta de «stop» en pasado?",
+          "o": [
+            "stoped",
+            "stopd",
+            "stopped",
+            "stoppd"
+          ],
+          "c": 2,
+          "e": "Stop tiene una vocal y una consonante al final, así que se dobla la p: stopped. La forma «stoped» es un error muy frecuente."
+        },
+        {
+          "p": "Elige la frase correcta: «Ayer ellos ___ en casa.» (stay)",
+          "o": [
+            "stayed",
+            "stayd",
+            "staied",
+            "stays"
+          ],
+          "c": 0,
+          "e": "Stay acaba en vocal + y, así que solo añades -ed: stayed. Stays es presente en tercera persona y no sirve para pasado."
+        },
+        {
+          "p": "¿Qué sonido final tiene el pasado de «wanted»?",
+          "o": [
+            "/d/",
+            "/t/",
+            "/ɪd/",
+            "/s/"
+          ],
+          "c": 2,
+          "e": "Want acaba en t, y cuando el verbo termina en t o d, el -ed se pronuncia /ɪd/: wan-ted, con dos sílabas."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "trabajó (pasado de work)",
+          "r": "worked"
+        },
+        {
+          "f": "vivió (pasado de live)",
+          "r": "lived"
+        },
+        {
+          "f": "estudió (pasado de study)",
+          "r": "studied"
+        },
+        {
+          "f": "paró / se detuvo (pasado de stop)",
+          "r": "stopped"
+        },
+        {
+          "f": "Regla: verbo que acaba en -e",
+          "r": "Solo se añade -d: love → loved"
+        },
+        {
+          "f": "Pasado de «plan» (planear)",
+          "r": "planned"
+        },
+        {
+          "f": "disfrutó (pasado de enjoy)",
+          "r": "enjoyed"
+        }
+      ]
+    },
+    {
+      "id": "f05-m3",
+      "titulo": "Verbos irregulares (1)",
+      "lecciones": [
+        {
+          "id": "f05-m3-l1",
+          "titulo": "Los irregulares más comunes",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás usar en pasado los verbos irregulares más frecuentes, como go, have, come, eat, drink y see.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los **verbos irregulares** no siguen la regla de -ed. Su pasado cambia de forma y hay que aprenderlo de memoria. Parece difícil, pero los más frecuentes son los que más usas en la vida diaria, así que se aprenden enseguida. Como en español («fui», «tuve», «vine»), la forma cambia y no hay manera de deducirla: solo se memoriza con uso."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado",
+                "Traducción",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "go",
+                  "went",
+                  "ir / fui, fue",
+                  "I went to school."
+                ],
+                [
+                  "have",
+                  "had",
+                  "tener / tuve, tuvo",
+                  "She had a cold."
+                ],
+                [
+                  "come",
+                  "came",
+                  "venir / vine, vino",
+                  "They came late."
+                ],
+                [
+                  "eat",
+                  "ate",
+                  "comer / comí, comió",
+                  "We ate pizza."
+                ],
+                [
+                  "drink",
+                  "drank",
+                  "beber / bebí, bebió",
+                  "He drank water."
+                ],
+                [
+                  "see",
+                  "saw",
+                  "ver / vi, vio",
+                  "I saw a film."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se usan"
+            },
+            {
+              "t": "p",
+              "x": "Estos verbos se usan igual que los regulares: el pasado es el mismo para **I, you, he, she, it, we, they**. No hay que añadir -ed ni cambiar nada más. Lo único que tienes que recordar es la forma exacta. Fíjate en **went**: no es «goed», y en **had**: no es «haved»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Last Monday I went to the dentist.",
+                  "es": "El lunes pasado fui al dentista."
+                },
+                {
+                  "en": "We had a great time at the beach.",
+                  "es": "Lo pasamos genial en la playa."
+                },
+                {
+                  "en": "My friend came to my house for dinner.",
+                  "es": "Mi amigo vino a mi casa a cenar."
+                },
+                {
+                  "en": "They ate sushi for the first time.",
+                  "es": "Comieron sushi por primera vez."
+                },
+                {
+                  "en": "She drank a cup of tea before work.",
+                  "es": "Se tomó una taza de té antes del trabajo."
+                },
+                {
+                  "en": "I saw an amazing film yesterday.",
+                  "es": "Vi una película increíble ayer."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: aplicar la regla de -ed a los irregulares. «I goed» ✗, «I haved» ✗, «I eated» ✗ → «I went», «I had», «I ate» ✓. Y no confundas el pasado con el participio (gone, had, eaten): en pasado simple solo usas la forma del pasado (went), nunca gone."
+            },
+            {
+              "t": "nota",
+              "x": "Para memorizar, agrupa los verbos en parejas de presente y pasado: go-went, come-came, eat-ate, drink-drank. Y repite en voz alta frases completas en vez de palabras sueltas."
+            }
+          ],
+          "practica": {
+            "titulo": "Pasa los irregulares",
+            "pasos": [
+              "Escribe el pasado de estos verbos: 1) go 2) have 3) come 4) eat 5) drink 6) see. Cúbrelos después con la mano y repítelos de memoria.",
+              "Escribe 4 frases sobre lo que hiciste el fin de semana usando went, had, came, ate, drank o saw.",
+              "Di en voz alta cada frase y tradúcela al español sin mirar."
+            ],
+            "comprobacion": "Respuestas: 1) went, 2) had, 3) came, 4) ate, 5) drank, 6) saw. En tus frases, cada verbo debe estar en la forma del pasado (no en gone, eaten ni seen). Un buen control es que no uses did con estos verbos afirmativos: «I did went» ✗."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f05-m3-l2",
+          "titulo": "Más irregulares: get, make, take, meet",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás usar en pasado los irregulares de uso diario como get, make, take, meet, write y read.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ya conoces los irregulares más básicos. Ahora van algunos de uso muy frecuente en la vida real, sobre todo en conversaciones: **get** (conseguir, llegar), **make** (hacer algo que se crea), **take** (tomar, llevar, tardar) o **meet** (conocer a alguien por primera vez)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado",
+                "Traducción",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "get",
+                  "got",
+                  "conseguir / llegar",
+                  "I got a new job."
+                ],
+                [
+                  "make",
+                  "made",
+                  "hacer / crear",
+                  "She made a cake."
+                ],
+                [
+                  "take",
+                  "took",
+                  "tomar / llevar",
+                  "He took the bus."
+                ],
+                [
+                  "meet",
+                  "met",
+                  "conocer / encontrarse",
+                  "We met at university."
+                ],
+                [
+                  "write",
+                  "wrote",
+                  "escribir",
+                  "I wrote a letter."
+                ],
+                [
+                  "read",
+                  "read",
+                  "leer",
+                  "She read the book."
+                ],
+                [
+                  "sleep",
+                  "slept",
+                  "dormir",
+                  "I slept badly."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dos cosas que hay que saber"
+            },
+            {
+              "t": "p",
+              "x": "**Read** se escribe igual en presente y en pasado, pero en pasado se pronuncia /red/, como «red» (rojo). Así que solo el contexto (y el tiempo que indiques con yesterday) te dirá que es pasado. Y **make** no se usa siempre igual que «hacer»: se usa para crear algo (make a cake, make a plan), mientras que para tareas se usa **do** (did the homework)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I got home at midnight.",
+                  "es": "Llegué a casa a medianoche."
+                },
+                {
+                  "en": "He made a lot of mistakes in the test.",
+                  "es": "Cometió muchos errores en el examen."
+                },
+                {
+                  "en": "We took a taxi to the airport.",
+                  "es": "Cogimos un taxi al aeropuerto."
+                },
+                {
+                  "en": "I met my wife in 2015.",
+                  "es": "Conocí a mi mujer en 2015."
+                },
+                {
+                  "en": "She wrote an email to her boss.",
+                  "es": "Escribió un correo a su jefe."
+                },
+                {
+                  "en": "I slept for ten hours last night.",
+                  "es": "Dormí diez horas anoche."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «I maked a cake» ✗ → «I made a cake» ✓. Y en español «conocer» puede ser know o meet: para conocer a alguien por primera vez se dice meet (I met him), mientras que know significa «saber» o «conocer» en el sentido de estar familiarizado (I know him)."
+            },
+            {
+              "t": "nota",
+              "x": "Cuando hables de la hora que tarda algo, usa take: «It took two hours» (tardó dos horas). Es una expresión muy útil y muy natural."
+            }
+          ],
+          "practica": {
+            "titulo": "Usa los irregulares en tu vida",
+            "pasos": [
+              "Escribe el pasado de: 1) get 2) make 3) take 4) meet 5) write 6) sleep 7) read.",
+              "Escribe 4 frases sobre tu última semana con got, made, took o met, y añade una frase con read o wrote.",
+              "Di en voz alta la frase con took y completa: «It took ___ to get to work» (cambia el tiempo por el tuyo)."
+            ],
+            "comprobacion": "Respuestas: 1) got, 2) made, 3) took, 4) met, 5) wrote, 6) slept, 7) read (se pronuncia /red/). Revisa que no hayas escrito «maked», «getted», «taked» ni «meeted»: son errores muy comunes y el verbo siempre cambia de forma."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f05-m3-l3",
+          "titulo": "Contar lo que hiciste ayer",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás contar tu día de ayer en varias frases seguidas, usando verbos regulares e irregulares en pasado.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ahora vas a juntar todo lo aprendido: **was / were** para describir cómo estabas, **-ed** para los verbos regulares y los irregulares que has visto para lo demás. Un buen ejercicio es contar tu día de ayer desde que te levantaste hasta que te acostaste. Así verás que el pasado se usa en orden, igual que en español."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Momento del día",
+                "Frase en inglés",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Por la mañana",
+                  "I got up at seven.",
+                  "Me levanté a las siete."
+                ],
+                [
+                  "Desayuno",
+                  "I had coffee and toast.",
+                  "Tomé café y tostadas."
+                ],
+                [
+                  "Trabajo o estudio",
+                  "I worked on a project all morning.",
+                  "Trabajé en un proyecto toda la mañana."
+                ],
+                [
+                  "Comida",
+                  "I ate lunch with my colleague.",
+                  "Comí con mi compañero."
+                ],
+                [
+                  "Tarde",
+                  "I met a friend and we walked in the park.",
+                  "Quedé con un amigo y paseamos por el parque."
+                ],
+                [
+                  "Noche",
+                  "I watched a series and went to bed at eleven.",
+                  "Vi una serie y me acosté a las once."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se conectan las frases"
+            },
+            {
+              "t": "p",
+              "x": "Para contar varias cosas seguidas puedes usar **then** (luego), **after that** (después de eso) o **in the evening** (por la tarde/noche). Los conectores te ayudan a que el texto suene natural y a que quien escucha sepa el orden de las acciones."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "First, I got up and had breakfast.",
+                  "es": "Primero, me levanté y desayuné."
+                },
+                {
+                  "en": "Then I took the bus to work.",
+                  "es": "Luego cogí el autobús al trabajo."
+                },
+                {
+                  "en": "After that, I wrote a report.",
+                  "es": "Después de eso, escribí un informe."
+                },
+                {
+                  "en": "In the evening, I cooked dinner and read a book.",
+                  "es": "Por la noche, cociné la cena y leí un libro."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: mezclar presente y pasado en el mismo texto. «Yesterday I go to the gym and I played football» ✗ → «Yesterday I went to the gym and I played football» ✓. Una vez que empiezas a contar en pasado, sigue en pasado."
+            },
+            {
+              "t": "nota",
+              "x": "No necesitas frases largas. Diez frases sencillas bien construidas valen más que cinco frases complicadas con errores. Este ejercicio te servirá de punto de partida para el proyecto de esta fase, en el que contarás una anécdota real."
+            }
+          ],
+          "practica": {
+            "titulo": "Cuenta tu día de ayer",
+            "pasos": [
+              "Escribe 6 frases sobre lo que hiciste ayer, de la mañana a la noche. Usa al menos cuatro verbos irregulares de esta lección.",
+              "Añade los conectores First, Then, After that y In the evening a tus frases.",
+              "Lee el texto en voz alta. Después, cuéntalo de memoria en 30 segundos."
+            ],
+            "comprobacion": "Revisa que todos los verbos estén en pasado, que haya al menos cuatro irregulares (went, had, took, ate, met, saw, got…) y que los conectores vayan delante de la frase que introducen. Si algún verbo sigue en presente (I go), cámbialo a I went."
+          },
+          "recursos": [
+            "bbc-learning",
+            "elllo"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Yesterday I ___ to the market.",
+          "o": [
+            "go",
+            "goed",
+            "went",
+            "gone"
+          ],
+          "c": 2,
+          "e": "Go es irregular y su pasado simple es went. Gone es el participio y no se usa con yesterday en pasado simple."
+        },
+        {
+          "p": "We ___ dinner at home last night.",
+          "o": [
+            "had",
+            "have",
+            "haved",
+            "having"
+          ],
+          "c": 0,
+          "e": "Have es irregular y su pasado es had. Haved no existe y have es presente."
+        },
+        {
+          "p": "¿Cuál es el pasado de «get»?",
+          "o": [
+            "gotted",
+            "getted",
+            "geted",
+            "got"
+          ],
+          "c": 3,
+          "e": "Get es irregular: su pasado es got. Las formas con -ed (getted, gotted) son errores."
+        },
+        {
+          "p": "Completa: She ___ a beautiful letter last week. (write)",
+          "o": [
+            "writed",
+            "written",
+            "wrote",
+            "writing"
+          ],
+          "c": 2,
+          "e": "El pasado simple de write es wrote. Written es el participio y no se usa solo en pasado simple."
+        },
+        {
+          "p": "Completa: I ___ him at the station yesterday. (see)",
+          "o": [
+            "seen",
+            "saw",
+            "sawed",
+            "see"
+          ],
+          "c": 1,
+          "e": "El pasado de see es saw. Seen es el participio, y sawed no existe."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "fui / fue (pasado de go)",
+          "r": "went"
+        },
+        {
+          "f": "tuve / tuvo (pasado de have)",
+          "r": "had"
+        },
+        {
+          "f": "conseguí / hice (pasado de get)",
+          "r": "got"
+        },
+        {
+          "f": "hizo / creó (pasado de make)",
+          "r": "made"
+        },
+        {
+          "f": "cogió / llevó (pasado de take)",
+          "r": "took"
+        },
+        {
+          "f": "conocí (pasado de meet)",
+          "r": "met"
+        },
+        {
+          "f": "comí (pasado de eat)",
+          "r": "ate"
+        }
+      ]
+    },
+    {
+      "id": "f05-m4",
+      "titulo": "Negativo y preguntas en pasado",
+      "lecciones": [
+        {
+          "id": "f05-m4-l1",
+          "titulo": "El negativo: didn't",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás negar cualquier acción del pasado con didn't y el verbo en su forma base.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En pasado, para negar una acción no cambias el verbo: usas **didn't** (did not) delante, y el verbo se queda en su **forma base**, es decir, sin -ed ni forma irregular. Así que **didn't** hace el trabajo del pasado, y el verbo vuelve a su forma original. Esta es la regla más importante de esta fase."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Afirmativa",
+                "Negativa",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "I worked.",
+                  "I didn't work.",
+                  "No trabajé."
+                ],
+                [
+                  "She went home.",
+                  "She didn't go home.",
+                  "Ella no fue a casa."
+                ],
+                [
+                  "We saw the film.",
+                  "We didn't see the film.",
+                  "No vimos la película."
+                ],
+                [
+                  "They bought a car.",
+                  "They didn't buy a car.",
+                  "No compraron un coche."
+                ],
+                [
+                  "He had lunch.",
+                  "He didn't have lunch.",
+                  "No comió."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La regla en una frase"
+            },
+            {
+              "t": "p",
+              "x": "**Sujeto + didn't + verbo en forma base.** Da igual si el verbo es regular (work) o irregular (go, see, buy): después de didn't siempre va la forma base. Y didn't sirve para todas las personas: I, you, he, she, it, we, they."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I didn't like the soup.",
+                  "es": "No me gustó la sopa."
+                },
+                {
+                  "en": "She didn't call me yesterday.",
+                  "es": "Ella no me llamó ayer."
+                },
+                {
+                  "en": "We didn't have time for lunch.",
+                  "es": "No tuvimos tiempo para comer."
+                },
+                {
+                  "en": "They didn't finish the homework.",
+                  "es": "No terminaron los deberes."
+                },
+                {
+                  "en": "He didn't see the sign.",
+                  "es": "No vio el cartel."
+                },
+                {
+                  "en": "You didn't tell me the truth.",
+                  "es": "No me dijiste la verdad."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: escribir el pasado después de didn't. «I didn't went» ✗, «She didn't worked» ✗ → «I didn't go» ✓, «She didn't work» ✓. Didn't ya indica el pasado, así que el verbo va en forma base."
+            },
+            {
+              "t": "nota",
+              "x": "En inglés hablado se pronuncia «dídnt». Muchos hablantes no pronuncian la t final, así que es normal que se oiga casi como «dídn»."
+            }
+          ],
+          "practica": {
+            "titulo": "Pasa a negativo",
+            "pasos": [
+              "Pasa a negativo: 1) I watched TV. 2) She cooked dinner. 3) We went to the gym. 4) They bought milk. 5) He saw his brother.",
+              "Escribe 3 cosas que no hiciste ayer con didn't (por ejemplo: «I didn't study»).",
+              "Di las 5 frases negativas en voz alta sin mirar la lista."
+            ],
+            "comprobacion": "Respuestas: 1) I didn't watch TV. 2) She didn't cook dinner. 3) We didn't go to the gym. 4) They didn't buy milk. 5) He didn't see his brother. En tus frases, después de didn't el verbo debe estar en forma base: no «didn't went» ni «didn't worked»."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f05-m4-l2",
+          "titulo": "Preguntas con did y respuestas cortas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hacer preguntas sí/no sobre el pasado con did y responder con respuestas cortas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para preguntar algo del pasado con respuesta sí o no, empiezas con **Did** y después el sujeto y el verbo en **forma base**. Como con didn't, el verbo no cambia: la forma del pasado la lleva **did**. Y las respuestas cortas repiten **did** o **didn't**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Forma",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Pregunta",
+                  "Did + sujeto + base?",
+                  "Did you call your mum?"
+                ],
+                [
+                  "Respuesta afirmativa",
+                  "Yes, I/you/… did.",
+                  "Yes, I did."
+                ],
+                [
+                  "Respuesta negativa",
+                  "No, I/you/… didn't.",
+                  "No, I didn't."
+                ],
+                [
+                  "Pregunta con irregular",
+                  "Did + sujeto + base (go, see…)",
+                  "Did they go to Spain?"
+                ]
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Did you enjoy the concert?",
+                  "es": "¿Disfrutaste el concierto?"
+                },
+                {
+                  "en": "Yes, I did. It was amazing.",
+                  "es": "Sí, lo disfruté. Fue increíble."
+                },
+                {
+                  "en": "Did she see the doctor?",
+                  "es": "¿Vio ella al médico?"
+                },
+                {
+                  "en": "No, she didn't. She felt better.",
+                  "es": "No, no lo vio. Se sintió mejor."
+                },
+                {
+                  "en": "Did they win the game?",
+                  "es": "¿Ganaron el partido?"
+                },
+                {
+                  "en": "No, they didn't. They lost 2–1.",
+                  "es": "No, no lo ganaron. Perdieron 2 a 1."
+                }
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Fíjate en el **orden** de la pregunta: en inglés el auxiliar **did** va delante del sujeto (Did you…?), igual que **Do** o **Are** en presente. En español solo cambias la entonación, pero en inglés el orden de las palabras cambia por completo. Si tienes dudas, parte de la frase afirmativa, pasa el verbo a su forma base y pon did delante del sujeto: «You finished» → «Did you finish?»."
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar el pasado en la pregunta. «Did you went?» ✗, «Did you enjoyed?» ✗ → «Did you go?» ✓, «Did you enjoy?» ✓. En la pregunta, el pasado lo lleva did; el verbo va en forma base."
+            },
+            {
+              "t": "nota",
+              "x": "Las respuestas cortas en inglés no repiten el verbo principal. Así que «Yes, I did» es correcto, pero «Yes, I did go» suena raro en una respuesta corta. Solo se usa «did» y el verbo se omite."
+            }
+          ],
+          "practica": {
+            "titulo": "Pregunta y responde",
+            "pasos": [
+              "Convierte en pregunta: 1) You went to the party. 2) She finished the test. 3) They took the train. 4) He bought a new phone.",
+              "Responde a cada pregunta con una respuesta corta afirmativa o negativa, con datos reales sobre ti.",
+              "Hazte la pregunta «Did you sleep well last night?» en voz alta y responde tú mismo."
+            ],
+            "comprobacion": "Preguntas: 1) Did you go to the party? 2) Did she finish the test? 3) Did they take the train? 4) Did he buy a new phone? En las respuestas cortas, el verbo principal no se repite: «Yes, I did» o «No, I didn't». No aparece ni went ni bought detrás de did."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f05-m4-l3",
+          "titulo": "Preguntas con wh- en pasado",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás hacer preguntas abiertas en pasado con what, where, when, who, why y how, y responderlas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Las preguntas con palabra interrogativa (**what, where, when, who, why, how**) piden información concreta. En pasado, siguen el mismo esquema que las de sí/no: la palabra interrogativa, después **did**, el sujeto y el verbo en forma base."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "What",
+                  "qué",
+                  "What did you do?",
+                  "¿Qué hiciste?"
+                ],
+                [
+                  "Where",
+                  "dónde",
+                  "Where did you go?",
+                  "¿A dónde fuiste?"
+                ],
+                [
+                  "When",
+                  "cuándo",
+                  "When did she arrive?",
+                  "¿Cuándo llegó ella?"
+                ],
+                [
+                  "Who",
+                  "quién",
+                  "Who did you call?",
+                  "¿A quién llamaste?"
+                ],
+                [
+                  "Why",
+                  "por qué",
+                  "Why did he leave?",
+                  "¿Por qué se fue?"
+                ],
+                [
+                  "How",
+                  "cómo",
+                  "How did you get here?",
+                  "¿Cómo llegaste aquí?"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuidado con who"
+            },
+            {
+              "t": "p",
+              "x": "Cuando **who** es el sujeto de la pregunta (quién hizo algo), no se usa did: «Who called you?» (¿quién te llamó?). Si **who** es el complemento (a quién), sí usas did: «Who did you call?» (¿a quién llamaste?)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "What did you eat for breakfast?",
+                  "es": "¿Qué desayunaste?"
+                },
+                {
+                  "en": "Where did you buy those shoes?",
+                  "es": "¿Dónde compraste esos zapatos?"
+                },
+                {
+                  "en": "When did you start learning English?",
+                  "es": "¿Cuándo empezaste a aprender inglés?"
+                },
+                {
+                  "en": "Who called you last night?",
+                  "es": "¿Quién te llamó anoche?"
+                },
+                {
+                  "en": "Why did you leave early?",
+                  "es": "¿Por qué te fuiste pronto?"
+                },
+                {
+                  "en": "How did the meeting go?",
+                  "es": "¿Qué tal fue la reunión?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «What you did yesterday?» ✗ → «What did you do yesterday?» ✓. El orden de la pregunta en inglés cambia: did va delante del sujeto. Y «How did it go?» es la forma natural de preguntar «¿qué tal fue?»."
+            },
+            {
+              "t": "nota",
+              "x": "Para responder, normalmente no necesitas repetir la pregunta: «What did you do?» → «I went to the cinema.» Responde con la información, sin Yes ni No."
+            }
+          ],
+          "practica": {
+            "titulo": "Haz preguntas en pasado",
+            "pasos": [
+              "Escribe una pregunta con cada palabra: 1) What (hacer) 2) Where (ir) 3) When (llegar) 4) Who (llamar, como complemento) 5) Why (irse) 6) How (llegar aquí).",
+              "Responde a cada una con una frase real sobre tu día de ayer.",
+              "Lee las preguntas en voz alta y responde sin mirar el papel."
+            ],
+            "comprobacion": "Ejemplos correctos: 1) What did you do? 2) Where did you go? 3) When did you arrive? 4) Who did you call? (complemento) 5) Why did you leave? 6) How did you get here? Cada pregunta lleva did delante del sujeto y el verbo en forma base. Recuerda que who como sujeto no lleva did: «Who called?»."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "She ___ to the party last night. (go, negativo)",
+          "o": [
+            "didn't went",
+            "didn't go",
+            "didn't goes",
+            "not went"
+          ],
+          "c": 1,
+          "e": "Con didn't el verbo va en forma base: go. «Didn't went» y «didn't goes» son incorrectos y «not went» no es una negación de pasado."
+        },
+        {
+          "p": "¿Cuál es la pregunta correcta? «¿Terminaste el proyecto?»",
+          "o": [
+            "Did you finish the project?",
+            "Do you finish the project?",
+            "Were you finish the project?",
+            "Did you finished the project?"
+          ],
+          "c": 0,
+          "e": "Para preguntar en pasado se usa did + sujeto + forma base: Did you finish? «Do» es presente y «finished» no va después de did."
+        },
+        {
+          "p": "Completa: What ___ you do last weekend?",
+          "o": [
+            "do",
+            "were",
+            "have",
+            "did"
+          ],
+          "c": 3,
+          "e": "En preguntas wh- en pasado se usa did delante del sujeto: What did you do? «Were» y «have» no sirven aquí."
+        },
+        {
+          "p": "Respuesta corta a «Did they call you?» (negativa):",
+          "o": [
+            "No, they don't.",
+            "No, they didn't.",
+            "No, they weren't.",
+            "No, they didn't call."
+          ],
+          "c": 1,
+          "e": "La respuesta corta usa didn't y no repite el verbo principal: No, they didn't. «No, they didn't call» repite el verbo, y las demás opciones son formas de presente o de to be."
+        },
+        {
+          "p": "¿Cuál es la pregunta correcta para «¿Viste a Ana ayer?»",
+          "o": [
+            "Did you saw Ana yesterday?",
+            "You did see Ana yesterday?",
+            "Saw you Ana yesterday?",
+            "Did you see Ana yesterday?"
+          ],
+          "c": 3,
+          "e": "En una pregunta con did, el verbo va en forma base: see. «Did you saw» es incorrecto, y «You did see» es una afirmación enfática, no una pregunta."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "No fui (negativo de go)",
+          "r": "I didn't go."
+        },
+        {
+          "f": "¿Llamaste? (pregunta con call)",
+          "r": "Did you call?"
+        },
+        {
+          "f": "No lo vio (negativo de see)",
+          "r": "He didn't see it."
+        },
+        {
+          "f": "¿Qué hiciste?",
+          "r": "What did you do?"
+        },
+        {
+          "f": "¿A dónde fuiste?",
+          "r": "Where did you go?"
+        },
+        {
+          "f": "¿Quién te llamó? (who como sujeto)",
+          "r": "Who called you?"
+        },
+        {
+          "f": "Regla: didn't + …",
+          "r": "Verbo en forma base (didn't go, didn't see)"
+        }
+      ]
+    },
+    {
+      "id": "f05-m5",
+      "titulo": "Verbos irregulares (2) y narrar",
+      "lecciones": [
+        {
+          "id": "f05-m5-l1",
+          "titulo": "Más irregulares: say, think, find, buy, give",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás usar en pasado los irregulares say, tell, think, find, buy, give y feel en frases sobre tu vida.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Estos verbos aparecen muchísimo en las historias y en las conversaciones: decir algo, pensar, encontrar, comprar, dar. Su pasado es irregular, así que conviene aprenderlos juntos y en frases. Cuando sepas usarlos, podrás contar casi cualquier cosa que te haya pasado."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado",
+                "Traducción",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "say",
+                  "said",
+                  "decir / dijo",
+                  "She said hello."
+                ],
+                [
+                  "tell",
+                  "told",
+                  "contar / decir (a alguien)",
+                  "He told me a secret."
+                ],
+                [
+                  "think",
+                  "thought",
+                  "pensar / pensó",
+                  "I thought it was easy."
+                ],
+                [
+                  "find",
+                  "found",
+                  "encontrar / encontró",
+                  "We found my keys."
+                ],
+                [
+                  "buy",
+                  "bought",
+                  "comprar / compró",
+                  "I bought a new laptop."
+                ],
+                [
+                  "give",
+                  "gave",
+                  "dar / dio",
+                  "They gave me a gift."
+                ],
+                [
+                  "feel",
+                  "felt",
+                  "sentir / sintió",
+                  "I felt very tired."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Say o tell"
+            },
+            {
+              "t": "p",
+              "x": "Los dos significan «decir», pero se usan de forma distinta. Con **say** dices lo que se dice (say hello, say something). Con **tell** indicas a quién se lo dices: **tell me**, **tell her**. Por eso no se puede decir «she said me» y sí «she told me»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "He said he was sorry.",
+                  "es": "Dijo que lo sentía."
+                },
+                {
+                  "en": "She told us a funny story.",
+                  "es": "Nos contó una historia graciosa."
+                },
+                {
+                  "en": "I thought about your question all day.",
+                  "es": "Pensé en tu pregunta todo el día."
+                },
+                {
+                  "en": "They bought tickets for the concert.",
+                  "es": "Compraron entradas para el concierto."
+                },
+                {
+                  "en": "My mother gave me a book for my birthday.",
+                  "es": "Mi madre me regaló un libro por mi cumpleaños."
+                },
+                {
+                  "en": "We found a cheap hotel near the beach.",
+                  "es": "Encontramos un hotel barato cerca de la playa."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «She said me the truth» ✗ → «She told me the truth» ✓. Find significa «encontrar» el resultado de buscar (I found my keys: encontré mis llaves). Si todavía estás buscando, es look for: «I'm looking for my keys» (estoy buscando mis llaves). Y «I finded» ✗ → «I found» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Para estos verbos conviene aprender el par de forma: say-said, tell-told, think-thought, buy-bought. Repetirlos en frases completas es más útil que memorizar listas."
+            }
+          ],
+          "practica": {
+            "titulo": "Usa los nuevos irregulares",
+            "pasos": [
+              "Escribe el pasado de: 1) say 2) tell 3) think 4) find 5) buy 6) give 7) feel.",
+              "Escribe 4 frases sobre algo que compraste, encontraste o te dieron, usando bought, found o gave.",
+              "Escribe una frase con said y otra con told, y explica en voz alta la diferencia."
+            ],
+            "comprobacion": "Respuestas: 1) said, 2) told, 3) thought, 4) found, 5) bought, 6) gave, 7) felt. Revisa que said vaya sin persona detrás (said hello), mientras que told siempre lleva persona (told me). Ningún pasado debe llevar -ed: no «buyed», «thinked», «gived»."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f05-m5-l2",
+          "titulo": "Conectar una historia: first, then, finally",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás ordenar los sucesos de una historia con conectores como first, then, after that, suddenly y finally.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Contar una historia no es solo decir frases en pasado: es ordenarlas para que se entienda qué pasó primero y qué después. Los **conectores de secuencia** cumplen ese papel, igual que «primero», «luego» o «al final» en español. Son muy útiles para escribir la anécdota del proyecto de esta fase."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Conector",
+                "Uso",
+                "Traducción",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "First",
+                  "el primer paso",
+                  "primero",
+                  "First, I got up early."
+                ],
+                [
+                  "Then / Next",
+                  "lo que sigue",
+                  "luego / después",
+                  "Then, I had a shower."
+                ],
+                [
+                  "After that",
+                  "después de eso",
+                  "después de eso",
+                  "After that, I went to work."
+                ],
+                [
+                  "Suddenly",
+                  "de repente, algo inesperado",
+                  "de repente",
+                  "Suddenly, it started to rain."
+                ],
+                [
+                  "Finally",
+                  "el final de la historia",
+                  "por fin / al final",
+                  "Finally, I arrived at the office."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se usa en una historia"
+            },
+            {
+              "t": "p",
+              "x": "Empieza con **First**, pon el hilo de la historia con **then** o **next**, usa **suddenly** para el momento inesperado y termina con **finally**. Recuerda la coma después del conector cuando empieza la frase: «Then, I went home.» Así el texto gana ritmo y se entiende mejor."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "First, I took the bus to the city centre.",
+                  "es": "Primero, cogí el autobús al centro de la ciudad."
+                },
+                {
+                  "en": "Then, I met my cousin at a café.",
+                  "es": "Luego, me encontré con mi primo en una cafetería."
+                },
+                {
+                  "en": "Suddenly, the lights went out.",
+                  "es": "De repente, se fue la luz."
+                },
+                {
+                  "en": "After that, we walked home in the dark.",
+                  "es": "Después de eso, volvimos a casa a oscuras."
+                },
+                {
+                  "en": "Finally, the electricity came back at midnight.",
+                  "es": "Por fin, la luz volvió a medianoche."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Falso amigo: actually no significa «actualmente», sino «en realidad». Y assist no significa «asistir a un evento» sino «ayudar». Para decir que fuiste a una reunión usa attend: «I attended the meeting» ✓ (no «I assisted the meeting» ✗)."
+            },
+            {
+              "t": "nota",
+              "x": "No abuses de los conectores. Tres o cuatro en un texto de diez frases bastan. Lo importante es que la historia tenga un inicio, un momento de cambio y un final."
+            }
+          ],
+          "practica": {
+            "titulo": "Ordena una historia",
+            "pasos": [
+              "Escribe 5 frases de una historia sencilla (un viaje, una compra, un error) y empieza la primera con First.",
+              "Añade un Suddenly en la mitad y un Finally al final, con coma después del conector.",
+              "Lee la historia en voz alta y comprueba que los sucesos van en orden."
+            ],
+            "comprobacion": "Revisa que la primera frase empiece con First, que haya un Suddenly en el centro y que la última frase tenga Finally. Cada conector debe ir seguido de coma si empieza la frase («Then, I…»). Todos los verbos deben estar en pasado."
+          },
+          "recursos": [
+            "bbc-learning",
+            "englishclub"
+          ]
+        },
+        {
+          "id": "f05-m5-l3",
+          "titulo": "because, so, but y and",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás unir frases con because, so, but y and para explicar causas, consecuencias, contrastes y añadir información.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para que tus frases no sean cortas y sueltas, une las ideas con **conjunciones**. Las cuatro más útiles son **and** (y), **but** (pero), **because** (porque) y **so** (así que). Son muy parecidas a las del español, pero tienen un orden propio."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Conjunción",
+                "Función",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "and",
+                  "añade información",
+                  "I ate and I drank water.",
+                  "Comí y bebí agua."
+                ],
+                [
+                  "but",
+                  "contrasta",
+                  "I was tired, but I was happy.",
+                  "Estaba cansado, pero estaba contento."
+                ],
+                [
+                  "because",
+                  "explica la causa",
+                  "I stayed home because it rained.",
+                  "Me quedé en casa porque llovía."
+                ],
+                [
+                  "so",
+                  "muestra la consecuencia",
+                  "It rained, so I stayed home.",
+                  "Llovía, así que me quedé en casa."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuidado con because y so"
+            },
+            {
+              "t": "p",
+              "x": "**Because** explica por qué pasó algo y va seguido de una frase completa (because it rained). Si quieres usar un sustantivo, usa **because of**: «because of the rain» (a causa de la lluvia). **So** va detrás de la causa, no detrás de because: como en español no se dice «porque..., así que», en inglés tampoco."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I was late because I missed the bus.",
+                  "es": "Llegué tarde porque perdí el autobús."
+                },
+                {
+                  "en": "We stayed at home because of the storm.",
+                  "es": "Nos quedamos en casa a causa de la tormenta."
+                },
+                {
+                  "en": "I missed the bus, so I walked to work.",
+                  "es": "Perdí el autobús, así que fui andando al trabajo."
+                },
+                {
+                  "en": "She wanted to go, but she was sick.",
+                  "es": "Quería ir, pero estaba enferma."
+                },
+                {
+                  "en": "He cooked dinner and we ate together.",
+                  "es": "Él cocinó la cena y comimos juntos."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar because y so en la misma frase. «Because I was tired, so I went to bed» ✗ → «I was tired, so I went to bed» ✓ o «I went to bed because I was tired» ✓. Elige una de las dos conjunciones para cada relación."
+            },
+            {
+              "t": "nota",
+              "x": "Para unir frases, puedes poner la causa al principio o al final: «Because I was tired, I went to bed» y «I went to bed because I was tired» significan lo mismo. Si empiezas con because, pon una coma después de la causa."
+            }
+          ],
+          "practica": {
+            "titulo": "Une las frases",
+            "pasos": [
+              "Une estas dos frases con because: «I stayed at home. It was raining.» (escribe la frase con la causa al final).",
+              "Une con so: «I was hungry. I ate a sandwich.» Y con but: «The film was long. I liked it.»",
+              "Escribe 3 frases sobre tu semana usando because, so y but, y di cada una en voz alta."
+            ],
+            "comprobacion": "Respuestas posibles: 1) I stayed at home because it was raining. 2) I was hungry, so I ate a sandwich. 3) The film was long, but I liked it. Comprueba que no haya because y so en la misma frase y que because vaya seguido de una frase completa, no de un sustantivo."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil-grammar"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "She ___ me the truth yesterday.",
+          "o": [
+            "said",
+            "told",
+            "say",
+            "tells"
+          ],
+          "c": 1,
+          "e": "Con una persona (me) se usa tell: told me. Said se usa con lo que se dice, pero no lleva persona detrás: said hello."
+        },
+        {
+          "p": "I ___ a new bag last Saturday.",
+          "o": [
+            "buyed",
+            "buy",
+            "bought",
+            "buyes"
+          ],
+          "c": 2,
+          "e": "El pasado de buy es bought, irregular. «Buyed» es un error común y buy es presente."
+        },
+        {
+          "p": "¿Cuál es el pasado de «find»?",
+          "o": [
+            "found",
+            "finded",
+            "founded",
+            "finds"
+          ],
+          "c": 0,
+          "e": "Find es irregular: su pasado es found (encontró). Founded significa «fundó» y es otro verbo."
+        },
+        {
+          "p": "I missed the bus, ___ I was late for work.",
+          "o": [
+            "because",
+            "so",
+            "but",
+            "although"
+          ],
+          "c": 1,
+          "e": "Perder el autobús es la causa, y llegar tarde es la consecuencia. Por eso se usa so (así que). Because pondría la relación al revés."
+        },
+        {
+          "p": "I stayed at home ___ it was raining.",
+          "o": [
+            "because of",
+            "so",
+            "but",
+            "because"
+          ],
+          "c": 3,
+          "e": "Because va seguido de una frase completa (it was raining). Because of va seguido de un sustantivo, como the rain."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "dijo (pasado de say)",
+          "r": "said"
+        },
+        {
+          "f": "me contó (pasado de tell)",
+          "r": "told me"
+        },
+        {
+          "f": "pensó (pasado de think)",
+          "r": "thought"
+        },
+        {
+          "f": "compró (pasado de buy)",
+          "r": "bought"
+        },
+        {
+          "f": "encontró (pasado de find)",
+          "r": "found"
+        },
+        {
+          "f": "actually",
+          "r": "en realidad (no «actualmente»)"
+        },
+        {
+          "f": "porque / a causa de la lluvia",
+          "r": "because / because of the rain"
+        }
+      ]
+    },
+    {
+      "id": "f05-m6",
+      "titulo": "Expresiones de tiempo pasado",
+      "lecciones": [
+        {
+          "id": "f05-m6-l1",
+          "titulo": "ago, last y yesterday",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás situar en el tiempo tus acciones pasadas con ago, last, yesterday y otras expresiones de tiempo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Las **expresiones de tiempo** indican cuándo pasó algo. Con el pasado simple casi siempre aparece una de ellas: ayer, la semana pasada, hace tres años. En inglés hay tres palabras clave que debes dominar: **ago**, **last** y **yesterday**. Las tres se usan con el pasado simple."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Expresión",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "yesterday",
+                  "ayer",
+                  "I called you yesterday.",
+                  "Te llamé ayer."
+                ],
+                [
+                  "the day before yesterday",
+                  "anteayer",
+                  "We arrived the day before yesterday.",
+                  "Llegamos anteayer."
+                ],
+                [
+                  "last + día / semana / mes / año",
+                  "el pasado (el último)",
+                  "I went to London last year.",
+                  "Fui a Londres el año pasado."
+                ],
+                [
+                  "… ago",
+                  "hace (un tiempo)",
+                  "She left two hours ago.",
+                  "Se fue hace dos horas."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dónde va ago"
+            },
+            {
+              "t": "p",
+              "x": "**Ago** va siempre **después** de la cantidad de tiempo: «three days ago» (hace tres días), «a long time ago» (hace mucho tiempo). Es como decir «hace» en español, pero en inglés se coloca al final. Y **last** va delante del periodo: last week, last Monday, last night."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I finished the project yesterday.",
+                  "es": "Terminé el proyecto ayer."
+                },
+                {
+                  "en": "We saw that film last month.",
+                  "es": "Vimos esa película el mes pasado."
+                },
+                {
+                  "en": "They moved to Valencia three years ago.",
+                  "es": "Se mudaron a Valencia hace tres años."
+                },
+                {
+                  "en": "Last night I cooked pasta for my family.",
+                  "es": "Anoche cociné pasta para mi familia."
+                },
+                {
+                  "en": "I met my best friend a long time ago.",
+                  "es": "Conocí a mi mejor amigo hace mucho tiempo."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar since para decir «hace». «I arrived since two hours» ✗ → «I arrived two hours ago» ✓. Since significa «desde» y se usa con un punto de inicio (since 2010), no con una cantidad de tiempo. Y no digas «the last day» para ayer: se dice yesterday."
+            },
+            {
+              "t": "nota",
+              "x": "Si quieres decir «hace un momento», usa a moment ago o just now: «I saw him just now» (lo vi hace un momento)."
+            }
+          ],
+          "practica": {
+            "titulo": "Sitúa tus recuerdos",
+            "pasos": [
+              "Escribe 4 frases con ago sobre hechos de tu vida (por ejemplo: «I started school 20 years ago»).",
+              "Escribe 3 frases con last (last week, last summer, last Monday) sobre lo que hiciste.",
+              "Escribe una frase con yesterday y otra con the day before yesterday."
+            ],
+            "comprobacion": "Revisa que ago vaya siempre al final de la expresión (two days ago) y que last vaya delante del periodo (last year). Ninguna frase debe usar since para decir «hace». Los verbos deben estar en pasado simple."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f05-m6-l2",
+          "titulo": "when y while con el pasado",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás unir dos hechos pasados con when y reconocer la estructura de while para contar lo que pasaba mientras.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando cuentas una historia, a menudo necesitas relacionar dos momentos del pasado: **cuando** pasó algo, o **mientras** otra cosa estaba pasando. Con **when** (cuando) puedes unir dos acciones del pasado simple sin problema. Con **while** (mientras) la idea es la de dos acciones que ocurren a la vez; esa estructura tiene un tiempo más largo que verás con detalle en la fase siguiente."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Conector",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "when",
+                  "cuando (acción puntual)",
+                  "When I arrived, they left.",
+                  "Cuando llegué, ellos se fueron."
+                ],
+                [
+                  "when (al principio)",
+                  "cuando (en general, de niño)",
+                  "When I was a child, I lived in Peru.",
+                  "Cuando era niño, viví en Perú."
+                ],
+                [
+                  "while",
+                  "mientras (dos acciones largas)",
+                  "While I was cooking, the phone rang.",
+                  "Mientras cocinaba, sonó el teléfono."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dónde va la coma"
+            },
+            {
+              "t": "p",
+              "x": "Cuando la frase empieza por **when** o **while**, pon una **coma** antes de la frase principal: «When I arrived, they left». Si la frase principal va primero, no hace falta coma: «They left when I arrived». Las dos formas son correctas y significan lo mismo."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "When the bell rang, we stood up.",
+                  "es": "Cuando sonó el timbre, nos levantamos."
+                },
+                {
+                  "en": "I was sleeping when you called.",
+                  "es": "Estaba durmiendo cuando llamaste."
+                },
+                {
+                  "en": "When I was young, I wanted to be a doctor.",
+                  "es": "Cuando era joven, quería ser médico."
+                },
+                {
+                  "en": "While I was waiting, I read a book.",
+                  "es": "Mientras esperaba, leí un libro."
+                },
+                {
+                  "en": "He was driving while his wife was sleeping.",
+                  "es": "Él conducía mientras su mujer dormía."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar while con una acción corta y puntual. «While I arrived» ✗ → «When I arrived» ✓. While se usa para acciones que duran: «while I was cooking» (mientras cocinaba). Con acciones puntuales (arrived, called, opened) se usa when."
+            },
+            {
+              "t": "nota",
+              "x": "Los ejemplos con was/were + -ing (I was sleeping, he was driving) son el presente continuo del pasado, que verás en la fase siguiente. Por ahora basta con reconocer la estructura y entender la idea."
+            }
+          ],
+          "practica": {
+            "titulo": "Une los momentos",
+            "pasos": [
+              "Une estas frases con when: «I arrived. The bus left.» (escribe la versión con When al principio y con coma, y después la versión con la frase principal primero).",
+              "Escribe 3 frases con When I was… sobre tu infancia (When I was a child, When I was ten…).",
+              "Traduce al inglés: «Mientras esperaba el autobús, llamé a mi madre.» (usa while)."
+            ],
+            "comprobacion": "Respuestas posibles: 1) When I arrived, the bus left. / The bus left when I arrived. (las dos son correctas). 2) When I was a child, I played football. 3) While I was waiting for the bus, I called my mother. Revisa que when vaya con acciones puntuales y que la frase con When al principio lleve coma."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f05-m6-l3",
+          "titulo": "Fechas, años y tu biografía",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás leer y decir fechas y años en inglés, y escribir una pequeña biografía en pasado.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para hablar de tu vida necesitas fechas. En inglés los años se dicen en dos mitades: 1995 es «nineteen ninety-five». Y las preposiciones cambian según el tipo de fecha: **in** para años y meses, **on** para días con fecha exacta, y **at** para horas."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo de fecha",
+                "Preposición",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "año",
+                  "in",
+                  "I was born in 1995.",
+                  "Nací en 1995."
+                ],
+                [
+                  "mes",
+                  "in",
+                  "We got married in June.",
+                  "Nos casamos en junio."
+                ],
+                [
+                  "día de la semana",
+                  "on",
+                  "The party is on Friday.",
+                  "La fiesta es el viernes."
+                ],
+                [
+                  "fecha exacta",
+                  "on",
+                  "He arrived on July 4th.",
+                  "Llegó el 4 de julio."
+                ],
+                [
+                  "hora",
+                  "at",
+                  "She left at eight.",
+                  "Se fue a las ocho."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se dice un año"
+            },
+            {
+              "t": "p",
+              "x": "Divide el año en dos partes: **1995** = «nineteen ninety-five»; **2008** = «two thousand (and) eight» o «two thousand eight»; **1900** = «nineteen hundred». Para los años 2000 en adelante se suele decir «two thousand» + el número: 2024 = «two thousand twenty-four»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I was born in nineteen ninety-five.",
+                  "es": "Nací en 1995."
+                },
+                {
+                  "en": "I started school in 2001.",
+                  "es": "Empecé el colegio en 2001."
+                },
+                {
+                  "en": "I moved to the city in two thousand eighteen.",
+                  "es": "Me mudé a la ciudad en 2018."
+                },
+                {
+                  "en": "I finished my studies in June 2019.",
+                  "es": "Terminé mis estudios en junio de 2019."
+                },
+                {
+                  "en": "I got my first job on 1st March.",
+                  "es": "Conseguí mi primer trabajo el 1 de marzo."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar on con meses o años (on June ✗ → in June ✓; on 1995 ✗ → in 1995 ✓). Y en fechas, el mes va antes del día cuando escribes: «July 4th» se lee «el cuatro de julio». En español es al revés (4 de julio)."
+            },
+            {
+              "t": "nota",
+              "x": "Para tu biografía, combina el pasado simple con fechas y con ago o last: «I was born in…», «I moved to… in…», «I started working two years ago». Así tu texto tendrá tiempos claros."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe tu biografía corta",
+            "pasos": [
+              "Escribe 5 frases sobre tu vida con fecha: «I was born in…», «I started school in…», «I moved to… in…», y dos más de tu elección.",
+              "Di en voz alta los años que escribiste con su forma en inglés (nineteen…, two thousand…).",
+              "Lee tu biografía de principio a fin, y cambia una expresión de tiempo por ago o last."
+            ],
+            "comprobacion": "Revisa que cada año tenga in delante (in 2005), que las fechas exactas (July 4th) lleven on y que las horas lleven at. Los verbos deben estar en pasado simple (was, moved, started). La lectura en voz alta de los años debe ser nineteen… o two thousand…."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "I moved to Madrid three years ___.",
+          "o": [
+            "before",
+            "ago",
+            "since",
+            "last"
+          ],
+          "c": 1,
+          "e": "Ago se usa para decir «hace» y va después de la cantidad de tiempo: three years ago. Before significa «antes» y since significa «desde»."
+        },
+        {
+          "p": "¿Cómo se dice «Hace dos horas llegué»?",
+          "o": [
+            "I arrived since two hours",
+            "I arrived before two hours",
+            "I arrived two hours ago",
+            "I arrived two hours last"
+          ],
+          "c": 2,
+          "e": "«Hace» se traduce por ago, que va al final: two hours ago. Since no se usa con una cantidad de tiempo y last no va después de la cantidad."
+        },
+        {
+          "p": "___ I was a child, I lived in a village.",
+          "o": [
+            "While",
+            "When",
+            "Because",
+            "Finally"
+          ],
+          "c": 1,
+          "e": "Cuando hablas de una etapa de la vida o de un momento puntual, usas when. While es para acciones que duran y no encaja con este sentido."
+        },
+        {
+          "p": "She was born ___ 1995.",
+          "o": [
+            "in",
+            "on",
+            "at",
+            "since"
+          ],
+          "c": 0,
+          "e": "Con años y meses se usa in: in 1995, in June. On se usa con días y fechas exactas, y at con horas."
+        },
+        {
+          "p": "¿Cómo se lee el año 1990?",
+          "o": [
+            "one thousand ninety",
+            "nineteen zero",
+            "ninety nineteen",
+            "nineteen ninety"
+          ],
+          "c": 3,
+          "e": "Los años se dicen en dos partes: nineteen ninety (1990). One thousand ninety y ninety nineteen son incorrectos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "hace dos años",
+          "r": "two years ago"
+        },
+        {
+          "f": "la semana pasada",
+          "r": "last week"
+        },
+        {
+          "f": "anoche",
+          "r": "last night"
+        },
+        {
+          "f": "anteayer",
+          "r": "the day before yesterday"
+        },
+        {
+          "f": "Cuando llegué… (when)",
+          "r": "When I arrived…"
+        },
+        {
+          "f": "Nací en 1995",
+          "r": "I was born in nineteen ninety-five."
+        },
+        {
+          "f": "el 4 de julio (fecha exacta)",
+          "r": "on July 4th"
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Una historia de mi pasado",
+    "descripcion": "Narra una anécdota real de tu vida en 12 a 15 frases en inglés, con su traducción al español. Usa was o were para describir cómo eras o cómo estabas, verbos regulares e irregulares en pasado, al menos una frase en negativo con didn't, una pregunta con did, conectores de secuencia y una expresión de tiempo como ago o last.",
+    "criterios": [
+      "Usa was o were correctamente, y al menos dos verbos regulares con -ed escritos sin errores de ortografía.",
+      "Incluye al menos cuatro verbos irregulares en pasado (went, had, saw, bought, told…), sin aplicar la regla de -ed.",
+      "Tiene al menos una frase en negativo con didn't o wasn't/weren't, y una pregunta con did o was/were.",
+      "Ordena la historia con conectores de secuencia (First, Then, Suddenly, Finally) y une frases con because, so o but.",
+      "Sitúa la historia en el tiempo con una expresión como ago, last o when, y cada frase en inglés tiene su traducción natural al español."
+    ]
+  }
+}

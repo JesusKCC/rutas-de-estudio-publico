@@ -1,0 +1,2078 @@
+{
+  "id": "f07",
+  "numero": 7,
+  "titulo": "Experiencias: present perfect",
+  "resumen": "Aprenderás a hablar de tu experiencia de vida y de lo que has hecho hasta ahora con el present perfect, a distinguirlo del pasado simple y a usar los phrasal verbs más frecuentes.",
+  "modulos": [
+    {
+      "id": "f07-m1",
+      "titulo": "Present perfect: formación",
+      "lecciones": [
+        {
+          "id": "f07-m1-l1",
+          "titulo": "have / has + participio",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás formar el present perfect con have o has y el participio, y reconocer cuándo usar cada auxiliar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **present perfect** (presente perfecto) se forma con **have** o **has** más el **participio** del verbo. Une el pasado con el presente: hablas de algo que ya ha ocurrido, y lo que importa es la experiencia o el resultado que tienes hoy. En español también decimos «he terminado» o «ha llegado», así que la idea te resultará familiar."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sujeto",
+                "Auxiliar",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "I / you / we / they",
+                  "have",
+                  "I have finished.",
+                  "He terminado."
+                ],
+                [
+                  "he / she / it",
+                  "has",
+                  "She has finished.",
+                  "Ella ha terminado."
+                ],
+                [
+                  "I / you / we / they",
+                  "have",
+                  "We have visited Rome.",
+                  "Hemos visitado Roma."
+                ],
+                [
+                  "he / she / it",
+                  "has",
+                  "It has rained all day.",
+                  "Ha llovido todo el día."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se forma el participio"
+            },
+            {
+              "t": "p",
+              "x": "En los verbos **regulares** el participio es igual que el pasado simple: se añade **-ed** (walk → walked, play → played, visit → visited). En los **irregulares** la forma cambia y hay que aprenderla de memoria, como verás en la siguiente lección. Lo importante es que después de have o has el verbo **nunca** va en pasado simple."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I have lived in Madrid for ten years.",
+                  "es": "He vivido en Madrid durante diez años."
+                },
+                {
+                  "en": "He has finished his lunch.",
+                  "es": "Él ha terminado su almuerzo."
+                },
+                {
+                  "en": "We have visited many museums.",
+                  "es": "Hemos visitado muchos museos."
+                },
+                {
+                  "en": "They have played tennis together.",
+                  "es": "Han jugado al tenis juntos."
+                },
+                {
+                  "en": "She has called her mother.",
+                  "es": "Ella ha llamado a su madre."
+                },
+                {
+                  "en": "You have made a mistake.",
+                  "es": "Has cometido un error."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: olvidar el auxiliar o usar el pasado simple. «I have finish» ✗ → «I have finished» ✓. Y «She have finished» ✗ → «She has finished» ✓: con he, she o it se usa siempre has."
+            },
+            {
+              "t": "nota",
+              "x": "Las contracciones son muy habituales en la conversación: I've, you've, we've, they've, he's, she's e it's. Ojo: he's y she's pueden ser «he is» (él es) o «he has» (él ha). El contexto te dice cuál es: «She's gone» (se ha ido) frente a «She's tall» (es alta)."
+            }
+          ],
+          "practica": {
+            "titulo": "Forma el present perfect",
+            "pasos": [
+              "Completa con have o has: 1) I ___ finished. 2) She ___ called. 3) They ___ lived here. 4) It ___ stopped.",
+              "Escribe 3 frases tuyas en present perfect con los verbos play, walk y visit.",
+              "Di en voz alta estas contracciones: I've, you've, we've, he's (has), she's (has). Repítelas tres veces cada una."
+            ],
+            "comprobacion": "Respuestas: 1) have 2) has 3) have 4) has. En el paso 2, ejemplos válidos: «I have played tennis.», «I have walked to school.», «I have visited Rome.». Revisa que después de have o has el verbo tenga forma de participio (-ed en los regulares), nunca de pasado simple."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f07-m1-l2",
+          "titulo": "Participios regulares e irregulares",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás escribir el participio de los verbos regulares e irregulares más frecuentes y usarlo correctamente con have o has.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **participio** es la tercera forma del verbo (infinitivo, pasado simple, participio). Con los verbos regulares sigues una regla fija: **-ed**. Con los irregulares tienes que memorizarlo. Por suerte, son unos pocos verbos muy usados, y los repites todo el tiempo, así que se quedan rápido."
+            },
+            {
+              "t": "h",
+              "x": "Regulares: la regla de -ed"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado simple",
+                "Participio",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "walk",
+                  "walked",
+                  "walked",
+                  "caminar"
+                ],
+                [
+                  "play",
+                  "played",
+                  "played",
+                  "jugar"
+                ],
+                [
+                  "study",
+                  "studied",
+                  "studied",
+                  "estudiar"
+                ],
+                [
+                  "stop",
+                  "stopped",
+                  "stopped",
+                  "parar"
+                ],
+                [
+                  "live",
+                  "lived",
+                  "lived",
+                  "vivir"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Irregulares: los más frecuentes"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Infinitivo",
+                "Pasado simple",
+                "Participio",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "be",
+                  "was / were",
+                  "been",
+                  "ser, estar"
+                ],
+                [
+                  "do",
+                  "did",
+                  "done",
+                  "hacer"
+                ],
+                [
+                  "go",
+                  "went",
+                  "gone",
+                  "ir"
+                ],
+                [
+                  "see",
+                  "saw",
+                  "seen",
+                  "ver"
+                ],
+                [
+                  "eat",
+                  "ate",
+                  "eaten",
+                  "comer"
+                ],
+                [
+                  "write",
+                  "wrote",
+                  "written",
+                  "escribir"
+                ],
+                [
+                  "take",
+                  "took",
+                  "taken",
+                  "tomar, llevar"
+                ],
+                [
+                  "have",
+                  "had",
+                  "had",
+                  "tener"
+                ],
+                [
+                  "make",
+                  "made",
+                  "made",
+                  "hacer, fabricar"
+                ],
+                [
+                  "buy",
+                  "bought",
+                  "bought",
+                  "comprar"
+                ]
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I have seen that movie twice.",
+                  "es": "He visto esa película dos veces."
+                },
+                {
+                  "en": "She has written three books.",
+                  "es": "Ella ha escrito tres libros."
+                },
+                {
+                  "en": "Have you eaten breakfast?",
+                  "es": "¿Has desayunado?"
+                },
+                {
+                  "en": "We have taken the train many times.",
+                  "es": "Hemos cogido el tren muchas veces."
+                },
+                {
+                  "en": "They have bought a new car.",
+                  "es": "Han comprado un coche nuevo."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar el pasado simple en lugar del participio. «I have went there» ✗ → «I have gone there» ✓. «I have saw him» ✗ → «I have seen him» ✓. Y no confundas: «I went» (fui) es pasado simple, «I have gone» (he ido / me he ido) es present perfect."
+            },
+            {
+              "t": "nota",
+              "x": "Hay verbos cuyo pasado y participio son iguales (bought, made, had). Eso ayuda, pero no te confíes: el participio de «see» es seen, no saw."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe los participios",
+            "pasos": [
+              "Escribe el participio de estos verbos: 1) go 2) see 3) write 4) study 5) eat 6) make 7) take 8) play.",
+              "Completa con el participio correcto: 1) I have ___ (be) in London. 2) She has ___ (do) her homework. 3) We have ___ (buy) tickets.",
+              "Escribe tres frases tuyas con verbos irregulares en present perfect y tradúcelas al español."
+            ],
+            "comprobacion": "Respuestas del paso 1: gone, seen, written, studied, eaten, made, taken, played. Paso 2: 1) been 2) done 3) bought. En el paso 3, revisa que tras have o has aparezca un participio (seen, done, eaten...) y no un pasado simple (saw, did, ate)."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f07-m1-l3",
+          "titulo": "Negativo y preguntas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás negar y preguntar en present perfect con haven't, hasn't y las preguntas con have o has, y responder en forma corta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para negar, añades **not** después del auxiliar: **have not** (haven't) o **has not** (hasn't). Para preguntar, pones **have** o **has** al principio y el sujeto después. Fíjate en que la estructura es la misma que la del verbo to be, pero con el participio."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Forma",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Afirmativa",
+                  "have / has + participio",
+                  "I have seen it.",
+                  "Lo he visto."
+                ],
+                [
+                  "Negativa",
+                  "haven't / hasn't + participio",
+                  "I haven't seen it.",
+                  "No lo he visto."
+                ],
+                [
+                  "Pregunta",
+                  "Have / Has + sujeto + participio?",
+                  "Have you seen it?",
+                  "¿Lo has visto?"
+                ],
+                [
+                  "Respuesta corta",
+                  "Yes, I have. / No, I haven't.",
+                  "Yes, she has.",
+                  "Sí, ella lo ha hecho."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Respuestas cortas"
+            },
+            {
+              "t": "p",
+              "x": "Las respuestas cortas repiten el auxiliar, no el verbo principal: **Have you finished?** → **Yes, I have.** / **No, I haven't.** Si la pregunta usa has, la respuesta también: **Has he called?** → **Yes, he has.** / **No, he hasn't.**"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I haven't finished the report yet.",
+                  "es": "Todavía no he terminado el informe."
+                },
+                {
+                  "en": "She hasn't called me this week.",
+                  "es": "Ella no me ha llamado esta semana."
+                },
+                {
+                  "en": "Have they arrived?",
+                  "es": "¿Han llegado?"
+                },
+                {
+                  "en": "Has he eaten anything today?",
+                  "es": "¿Ha comido algo hoy?"
+                },
+                {
+                  "en": "No, he hasn't.",
+                  "es": "No, no ha comido."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: confundir haven't con didn't. «I didn't see it» es pasado simple (no lo vi, en un momento concreto). «I haven't seen it» es present perfect (no lo he visto, hasta ahora). Y no uses do en las preguntas de present perfect: «Did you seen it?» ✗ → «Have you seen it?» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Yet (todavía, en negativas; ya, en preguntas) es una palabra clave del present perfect. La verás en detalle en el módulo 3."
+            }
+          ],
+          "practica": {
+            "titulo": "Niega y pregunta",
+            "pasos": [
+              "Pasa a negativa: 1) I have finished. 2) She has called. 3) They have seen the film.",
+              "Pasa a pregunta: 1) You have eaten. 2) He has arrived. 3) We have visited Paris.",
+              "Escribe dos preguntas a un compañero con Have you ever… ? y Has he / she… ? y responde en voz alta con la forma corta."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) I haven't finished. 2) She hasn't called. 3) They haven't seen the film. Paso 2: 1) Have you eaten? 2) Has he arrived? 3) Have we visited Paris? Revisa que en las respuestas cortas aparezca solo I have / I haven't o he has / he hasn't, sin repetir el verbo principal."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "test-english"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: She ___ finished her homework.",
+          "o": [
+            "has",
+            "have",
+            "had",
+            "is"
+          ],
+          "c": 0,
+          "e": "Con she se usa has: She has finished. Have es para I, you, we y they; had es pasado simple y no sirve aquí."
+        },
+        {
+          "p": "¿Cuál es el participio de «go» (ir)?",
+          "o": [
+            "went",
+            "gone",
+            "goed",
+            "going"
+          ],
+          "c": 1,
+          "e": "El participio de go es gone: I have gone. Went es pasado simple y going es el gerundio."
+        },
+        {
+          "p": "Traduce: «No he visto esa película».",
+          "o": [
+            "I didn't see that movie.",
+            "I haven't see that movie.",
+            "I haven't seen that movie.",
+            "I have not saw that movie."
+          ],
+          "c": 2,
+          "e": "Con present perfect negativo: haven't + seen. «I didn't see» es pasado simple y no conecta con ahora; «see» y «saw» en present perfect son errores."
+        },
+        {
+          "p": "¿Cómo se pregunta «¿Has terminado ya?»",
+          "o": [
+            "Have you finish?",
+            "Did you finished?",
+            "You have finished?",
+            "Have you finished yet?"
+          ],
+          "c": 3,
+          "e": "En present perfect la pregunta empieza por Have o Has, y yet («ya», en preguntas) va al final: Have you finished yet?"
+        },
+        {
+          "p": "Elige el participio correcto: I have ___ this song before. (escuchar)",
+          "o": [
+            "heard",
+            "hear",
+            "heared",
+            "hearing"
+          ],
+          "c": 0,
+          "e": "El participio de hear es heard (irregular). Heared no existe y hearing es el gerundio."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "He terminado.",
+          "r": "I have finished."
+        },
+        {
+          "f": "Ella ha llamado.",
+          "r": "She has called."
+        },
+        {
+          "f": "Participio de see (ver)",
+          "r": "seen"
+        },
+        {
+          "f": "Participio de write (escribir)",
+          "r": "written"
+        },
+        {
+          "f": "No lo he visto.",
+          "r": "I haven't seen it."
+        },
+        {
+          "f": "¿Has comido algo?",
+          "r": "Has he eaten anything?"
+        },
+        {
+          "f": "Participio de go (ir)",
+          "r": "gone"
+        }
+      ]
+    },
+    {
+      "id": "f07-m2",
+      "titulo": "Experiencias de vida",
+      "lecciones": [
+        {
+          "id": "f07-m2-l1",
+          "titulo": "ever y never",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás preguntar y contar si has hecho algo alguna vez, usando ever en preguntas y never en afirmativas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El present perfect se usa mucho para hablar de **experiencias de vida**: cosas que has hecho, o no has hecho, en algún momento de tu vida, sin decir cuándo. Las palabras clave son **ever** (alguna vez) y **never** (nunca). Con ellas preguntas y cuentas tu historia personal."
+            },
+            {
+              "t": "h",
+              "x": "Ever: en preguntas"
+            },
+            {
+              "t": "p",
+              "x": "**Ever** va en preguntas y significa «alguna vez». Se coloca entre el auxiliar y el participio: **Have you ever…?** (¿has…alguna vez?). La respuesta suele ser **Yes, I have** o **No, I haven't**, y a veces se añade más información."
+            },
+            {
+              "t": "h",
+              "x": "Never: en afirmativas"
+            },
+            {
+              "t": "p",
+              "x": "**Never** significa «nunca» y se coloca también entre el auxiliar y el participio: **I have never…**. Ojo: en inglés never ya es negativo, así que **no** se usa not con él. Frente al español «no he… nunca», en inglés basta con never."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Estructura",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Pregunta",
+                  "Have you ever + participio?",
+                  "Have you ever been to Japan?",
+                  "¿Has estado alguna vez en Japón?"
+                ],
+                [
+                  "Afirmativa",
+                  "I have never + participio",
+                  "I have never been to Japan.",
+                  "Nunca he estado en Japón."
+                ],
+                [
+                  "Respuesta",
+                  "Yes, I have. / No, never.",
+                  "No, never.",
+                  "No, nunca."
+                ]
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Have you ever eaten sushi?",
+                  "es": "¿Has comido sushi alguna vez?"
+                },
+                {
+                  "en": "Yes, I have. I ate it last month.",
+                  "es": "Sí, lo he comido. Lo comí el mes pasado."
+                },
+                {
+                  "en": "I have never flown in a plane.",
+                  "es": "Nunca he volado en avión."
+                },
+                {
+                  "en": "She has never lived abroad.",
+                  "es": "Ella nunca ha vivido en el extranjero."
+                },
+                {
+                  "en": "Have they ever won a match?",
+                  "es": "¿Han ganado alguna vez un partido?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: doble negación. «I have never not eaten» ✗ → «I have never eaten» ✓. Y no añadas not a never: «I haven't never been» es incorrecto. Otro error: poner ever en afirmativas con sentido de «siempre»: para «siempre» usa always."
+            },
+            {
+              "t": "nota",
+              "x": "En la respuesta corta puedes decir simplemente «Never» (nunca) o «Yes, once» (sí, una vez). Son frases muy naturales en conversación."
+            }
+          ],
+          "practica": {
+            "titulo": "Pregunta y cuenta tus experiencias",
+            "pasos": [
+              "Escribe 4 frases con I have never + participio sobre cosas que no has hecho (por ejemplo: flown, ridden a horse, climbed a mountain).",
+              "Escribe 3 preguntas con Have you ever + participio y responde a cada una con una frase real.",
+              "Traduce: «¿Has probado alguna vez el té verde? Nunca lo he probado.»"
+            ],
+            "comprobacion": "Traducción de referencia: «Have you ever tried green tea? I have never tried it.» (también vale «I've never tried it»). Revisa que ever vaya en preguntas, never en afirmativas, y que nunca aparezca not junto a never."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishclub"
+          ]
+        },
+        {
+          "id": "f07-m2-l2",
+          "titulo": "been vs gone",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás distinguir been de gone y explicar si una persona ha ido a un lugar y ha vuelto o sigue fuera.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**Been** y **gone** son los participios de **be** y **go**, y se confunden mucho porque en español los dos suelen traducirse como «ido» o «estado». La diferencia está en si la persona **ha vuelto** o **sigue fuera**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Significa",
+                "Situación",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "been",
+                  "ha estado (y ha vuelto)",
+                  "La persona ya está de vuelta",
+                  "I've been to Rome.",
+                  "He estado en Roma."
+                ],
+                [
+                  "gone",
+                  "se ha ido (no está aquí)",
+                  "La persona no está en este momento",
+                  "She's gone to the bank.",
+                  "Ella se ha ido al banco."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usar been"
+            },
+            {
+              "t": "p",
+              "x": "Usa **been** para hablar de una visita o una experiencia pasada: has estado en un sitio y ya volviste, o has estado en un lugar en algún momento. Con **been to** te refieres a una visita. Es la forma de decir que has tenido esa experiencia."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I've been to Paris three times.",
+                  "es": "He estado en París tres veces."
+                },
+                {
+                  "en": "Have you ever been to a concert?",
+                  "es": "¿Has ido alguna vez a un concierto?"
+                },
+                {
+                  "en": "He's been a teacher for five years.",
+                  "es": "Lleva cinco años siendo profesor."
+                },
+                {
+                  "en": "Where have you been all day?",
+                  "es": "¿Dónde has estado todo el día?"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usar gone"
+            },
+            {
+              "t": "p",
+              "x": "Usa **gone** cuando la persona **ha ido** a un lugar y **todavía no ha vuelto**. Es decir, no está aquí ahora. Esta diferencia es clave: si alguien llama a tu puerta y dices «She's gone out», significa que ella no está en casa."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "My brother has gone to work.",
+                  "es": "Mi hermano se ha ido al trabajo (no está aquí)."
+                },
+                {
+                  "en": "The kids have gone to bed.",
+                  "es": "Los niños se han ido a dormir."
+                },
+                {
+                  "en": "Where has Tom gone?",
+                  "es": "¿Adónde se ha ido Tom?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar gone para una visita que ya terminó. «I've gone to London» significa que estás allí o de camino, no que volviste. Para una experiencia pasada, di «I've been to London» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Truco: si la persona está de vuelta, been. Si todavía no ha vuelto, gone. Con «Where have you been?» (¿dónde has estado?) la respuesta suele ser «I've been to the shops» (he estado en las tiendas)."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige been o gone",
+            "pasos": [
+              "Completa con been o gone: 1) I have ___ to Mexico. (ya volví) 2) She has ___ to the market. (no está aquí) 3) We have ___ to Italy twice. 4) Where has he ___?",
+              "Escribe 2 frases sobre alguien que has conocido que ha ido a un sitio y no ha vuelto, y 2 frases sobre tus propias visitas.",
+              "Di en voz alta: «He's gone» y «He's been» y explica la diferencia a un compañero."
+            ],
+            "comprobacion": "Respuestas: 1) been 2) gone 3) been 4) gone. En el paso 2, revisa que las frases con gone indiquen que la persona no ha vuelto, y que las de tus visitas usen been to."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "wordreference"
+          ]
+        },
+        {
+          "id": "f07-m2-l3",
+          "titulo": "Hablar de tus experiencias",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás contar tus experiencias de vida con present perfect, combinando ever, never, been y otros verbos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ahora juntas todo lo que has visto en las lecciones anteriores para **contar tu historia**. Una experiencia suele tener la forma **I've + participio + complemento**. Puedes añadir detalles como «once», «twice», «three times» o «a few times» para dar cantidad, y palabras como «really» o «so far» para matizar."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estructura",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "I've + participio + complemento",
+                  "I've read a few books in English.",
+                  "He leído unos cuantos libros en inglés."
+                ],
+                [
+                  "I've never + participio",
+                  "I've never driven a truck.",
+                  "Nunca he conducido un camión."
+                ],
+                [
+                  "Have you ever + participio?",
+                  "Have you ever done yoga?",
+                  "¿Has hecho yoga alguna vez?"
+                ],
+                [
+                  "So far, I've + participio",
+                  "So far, I've had a great year.",
+                  "Hasta ahora, he tenido un año genial."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cantidades y matices"
+            },
+            {
+              "t": "p",
+              "x": "Para dar cantidad usas **once** (una vez), **twice** (dos veces) y **three times** (tres veces, con times). Para decir que algo fue muy especial puedes usar **really** o **the best**. Y **so far** significa «hasta ahora», y suele ir al principio o al final de la frase."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I've met a lot of interesting people.",
+                  "es": "He conocido a muchas personas interesantes."
+                },
+                {
+                  "en": "I've been to the beach twice this year.",
+                  "es": "He ido a la playa dos veces este año."
+                },
+                {
+                  "en": "So far, it's been a great trip.",
+                  "es": "Hasta ahora, ha sido un viaje estupendo."
+                },
+                {
+                  "en": "I've never been skiing, but I'd love to try.",
+                  "es": "Nunca he esquiado, pero me encantaría probar."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: añadir un momento concreto con present perfect. «I've been to Peru in 2019» ✗ → «I went to Peru in 2019» ✓. Si dices el año o el día exacto, usa pasado simple. Con present perfect solo dices la experiencia, no cuándo ocurrió."
+            },
+            {
+              "t": "nota",
+              "x": "Para hablar de una experiencia que tienes con alguien, puedes decir «We've…»: «We've never eaten there» (nunca hemos comido allí)."
+            }
+          ],
+          "practica": {
+            "titulo": "Cuenta tu historia",
+            "pasos": [
+              "Escribe 6 frases sobre tus experiencias: 3 afirmativas con I've, 2 negativas con I've never y 1 con so far.",
+              "Escribe 3 preguntas para un compañero con Have you ever…? (por ejemplo: been to, eaten, tried).",
+              "Di en voz alta tus 6 frases sin mirar el papel, y después traduce al español cada una."
+            ],
+            "comprobacion": "Revisa que las frases con momento concreto (in 2019, last week) usen pasado simple y no present perfect. Ejemplo de referencia: «I've been to three countries. I've never climbed a mountain. So far, it's been a great year.»"
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil-grammar"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Traduce: «¿Has estado alguna vez en Japón?»",
+          "o": [
+            "Did you ever be in Japan?",
+            "Have you ever been to Japan?",
+            "Have you ever went to Japan?",
+            "Are you ever been in Japan?"
+          ],
+          "c": 1,
+          "e": "Con experiencias de vida: Have you ever been to Japan? Been es el participio de be. Went es pasado simple y did no va con present perfect."
+        },
+        {
+          "p": "Completa: I have ___ flown in a helicopter.",
+          "o": [
+            "ever",
+            "yet",
+            "never",
+            "already"
+          ],
+          "c": 2,
+          "e": "Never (nunca) va en afirmativas: I have never flown. Ever va en preguntas. Yet y already no tienen ese sentido."
+        },
+        {
+          "p": "Elige la frase correcta para decir que alguien se ha ido y no está aquí:",
+          "o": [
+            "She has been to the shop.",
+            "She has been to the shop today.",
+            "She has went to the shop.",
+            "She has gone to the shop."
+          ],
+          "c": 3,
+          "e": "Gone indica que la persona no ha vuelto: She has gone to the shop. Been to indica que ya volvió (una visita)."
+        },
+        {
+          "p": "¿Qué frase usa bien el present perfect?",
+          "o": [
+            "I've been to London twice.",
+            "I've been to London in 2019.",
+            "I've been to London last year.",
+            "I've been to London yesterday."
+          ],
+          "c": 0,
+          "e": "Con present perfect no se añade un momento concreto como in 2019, last year o yesterday. Twice (dos veces) es cantidad y sí está bien."
+        },
+        {
+          "p": "Traduce: «Nunca he conducido un camión».",
+          "o": [
+            "I haven't never driven a truck.",
+            "I have never driven a truck.",
+            "I never have driven a truck.",
+            "I have not never driven a truck."
+          ],
+          "c": 1,
+          "e": "Never ya es negativo: I have never driven a truck. Añadir not o haven't con never es doble negación."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Has estado alguna vez en Japón?",
+          "r": "Have you ever been to Japan?"
+        },
+        {
+          "f": "Nunca he volado en avión.",
+          "r": "I have never flown in a plane."
+        },
+        {
+          "f": "He estado en Roma (y he vuelto).",
+          "r": "I've been to Rome."
+        },
+        {
+          "f": "Se ha ido al banco (no está aquí)",
+          "r": "She's gone to the bank."
+        },
+        {
+          "f": "Hasta ahora",
+          "r": "So far"
+        },
+        {
+          "f": "dos veces",
+          "r": "twice"
+        },
+        {
+          "f": "¿Dónde has estado todo el día?",
+          "r": "Where have you been all day?"
+        }
+      ]
+    },
+    {
+      "id": "f07-m3",
+      "titulo": "for, since, just, already, yet",
+      "lecciones": [
+        {
+          "id": "f07-m3-l1",
+          "titulo": "for y since",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar de cuánto tiempo llevas haciendo algo, usando for con duraciones y since con fechas o momentos de inicio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Con el present perfect hablas de algo que empezó en el pasado y **sigue hasta ahora**. Para decir cuánto tiempo dura esa situación usas **for** o **since**. En español dirías «llevo dos años viviendo aquí»; en inglés la idea se expresa con el present perfect, no con el presente simple."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Se usa con",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "for",
+                  "una duración (two years, a long time)",
+                  "I've lived here for two years.",
+                  "Llevo dos años viviendo aquí."
+                ],
+                [
+                  "since",
+                  "un punto de inicio (2020, Monday, I was a child)",
+                  "I've lived here since 2020.",
+                  "Vivo aquí desde 2020."
+                ],
+                [
+                  "for",
+                  "una duración (three days, ten minutes)",
+                  "She has worked here for three days.",
+                  "Ella lleva tres días trabajando aquí."
+                ],
+                [
+                  "since",
+                  "un momento (last week, I got up)",
+                  "He has been ill since last week.",
+                  "Está enfermo desde la semana pasada."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La regla práctica"
+            },
+            {
+              "t": "p",
+              "x": "Pregúntate: ¿lo que digo es **cuánto tiempo** (una cantidad)? Entonces **for**. ¿Es **desde cuándo** empezó (una fecha, un día, un momento)? Entonces **since**. Ten en cuenta que for va seguido de un periodo de tiempo y since de un punto en el tiempo."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "We have known each other for ten years.",
+                  "es": "Nos conocemos desde hace diez años."
+                },
+                {
+                  "en": "We have known each other since school.",
+                  "es": "Nos conocemos desde el colegio."
+                },
+                {
+                  "en": "I've been learning English for a year.",
+                  "es": "Llevo un año aprendiendo inglés."
+                },
+                {
+                  "en": "It hasn't rained since Monday.",
+                  "es": "No ha llovido desde el lunes."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar el presente simple para una situación que empezó en el pasado y sigue. «I live here for two years» ✗ → «I've lived here for two years» ✓. Y no digas «since two years» ✗: con since va un punto de inicio, así que di «for two years» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Since puede ir seguido de una frase completa: «since I moved to the city» (desde que me mudé a la ciudad). Así ya tienes un punto de inicio con sentido."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige for o since",
+            "pasos": [
+              "Completa con for o since: 1) I've had this phone ___ 2021. 2) We've been friends ___ five years. 3) She has worked here ___ 2015. 4) They haven't seen me ___ a long time.",
+              "Escribe 3 frases sobre cosas que llevas haciendo: una con for, una con since y una con un periodo de tu vida.",
+              "Traduce: «Llevo tres semanas estudiando inglés. Vivo aquí desde 2019.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) since 2) for 3) since 4) for. Traducción de referencia del paso 3: «I've been studying English for three weeks. I've lived here since 2019.» Revisa que cada duración lleve for y cada fecha lleve since."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f07-m3-l2",
+          "titulo": "just, already, yet",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar just, already y yet para hablar de algo que acaba de pasar, que ya pasó antes de lo esperado o que todavía no ha pasado.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Estas tres palabras son muy frecuentes con el present perfect y cada una tiene su sitio. **Just** significa «acabar de», **already** significa «ya» (en afirmativas) y **yet** significa «todavía» (en negativas) o «ya» (en preguntas)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Significa",
+                "Posición",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "just",
+                  "acaba de",
+                  "entre have y el participio",
+                  "I've just finished.",
+                  "Acabo de terminar."
+                ],
+                [
+                  "already",
+                  "ya (antes de lo esperado)",
+                  "entre have y el participio",
+                  "She has already left.",
+                  "Ella ya se ha ido."
+                ],
+                [
+                  "yet",
+                  "todavía (negativa) / ya (pregunta)",
+                  "al final de la frase",
+                  "I haven't finished yet. / Have you finished yet?",
+                  "Todavía no he terminado. / ¿Ya has terminado?"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Just y already: entre el auxiliar y el participio"
+            },
+            {
+              "t": "p",
+              "x": "Just y already se colocan **entre have o has y el participio**, igual que never y ever: «I have just eaten», «She has already called». Así sabes dónde van sin pensarlo mucho."
+            },
+            {
+              "t": "h",
+              "x": "Yet: siempre al final"
+            },
+            {
+              "t": "p",
+              "x": "Yet va **al final** de la frase. En negativas significa «todavía» (no ha pasado, pero se espera que pase) y en preguntas significa «ya» (¿ha pasado ya?). Es muy común en conversaciones sobre trabajos o planes."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I've just seen Anna in the street.",
+                  "es": "Acabo de ver a Ana en la calle."
+                },
+                {
+                  "en": "They have already finished the project.",
+                  "es": "Ellos ya han terminado el proyecto."
+                },
+                {
+                  "en": "We haven't decided yet.",
+                  "es": "Todavía no lo hemos decidido."
+                },
+                {
+                  "en": "Has the bus arrived yet?",
+                  "es": "¿Ya ha llegado el autobús?"
+                },
+                {
+                  "en": "He has just come back from holiday.",
+                  "es": "Acaba de volver de vacaciones."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner yet en afirmativa. «I have yet finished» ✗ → «I haven't finished yet» ✓ (negativa), o «I have already finished» ✓ (afirmativa). Y no confundas just con «justo»: aquí just significa «acabar de»."
+            },
+            {
+              "t": "nota",
+              "x": "Con already en negativa puede significar «ya» en tono de sorpresa: «Haven't you finished already?» (¿Pero no has terminado ya?). Es una forma más informal de hablar."
+            }
+          ],
+          "practica": {
+            "titulo": "Usa just, already y yet",
+            "pasos": [
+              "Coloca just o already en su sitio: 1) I have ___ eaten lunch. 2) She has ___ arrived. 3) We have ___ finished.",
+              "Completa con yet en su sitio: 1) I haven't read the book ___. 2) Have they called ___?",
+              "Traduce: «Acabo de llegar. Todavía no he comido. ¿Ya han salido?»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) just (o already) 2) already (o just) 3) just (o already). Paso 2: 1) yet 2) yet. Traducción de referencia del paso 3: «I've just arrived. I haven't eaten yet. Have they left already?». Revisa que yet vaya siempre al final."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f07-m3-l3",
+          "titulo": "How long…? y respuestas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás preguntar cuánto tiempo lleva alguien haciendo algo y responder con for o since.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para preguntar **cuánto tiempo** lleva algo, usas **How long** seguido de **have** o **has** y el participio. Es la pregunta de la duración, y la respuesta lleva **for** o **since**. Es muy útil para conocer a alguien: ¿cuánto tiempo llevas en tu trabajo? ¿Desde cuándo estudias inglés?"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Pregunta",
+                "Respuesta",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "How long have you lived here?",
+                  "I've lived here for five years.",
+                  "Llevo cinco años viviendo aquí."
+                ],
+                [
+                  "How long have you known her?",
+                  "I've known her since 2018.",
+                  "La conozco desde 2018."
+                ],
+                [
+                  "How long has he worked here?",
+                  "He has worked here since May.",
+                  "Trabaja aquí desde mayo."
+                ],
+                [
+                  "How long have they been married?",
+                  "They've been married for ten years.",
+                  "Llevan diez años casados."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Respuestas típicas"
+            },
+            {
+              "t": "p",
+              "x": "Puedes responder con **for** + duración («for three years») o con **since** + punto de inicio («since 2020»). Si no sabes exactamente, también vale **a long time** (mucho tiempo) o **a few weeks** (unas semanas). Y si quieres añadir información, puedes decir «I've been here since I was a child» (estoy aquí desde que era niño)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "How long have you been studying English?",
+                  "es": "¿Cuánto tiempo llevas estudiando inglés?"
+                },
+                {
+                  "en": "About six months.",
+                  "es": "Unos seis meses."
+                },
+                {
+                  "en": "How long has she had her car?",
+                  "es": "¿Desde cuándo tiene su coche?"
+                },
+                {
+                  "en": "Since last summer.",
+                  "es": "Desde el verano pasado."
+                },
+                {
+                  "en": "How long have you known your best friend?",
+                  "es": "¿Desde cuándo conoces a tu mejor amigo?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: responder con presente simple. «How long do you study English?» (pregunta de hábito) no es lo mismo que «How long have you studied English?» (duración hasta ahora). Y no respondas «since three years» ✗: di «for three years» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Para responder a how long de forma corta puedes decir solo la duración: «Three years.» Aunque en una frase completa es mejor usar for o since."
+            }
+          ],
+          "practica": {
+            "titulo": "Pregunta cuánto tiempo",
+            "pasos": [
+              "Escribe 3 preguntas con How long have you…? sobre tu trabajo, tu casa y tu amistad con alguien.",
+              "Responde a cada una con for o since, con datos reales.",
+              "Traduce: «¿Cuánto tiempo llevas aquí? Llevo dos horas esperando.»"
+            ],
+            "comprobacion": "Traducción de referencia: «How long have you been here? I've been waiting for two hours.». Revisa que la pregunta empiece por How long + have/has, que la respuesta use for o since, y que aparezca be + -ing (been waiting), que verás en detalle más adelante."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "wordreference"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: I've lived in this city ___ 2019.",
+          "o": [
+            "for",
+            "during",
+            "since",
+            "at"
+          ],
+          "c": 2,
+          "e": "Since se usa con un punto de inicio, como 2019: since 2019. For se usa con duraciones (for five years)."
+        },
+        {
+          "p": "¿Cuál es la frase correcta para «Llevo tres años aquí»?",
+          "o": [
+            "I live here since three years.",
+            "I've been here since three years.",
+            "I'm here for three years now.",
+            "I've been here for three years."
+          ],
+          "c": 3,
+          "e": "Con una duración (three years) se usa for, y la situación continúa, así que va en present perfect: I've been here for three years."
+        },
+        {
+          "p": "Completa: Have you finished the report ___?",
+          "o": [
+            "yet",
+            "already",
+            "just",
+            "ever"
+          ],
+          "c": 0,
+          "e": "En preguntas, yet significa «ya» y va al final: Have you finished the report yet? Already va entre have y el participio."
+        },
+        {
+          "p": "Elige la respuesta correcta a «How long have you known Lucia?» (desde 2015):",
+          "o": [
+            "I know her for 2015.",
+            "I've known her since 2015.",
+            "I've known her for 2015.",
+            "I know her since 2015."
+          ],
+          "c": 1,
+          "e": "Desde 2015 es un punto de inicio, así que se usa since: I've known her since 2015. For va con duraciones (for ten years)."
+        },
+        {
+          "p": "Traduce: «Acabo de llegar».",
+          "o": [
+            "I just have arrived.",
+            "I have arrived just.",
+            "I have just arrived.",
+            "I have yet arrived."
+          ],
+          "c": 2,
+          "e": "Just va entre have y el participio: I have just arrived. Yet no significa acabar de, y just nunca va al final en esta construcción."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Vivo aquí desde 2020.",
+          "r": "I've lived here since 2020."
+        },
+        {
+          "f": "Llevo dos años aquí.",
+          "r": "I've been here for two years."
+        },
+        {
+          "f": "¿Cuánto tiempo llevas aquí?",
+          "r": "How long have you been here?"
+        },
+        {
+          "f": "Acabo de terminar.",
+          "r": "I've just finished."
+        },
+        {
+          "f": "Todavía no he terminado.",
+          "r": "I haven't finished yet."
+        },
+        {
+          "f": "ya (en afirmativa)",
+          "r": "already"
+        },
+        {
+          "f": "desde el lunes",
+          "r": "since Monday"
+        }
+      ]
+    },
+    {
+      "id": "f07-m4",
+      "titulo": "Present perfect vs past simple",
+      "lecciones": [
+        {
+          "id": "f07-m4-l1",
+          "titulo": "El gran contraste",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás decidir cuándo usar present perfect y cuándo pasado simple, explicando si la acción tiene relación con el presente o está terminada en un momento concreto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Este es el punto más difícil del tema, y en español no existe una distinción igual. Tanto «he visitado» como «visité» se pueden traducir a veces de una forma y a veces de la otra. En inglés la diferencia es clara: el **present perfect** habla de una experiencia o de algo que **conecta con el presente**, mientras que el **pasado simple** habla de algo **terminado en un momento concreto del pasado**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Present perfect (conexión con ahora)",
+                "Pasado simple (momento terminado)",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "I have visited London.",
+                  "I visited London in 2015.",
+                  "He visitado Londres. / Visité Londres en 2015."
+                ],
+                [
+                  "She has lost her keys.",
+                  "She lost her keys yesterday.",
+                  "Ha perdido sus llaves (y no las tiene). / Perdió sus llaves ayer."
+                ],
+                [
+                  "Have you seen this film?",
+                  "Did you see this film last night?",
+                  "¿Has visto esta película? / ¿La viste anoche?"
+                ],
+                [
+                  "We have eaten sushi.",
+                  "We ate sushi on Friday.",
+                  "Hemos comido sushi. / Comimos sushi el viernes."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La pregunta clave"
+            },
+            {
+              "t": "p",
+              "x": "Pregúntate: ¿hay un **momento concreto** que digo, o lo importante es la **experiencia** o el **resultado de hoy**? Si hay un momento concreto (yesterday, in 2015, last night), usa pasado simple. Si no lo hay, o si importa lo que ahora tienes, usa present perfect."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I've read that book. It was great.",
+                  "es": "He leído ese libro. Fue genial."
+                },
+                {
+                  "en": "I read that book last summer.",
+                  "es": "Leí ese libro el verano pasado."
+                },
+                {
+                  "en": "My car has broken down, so I'm walking.",
+                  "es": "Mi coche se ha averiado, así que voy andando."
+                },
+                {
+                  "en": "My car broke down yesterday.",
+                  "es": "Mi coche se averió ayer."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar present perfect con un momento concreto. «I've seen him yesterday» ✗ → «I saw him yesterday» ✓. Y al revés: no digas «I saw him» si no hay tiempo definido y la idea es la experiencia: «Have you ever seen him?» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Muchas veces el español usa el pretérito perfecto («he hecho») donde el inglés usa pasado simple, sobre todo cuando hablas de algo ocurrido hoy en la mañana. En inglés, si la mañana ya terminó, pasado simple: «I saw her this morning» (la vi esta mañana)."
+            }
+          ],
+          "practica": {
+            "titulo": "Decide: present perfect o pasado simple",
+            "pasos": [
+              "Decide cuál usar y escribe la forma correcta: 1) I ___ (see) that film last year. 2) I ___ (see) that film. (sin momento concreto) 3) She ___ (lose) her phone yesterday. 4) She ___ (lose) her phone and she still can't find it.",
+              "Escribe 2 frases de tu vida: una en pasado simple con un momento concreto y otra en present perfect sin momento.",
+              "Traduce: «He probado la paella. La probé en Valencia en 2018.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) saw 2) have seen 3) lost 4) has lost. Traducción de referencia del paso 3: «I've tried paella. I tried it in Valencia in 2018.». Revisa que los momentos concretos (last year, yesterday, in 2018) vayan con pasado simple."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f07-m4-l2",
+          "titulo": "Marcadores que te avisan",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás reconocer las palabras que indican present perfect o pasado simple y elegir el tiempo correcto según el marcador de tiempo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Muchas frases traen una pista. Si ves ciertas palabras, sabes qué tiempo usar. Las palabras del **present perfect** hablan de un periodo que todavía no ha terminado o de experiencias sin fecha. Las del **pasado simple** señalan un momento que ya pasó."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Present perfect (marcadores)",
+                "Pasado simple (marcadores)"
+              ],
+              "filas": [
+                [
+                  "ever, never, yet, already, just",
+                  "yesterday, last night / week / year"
+                ],
+                [
+                  "so far, up to now, until now",
+                  "ago (hace): two days ago"
+                ],
+                [
+                  "for, since (periodo que sigue)",
+                  "in 2010, in May, on Monday"
+                ],
+                [
+                  "recently, lately, this week / month (si aún no termina)",
+                  "when I was a child, at 9 o'clock, then"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "El caso difícil: this morning, today"
+            },
+            {
+              "t": "p",
+              "x": "Palabras como **this morning**, **today** o **this week** sirven con los dos tiempos, según el periodo **siga abierto** o no. Si todavía es por la mañana, dices «I've had two coffees this morning». Si ya es por la tarde y la mañana terminó, dices «I had two coffees this morning». Lo importante es si el periodo ya terminó."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I've seen Maria recently.",
+                  "es": "He visto a María recientemente."
+                },
+                {
+                  "en": "I saw Maria two days ago.",
+                  "es": "Vi a María hace dos días."
+                },
+                {
+                  "en": "We've had three meetings this week.",
+                  "es": "Hemos tenido tres reuniones esta semana."
+                },
+                {
+                  "en": "We had a meeting last Monday.",
+                  "es": "Tuvimos una reunión el lunes pasado."
+                },
+                {
+                  "en": "Have you been to the bank today?",
+                  "es": "¿Has ido al banco hoy?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «I've seen him yesterday» ✗ y «I saw him so far» ✗. Yesterday y ago son marcadores de pasado simple, y so far es de present perfect. Memoriza esos bloques."
+            },
+            {
+              "t": "nota",
+              "x": "Cuando dudes, pregunta a la frase: ¿el periodo de tiempo sigue abierto? Si sí (this week, today, so far), present perfect. Si no (last week, yesterday), pasado simple."
+            }
+          ],
+          "practica": {
+            "titulo": "Lee la pista",
+            "pasos": [
+              "Completa con el tiempo correcto (present perfect o pasado simple): 1) I ___ (call) him yesterday. 2) We ___ (not / see) them so far. 3) She ___ (move) to Spain in 2019. 4) ___ you ever ___ (try) sushi?",
+              "Escribe 3 frases con marcadores: una con ago, una con this week y una con recently.",
+              "Traduce: «Hace tres días compré un libro. Todavía no lo he leído.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) called 2) haven't seen 3) moved 4) Have, tried. Traducción de referencia del paso 3: «Three days ago I bought a book. I haven't read it yet.» Revisa que ago vaya con pasado simple y yet con present perfect."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "test-english"
+          ]
+        },
+        {
+          "id": "f07-m4-l3",
+          "titulo": "Noticias y cambios",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás dar noticias y hablar de cambios recientes con present perfect, usando recently y lately.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El present perfect es el tiempo típico de las **noticias** y de los **cambios** que notas en tu vida o en el mundo. Cuando anuncias algo nuevo, o cuentas que algo ha cambiado, el resultado importa más que el momento exacto: «Ha llegado un nuevo director» tiene relevancia hoy. Por eso el present perfect aparece en titulares, en conversaciones y en correos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Expresión",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "recently",
+                  "recientemente",
+                  "I've recently moved house.",
+                  "Me he mudado de casa hace poco."
+                ],
+                [
+                  "lately",
+                  "últimamente",
+                  "Lately I've been very busy.",
+                  "Últimamente he estado muy ocupado."
+                ],
+                [
+                  "so far",
+                  "hasta ahora",
+                  "So far, the trip has been great.",
+                  "Hasta ahora, el viaje ha sido genial."
+                ],
+                [
+                  "just",
+                  "acabar de",
+                  "The company has just launched an app.",
+                  "La empresa acaba de lanzar una aplicación."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dar noticias"
+            },
+            {
+              "t": "p",
+              "x": "Para dar una noticia reciente, usa present perfect. Después, si quieres dar detalles (cuándo, dónde, quién), cambia a pasado simple. Es una forma muy natural de contar: primero la novedad, luego los detalles."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Have you heard the news? Our team has won the match!",
+                  "es": "¿Te has enterado de la noticia? ¡Nuestro equipo ha ganado el partido!"
+                },
+                {
+                  "en": "My sister has had a baby. She was born on Monday.",
+                  "es": "Mi hermana ha tenido un bebé. Nació el lunes."
+                },
+                {
+                  "en": "The city has opened a new park.",
+                  "es": "La ciudad ha abierto un parque nuevo."
+                },
+                {
+                  "en": "Lately, I've been reading a lot more.",
+                  "es": "Últimamente leo mucho más."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: contar una noticia con pasado simple cuando se ve su efecto hoy. «The company launched an app» (la empresa lanzó una aplicación) está bien para un hecho pasado; pero si quieres que la novedad importe ahora, usa «has launched». Y no digas «I've had a baby yesterday» ✗: con yesterday va pasado simple."
+            },
+            {
+              "t": "nota",
+              "x": "Con lately o recently puedes ver un tipo de frase más largo, como «I've been feeling tired lately» (últimamente me siento cansado). Esa forma se llama present perfect continuous, y la verás en detalle más adelante."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe una noticia",
+            "pasos": [
+              "Escribe 3 titulares en inglés con present perfect sobre cosas que han cambiado en tu ciudad o en tu vida.",
+              "Escribe 2 frases con recently y 2 con lately sobre cosas que has hecho últimamente.",
+              "Traduce: «Últimamente he aprendido mucho inglés. Mi hermana acaba de comprar un coche nuevo.»"
+            ],
+            "comprobacion": "Traducción de referencia: «Lately I've learned a lot of English. My sister has just bought a new car.» Revisa que las noticias con efecto actual lleven has/have + participio, y que los detalles con fecha (on Monday, yesterday) vayan en pasado simple."
+          },
+          "recursos": [
+            "bbc-learning",
+            "britishcouncil"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Elige la forma correcta: I ___ Paris last year.",
+          "o": [
+            "have visited",
+            "have been visit",
+            "am visit",
+            "visited"
+          ],
+          "c": 3,
+          "e": "Con un momento concreto (last year) va pasado simple: I visited Paris last year. Present perfect no admite un momento concreto del pasado."
+        },
+        {
+          "p": "¿Qué frase es correcta?",
+          "o": [
+            "I saw him yesterday.",
+            "I've seen him yesterday.",
+            "I have saw him yesterday.",
+            "I see him yesterday."
+          ],
+          "c": 0,
+          "e": "Yesterday es un momento concreto, así que va pasado simple: I saw him yesterday. Seen y saw no van juntos con have."
+        },
+        {
+          "p": "Completa: She ___ her keys, so she can't open the door. (y ahora no tiene las llaves)",
+          "o": [
+            "lost",
+            "has lost",
+            "loses",
+            "is losing"
+          ],
+          "c": 1,
+          "e": "El present perfect indica un resultado que sigue hoy: ahora no tiene las llaves. Por eso has lost."
+        },
+        {
+          "p": "¿Qué marcador indica pasado simple?",
+          "o": [
+            "so far",
+            "recently",
+            "ago",
+            "yet"
+          ],
+          "c": 2,
+          "e": "Ago (hace) indica un momento concreto del pasado: two days ago. So far, recently y yet son marcadores de present perfect."
+        },
+        {
+          "p": "Elige la frase más natural para dar una noticia reciente:",
+          "o": [
+            "Our team won the match yesterday.",
+            "Our team wins the match.",
+            "Our team was winning the match.",
+            "Our team has won the match!"
+          ],
+          "c": 3,
+          "e": "Para una noticia con efecto en el presente, usa present perfect: Our team has won the match! Yesterday pertenece al pasado simple y no sirve para la novedad de hoy."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "He visitado Londres.",
+          "r": "I have visited London."
+        },
+        {
+          "f": "Visité Londres en 2015.",
+          "r": "I visited London in 2015."
+        },
+        {
+          "f": "Hace dos días",
+          "r": "two days ago"
+        },
+        {
+          "f": "últimamente",
+          "r": "lately"
+        },
+        {
+          "f": "Hemos ganado el partido.",
+          "r": "We have won the match."
+        },
+        {
+          "f": "¿La viste anoche?",
+          "r": "Did you see it last night?"
+        },
+        {
+          "f": "recientemente",
+          "r": "recently"
+        }
+      ]
+    },
+    {
+      "id": "f07-m5",
+      "titulo": "Phrasal verbs",
+      "lecciones": [
+        {
+          "id": "f07-m5-l1",
+          "titulo": "Qué es un phrasal verb",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás reconocer un phrasal verb (verbo + partícula) y entender que su significado no siempre es el de sus palabras por separado.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **phrasal verb** es un verbo que se combina con una **partícula** (up, down, out, off, on, in, back, away…) para formar un significado nuevo. Es muy frecuente en el inglés hablado. Muchas veces la partícula cambia el sentido por completo: «look» es mirar, pero «look up» es buscar una palabra en un diccionario. Por eso no puedes traducirlos palabra por palabra."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Phrasal verb",
+                "Significa",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "look up",
+                  "buscar (una palabra, una información)",
+                  "I looked up the word.",
+                  "Busqué la palabra."
+                ],
+                [
+                  "give up",
+                  "rendirse, dejar de intentarlo",
+                  "Don't give up!",
+                  "¡No te rindas!"
+                ],
+                [
+                  "look after",
+                  "cuidar de",
+                  "She looks after her dog.",
+                  "Ella cuida a su perro."
+                ],
+                [
+                  "get on",
+                  "llevarse bien (con alguien)",
+                  "I get on well with my boss.",
+                  "Me llevo bien con mi jefe."
+                ],
+                [
+                  "put off",
+                  "aplazar",
+                  "We put off the meeting.",
+                  "Aplazamos la reunión."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo aprenderlos"
+            },
+            {
+              "t": "p",
+              "x": "No intentes memorizar cientos de phrasal verbs de golpe. Aprende cada uno **dentro de una frase** y con su significado concreto, y repasa los que uses más. Con el tiempo, la partícula te dirá la idea general: up suele dar idea de subir o completar, y off de separarse o apagarse."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Can you look after my cat this weekend?",
+                  "es": "¿Puedes cuidar de mi gato este fin de semana?"
+                },
+                {
+                  "en": "I'm going to put off my holiday until next year.",
+                  "es": "Voy a aplazar mis vacaciones hasta el año que viene."
+                },
+                {
+                  "en": "He never gives up.",
+                  "es": "Él nunca se rinde."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: traducir palabra por palabra. «Look up» no significa «mirar arriba» en la mayoría de los casos, sino «buscar». Y «give up» no es «dar arriba»: es «rendirse». Aprende el significado completo como un bloque."
+            },
+            {
+              "t": "nota",
+              "x": "Un phrasal verb puede tener varios significados según el contexto. Por ejemplo, «get on» también puede significar «subir» (get on a bus, subir al autobús). Mira siempre la frase completa."
+            }
+          ],
+          "practica": {
+            "titulo": "Reconoce el significado",
+            "pasos": [
+              "Une cada phrasal verb con su significado: look up (cuidar), give up (rendirse), look after (buscar), put off (aplazar).",
+              "Escribe 3 frases con phrasal verbs que hayas visto en series o canciones, y tradúcelas.",
+              "Di en voz alta «give up» y «get up» varias veces y fíjate en la diferencia de sentido."
+            ],
+            "comprobacion": "Respuestas del paso 1: look up = buscar, give up = rendirse, look after = cuidar, put off = aplazar. En el paso 2, revisa que cada frase tenga el phrasal verb completo (verbo + partícula) con el significado del contexto."
+          },
+          "recursos": [
+            "englishclub",
+            "oxford-learners"
+          ]
+        },
+        {
+          "id": "f07-m5-l2",
+          "titulo": "Del día a día (get up, turn on, look for)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar algunos de los phrasal verbs más frecuentes de la vida diaria, como get up, turn on, look for y find out.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los phrasal verbs más útiles son los de la **rutina diaria**: levantarte, encender algo, buscar algo, enterarte de algo. Son frases que escucharás en cualquier conversación. Vamos a verlos agrupados por situación para que sea más fácil recordarlos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Situación",
+                "Phrasal verb",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Mañana",
+                  "get up",
+                  "levantarse",
+                  "I get up at seven.",
+                  "Me levanto a las siete."
+                ],
+                [
+                  "Mañana",
+                  "wake up",
+                  "despertarse",
+                  "I wake up early on Mondays.",
+                  "Me despierto temprano los lunes."
+                ],
+                [
+                  "Casa",
+                  "turn on / turn off",
+                  "encender / apagar",
+                  "Turn off the light, please.",
+                  "Apaga la luz, por favor."
+                ],
+                [
+                  "Ropa",
+                  "put on / take off",
+                  "ponerse / quitarse",
+                  "Take off your shoes.",
+                  "Quítate los zapatos."
+                ],
+                [
+                  "Objetos",
+                  "look for",
+                  "buscar",
+                  "I'm looking for my keys.",
+                  "Estoy buscando mis llaves."
+                ],
+                [
+                  "Información",
+                  "find out",
+                  "descubrir, enterarse",
+                  "I found out the answer.",
+                  "Descubrí la respuesta."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Usos en la conversación"
+            },
+            {
+              "t": "p",
+              "x": "Con **look for** buscas algo que todavía no tienes. Con **find out** te enteras de algo nuevo. Con **pick up** coges algo del suelo, de una mesa o recoges a alguien. Y con **sit down** te sientas, mientras que **stand up** significa ponerte de pie."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "What time do you usually get up?",
+                  "es": "¿A qué hora te levantas normalmente?"
+                },
+                {
+                  "en": "Could you turn on the heating? It's cold.",
+                  "es": "¿Puedes encender la calefacción? Hace frío."
+                },
+                {
+                  "en": "I've looked for my glasses all morning.",
+                  "es": "He buscado mis gafas toda la mañana."
+                },
+                {
+                  "en": "I've just found out that the shop is closed.",
+                  "es": "Acabo de enterarme de que la tienda está cerrada."
+                },
+                {
+                  "en": "Please sit down and wait here.",
+                  "es": "Por favor, siéntate y espera aquí."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: confundir get up (levantarse de la cama) con wake up (despertarse). Puedes despertarte sin levantarte: «I woke up but I didn't get up». Y no confundas look for (buscar) con look at (mirar): «I'm looking at the sea» ✓, «I'm looking for the sea» ✗ (salvo que la busques)."
+            },
+            {
+              "t": "nota",
+              "x": "Find out se usa mucho en preguntas: «Did you find out?» (¿te enteraste?). Es una forma natural de pedir noticias."
+            }
+          ],
+          "practica": {
+            "titulo": "Tu rutina con phrasal verbs",
+            "pasos": [
+              "Escribe 5 frases sobre tu rutina diaria con get up, wake up, turn on, put on y take off.",
+              "Escribe 2 frases con look for y 2 con find out, sobre cosas reales (un objeto que buscas, algo que descubriste).",
+              "Traduce: «Me levanto temprano y apago el despertador. Estoy buscando mi bolso.»"
+            ],
+            "comprobacion": "Traducción de referencia: «I get up early and I turn off the alarm. I'm looking for my bag.» Revisa que get up se use para levantarte y wake up para despertarte, y que look for vaya con algo que buscas, no con algo que miras."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil"
+          ]
+        },
+        {
+          "id": "f07-m5-l3",
+          "titulo": "Separables e inseparables",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás colocar el pronombre correctamente en phrasal verbs separables e inseparables, y distinguir un tipo del otro.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Algunos phrasal verbs son **separables**: puedes poner el objeto entre el verbo y la partícula (turn the light on). Otros son **inseparables**: el verbo y la partícula van siempre juntos (look for the keys). La diferencia cambia dónde se pone el pronombre, y es un error muy frecuente entre estudiantes."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Estructura",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Separable (con sustantivo)",
+                  "verbo + sustantivo + partícula",
+                  "Turn the light on.",
+                  "Enciende la luz."
+                ],
+                [
+                  "Separable (con pronombre)",
+                  "verbo + pronombre + partícula",
+                  "Turn it on.",
+                  "Enciéndela."
+                ],
+                [
+                  "Inseparable",
+                  "verbo + partícula + sustantivo",
+                  "Look for the keys.",
+                  "Busca las llaves."
+                ],
+                [
+                  "Inseparable (con pronombre)",
+                  "verbo + partícula + pronombre",
+                  "Look for them.",
+                  "Búscalas."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La regla del pronombre"
+            },
+            {
+              "t": "p",
+              "x": "Con un **pronombre** (it, them, me, him, her…) en un phrasal verb **separable**, el pronombre va **siempre en medio**: «turn it on», nunca «turn on it». En un phrasal verb **inseparable**, el pronombre va **detrás** de todo: «look for them». Pronombre en medio solo si es separable."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Please turn it off before you leave.",
+                  "es": "Por favor, apágalo antes de irte."
+                },
+                {
+                  "en": "I picked her up at the station.",
+                  "es": "La recogí en la estación."
+                },
+                {
+                  "en": "Can you look after them while I'm away?",
+                  "es": "¿Puedes cuidarlos mientras estoy fuera?"
+                },
+                {
+                  "en": "I'm looking for it everywhere.",
+                  "es": "Lo estoy buscando por todas partes."
+                },
+                {
+                  "en": "Please put your coat on.",
+                  "es": "Ponte el abrigo, por favor."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner el pronombre después de la partícula en un separable. «Turn on it» ✗ → «Turn it on» ✓. Y en un inseparable, no lo pongas en medio: «Look it for» ✗ → «Look for it» ✓. Si dudas, un buen truco es pensar que el pronombre nunca va al final en los separables."
+            },
+            {
+              "t": "nota",
+              "x": "Muchos phrasal verbs separables admiten el objeto en los dos sitios: «pick up the phone» y «pick the phone up» (coge el teléfono). Con un pronombre, en cambio, la única forma correcta es «pick it up». Un diccionario te indicará si un phrasal verb es separable. Para empezar, aprende el tipo junto con el significado."
+            }
+          ],
+          "practica": {
+            "titulo": "Coloca el pronombre",
+            "pasos": [
+              "Reescribe con un pronombre (it / them) en el sitio correcto: 1) Turn off the TV. 2) Look for the books. 3) Put on your shoes. 4) Find out the time.",
+              "Escribe 3 frases con un phrasal verb separable y 3 con uno inseparable, sustituyendo el sustantivo por un pronombre.",
+              "Di en voz alta «turn it off», «look for it» y «put them on» tres veces cada una."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) Turn it off. 2) Look for them. 3) Put them on (o Put it on, si es un solo objeto). 4) Find it out (sin pronombre se dice «find out the time», y con pronombre queda Find it out). Revisa que en separables el pronombre vaya en medio y que en inseparables vaya detrás de la partícula."
+          },
+          "recursos": [
+            "englishclub",
+            "oxford-learners"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué significa «look up» en «I looked up the word»?",
+          "o": [
+            "buscar",
+            "mirar hacia arriba",
+            "mirar la palabra",
+            "olvidar"
+          ],
+          "c": 0,
+          "e": "Look up significa buscar en un diccionario o en internet: I looked up the word (busqué la palabra). No es «mirar hacia arriba»."
+        },
+        {
+          "p": "Elige la frase correcta:",
+          "o": [
+            "Turn on it, please.",
+            "Turn it on, please.",
+            "Turn it, please on.",
+            "Turn on, please it."
+          ],
+          "c": 1,
+          "e": "Turn on es separable y con pronombre el pronombre va en medio: Turn it on, please (enciéndela, por favor)."
+        },
+        {
+          "p": "¿Cuál es el significado de «give up»?",
+          "o": [
+            "dar arriba",
+            "dar una fiesta",
+            "rendirse",
+            "regalar"
+          ],
+          "c": 2,
+          "e": "Give up significa rendirse o dejar de intentarlo: Don't give up! (¡No te rindas!). Dar arriba no tiene sentido."
+        },
+        {
+          "p": "Completa: I'm ___ my keys. (estoy buscándolas)",
+          "o": [
+            "looking them for",
+            "looking at for them",
+            "look for them",
+            "looking for them"
+          ],
+          "c": 3,
+          "e": "Look for es inseparable y el pronombre va detrás: I'm looking for them. Looking them for no es correcto y look at significa mirar."
+        },
+        {
+          "p": "¿Qué phrasal verb significa «levantarse de la cama»?",
+          "o": [
+            "get up",
+            "get on",
+            "wake up",
+            "give up"
+          ],
+          "c": 0,
+          "e": "Get up significa levantarse (de la cama o de una silla). Wake up es despertarse, get on es llevarse bien o subir, y give up es rendirse."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "buscar (en un diccionario)",
+          "r": "look up"
+        },
+        {
+          "f": "rendirse",
+          "r": "give up"
+        },
+        {
+          "f": "cuidar de",
+          "r": "look after"
+        },
+        {
+          "f": "levantarse",
+          "r": "get up"
+        },
+        {
+          "f": "Enciéndela, por favor.",
+          "r": "Turn it on, please."
+        },
+        {
+          "f": "Estoy buscándolas.",
+          "r": "I'm looking for them."
+        },
+        {
+          "f": "aplazar",
+          "r": "put off"
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Lo que he hecho",
+    "descripcion": "Escribe un texto de 10 a 12 frases en inglés sobre tus experiencias de vida y una noticia reciente. Usa present perfect para tus experiencias (ever, never, been, gone), for y since para la duración, y pasado simple para los momentos concretos. Incluye la traducción al español de cada frase, que debe ser natural y no literal.",
+    "criterios": [
+      "Usa have o has con el participio correcto (regular o irregular) en al menos cinco frases.",
+      "Incluye ever en una pregunta y never en una afirmación, sin doble negación.",
+      "Distingue been de gone en al menos una frase, y explica con tus palabras cuál es la diferencia.",
+      "Usa for y since correctamente, con al menos una duración y un punto de inicio.",
+      "Incluye un momento concreto con pasado simple (yesterday, last year, in 2019) en lugar de present perfect.",
+      "Añade una noticia reciente con recently, lately o just, y al menos un phrasal verb.",
+      "Cada frase en inglés tiene su traducción al español natural, no literal."
+    ]
+  }
+}

@@ -1,0 +1,1551 @@
+{
+  "id": "f02",
+  "numero": 2,
+  "titulo": "Redes",
+  "resumen": "Comprenderás cómo viajan los datos entre equipos mediante direcciones, subredes y protocolos esenciales. Sabrás diagnosticar conexiones, capturar tráfico con Wireshark y mapear servicios activos en tu laboratorio aislado con Nmap.",
+  "modulos": [
+    {
+      "id": "f02-m1",
+      "titulo": "Modelos y direcciones",
+      "lecciones": [
+        {
+          "id": "f02-m1-l1",
+          "titulo": "Modelos OSI y TCP/IP",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás ubicar cualquier protocolo o fallo de red en la capa correspondiente de los modelos OSI y TCP/IP para diagnosticar dónde se corta una comunicación.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando tu máquina `kali` se comunica con `ubuntu` en el laboratorio, no envía los datos de golpe. La comunicación se divide en capas independientes, igual que enviar una carta: redactas el texto, lo metes en un sobre con dirección y el servicio postal lo transporta por carretera."
+            },
+            {
+              "t": "h",
+              "x": "Qué son el modelo OSI y el modelo TCP/IP"
+            },
+            {
+              "t": "p",
+              "x": "El modelo **OSI** (Interconexión de Sistemas Abiertos) es una referencia teórica de 7 capas creada para que fabricantes distintos puedan comunicarse. En la práctica, internet y las redes locales usan el modelo **TCP/IP** (Protocolo de Control de Transmisión / Protocolo de Internet), que agrupa esas funciones en 4 capas más directas."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Capa OSI",
+                "Capa TCP/IP",
+                "Función principal",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "7 Aplicación, 6 Presentación, 5 Sesión",
+                  "Aplicación",
+                  "Interactúa con el programa del usuario",
+                  "HTTP, correo"
+                ],
+                [
+                  "4 Transporte",
+                  "Transporte",
+                  "Divide datos y elige entrega fiable o rápida",
+                  "TCP, UDP"
+                ],
+                [
+                  "3 Red",
+                  "Internet",
+                  "Elige la ruta entre redes distintas",
+                  "IP"
+                ],
+                [
+                  "2 Enlace, 1 Física",
+                  "Acceso a la red",
+                  "Mueve tramas por el cable o señal local",
+                  "Ethernet, wifi"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Aquí aparecen siglas que verás más adelante: **HTTP** (Protocolo de Transferencia de Hipertexto) sirve páginas web y **UDP** (Protocolo de Datagramas de Usuario) envía datos ligeros sin confirmar recepción. Las estudiarás en detalle en el siguiente módulo."
+            },
+            {
+              "t": "h",
+              "x": "Encapsulación: el viaje de un mensaje"
+            },
+            {
+              "t": "p",
+              "x": "Al enviar una petición desde `kali` hacia `ubuntu`, cada capa añade su propia cabecera con información de control, un proceso llamado **encapsulación**. Al recibirlo, `ubuntu` lee y retira cada cabecera en orden inverso hasta recuperar el mensaje original."
+            },
+            {
+              "t": "ol",
+              "x": [
+                "La capa de aplicación genera los datos (por ejemplo, pedir una página a `ubuntu`).",
+                "La capa de transporte los divide en **segmentos** y anota los puertos origen y destino.",
+                "La capa de internet añade las direcciones IP en un **paquete**.",
+                "La capa de acceso a la red envuelve el paquete en una **trama** con direcciones físicas y lo convierte en **bits** (ceros y unos) para viajar por el medio."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ip -br link show\nip -br addr show"
+            },
+            {
+              "t": "p",
+              "x": "Con esos dos comandos en `kali` ves las capas inferiores en acción: `ip -br link show` muestra el estado físico del adaptador y su dirección de enlace (capas 1 y 2), mientras que `ip -br addr show` muestra la dirección lógica asignada (capa 3)."
+            },
+            {
+              "t": "aviso",
+              "x": "Al diagnosticar un fallo, sube siempre de capa 1 hacia arriba: si el adaptador virtual aparece `DOWN` en VirtualBox, ninguna configuración de aplicación funcionará hasta reactivar el enlace."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar las capas inferiores en tu laboratorio",
+            "pasos": [
+              "Enciende tus máquinas virtuales `kali` y `ubuntu` dentro de la red solo anfitrión de VirtualBox.",
+              "Abre una terminal en `kali` y ejecuta `ip -br link show` para comprobar que la interfaz de red está `UP` (capa física y enlace activas).",
+              "Ejecuta `ip -br addr show` y anota la dirección IP de `kali` dentro del rango `192.168.56.0/24` (capa de internet).",
+              "En `ubuntu`, repite ambos comandos y comprueba que responde a `ping -c 3 <IP_de_ubuntu>` desde `kali`."
+            ],
+            "comprobacion": "Verás la interfaz en estado UP, una dirección en 192.168.56.x en cada máquina virtual y 3 respuestas recibidas en el ping con 0% de pérdida."
+          },
+          "recursos": [
+            "netacad",
+            "cloudflare-learning",
+            "professor-messer"
+          ]
+        },
+        {
+          "id": "f02-m1-l2",
+          "titulo": "Direcciones IP, MAC y ARP",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diferenciar cuándo se usa una dirección IP y cuándo una dirección MAC, e inspeccionar la tabla ARP de tu equipo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para entregar datos, una red necesita dos direcciones distintas. La dirección **MAC** (Control de Acceso al Medio) identifica de forma física una tarjeta de red dentro de la **LAN** (Red de Área Local), mientras que la dirección **IP** identifica de forma lógica a un equipo para poder viajar entre redes distintas."
+            },
+            {
+              "t": "h",
+              "x": "Dirección MAC frente a dirección IPv4"
+            },
+            {
+              "t": "p",
+              "x": "Una dirección MAC mide 48 bits y se escribe en hexadecimal (como aprendiste en la fase anterior), por ejemplo `08:00:27:4a:1c:9b`. Los tres primeros pares indican el fabricante (`08:00:27` pertenece a VirtualBox) y los tres últimos identifican esa interfaz concreta."
+            },
+            {
+              "t": "p",
+              "x": "La versión más extendida de IP es **IPv4** (Protocolo de Internet versión 4), formada por 32 bits divididos en cuatro números decimales del 0 al 255 separados por puntos, como `192.168.56.101`. A diferencia de la MAC, la IP cambia si conectas el equipo a otra red."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Característica",
+                "Dirección MAC",
+                "Dirección IPv4"
+              ],
+              "filas": [
+                [
+                  "Capa TCP/IP",
+                  "Acceso a la red",
+                  "Internet"
+                ],
+                [
+                  "Formato",
+                  "6 bytes en hexadecimal",
+                  "4 octetos en decimal"
+                ],
+                [
+                  "Alcance",
+                  "Solo red local",
+                  "Local y entre redes"
+                ],
+                [
+                  "Función",
+                  "Entrega salto a salto",
+                  "Origen y destino final"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo traduce ARP una IP en una MAC"
+            },
+            {
+              "t": "p",
+              "x": "Imagina que `kali` (`192.168.56.101`) quiere hablar con `ubuntu` (`192.168.56.102`), pero solo conoce su IP. Antes de enviar la trama necesita su MAC. Para descubrirla usa **ARP** (Protocolo de Resolución de Dirección): `kali` grita a toda la red local (`ff:ff:ff:ff:ff:ff`) preguntando quién tiene esa IP, y solo `ubuntu` responde con su MAC."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ping -c 1 192.168.56.102\nip neigh show"
+            },
+            {
+              "t": "p",
+              "x": "El comando `ip neigh show` muestra la caché ARP: una tabla temporal donde el sistema operativo guarda cada pareja IP-MAC aprendida para no preguntar en cada paquete."
+            },
+            {
+              "t": "aviso",
+              "x": "ARP no verifica quién responde: cualquier equipo de la misma red local puede enviar respuestas ARP falsas para interceptar tráfico (**envenenamiento ARP**). Practica técnicas de análisis solo en tu laboratorio aislado; para defender redes reales se usa inspección dinámica de ARP en el conmutador y vigilancia de cambios de MAC en registros."
+            }
+          ],
+          "practica": {
+            "titulo": "Observar el protocolo ARP entre Kali y Ubuntu",
+            "pasos": [
+              "En `ubuntu`, ejecuta `ip addr show` y anota tanto su dirección IPv4 (`192.168.56.x`) como su dirección MAC (`link/ether`).",
+              "En `kali`, consulta la caché actual con `ip neigh show` para ver qué direcciones conoce antes de comunicar.",
+              "Lanza un único paquete con `ping -c 1 <IP_de_ubuntu>` para forzar la resolución ARP si aún no estaba guardada.",
+              "Vuelve a ejecutar `ip neigh show` en `kali` y comprueba que aparece la IP de `ubuntu` emparejada con su MAC exacta y estado `REACHABLE` o `STALE`."
+            ],
+            "comprobacion": "La dirección MAC que aparece junto a la IP de ubuntu en ip neigh show dentro de kali coincide carácter por carácter con la mostrada en ubuntu."
+          },
+          "recursos": [
+            "netacad",
+            "cloudflare-learning"
+          ]
+        },
+        {
+          "id": "f02-m1-l3",
+          "titulo": "Subredes y CIDR",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás calcular el rango de direcciones y la puerta de enlace de una subred a partir de su prefijo CIDR.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una dirección IPv4 como `192.168.56.101` no dice por sí sola qué parte identifica a la red y qué parte identifica al equipo. Para separarlo existe la **máscara de subred**, que actúa como un código postal: los primeros bits señalan el barrio (la red) y los restantes la vivienda (el equipo o **host**)."
+            },
+            {
+              "t": "h",
+              "x": "Qué significa el prefijo CIDR"
+            },
+            {
+              "t": "p",
+              "x": "La notación **CIDR** (Enrutamiento entre Dominios sin Clases) indica cuántos de los 32 bits pertenecen a la red mediante una barra y un número. Así, en `192.168.56.0/24`, los primeros 24 bits (`192.168.56`) fijan la red y los 8 bits finales quedan libres para numerar equipos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Prefijo CIDR",
+                "Máscara decimal",
+                "Direcciones totales",
+                "Hosts útiles"
+              ],
+              "filas": [
+                [
+                  "/24",
+                  "255.255.255.0",
+                  "256",
+                  "254"
+                ],
+                [
+                  "/25",
+                  "255.255.255.128",
+                  "128",
+                  "126"
+                ],
+                [
+                  "/26",
+                  "255.255.255.192",
+                  "64",
+                  "62"
+                ],
+                [
+                  "/30",
+                  "255.255.255.252",
+                  "4",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "¿Por qué se restan siempre dos direcciones al calcular los hosts útiles? Porque en cualquier subred IPv4 la primera dirección se reserva como **dirección de red** (en el laboratorio, `192.168.56.0`) y la última como **dirección de difusión** o **broadcast** (`192.168.56.255`), usada para enviar mensajes a todos los equipos de esa subred a la vez."
+            },
+            {
+              "t": "nota",
+              "x": "Con `n` bits disponibles para hosts, existen `2^n - 2` direcciones útiles. En `/24` quedan `32 - 24 = 8` bits, es decir, `2^8 - 2 = 254` equipos posibles, desde `.1` hasta `.254`."
+            },
+            {
+              "t": "h",
+              "x": "Direcciones privadas y tu red del laboratorio"
+            },
+            {
+              "t": "p",
+              "x": "No todas las IP pueden viajar por internet. El estándar **RFC** (Petición de Comentarios) 1918 reserva tres bloques de **IP privadas** para redes internas: `10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`. Tu laboratorio `192.168.56.0/24` está dentro de ese último bloque y queda aislado en VirtualBox."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ip addr show dev eth0\nip route show"
+            },
+            {
+              "t": "p",
+              "x": "En `ip route show` verás que `kali` sabe alcanzar `192.168.56.0/24` directamente por su interfaz local (`scope link`), sin pasar por ningún enrutador, porque comparte prefijo con `ubuntu` y Metasploitable 2."
+            },
+            {
+              "t": "aviso",
+              "x": "Si asignas por error una máscara `/25` (`192.168.56.0/25`, útil hasta `.126`) en una máquina y `/24` en otra ubicada en `.150`, ambas creerán estar en subredes distintas y no podrán comunicarse aunque usen el mismo adaptador."
+            }
+          ],
+          "practica": {
+            "titulo": "Verificar subred y tabla de rutas en Kali",
+            "pasos": [
+              "Abre una terminal en `kali` y ejecuta `ip addr show` para localizar la línea `inet` de tu adaptador en red solo anfitrión.",
+              "Anota la dirección junto con su prefijo (por ejemplo, `192.168.56.101/24`) y calcula manualmente cuál es la dirección de red y cuál la de broadcast.",
+              "Ejecuta `ip route show` y confirma que la entrada de `192.168.56.0/24` aparece como ruta directa (`scope link`).",
+              "Comprueba que la IP de `ubuntu` y la de Metasploitable 2 caen dentro del rango de hosts útiles (`.1` a `.254`) haciendo `ping -c 2` a una de ellas."
+            ],
+            "comprobacion": "Has identificado tu prefijo /24, calculado correctamente red (.0) y broadcast (.255), y confirmado la ruta directa y conectividad con otra máquina virtual."
+          },
+          "recursos": [
+            "netacad",
+            "cloudflare-learning",
+            "professor-messer"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un usuario no puede abrir una web interna, pero `ping` a la IP del servidor responde y `ip -br link show` marca la interfaz como `UP`. ¿En qué capa del modelo TCP/IP conviene investigar primero?",
+          "o": [
+            "Acceso a la red",
+            "Aplicación",
+            "Internet, porque el enlace físico sigue apagado",
+            "Sesión, ya que TCP/IP exige negociar sesiones ahí"
+          ],
+          "c": 1,
+          "e": "Si el enlace está activo y el ping a la IP responde, las capas inferiores (acceso a la red e internet) funcionan. El fallo apunta al servicio o programa en la capa de aplicación (o transporte)."
+        },
+        {
+          "p": "Durante la encapsulación en el equipo emisor, ¿qué ocurre justo cuando los datos bajan de la capa de transporte a la capa de internet?",
+          "o": [
+            "El sistema consulta automáticamente el fabricante de la tarjeta de red",
+            "Los datos pasan directamente a señales eléctricas sin añadir cabeceras",
+            "El usuario introduce manualmente la dirección MAC de destino",
+            "Se añaden las direcciones IP de origen y destino formando un paquete"
+          ],
+          "c": 3,
+          "e": "La capa de internet toma el segmento de transporte y le añade su cabecera con las direcciones IP de origen y destino, creando un paquete antes de pasarlo a la capa de acceso a la red."
+        },
+        {
+          "p": "Tu máquina virtual `kali` envía un paquete dentro de la red `192.168.56.0/24` hacia `ubuntu`. ¿Qué protocolo utiliza `kali` para averiguar la dirección MAC de `ubuntu` si solo conoce su IP?",
+          "o": [
+            "ARP",
+            "TCP, mediante un saludo inicial",
+            "HTTP, consultando la cabecera del servidor",
+            "IPv4, calculando la MAC desde los últimos octetos"
+          ],
+          "c": 0,
+          "e": "ARP (Protocolo de Resolución de Dirección) envía una consulta en la red local preguntando qué equipo posee esa IP para obtener su dirección MAC y guardarla temporalmente en la caché ARP."
+        },
+        {
+          "p": "¿Por qué es posible realizar un ataque de envenenamiento ARP dentro de una red local?",
+          "o": [
+            "Porque las direcciones IPv4 solo tienen 32 bits y se agotan rápido",
+            "Porque las tarjetas de red cambian de fabricante al reiniciar el equipo",
+            "Porque ARP no autentica quién envía la respuesta y acepta datos falsos",
+            "Porque la máscara /24 impide verificar la dirección de difusión"
+          ],
+          "c": 2,
+          "e": "El protocolo ARP confía en las respuestas recibidas en la red local sin comprobar la identidad del emisor, lo que permite que un equipo envíe correspondencias IP-MAC falsas."
+        },
+        {
+          "p": "En una subred definida como `192.168.56.0/25`, ¿cuántas direcciones IP útiles pueden asignarse a equipos?",
+          "o": [
+            "254 direcciones, igual que en cualquier subred de clase C",
+            "126 direcciones, porque se reservan la de red y la de broadcast",
+            "128 direcciones, usando desde .0 hasta .127 sin excepciones",
+            "62 direcciones útiles, reservando la mitad para el fabricante de VirtualBox"
+          ],
+          "c": 1,
+          "e": "Un prefijo /25 deja 7 bits para hosts (32 - 25 = 7), lo que da 2^7 = 128 direcciones totales. Al restar la dirección de red y la de difusión quedan 126 direcciones asignables."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Modelo OSI frente a TCP/IP",
+          "r": "OSI es una referencia teórica de 7 capas, mientras que TCP/IP es el modelo práctico de 4 capas que usan las redes actuales."
+        },
+        {
+          "f": "Encapsulación",
+          "r": "Proceso por el que cada capa añade su propia cabecera a los datos al enviarlos (segmento, paquete, trama y bits)."
+        },
+        {
+          "f": "Dirección MAC",
+          "r": "Identificador físico de 48 bits en hexadecimal asociado a una tarjeta de red para entregar tramas dentro de la red local."
+        },
+        {
+          "f": "Protocolo ARP",
+          "r": "Protocolo que descubre la dirección MAC asociada a una IP conocida dentro de la misma red local mediante una pregunta por difusión."
+        },
+        {
+          "f": "Notación CIDR",
+          "r": "Forma de escribir la máscara de subred con una barra y el número de bits fijos de red, por ejemplo /24 en 192.168.56.0/24."
+        },
+        {
+          "f": "Dirección de red y broadcast",
+          "r": "La primera y la última dirección de una subred IPv4; no se asignan a equipos porque identifican a toda la red y al envío global."
+        }
+      ]
+    },
+    {
+      "id": "f02-m2",
+      "titulo": "Protocolos esenciales",
+      "lecciones": [
+        {
+          "id": "f02-m2-l1",
+          "titulo": "TCP, UDP y puertos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás diferenciar cuándo se usa TCP o UDP, identificar puertos habituales y comprobar qué puertos tiene abiertos una máquina de tu laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En la unidad anterior viste cómo una dirección IP identifica a un equipo en la red. Sin embargo, en tu máquina virtual `ubuntu` pueden correr a la vez un servidor web y un servicio de acceso remoto. Para saber a qué programa concreto va cada paquete hacen falta los **puertos** y los protocolos de transporte **TCP** (Protocolo de Control de Transmisión) y **UDP** (Protocolo de Datagramas de Usuario)."
+            },
+            {
+              "t": "h",
+              "x": "Qué es un puerto"
+            },
+            {
+              "t": "p",
+              "x": "Un puerto es un número entero entre `0` y `65535` que actúa como la puerta de un servicio dentro de un equipo. Los puertos del `0` al `1023` se llaman **puertos bien conocidos** porque suelen reservarse para servicios estándar."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Puerto",
+                "Protocolo",
+                "Servicio habitual",
+                "Uso principal"
+              ],
+              "filas": [
+                [
+                  "22",
+                  "TCP",
+                  "SSH (Intérprete Seguro)",
+                  "Administración remota cifrada"
+                ],
+                [
+                  "53",
+                  "UDP y TCP",
+                  "DNS (Sistema de Nombres de Dominio)",
+                  "Traducir nombres a IP"
+                ],
+                [
+                  "80",
+                  "TCP",
+                  "HTTP (Protocolo de Transferencia de Hipertexto)",
+                  "Páginas web sin cifrar"
+                ],
+                [
+                  "443",
+                  "TCP",
+                  "HTTPS (HTTP Seguro)",
+                  "Páginas web cifradas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "TCP frente a UDP"
+            },
+            {
+              "t": "p",
+              "x": "**TCP** garantiza que los datos lleguen completos y en orden. Antes de enviar información realiza un **saludo en tres pasos**: el cliente envía `SYN` (sincronizar), el servidor responde `SYN-ACK` (sincronizar y confirmar) y el cliente cierra el acuerdo con `ACK` (confirmar). Si un paquete se pierde, TCP lo reenvía."
+            },
+            {
+              "t": "p",
+              "x": "**UDP** no establece conexión previa ni confirma entregas. Envía datagramas directamente, lo que reduce el retardo a cambio de no garantizar que todos lleguen. Por eso encaja en consultas rápidas como DNS, videollamadas o juegos en línea."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ss -tuln"
+            },
+            {
+              "t": "nota",
+              "x": "El comando `ss` muestra conexiones y puertos en escucha en Linux: `-t` filtra TCP, `-u` filtra UDP, `-l` muestra solo puertos a la escucha y `-n` evita traducir números a nombres."
+            },
+            {
+              "t": "h",
+              "x": "Por qué importa en seguridad"
+            },
+            {
+              "t": "p",
+              "x": "Cada puerto abierto es una posible puerta de entrada. En defensa se aplica el principio de cerrar todo servicio innecesario y vigilar conexiones anómalas con cortafuegos y registros. En tu laboratorio aislado puedes observar estos puertos en Metasploitable 2 para entender cuánta superficie de ataque expone un sistema sin endurecer."
+            },
+            {
+              "t": "aviso",
+              "x": "Comprueba puertos abiertos y haz pruebas de conexión únicamente sobre tus máquinas virtuales en la red solo anfitrión `192.168.56.0/24`. Escanear redes ajenas sin permiso por escrito puede ser ilegal."
+            }
+          ],
+          "practica": {
+            "titulo": "Observar puertos en escucha en tu laboratorio",
+            "pasos": [
+              "Enciende tu máquina virtual `ubuntu` en VirtualBox dentro de la red solo anfitrión `192.168.56.0/24` e inicia sesión.",
+              "Ejecuta `ss -tuln` para listar los puertos TCP y UDP que están escuchando.",
+              "Anota qué direcciones locales aparecen, distinguiendo `127.0.0.1` (accesible solo desde el propio equipo) frente a `0.0.0.0` (accesible desde toda la red).",
+              "Enciende Metasploitable 2, inicia sesión con sus credenciales de laboratorio y ejecuta `netstat -tuln` para comparar cuántos puertos expone frente a `ubuntu`."
+            ],
+            "comprobacion": "Ves la tabla de puertos en escucha en ambas máquinas y compruebas que Metasploitable 2 expone muchos más servicios que `ubuntu`."
+          },
+          "recursos": [
+            "cloudflare-learning",
+            "professor-messer",
+            "metasploitable"
+          ]
+        },
+        {
+          "id": "f02-m2-l2",
+          "titulo": "DNS y DHCP",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar cómo un equipo obtiene su configuración de red con DHCP y cómo traduce nombres a direcciones IP con DNS, además de identificar riesgos básicos en ambos protocolos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Recordar direcciones como `192.168.56.102` resulta incómodo para las personas, y configurarlas a mano en cientos de ordenadores sería lento y propenso a errores. Dos protocolos resuelven estos problemas automáticamente cada vez que te conectas a una red: **DHCP** (Protocolo de Configuración Dinámica de Host) y **DNS** (Sistema de Nombres de Dominio)."
+            },
+            {
+              "t": "h",
+              "x": "Cómo reparte direcciones DHCP"
+            },
+            {
+              "t": "p",
+              "x": "Cuando arrancas tu máquina `kali` en la red `192.168.56.0/24` sin IP fija, pide configuración mediante el proceso **DORA** en cuatro mensajes sobre UDP (puerto `67` en el servidor y `68` en el cliente):"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "`Discover` (descubrir): el cliente pregunta por difusión quién puede darle una IP.",
+                "`Offer` (ofrecer): el servidor DHCP propone una IP disponible, su máscara de subred, la puerta de enlace y el servidor DNS.",
+                "`Request` (solicitar): el cliente acepta la propuesta recibida.",
+                "`Acknowledge` (confirmar): el servidor registra la concesión temporal y confirma los datos."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo traduce nombres el DNS"
+            },
+            {
+              "t": "p",
+              "x": "El **DNS** funciona como una agenda distribuida que convierte nombres legibles, como `ejemplo.local`, en direcciones IP. Si tu equipo no tiene la respuesta en su memoria temporal (**caché**), pregunta a un **servidor recursivo**, que consulta de forma jerárquica desde los servidores raíz hasta el servidor con autoridad sobre ese dominio."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Registro DNS",
+                "Qué devuelve",
+                "Ejemplo práctico"
+              ],
+              "filas": [
+                [
+                  "A",
+                  "Dirección IPv4 (Protocolo de Internet versión 4)",
+                  "Conectar un nombre a 192.168.56.102"
+                ],
+                [
+                  "AAAA",
+                  "Dirección IPv6 (Protocolo de Internet versión 6)",
+                  "Conectar un nombre a una IP de nueva versión"
+                ],
+                [
+                  "MX",
+                  "Servidor de correo del dominio",
+                  "Saber dónde entregar correos"
+                ],
+                [
+                  "TXT",
+                  "Texto libre informativo",
+                  "Verificar propiedad o políticas de correo"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "nslookup example.com"
+            },
+            {
+              "t": "nota",
+              "x": "El comando `nslookup` consulta al servidor DNS configurado y muestra qué dirección IP corresponde al nombre indicado. En Linux también se usa `dig`, que añade detalles como el **TTL** (Tiempo de Vida, los segundos que el dato permanece en caché)."
+            },
+            {
+              "t": "h",
+              "x": "Riesgos habituales y defensa"
+            },
+            {
+              "t": "p",
+              "x": "Como DHCP y DNS nacieron sin autenticación fuerte, existen dos amenazas clásicas en redes locales: un servidor **DHCP falso** que entregue datos manipulados para desviar tu tráfico, y el **envenenamiento de caché DNS**, que devuelve una IP falsa para un nombre legítimo."
+            },
+            {
+              "t": "aviso",
+              "x": "Para defender una red empresarial se habilita la inspección de DHCP en los conmutadores (para bloquear servidores DHCP no autorizados) y **DNSSEC** (Extensiones de Seguridad de DNS) para firmar criptográficamente las respuestas."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar DHCP en Kali y resolver nombres con DNS",
+            "pasos": [
+              "En VirtualBox, comprueba que `kali` está en la red solo anfitrión `192.168.56.0/24` e inicia sesión.",
+              "Ejecuta `ip addr show` y localiza la línea `inet` de tu interfaz de red; fíjate si indica `dynamic` (asignada por DHCP) y cuánto tiempo de concesión queda (`valid_lft`).",
+              "Ejecuta `cat /etc/resolv.conf` para ver qué servidor DNS tiene configurado `kali` (en la red aislada puede estar vacío o apuntar a una IP local).",
+              "En tu anfitrión Windows con acceso a Internet, abre una terminal y ejecuta `nslookup example.com` para ver qué servidor DNS respondió y qué dirección IP devolvió.",
+              "Ejecuta `ipconfig /all` en Windows y localiza los campos de servidor DHCP y servidores DNS de tu adaptador principal."
+            ],
+            "comprobacion": "Identificas la IP dinámica y su tiempo de concesión en `kali`, y obtienes la dirección IP de `example.com` junto con los datos de DHCP y DNS en tu equipo anfitrión."
+          },
+          "recursos": [
+            "cloudflare-learning",
+            "professor-messer",
+            "netacad"
+          ]
+        },
+        {
+          "id": "f02-m2-l3",
+          "titulo": "HTTP, HTTPS y TLS",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás leer la estructura básica de una petición y respuesta HTTP, explicar qué añade TLS en HTTPS y comprobar cabeceras y certificados desde la terminal.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cada vez que abres una aplicación web o consultas un servicio interno en tu laboratorio, tu navegador habla con el servidor mediante **HTTP** (Protocolo de Transferencia de Hipertexto). Funciona bajo un modelo cliente-servidor de texto plano: el cliente envía una **petición** y el servidor devuelve una **respuesta**."
+            },
+            {
+              "t": "h",
+              "x": "Estructura de una petición y códigos de estado"
+            },
+            {
+              "t": "p",
+              "x": "Una petición incluye un **método** (qué quieres hacer), una ruta, la versión del protocolo y **cabeceras** con metadatos como el destino (`Host`). El método `GET` solicita un recurso, mientras que `POST` envía datos, por ejemplo al iniciar sesión."
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "GET /login HTTP/1.1\nHost: laboratorio.local\nUser-Agent: curl/8.0"
+            },
+            {
+              "t": "p",
+              "x": "El servidor contesta con cabeceras y un **código de estado** numérico de tres cifras que resume el resultado:"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Rango",
+                "Significado",
+                "Ejemplo habitual"
+              ],
+              "filas": [
+                [
+                  "2xx",
+                  "Éxito",
+                  "200 OK (recurso entregado correctamente)"
+                ],
+                [
+                  "3xx",
+                  "Redirección",
+                  "301 Moved Permanently (el recurso cambió de lugar)"
+                ],
+                [
+                  "4xx",
+                  "Error del cliente",
+                  "404 Not Found (ruta inexistente) o 403 Forbidden (sin permiso)"
+                ],
+                [
+                  "5xx",
+                  "Error del servidor",
+                  "500 Internal Server Error (fallo interno en la aplicación)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Qué aporta HTTPS y TLS"
+            },
+            {
+              "t": "p",
+              "x": "El gran problema de HTTP es que viaja en **texto claro**: cualquiera que capture el tráfico en la misma red puede leer usuarios, contraseñas y páginas visitadas. **HTTPS** (HTTP Seguro) resuelve esto envolviendo HTTP dentro de **TLS** (Seguridad de la Capa de Transporte), el sucesor moderno de **SSL** (Capa de Conexiones Seguras)."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Confidencialidad**: cifra los datos para que un tercero en la red no pueda leerlos.",
+                "**Integridad**: detecta si alguien modificó los mensajes en tránsito.",
+                "**Autenticidad**: mediante un **certificado digital**, demuestra que el servidor es quien dice ser y no un impostor."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Antes de enviar datos, cliente y servidor realizan un saludo TLS para acordar el cifrado y comprobar el certificado. Si está caducado o no coincide con el dominio, el navegador avisa."
+            },
+            {
+              "t": "h",
+              "x": "Cómo se detecta y corrige en defensa"
+            },
+            {
+              "t": "p",
+              "x": "Usar HTTP sin cifrar facilita ataques de **intermediario** (**MitM**, hombre en el medio). En defensa se exige HTTPS, se redirige el puerto `80` al `443` y se desactivan versiones obsoletas como SSL o TLS 1.0 y 1.1."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca ignores avisos de certificado inválido en servicios reales ni envíes credenciales por HTTP. Practica la inspección de tráfico sin cifrar solo en tu laboratorio aislado sobre Metasploitable 2."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar HTTP en el laboratorio y TLS con curl",
+            "pasos": [
+              "Enciende Metasploitable 2 y `kali` en la red solo anfitrión `192.168.56.0/24`, y anota la dirección IP de Metasploitable 2 ejecutando `ip addr show` o `ifconfig` en su consola.",
+              "Desde `kali`, ejecuta `curl -i` seguido de la IP de Metasploitable 2 para ver la respuesta HTTP en texto claro, sus cabeceras y el código `200 OK`.",
+              "Prueba pedir una ruta inexistente añadiendo `/noexiste` tras la IP en el comando anterior y comprueba el código `404`.",
+              "En tu anfitrión Windows con conexión a Internet, ejecuta `curl.exe -vI` sobre el dominio `example.com` anteponiendo el esquema seguro (`https` seguido de `://`) para observar el saludo TLS, la versión negociada y los datos del certificado."
+            ],
+            "comprobacion": "Obtienes respuestas HTTP `200` y `404` desde el servidor web de Metasploitable 2 en tu red aislada, y visualizas la negociación TLS y el certificado en la salida detallada de `curl`."
+          },
+          "recursos": [
+            "mdn",
+            "cloudflare-learning",
+            "professor-messer"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué característica distingue a TCP frente a UDP al enviar datos por la red?",
+          "o": [
+            "TCP cifra automáticamente todo el tráfico antes de salir del equipo.",
+            "TCP confirma la entrega y reenvía paquetes perdidos.",
+            "TCP solo funciona en redes locales y nunca atraviesa Internet.",
+            "TCP omite la conexión previa para reducir el retardo al mínimo."
+          ],
+          "c": 1,
+          "e": "TCP establece una conexión con saludo en tres pasos, ordena los paquetes y retransmite los que se pierden, mientras que UDP envía datagramas sin confirmación."
+        },
+        {
+          "p": "Al ejecutar `ss -tuln` en tu servidor `ubuntu`, observas que el puerto `22` TCP está escuchando en `0.0.0.0`. ¿Qué significa esto?",
+          "o": [
+            "Que el servicio de correo está bloqueado por el cortafuegos del sistema.",
+            "Que la máquina no tiene ninguna dirección IP asignada por el servidor DHCP.",
+            "Que el puerto está abierto únicamente para conexiones desde la propia máquina.",
+            "Que SSH acepta conexiones entrantes desde cualquier interfaz de red."
+          ],
+          "c": 3,
+          "e": "El puerto 22 TCP corresponde habitualmente a SSH, y escuchar en 0.0.0.0 indica que acepta tráfico entrante en todas las interfaces de red disponibles."
+        },
+        {
+          "p": "¿Cuál es el orden correcto de los cuatro mensajes que intercambian cliente y servidor durante una asignación DHCP?",
+          "o": [
+            "Discover, Offer, Request, Acknowledge.",
+            "Offer, Discover, Acknowledge, Request.",
+            "SYN, SYN-ACK, ACK, Request.",
+            "Discover, Request, Offer, Acknowledge, siempre sobre el puerto 53."
+          ],
+          "c": 0,
+          "e": "El cliente descubre servidores con Discover, recibe una oferta con Offer, la solicita con Request y el servidor la confirma con Acknowledge (DORA)."
+        },
+        {
+          "p": "¿Qué tipo de registro DNS debes consultar para obtener la dirección IPv4 asociada a un nombre de dominio?",
+          "o": [
+            "Un registro MX, porque indica el servidor principal del dominio.",
+            "Un registro AAAA, diseñado para direcciones numéricas cortas de cuatro bytes.",
+            "Un registro A.",
+            "Un registro TXT, que almacena las tablas de enrutamiento de la red local."
+          ],
+          "c": 2,
+          "e": "El registro A mapea un nombre a una dirección IPv4; AAAA se usa para IPv6, MX para servidores de correo y TXT para texto informativo."
+        },
+        {
+          "p": "Un sitio web sigue respondiendo por el puerto 80 sin redirigir al puerto 443. ¿Qué riesgo principal implica esto si un usuario inicia sesión?",
+          "o": [
+            "El navegador rechazará cualquier petición GET y devolverá siempre un código 500.",
+            "Las credenciales viajan en texto claro y pueden leerse en la red.",
+            "El servidor DNS dejará de traducir el nombre del dominio hasta renovar la concesión DHCP.",
+            "El protocolo UDP perderá los paquetes de la contraseña al no confirmar la entrega."
+          ],
+          "c": 1,
+          "e": "El puerto 80 corresponde a HTTP sin cifrar; sin TLS (HTTPS en el puerto 443), quien intercepte el tráfico en la red puede leer contraseñas y sesiones en texto claro."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Saludo en tres pasos de TCP",
+          "r": "Secuencia `SYN`, `SYN-ACK`, `ACK` con la que cliente y servidor acuerdan iniciar una conexión fiable antes de intercambiar datos."
+        },
+        {
+          "f": "Diferencia clave entre TCP y UDP",
+          "r": "TCP garantiza orden y entrega mediante confirmaciones y reenvíos; UDP envía datagramas sin conexión previa para priorizar la velocidad."
+        },
+        {
+          "f": "Puertos bien conocidos de SSH, DNS, HTTP y HTTPS",
+          "r": "SSH usa `22` (TCP), DNS usa `53` (UDP/TCP), HTTP usa `80` (TCP) y HTTPS usa `443` (TCP)."
+        },
+        {
+          "f": "Proceso DORA en DHCP",
+          "r": "Los cuatro pasos (`Discover`, `Offer`, `Request`, `Acknowledge`) mediante los que un equipo obtiene IP, máscara, puerta de enlace y DNS automáticamente."
+        },
+        {
+          "f": "Registros DNS `A` y `AAAA`",
+          "r": "El registro `A` traduce un nombre de dominio a una dirección IPv4 y el registro `AAAA` lo traduce a una dirección IPv6."
+        },
+        {
+          "f": "¿Qué añade TLS en HTTPS frente a HTTP?",
+          "r": "Aporta confidencialidad (cifrado), integridad (detecta alteraciones) y autenticidad (verifica la identidad del servidor mediante certificado digital)."
+        }
+      ]
+    },
+    {
+      "id": "f02-m3",
+      "titulo": "Equipos de red y seguridad",
+      "lecciones": [
+        {
+          "id": "f02-m3-l1",
+          "titulo": "Switches, routers, NAT y VLAN",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás diferenciar cómo reenvían tráfico un switch y un router, explicar para qué sirve NAT en tu laboratorio y entender cómo una VLAN separa redes.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En los módulos anteriores viste que cada dispositivo tiene una dirección física MAC y una dirección lógica IP. Para que los paquetes viajen de un equipo a otro hacen falta equipos de red con funciones distintas: el **switch** (conmutador) trabaja dentro de una misma subred y el **router** (enrutador) conecta subredes diferentes."
+            },
+            {
+              "t": "h",
+              "x": "Switch frente a router"
+            },
+            {
+              "t": "p",
+              "x": "Cuando `kali` envía un paquete a `ubuntu` dentro de la red del laboratorio (`192.168.56.0/24`), el switch virtual de VirtualBox lee la dirección MAC de destino en su tabla interna y entrega la trama solo al puerto de `ubuntu`. En cambio, si el destino está fuera de `/24`, `kali` envía la trama a su puerta de enlace (en inglés, gateway), es decir, al router, que mira la dirección IP de destino y decide por qué interfaz reenviarla."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Capa",
+                "Dirección que usa",
+                "Función principal"
+              ],
+              "filas": [
+                [
+                  "Switch",
+                  "Capa 2 (Enlace)",
+                  "MAC",
+                  "Conecta equipos de la misma subred"
+                ],
+                [
+                  "Router",
+                  "Capa 3 (Red)",
+                  "IP",
+                  "Une subredes distintas y elige rutas"
+                ],
+                [
+                  "VLAN",
+                  "Capa 2 (Enlace)",
+                  "Etiqueta de red",
+                  "Divide un switch físico en redes lógicas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "NAT: salir a Internet con IP privadas"
+            },
+            {
+              "t": "p",
+              "x": "Las direcciones IPv4 privadas (`10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`) no pueden circular por Internet. Por eso existe **NAT** (Network Address Translation, traducción de direcciones de red). Tu router doméstico, o VirtualBox en modo NAT, sustituye la IP privada de origen por su propia IP externa y anota los puertos en una tabla para devolver cada respuesta al equipo correcto."
+            },
+            {
+              "t": "nota",
+              "x": "Tu laboratorio usa una red **solo anfitrión** (`192.168.56.0/24`) sin NAT hacia Internet para mantener aislada a Metasploitable 2. Así ninguna máquina externa puede alcanzar tus servicios vulnerables de prueba."
+            },
+            {
+              "t": "h",
+              "x": "VLAN: separar redes en el mismo switch"
+            },
+            {
+              "t": "p",
+              "x": "Una **VLAN** (Virtual Local Area Network, red de área local virtual) divide un switch físico en redes lógicas aisladas. Si conectas Finanzas en la VLAN 10 e invitados en la VLAN 20, el switch etiqueta las tramas para impedir el contacto directo entre ambas redes sin pasar por un router."
+            },
+            {
+              "t": "p",
+              "x": "En `kali` o `ubuntu`, estos comandos muestran tu tabla de rutas (qué router usas) y los vecinos conocidos en la red local (IP y MAC aprendidas):"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ip route show\nip neighbor show"
+            },
+            {
+              "t": "aviso",
+              "x": "Dejar todos los equipos en una sola red plana sin VLAN ni aislamiento facilita que un atacante que entre en un dispositivo alcance directamente servidores críticos."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar rutas y vecinos en tu red de laboratorio",
+            "pasos": [
+              "Abre VirtualBox y comprueba en la configuración de red de kali y ubuntu que ambos están conectados a la red solo anfitrión (192.168.56.0/24).",
+              "Inicia kali y ubuntu, abre una terminal en kali y ejecuta ip addr show para anotar su dirección IP y su dirección MAC.",
+              "Ejecuta ip route show en kali y observa si hay una ruta por defecto (default via ...) o solo la ruta directa a 192.168.56.0/24.",
+              "Comprueba la conectividad con la IP de ubuntu enviando cuatro paquetes (ping -c 4 IP_de_ubuntu) y luego ejecuta ip neighbor show para ver la MAC aprendida."
+            ],
+            "comprobacion": "Ves la ruta local 192.168.56.0/24 sin salida a Internet en la red solo anfitrión, recibes respuesta al ping y ip neighbor show muestra la IP de ubuntu asociada a su MAC."
+          },
+          "recursos": [
+            "netacad",
+            "virtualbox"
+          ]
+        },
+        {
+          "id": "f02-m3-l2",
+          "titulo": "Firewalls, VPN y segmentación",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás interpretar y diseñar reglas básicas de firewall, explicar qué protege una VPN y aplicar la segmentación para limitar el impacto de un fallo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un router decide por dónde enviar el tráfico, pero un **firewall** (cortafuegos) decide si ese tráfico tiene permiso para pasar. Puede ser un equipo dedicado en el borde de la red o un programa en tu propio sistema operativo, como el firewall de Windows."
+            },
+            {
+              "t": "h",
+              "x": "Cómo evalúa el tráfico un firewall"
+            },
+            {
+              "t": "p",
+              "x": "La mayoría de firewalls actuales son **con estado** (stateful): recuerdan las conexiones abiertas. Si `kali` inicia una petición saliente por HTTPS (puerto 443 TCP), el firewall permite automáticamente la respuesta de vuelta sin necesidad de abrir ese puerto a todo Internet. Las reglas se leen en orden usando origen, destino, protocolo, puerto y acción."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Orden",
+                "Origen",
+                "Destino y puerto",
+                "Protocolo",
+                "Acción"
+              ],
+              "filas": [
+                [
+                  "1",
+                  "192.168.56.10 (kali)",
+                  "ubuntu : 22",
+                  "TCP",
+                  "Permitir"
+                ],
+                [
+                  "2",
+                  "192.168.56.0/24",
+                  "ubuntu : 80",
+                  "TCP",
+                  "Permitir"
+                ],
+                [
+                  "3",
+                  "Cualquiera",
+                  "ubuntu : cualquiera",
+                  "Todos",
+                  "Denegar"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La tabla anterior aplica el principio de **denegación por defecto** (default deny): solo permite **SSH** (Secure Shell, administración remota segura, puerto 22) desde `kali` y web HTTP (puerto 80) desde la red local, bloqueando todo lo demás."
+            },
+            {
+              "t": "h",
+              "x": "Segmentación y DMZ"
+            },
+            {
+              "t": "p",
+              "x": "**Segmentar** consiste en dividir una red en zonas separadas con firewalls entre ellas. Una zona habitual es la **DMZ** (Demilitarized Zone, zona desmilitarizada), donde se colocan servidores accesibles desde fuera, como una web pública. Si alguien compromete esa web, el firewall interior le impide saltar directamente a la red de oficinas o a las bases de datos."
+            },
+            {
+              "t": "h",
+              "x": "VPN: un túnel cifrado sobre redes no confiables"
+            },
+            {
+              "t": "p",
+              "x": "Una **VPN** (Virtual Private Network, red privada virtual) crea un túnel cifrado entre tu equipo y un servidor remoto. Si te conectas desde una cafetería al trabajo mediante VPN, cualquiera que escuche el wifi local solo verá tráfico cifrado hacia la pasarela VPN, protegiendo las comunicaciones internas que viajan por dentro."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Aplica siempre **denegación por defecto** al final de las reglas del firewall.",
+                "Segmenta los servicios públicos en una **DMZ** separados de los equipos internos.",
+                "En tu laboratorio, `192.168.56.0/24` aísla las máquinas de prueba de tu red doméstica."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Una VPN no te hace invisible ni sustituye a las actualizaciones o a HTTPS: el proveedor del servidor VPN sigue viendo a qué dominios te conectas si navegas por Internet."
+            }
+          ],
+          "practica": {
+            "titulo": "Diseñar y comprobar reglas de filtrado en tu entorno",
+            "pasos": [
+              "En tu anfitrión Windows, abre Seguridad de Windows, entra en Firewall y protección de red y abre Configuración avanzada para revisar tres reglas de entrada activas.",
+              "Anota qué programa o puerto permite cada regla y en qué perfil de red (Público o Privado) se aplica.",
+              "Dibuja en tus notas el esquema de tu laboratorio (192.168.56.0/24) y redacta una tabla de reglas para ubuntu: permitir SSH (puerto 22 TCP) solo desde kali, permitir HTTP (80 TCP) desde la subred y denegar el resto.",
+              "Comprueba en la configuración de VirtualBox que ubuntu y Metasploitable 2 no tienen adaptadores en modo Puente (Bridged) hacia tu red doméstica."
+            ],
+            "comprobacion": "Tienes identificadas reglas reales en Windows, una tabla ordenada con denegación por defecto al final y verificado el aislamiento de tus máquinas virtuales."
+          },
+          "recursos": [
+            "cloudflare-learning",
+            "professor-messer"
+          ]
+        },
+        {
+          "id": "f02-m3-l3",
+          "titulo": "Wifi y su seguridad",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás diferenciar los principales estándares de cifrado wifi, reconocer los riesgos más habituales en redes inalámbricas y verificar la seguridad de tu propia conexión.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una red cableada con switch, cada trama viaja por un cable hasta un puerto concreto. En una red **wifi**, las ondas de radio se propagan por el aire y cualquier antena cercana puede recibirlas. Por eso el cifrado entre tu equipo y el punto de acceso es indispensable."
+            },
+            {
+              "t": "h",
+              "x": "SSID y redes abiertas"
+            },
+            {
+              "t": "p",
+              "x": "Un **punto de acceso** (Access Point) anuncia la red mediante un nombre llamado **SSID** (Service Set Identifier, identificador de red). Si la red es abierta (sin contraseña), cualquiera en el alcance de la señal puede capturar el tráfico inalámbrico sin cifrar. Aunque HTTPS protege el contenido web, otros datos como las consultas DNS tradicionales quedan expuestos."
+            },
+            {
+              "t": "h",
+              "x": "De WEP a WPA3: cómo ha mejorado el cifrado"
+            },
+            {
+              "t": "p",
+              "x": "El primer estándar, **WEP** (Wired Equivalent Privacy), tenía fallos graves en su diseño criptográfico y hoy puede romperse en pocos minutos. **WPA2** (Wi-Fi Protected Access 2) corrigió esos fallos usando el algoritmo **AES** (Advanced Encryption Standard, estándar de cifrado avanzado), pero sigue siendo vulnerable a ataques de diccionario si la clave elegida es corta. **WPA3** añade protección moderna frente a intentos de adivinar la contraseña sin conexión."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estándar",
+                "Recomendación",
+                "Riesgo principal"
+              ],
+              "filas": [
+                [
+                  "Red abierta",
+                  "Evitar para datos sensibles",
+                  "Tráfico de radio sin cifrado"
+                ],
+                [
+                  "WEP",
+                  "No usar nunca",
+                  "Se descifra en minutos por fallos de diseño"
+                ],
+                [
+                  "WPA2-Personal (AES)",
+                  "Válido con clave larga",
+                  "Diccionario si la contraseña es débil"
+                ],
+                [
+                  "WPA3-Personal",
+                  "Recomendado",
+                  "Mayor defensa frente a adivinación de claves"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Riesgos habituales más allá del cifrado"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**WPS** (Wi-Fi Protected Setup, configuración protegida wifi): permite conectar con un código numérico de 8 dígitos fácil de probar por fuerza bruta; conviene desactivarlo.",
+                "**Gemelo malvado** (Evil Twin): un atacante crea un punto de acceso falso con el mismo SSID que un lugar público para interceptar conexiones.",
+                "**Claves de fábrica**: no cambiar la contraseña del panel del router permite que alguien conectado modifique la red."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En empresas se utiliza la variante Enterprise de WPA2 o WPA3: en vez de compartir una única contraseña entre toda la plantilla, cada persona inicia sesión con su propio usuario y contraseña."
+            },
+            {
+              "t": "p",
+              "x": "En Windows puedes revisar el estado y el cifrado de tu conexión wifi con este comando:"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "netsh wlan show interfaces"
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca captures tráfico ni intentes acceder a redes wifi ajenas o vecinas: es ilegal. Toda auditoría inalámbrica requiere autorización por escrito y hardware propio."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar el cifrado wifi en tu equipo Windows",
+            "pasos": [
+              "Abre PowerShell en tu anfitrión Windows y ejecuta netsh wlan show interfaces (si usas cable Ethernet en ese equipo, consulta los detalles del wifi desde tu teléfono en la misma red doméstica).",
+              "Localiza los campos Autenticación y Cifrado en la salida del comando y anota sus valores.",
+              "Verifica que la autenticación indica WPA2-Personal o WPA3-Personal y el cifrado es CCMP (el modo basado en AES que usa WPA2), nunca WEP ni abierta.",
+              "Revisa en tus notas si tu router doméstico tiene desactivado WPS y cambiada la contraseña de administración respecto a la de fábrica (solo si eres titular o tienes permiso)."
+            ],
+            "comprobacion": "Confirmaste por escrito el estándar de cifrado activo en tu red (CCMP/AES con WPA2 o WPA3) y comprobaste la ausencia de WEP o redes abiertas."
+          },
+          "recursos": [
+            "incibe",
+            "security-plus"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En una empresa hay un único switch físico al que se conectan ordenadores de Finanzas y el wifi de invitados. ¿Qué tecnología permite separarlos lógicamente en capa 2?",
+          "o": [
+            "NAT, para traducir las direcciones IP privadas de los invitados al salir hacia el servidor de Finanzas.",
+            "VLAN, etiquetando las tramas de cada grupo para que no se mezclen.",
+            "DHCP, asignando a los invitados una puerta de enlace distinta sin aislar los puertos.",
+            "ARP, para impedir que los equipos de Finanzas aprendan su propia dirección MAC."
+          ],
+          "c": 1,
+          "e": "Una VLAN divide un switch físico en redes virtuales independientes mediante etiquetas en capa 2, evitando que invitados y Finanzas se comuniquen directamente."
+        },
+        {
+          "p": "¿Por qué la red solo anfitrión (192.168.56.0/24) del laboratorio no usa NAT hacia Internet?",
+          "o": [
+            "Porque VirtualBox solo permite usar direcciones IP públicas dentro de una red solo anfitrión.",
+            "Porque los switches virtuales no saben trabajar con direcciones IPv4 privadas.",
+            "Para mantener Metasploitable 2 aislada y evitar que quede expuesta o salga a redes reales.",
+            "Porque NAT requiere obligatoriamente configurar primero una VLAN y un servidor DNS externo en Windows."
+          ],
+          "c": 2,
+          "e": "La red solo anfitrión aísla las máquinas virtuales en un segmento cerrado con el anfitrión para practicar de forma segura sin exponer sistemas vulnerables."
+        },
+        {
+          "p": "Si aplicas la regla de denegación por defecto al principio de la lista de un firewall que evalúa de arriba a abajo, ¿qué ocurre?",
+          "o": [
+            "Bloquea todo el tráfico antes de llegar a las reglas de permiso.",
+            "Permite únicamente el tráfico saliente por HTTPS y bloquea el resto de conexiones entrantes.",
+            "El firewall reordena automáticamente las reglas para dejar las excepciones siempre arriba.",
+            "Solo afecta a paquetes UDP porque los paquetes TCP tienen prioridad por estado."
+          ],
+          "c": 0,
+          "e": "Los firewalls suelen procesar las reglas en orden; si la denegación general va primera, coincide con todo el tráfico y nunca se evalúan los permisos posteriores."
+        },
+        {
+          "p": "Te conectas al wifi abierto de un aeropuerto y activas la VPN de tu empresa. ¿Qué protege exactamente la VPN?",
+          "o": [
+            "El cifrado de los archivos guardados en el disco duro de tu portátil frente a robos físicos.",
+            "El bloqueo automático de correos phishing y archivos maliciosos que descargues.",
+            "La creación de una DMZ dentro del router del aeropuerto para aislar tu navegador.",
+            "El tráfico entre tu equipo y la pasarela VPN mediante un túnel cifrado."
+          ],
+          "c": 3,
+          "e": "Una VPN cifra el túnel entre tu dispositivo y el servidor VPN para que nadie en la red local pueda leer esos paquetes, pero no cifra tu disco ni filtra malware."
+        },
+        {
+          "p": "Al revisar un router antiguo ves que usa cifrado WEP y tiene WPS activado. ¿Cuál es la recomendación correcta?",
+          "o": [
+            "Mantener WEP y cambiar solo el SSID para que la red quede oculta ante cualquier escáner.",
+            "Cambiar a WPA2 (AES) o WPA3 con una clave robusta y desactivar WPS.",
+            "Dejar WPS activo porque sustituye al cifrado WEP cuando se conecta un dispositivo nuevo.",
+            "Cambiar a red abierta y confiar únicamente en que el firewall de Windows cifre las ondas de radio."
+          ],
+          "c": 1,
+          "e": "WEP se rompe en minutos y el código de WPS es vulnerable a fuerza bruta; lo seguro es usar WPA2 con AES o WPA3, desactivar WPS y emplear una contraseña larga."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Diferencia entre switch y router",
+          "r": "El switch conecta equipos dentro de una misma subred usando direcciones MAC (capa 2); el router une subredes distintas usando direcciones IP (capa 3)."
+        },
+        {
+          "f": "¿Para qué sirve NAT (Network Address Translation)?",
+          "r": "Traduce direcciones IP privadas a una IP externa y gestiona los puertos para que varios equipos compartan acceso a otras redes o a Internet."
+        },
+        {
+          "f": "¿Qué es una VLAN (Virtual Local Area Network)?",
+          "r": "Una red lógica que divide un switch físico en segmentos separados mediante etiquetas de capa 2, aislando grupos de equipos."
+        },
+        {
+          "f": "¿Qué significa que un firewall es con estado (stateful)?",
+          "r": "Que recuerda las conexiones activas y permite automáticamente los paquetes de respuesta de una sesión legítima ya iniciada."
+        },
+        {
+          "f": "¿Qué es una DMZ (zona desmilitarizada)?",
+          "r": "Un segmento de red intermedio para alojar servicios expuestos al exterior, como servidores web, separándolos de la red interna."
+        },
+        {
+          "f": "¿Qué estándar wifi conviene usar hoy y cuál evitar?",
+          "r": "Conviene usar WPA3 o WPA2 con AES (y clave fuerte) con WPS desactivado; hay que evitar WEP y las redes abiertas para datos sensibles."
+        }
+      ]
+    },
+    {
+      "id": "f02-m4",
+      "titulo": "Observar el tráfico",
+      "lecciones": [
+        {
+          "id": "f02-m4-l1",
+          "titulo": "Herramientas de diagnóstico de red",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás comprobar la conectividad, la ruta de los paquetes, la resolución de nombres y los puertos locales abiertos desde la terminal de tu laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Antes de analizar un fallo de conexión o auditar un equipo de tu laboratorio, necesitas comprobar si las máquinas se alcanzan entre sí y qué servicios tienen activos. Observar la red con utilidades integradas en el **sistema operativo** (**SO**) te da datos reales sin suposiciones."
+            },
+            {
+              "t": "h",
+              "x": "Comprobar alcance y ruta: ping y traceroute"
+            },
+            {
+              "t": "p",
+              "x": "El comando `ping` envía solicitudes de eco usando **ICMP** (Protocolo de Mensajes de Control de Internet) para medir si otro equipo responde y cuánto tarda el viaje de ida y vuelta. Cada respuesta muestra el **TTL** (Tiempo de Vida), un contador que baja en uno al cruzar cada router para evitar paquetes en bucle. Para ver qué routers atraviesa el tráfico, usa `traceroute` en Linux o `tracert` en Windows."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Envía 4 paquetes desde Kali a la IP de ejemplo de Ubuntu\nping -c 4 192.168.56.102\ntraceroute 192.168.56.102"
+            },
+            {
+              "t": "p",
+              "x": "En la red solo anfitrión de VirtualBox (`192.168.56.0/24`), todas las máquinas están en la misma subred, así que `traceroute` mostrará un único salto directo. Cuando trabajes en redes con servidor **DNS** (Sistema de Nombres de Dominio), puedes comprobar la traducción de nombres con `dig` en Linux o `nslookup` en Windows."
+            },
+            {
+              "t": "nota",
+              "x": "Que `ping` no reciba respuesta no garantiza que el equipo esté apagado: muchos firewalls descartan las peticiones ICMP por seguridad aunque permitan tráfico web u otros servicios."
+            },
+            {
+              "t": "h",
+              "x": "Interfaces, tabla ARP y puertos locales"
+            },
+            {
+              "t": "p",
+              "x": "Si falla la comunicación local, revisa tu dirección **IP** (Protocolo de Internet), la tabla **ARP** (Protocolo de Resolución de Direcciones) y los servicios que escuchan en tu propio equipo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ip -4 addr\nip neigh\nsudo ss -tulnp"
+            },
+            {
+              "t": "p",
+              "x": "El comando `ss -tulnp` lista los sockets **TCP** (`-t`) y **UDP** (`-u`) en estado de escucha (`-l`), con números de puerto sin resolver nombres (`-n`) y el proceso propietario (`-p`). En Windows obtienes una vista equivalente ejecutando `netstat -ano` en la consola."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Herramienta",
+                "Sistema",
+                "Qué comprueba"
+              ],
+              "filas": [
+                [
+                  "ping",
+                  "Linux / Windows",
+                  "Conectividad ICMP y latencia"
+                ],
+                [
+                  "traceroute / tracert",
+                  "Linux / Windows",
+                  "Saltos de router hasta el destino"
+                ],
+                [
+                  "ip addr / ipconfig",
+                  "Linux / Windows",
+                  "IP local y máscara de subred"
+                ],
+                [
+                  "ip neigh / arp -a",
+                  "Linux / Windows",
+                  "Relación entre IP y dirección MAC"
+                ],
+                [
+                  "ss -tulnp / netstat -ano",
+                  "Linux / Windows",
+                  "Puertos locales abiertos y su proceso"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Comandos como `ss` y `netstat` solo muestran los puertos abiertos en tu propia máquina. Para descubrir qué puertos expone otro equipo del laboratorio necesitarás herramientas de escaneo de red."
+            }
+          ],
+          "practica": {
+            "titulo": "Diagnóstico básico entre Kali y Ubuntu en el laboratorio",
+            "pasos": [
+              "Inicia las máquinas virtuales Kali (`kali`) y Ubuntu (`ubuntu`) en VirtualBox conectadas a la red solo anfitrión `192.168.56.0/24`.",
+              "Ejecuta `ip -4 addr` en ambas máquinas y anota la dirección IP asignada a cada interfaz.",
+              "Desde la terminal de Kali, ejecuta `ping -c 4` seguido de la IP de Ubuntu y observa el tiempo de respuesta y el valor TTL.",
+              "En Kali, ejecuta `ip neigh` para comprobar que la dirección IP y la dirección MAC de Ubuntu aparecen en la tabla ARP.",
+              "En Ubuntu, ejecuta `sudo ss -tulnp` para listar los puertos TCP y UDP que están escuchando localmente."
+            ],
+            "comprobacion": "Obtienes cuatro respuestas ICMP con cero por ciento de pérdida, la MAC de Ubuntu aparece en `ip neigh` y `ss -tulnp` muestra los servicios locales escuchando con su número de puerto."
+          },
+          "recursos": [
+            "netacad",
+            "professor-messer",
+            "kali-docs"
+          ]
+        },
+        {
+          "id": "f02-m4-l2",
+          "titulo": "Capturar tráfico con Wireshark",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás capturar tráfico de red en tu laboratorio, distinguir entre filtros de captura y de visualización e inspeccionar protocolos como ARP, ICMP y HTTP.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Las utilidades de consola resumen el estado de la red, pero **Wireshark** te permite observar cada trama y paquete real que atraviesa una interfaz. Es un analizador de protocolos que decodifica las capas de red paso a paso y guarda grabaciones en formato **PCAP** (captura de paquetes)."
+            },
+            {
+              "t": "h",
+              "x": "Elegir interfaz y leer los tres paneles"
+            },
+            {
+              "t": "p",
+              "x": "Al abrir Wireshark en Kali, selecciona la interfaz conectada a la red `192.168.56.0/24` (normalmente `eth0`). Si escoges una interfaz sin movimiento, no aparecerán paquetes. Al iniciar la captura verás tres paneles principales:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Lista de paquetes**: una fila por paquete con número, tiempo, IP de origen, IP de destino, protocolo y resumen.",
+                "**Detalles del paquete**: árbol desplegable con las capas Ethernet, IP, transporte y aplicación.",
+                "**Bytes del paquete**: datos en bruto mostrados en formato hexadecimal y texto legible."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Filtros de captura frente a filtros de visualización"
+            },
+            {
+              "t": "p",
+              "x": "Conviene distinguir ambos tipos de filtro desde el principio. El **filtro de captura** usa sintaxis **BPF** (Filtro de Paquetes de Berkeley) antes de grabar y descarta en tiempo real todo lo que no coincida, por lo que no se puede recuperar después. El **filtro de visualización** se escribe en la barra superior y solo oculta paquetes en pantalla sin borrar ningún dato."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Filtro de visualización",
+                "Qué muestra"
+              ],
+              "filas": [
+                [
+                  "arp",
+                  "Solicitudes y respuestas ARP de la subred"
+                ],
+                [
+                  "icmp",
+                  "Mensajes de eco y errores ICMP"
+                ],
+                [
+                  "ip.addr == 192.168.56.103",
+                  "Tráfico cuyo origen o destino es esa IP"
+                ],
+                [
+                  "tcp.port == 80",
+                  "Tráfico web en el puerto 80"
+                ],
+                [
+                  "tcp.flags.syn == 1",
+                  "Paquetes con la bandera de inicio TCP activa"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Seguridad práctica: texto claro frente a cifrado"
+            },
+            {
+              "t": "p",
+              "x": "Si capturas una conexión **HTTP** (puerto 80) hacia Metasploitable 2 y pulsas botón derecho sobre un paquete para elegir **Follow** y luego **TCP Stream**, leerás las cabeceras y cualquier usuario o contraseña enviados en texto claro. En cambio, al observar tráfico **HTTPS** (puerto 443), el contenido aparece ilegible gracias al cifrado **TLS** (Seguridad de la Capa de Transporte)."
+            },
+            {
+              "t": "nota",
+              "x": "En una red conmutada mediante switch, tu tarjeta solo recibe el tráfico dirigido a tu propio equipo y los mensajes de difusión como ARP, salvo configuraciones especiales de laboratorio."
+            },
+            {
+              "t": "aviso",
+              "x": "Captura tráfico únicamente en tus máquinas o en redes donde tengas permiso expreso. Mantén Wireshark actualizado antes de abrir archivos PCAP externos para evitar fallos en sus decodificadores."
+            }
+          ],
+          "practica": {
+            "titulo": "Capturar e inspeccionar tráfico ICMP y ARP en Kali",
+            "pasos": [
+              "Abre Wireshark en Kali y haz doble clic sobre la interfaz conectada a `192.168.56.0/24` (habitualmente `eth0`) para empezar a capturar.",
+              "Abre una terminal en Kali y lanza tres pings hacia Ubuntu o Metasploitable 2 con `ping -c 3` seguido de su IP.",
+              "Pulsa el botón rojo de detener en Wireshark y escribe `icmp` en la barra de filtro de visualización pulsando Intro.",
+              "Selecciona una trama de tipo Echo Request y despliega las secciones Ethernet, Internet Protocol Version 4 e ICMP en el panel central.",
+              "Borra el filtro, escribe `arp` para revisar la resolución de direcciones y guarda el resultado como archivo `.pcapng` desde el menú File."
+            ],
+            "comprobacion": "Ves seis paquetes ICMP (tres solicitudes y tres respuestas) entre las IPs de tu laboratorio y puedes inspeccionar sus capas y direcciones MAC en el panel de detalles."
+          },
+          "recursos": [
+            "wireshark-docs",
+            "cloudflare-learning",
+            "tryhackme"
+          ]
+        },
+        {
+          "id": "f02-m4-l3",
+          "titulo": "Escanear tu laboratorio con Nmap",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás descubrir equipos activos, identificar puertos abiertos y versiones de servicios con Nmap en tu laboratorio aislado, y sabrás cómo se detecta y mitiga esa exposición.",
+          "contenido": [
+            {
+              "t": "aviso",
+              "x": "Ejecuta Nmap únicamente contra máquinas propias dentro de tu laboratorio aislado (`192.168.56.0/24`, como Ubuntu o Metasploitable 2) o en plataformas autorizadas como TryHackMe y Hack The Box. Escanear equipos ajenos sin permiso por escrito es ilegal y dispara alertas defensivas."
+            },
+            {
+              "t": "p",
+              "x": "**Nmap** (mapeador de red) es la herramienta estándar para descubrir equipos encendidos, averiguar qué puertos escuchan y qué programas responden detrás de ellos."
+            },
+            {
+              "t": "h",
+              "x": "Descubrir equipos y estados de puerto"
+            },
+            {
+              "t": "p",
+              "x": "Antes de analizar puertos, puedes detectar qué **VMs** (máquinas virtuales) están activas en la subred sin sondear servicios mediante un barrido de descubrimiento (`-sn`). Cuando escaneas puertos TCP, Nmap asigna uno de tres estados principales:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**open** (abierto): hay una aplicación aceptando conexiones en ese puerto.",
+                "**closed** (cerrado): el sistema responde con un paquete **RST** (reinicio) porque no hay servicio escuchando.",
+                "**filtered** (filtrado): un firewall bloquea la sonda e impide saber si el puerto está abierto o cerrado."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Escaneo SYN y detección de versiones"
+            },
+            {
+              "t": "p",
+              "x": "Con privilegios (`sudo`), Nmap realiza por defecto un escaneo **SYN** (`-sS`): envía un paquete con la bandera **SYN** (sincronización). Si el puerto está abierto, el destino devuelve **SYN/ACK** (sincronización y acuse de recibo) y Nmap corta la conexión enviando `RST` sin completar el saludo de tres vías. Sin `sudo`, emplea `-sT`, que sí completa la conexión. Al añadir `-sV`, Nmap interroga el servicio para identificar programa y versión."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# 1. Descubrir equipos activos en la red del laboratorio\nnmap -sn 192.168.56.0/24\n\n# 2. Escanear puertos concretos y versiones en Metasploitable 2 (IP de ejemplo)\nsudo nmap -sS -sV -p 21,22,80 192.168.56.103"
+            },
+            {
+              "t": "p",
+              "x": "Frente a Metasploitable 2, esta prueba suele mostrar puertos como el 21 (**FTP**, Protocolo de Transferencia de Archivos), el 22 (**SSH**, protocolo de acceso remoto seguro) y el 80 (**HTTP**), junto con la versión exacta del software. Si omites `-p`, Nmap analiza los 1.000 puertos TCP más frecuentes."
+            },
+            {
+              "t": "h",
+              "x": "Cómo se detecta y cómo se corrige"
+            },
+            {
+              "t": "p",
+              "x": "Un escaneo deja una huella clara: ráfagas de paquetes `SYN` hacia muchos puertos desde una misma IP en pocos segundos, visibles en Wireshark (`tcp.flags.syn == 1`), en registros del firewall o en un **IDS** (Sistema de Detección de Intrusiones). Para proteger tus servidores, desactiva servicios innecesarios como Telnet o FTP y limita los puertos accesibles mediante un firewall."
+            }
+          ],
+          "practica": {
+            "titulo": "Enumerar Metasploitable 2 en la red aislada",
+            "pasos": [
+              "Comprueba en VirtualBox que Kali y Metasploitable 2 están encendidas y conectadas únicamente a la red solo anfitrión `192.168.56.0/24`.",
+              "Desde Kali, ejecuta `nmap -sn 192.168.56.0/24` para identificar las IPs activas y localizar Metasploitable 2.",
+              "Lanza un escaneo de puertos y versiones contra esa IP con `sudo nmap -sS -sV` seguido de la IP de Metasploitable 2.",
+              "Opcionalmente, mantén Wireshark abierto en Kali con el filtro `tcp.flags.syn == 1` durante el escaneo para observar las ráfagas de paquetes.",
+              "Anota en tu cuaderno al menos tres puertos abiertos, su estado y la versión de servicio detectada."
+            ],
+            "comprobacion": "Nmap lista Metasploitable 2 como equipo activo con varios puertos en estado `open` (como 21/tcp, 22/tcp y 80/tcp) junto al nombre y versión de cada servicio."
+          },
+          "recursos": [
+            "nmap-libro",
+            "metasploitable",
+            "kali-tools"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al ejecutar `ping` hacia un servidor de tu laboratorio no recibes respuesta, pero sabes que la máquina está encendida y su web responde. ¿Cuál es la causa más probable?",
+          "o": [
+            "El comando `ping` necesita permisos de administrador y un servidor DNS activo para enviar paquetes dentro de la subred local.",
+            "Un firewall en el destino bloquea las peticiones ICMP.",
+            "El valor TTL inicial de Linux es cero y los paquetes se descartan antes de salir de la interfaz de red.",
+            "La tabla ARP de tu equipo ha caducado y `ping` solo funciona cuando ya existe una sesión TCP abierta."
+          ],
+          "c": 1,
+          "e": "Muchos firewalls descartan las solicitudes ICMP de eco por seguridad aunque permitan conexiones en puertos de aplicación como el 80 o el 443."
+        },
+        {
+          "p": "Quieres comprobar qué servicios de tu propia máquina Ubuntu están escuchando conexiones entrantes y qué programa usa cada puerto. ¿Qué comando te da esa información?",
+          "o": [
+            "`ip neigh show` para consultar la caché de puertos activos.",
+            "`traceroute localhost` para enumerar los procesos locales.",
+            "`sudo ss -tulnp`",
+            "`dig +short localhost` para listar los sockets TCP y UDP."
+          ],
+          "c": 2,
+          "e": "Con `-t` (TCP), `-u` (UDP), `-l` (en escucha), `-n` (puertos numéricos) y `-p` (proceso), `ss` muestra los servicios locales abiertos en la máquina."
+        },
+        {
+          "p": "En Wireshark, ¿qué diferencia existe entre un filtro de captura y un filtro de visualización?",
+          "o": [
+            "El filtro de captura descarta paquetes antes de guardarlos; el de visualización solo oculta en pantalla.",
+            "El filtro de captura solo sirve para HTTP y el de visualización para tráfico cifrado.",
+            "El filtro de captura se aplica al terminar la grabación y te permite recuperar después cualquier paquete que hayas descartado.",
+            "No tienen diferencia real, excepto que el filtro de captura muestra los datos en hexadecimal y el otro en texto."
+          ],
+          "c": 0,
+          "e": "Un filtro de captura (sintaxis BPF) descarta en tiempo real todo lo que no coincide y no se puede recuperar después; el filtro de visualización actúa sobre los paquetes ya capturados sin borrarlos."
+        },
+        {
+          "p": "Durante un escaneo `sudo nmap -sS` en tu laboratorio, un puerto aparece como `filtered`. ¿Qué ocurrió con las sondas enviadas por Nmap?",
+          "o": [
+            "El servicio respondió con `SYN/ACK` pero cerró la conexión al detectar el escaneo.",
+            "El sistema operativo del objetivo devolvió un paquete TCP `RST` indicando que no hay servicio.",
+            "Nmap determinó que el puerto está abierto y ejecutando un servicio cifrado con TLS.",
+            "Un firewall bloqueó las sondas e impidió saber si el puerto está abierto."
+          ],
+          "c": 3,
+          "e": "Cuando un firewall descarta las sondas de prueba o bloquea el acceso, Nmap no recibe ni `SYN/ACK` ni `RST` y clasifica el puerto como `filtered`."
+        },
+        {
+          "p": "En una red empresarial, un analista detecta miles de paquetes `SYN` hacia distintos puertos de un servidor en pocos segundos desde una sola IP. ¿Qué indica este patrón y qué medida básica reduce la exposición?",
+          "o": [
+            "Indica una transferencia normal de archivos por FTP; se corrige ampliando el ancho de banda y desactivando los registros del switch.",
+            "Indica una resolución DNS habitual; se soluciona habilitando tráfico HTTP sin cifrar para reducir la carga del servidor.",
+            "Indica un escaneo de puertos; se mitiga cerrando servicios innecesarios y filtrando accesos con firewall.",
+            "Indica que la caché ARP está llena y el switch necesita reiniciar todas las concesiones DHCP de la subred."
+          ],
+          "c": 2,
+          "e": "Las ráfagas rápidas de paquetes `SYN` hacia múltiples puertos son características de un escaneo de red; cerrar servicios que no se usen y restringir el acceso con un firewall reduce la superficie expuesta."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué protocolo usa `ping` y qué mide el `TTL`?",
+          "r": "Usa ICMP (mensajes de eco). El TTL (Tiempo de Vida) limita cuántos saltos de router puede atravesar un paquete antes de ser descartado."
+        },
+        {
+          "f": "¿Para qué sirve `sudo ss -tulnp` en Linux?",
+          "r": "Muestra los puertos TCP y UDP en escucha en tu propia máquina junto con el proceso propietario de cada socket."
+        },
+        {
+          "f": "Diferencia entre filtro de captura y filtro de visualización en Wireshark",
+          "r": "El filtro de captura (BPF) decide qué paquetes se guardan; el filtro de visualización solo filtra lo que ves en pantalla sin eliminar datos."
+        },
+        {
+          "f": "¿Qué ocurre en un escaneo SYN (`nmap -sS`) cuando un puerto está abierto?",
+          "r": "Nmap envía `SYN`, el objetivo responde `SYN/ACK` y Nmap corta la conexión con `RST` sin completar el saludo de tres vías."
+        },
+        {
+          "f": "¿Qué significa el estado `filtered` en Nmap?",
+          "r": "Un firewall o regla de red bloquea las sondas e impide determinar si el puerto está abierto o cerrado."
+        },
+        {
+          "f": "¿Cómo se detecta y se mitiga un escaneo de puertos?",
+          "r": "Se detecta por ráfagas de paquetes `SYN` en logs de firewall o en un Sistema de Detección de Intrusiones (IDS); se mitiga cerrando servicios innecesarios y filtrando puertos."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Mapa de red y análisis de tráfico del laboratorio aislado",
+    "descripcion": "Elabora un informe técnico de inventario y análisis de red de tu entorno de laboratorio en VirtualBox sobre la red solo anfitrión 192.168.56.0/24 (anfitrión Windows, máquina virtual Kali, Ubuntu Server y Metasploitable 2). Documentarás el direccionamiento de cada equipo, los puertos y servicios descubiertos con Nmap y el desglose por capas de una captura real hecha con Wireshark, añadiendo observaciones básicas de segmentación y exposición para tu portafolio.",
+    "criterios": [
+      "Incluye un esquema o tabla de inventario de la subred 192.168.56.0/24 con la máscara en notación CIDR (Enrutamiento entre Dominios sin Clases), la dirección IP (Protocolo de Internet) y la dirección MAC (Control de Acceso al Medio) verificadas mediante ARP (Protocolo de Resolución de Direcciones) para cada equipo activo.",
+      "Documenta los resultados de un escaneo ejecutado con Nmap desde Kali sobre la red del laboratorio, identificando los equipos activos, sus puertos TCP (Protocolo de Control de Transmisión) y UDP (Protocolo de Datagramas de Usuario) abiertos y los servicios detectados.",
+      "Adjunta y explica una captura realizada con Wireshark durante una prueba de conectividad o una petición HTTP (Protocolo de Transferencia de Hipertexto) dentro del laboratorio, señalando los encabezados y datos relevantes en las capas de enlace, red y transporte.",
+      "Comprueba la conectividad y las rutas entre las máquinas del laboratorio usando herramientas de diagnóstico como ping, trazado de rutas y consulta de la tabla de enrutamiento, registrando las salidas obtenidas.",
+      "Señala qué servicios observados en el laboratorio emplean protocolos sin cifrado frente a alternativas cifradas y propone al menos tres medidas básicas de segmentación o filtrado para limitar su exposición."
+    ]
+  }
+}

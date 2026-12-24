@@ -1,0 +1,1349 @@
+{
+  "id": "f09",
+  "numero": 9,
+  "titulo": "Inglés más fino: estructuras intermedias",
+  "resumen": "Aprenderás a usar la voz pasiva, las oraciones de relativo y el estilo indirecto para conectar ideas con mayor precisión. Así dejarás atrás las frases sueltas y podrás expresarte en inglés con un estilo más natural y elaborado.",
+  "modulos": [
+    {
+      "id": "f09-m1",
+      "titulo": "La voz pasiva",
+      "lecciones": [
+        {
+          "id": "f09-m1-l1",
+          "titulo": "La pasiva en presente (is made)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás formar frases en voz pasiva en presente para describir procesos, orígenes y hechos cotidianos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En la **voz activa** nos centramos en quién hace la acción (*People speak English here*). En la **voz pasiva**, el protagonista es quien recibe la acción o el objeto del que hablamos (*English is spoken here*). En presente se forma siempre con **am / is / are + participio pasado**. En español suele traducirse con **se** («Se habla inglés aquí») o con **ser + participio**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sujeto",
+                "to be (presente)",
+                "Participio",
+                "Ejemplo (EN)",
+                "Traducción (ES)"
+              ],
+              "filas": [
+                [
+                  "I",
+                  "am",
+                  "invited",
+                  "I am invited to the meeting.",
+                  "Estoy invitado a la reunión."
+                ],
+                [
+                  "he / she / it",
+                  "is",
+                  "made",
+                  "This cheese is made in France.",
+                  "Este queso se hace en Francia."
+                ],
+                [
+                  "you / we / they",
+                  "are",
+                  "sold",
+                  "Fresh flowers are sold here.",
+                  "Aquí se venden flores frescas."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo formar el participio pasado"
+            },
+            {
+              "t": "p",
+              "x": "Si el verbo es regular, el participio termina en **-ed** (*cleaned, painted, used*). Si es irregular, necesitas la tercera columna de los verbos irregulares (*made, written, spoken, grown*). Recuerda que **am, is o are** concuerda siempre con el sujeto de la frase pasiva, aunque en español cambie el orden."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Coffee is grown in Colombia.",
+                  "es": "El café se cultiva en Colombia."
+                },
+                {
+                  "en": "These phones are designed in California.",
+                  "es": "Estos teléfonos se diseñan en California."
+                },
+                {
+                  "en": "The office is cleaned every evening.",
+                  "es": "La oficina se limpia todas las tardes."
+                },
+                {
+                  "en": "English is spoken in many countries.",
+                  "es": "Se habla inglés en muchos países."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Negativa y pregunta en pasiva presente"
+            },
+            {
+              "t": "p",
+              "x": "Como el verbo principal aquí es **to be**, para negar basta añadir **not** (*isn't, aren't*), y para preguntar colocas **am / is / are** delante del sujeto. ¡No necesitas usar *do* ni *does*!"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Glass isn't recycled in this bin.",
+                  "es": "El vidrio no se recicla en este contenedor."
+                },
+                {
+                  "en": "Are credit cards accepted here?",
+                  "es": "¿Se aceptan tarjetas de crédito aquí?"
+                },
+                {
+                  "en": "Where is this tea produced?",
+                  "es": "¿Dónde se produce este té?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: no traduzcas literalmente el «se» español con «itself» ni uses «do/does» en preguntas pasivas. «Does English spoken here?» ✗ → «Is English spoken here?» ✓. Tampoco olvides poner el verbo en participio: «The cake is make» ✗ → «The cake is made» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Pronunciación sencilla: el participio «made» suena parecido a «meid», y «spoken» suena «spou-ken» (evita añadir una «e» delante de la «s» inicial)."
+            }
+          ],
+          "practica": {
+            "titulo": "Transforma y traduce al presente pasivo",
+            "pasos": [
+              "Copia estas frases y complétalas con am, is o are más el participio del verbo entre paréntesis: 1) Paper ___ (make) from wood. 2) These shoes ___ (sell) online. 3) The doors ___ (lock) at ten. 4) This room ___ (not / use) much.",
+              "Traduce al inglés estas dos preguntas en pasiva: a) ¿Se habla español aquí? b) ¿Dónde se fabrica este coche?",
+              "Lee todas las frases completas en voz alta tres veces, prestando atención a «made», «sold» y «spoken».",
+              "Elige tres objetos que tengas cerca (por ejemplo, una taza, una camiseta o tu teléfono) y escribe en un papel una frase en inglés sobre dónde se fabrica o para qué se usa cada uno."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) is made, 2) are sold, 3) are locked, 4) isn't used (o is not used). Respuestas del paso 2: a) Is Spanish spoken here? b) Where is this car made? En el paso 4, comprueba que cada frase siga el orden «sujeto + is/are + participio» (p. ej. «My jacket is made of cotton», «This mug is used for coffee»)."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english",
+            "wordreference"
+          ]
+        },
+        {
+          "id": "f09-m1-l2",
+          "titulo": "La pasiva en pasado (was built)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás describir hechos históricos, inventos y situaciones pasadas usando was y were con el participio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para hablar de hechos pasados en voz pasiva, la estructura es idéntica a la del presente, pero cambiamos el verbo **to be** al pasado: usamos **was** para singular (*I, he, she, it*) y **were** para plural y *you* (*you, we, they*). Después va siempre el **participio pasado**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sujeto",
+                "to be (pasado)",
+                "Participio",
+                "Ejemplo (EN)",
+                "Traducción (ES)"
+              ],
+              "filas": [
+                [
+                  "I / he / she / it",
+                  "was",
+                  "built",
+                  "The bridge was built in 1920.",
+                  "El puente se construyó en 1920."
+                ],
+                [
+                  "you / we / they",
+                  "were",
+                  "invited",
+                  "We were invited to the wedding.",
+                  "Nos invitaron a la boda."
+                ],
+                [
+                  "it (negativa)",
+                  "wasn't",
+                  "stolen",
+                  "My wallet wasn't stolen.",
+                  "No me robaron la cartera."
+                ],
+                [
+                  "they (pregunta)",
+                  "Were",
+                  "found",
+                  "Were the keys found?",
+                  "¿Se encontraron las llaves?"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Hablar de inventos, obras y noticias"
+            },
+            {
+              "t": "p",
+              "x": "La pasiva en pasado es muy frecuente para contar cuándo se creó algo, quién escribió una obra o qué ocurrió en una noticia. Fíjate en que en español a menudo traducimos estas frases con **se** (*se inauguró*), con **fue/fueron** (*fue escrito*) o en tercera persona del plural (*nos invitaron*). En inglés tampoco usas *did* ni en preguntas ni en negaciones."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Don Quixote was written by Cervantes.",
+                  "es": "El Quijote fue escrito por Cervantes."
+                },
+                {
+                  "en": "The museum was opened last year.",
+                  "es": "El museo se inauguró el año pasado."
+                },
+                {
+                  "en": "Two windows were broken during the storm.",
+                  "es": "Se rompieron dos ventanas durante la tormenta."
+                },
+                {
+                  "en": "I was born in Madrid in 1995.",
+                  "es": "Nací en Madrid en 1995."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "El caso especial de «was born»"
+            },
+            {
+              "t": "p",
+              "x": "Fíjate en el último ejemplo: en inglés, el verbo «nacer» se expresa casi siempre en pasado pasivo con **was born** o **were born** (literalmente «fui nacido»). Nunca uses el verbo en presente (*I am born*) ni inventes una forma activa (*I borned*) para decir cuándo o dónde naciste."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Where were your parents born?",
+                  "es": "¿Dónde nacieron tus padres?"
+                },
+                {
+                  "en": "The emails weren't sent on time.",
+                  "es": "Los correos no se enviaron a tiempo."
+                },
+                {
+                  "en": "When was the telephone invented?",
+                  "es": "¿Cuándo se inventó el teléfono?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: no uses «didn't» ni «did» en la pasiva en pasado. «The letter didn't sent» ✗ → «The letter wasn't sent» ✓. Y recuerda incluir siempre «was» o «were» con «born»: «I born in Lima» ✗ → «I was born in Lima» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Pronunciación sencilla: «was» suena parecido a «wos» (con una «s» suave), «were» suena «wer» (sin pronunciar la «e» final) y en «built» la «u» es muda, así que suena «bilt»."
+            }
+          ],
+          "practica": {
+            "titulo": "Practica la pasiva en pasado",
+            "pasos": [
+              "Copia estas frases y elige was o were junto con el participio del verbo entre paréntesis: 1) This house ___ (build) in 1980. 2) The passengers ___ (tell) to wait. 3) My bike ___ (not / repair) yesterday. 4) When ___ these photos ___ (take)?",
+              "Traduce al inglés estas tres frases: a) Nací en Sevilla. b) Las entradas se vendieron ayer. c) ¿Fue escrita esta canción en inglés?",
+              "Di en voz alta dónde y en qué año naciste tú y dos personas de tu familia usando «was born» y «were born».",
+              "Piensa en un edificio famoso o en un libro que conozcas y escribe dos frases sobre cuándo se construyó o cuándo se publicó."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) was built, 2) were told, 3) wasn't repaired (o was not repaired), 4) were ... taken. Respuestas del paso 2: a) I was born in Seville. b) The tickets were sold yesterday. c) Was this song written in English? En el paso 3, comprueba que hayas usado «was born» para una persona y «were born» para plural o «you»."
+          },
+          "recursos": [
+            "test-english",
+            "englishpage",
+            "forvo"
+          ]
+        },
+        {
+          "id": "f09-m1-l3",
+          "titulo": "Cuándo y por qué usar la pasiva (by)",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás decidir cuándo usar la voz pasiva frente a la activa y añadir el agente con by solo cuando aporte información útil.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Saber construir la pasiva es solo la mitad del camino; lo importante es saber **cuándo usarla**. En inglés real, la voz pasiva se prefiere a la activa en situaciones muy concretas en las que el protagonista de la historia es lo que ocurre o el objeto afectado, y no la persona que realiza la acción."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Cuando **no sabemos** quién hizo la acción: «My bike was stolen.» (Me robaron la bici; no sé quién fue).",
+                "Cuando es **obvio** quién la realiza: «The thief was arrested.» (Evidentemente lo arrestó la policía).",
+                "Cuando importa más el **objeto o proceso** que la persona: «Olive oil is produced in Andalusia.»",
+                "En **carteles, noticias o avisos formales** para mantener un tono neutro: «Visitors are asked to remain silent.»"
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo añadir quién hace la acción: el uso de «by»"
+            },
+            {
+              "t": "p",
+              "x": "Si mencionar al autor, inventor o responsable aporta un dato valioso, lo colocamos al final precedido de la preposición **by** («por»). En cambio, si el responsable es vago (*by someone*, *by people*) u obvio, lo mejor en inglés natural es **omitirlo**."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Guernica was painted by Picasso.",
+                  "es": "El Guernica fue pintado por Picasso."
+                },
+                {
+                  "en": "The flight was cancelled by the airline.",
+                  "es": "El vuelo fue cancelado por la aerolínea."
+                },
+                {
+                  "en": "Lunch is served at one o'clock.",
+                  "es": "La comida se sirve a la una. (No hace falta añadir «by the waiters»)."
+                },
+                {
+                  "en": "This film was directed by a young Mexican filmmaker.",
+                  "es": "Esta película fue dirigida por un joven cineasta mexicano."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "De voz activa a pasiva paso a paso"
+            },
+            {
+              "t": "p",
+              "x": "Para transformar una frase activa en pasiva, toma el **objeto** de la frase activa y conviértelo en el **sujeto** de la pasiva. Después, mantén exactamente el **mismo tiempo verbal** (si estaba en presente, usas *am/is/are*; si estaba en pasado, *was/were*) y decide si hace falta añadir *by*."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Voz activa",
+                "Voz pasiva",
+                "Por qué se elige esta forma"
+              ],
+              "filas": [
+                [
+                  "Someone broke the window.",
+                  "The window was broken.",
+                  "No sabemos quién fue; omitimos «by someone»."
+                ],
+                [
+                  "Thousands of tourists visit Rome every day.",
+                  "Rome is visited by thousands of tourists every day.",
+                  "Ponemos el foco en Roma y dejamos «by...» porque da un dato interesante."
+                ],
+                [
+                  "The chef prepares the soup fresh.",
+                  "The soup is prepared fresh.",
+                  "En una carta de restaurante importa el plato, no repetir «by the chef»."
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: en español usamos «por» tanto para la persona como a veces para el medio, pero en inglés el agente lleva siempre «by», nunca «for» ni «of» («Written for García Márquez» ✗ → «Written by García Márquez» ✓). Además, para el instrumento o material se usa «with», no «by»: «The bread was cut with a knife» ✓ («con un cuchillo»)."
+            },
+            {
+              "t": "nota",
+              "x": "Regla práctica para hispanohablantes: cuando en español dirías «Me robaron...», «Se habla...», «Nos invitaron...» o «Fue creado por...», piensa primero en la voz pasiva inglesa."
+            }
+          ],
+          "practica": {
+            "titulo": "Decide si hace falta «by» y pasa de activa a pasiva",
+            "pasos": [
+              "Transforma estas frases activas a pasivas y decide si debes conservar «by...» o eliminarlo: 1) Someone stole my umbrella. 2) Shakespeare wrote Hamlet. 3) People speak Portuguese in Brazil. 4) A dog bit the postman.",
+              "Completa estos huecos con «by» o «with»: 1) The door was opened ___ a key. 2) The book was translated ___ Elena. 3) The cake was decorated ___ fresh strawberries.",
+              "Lee tus frases completas en voz alta y di en voz alta por qué quitaste «by» en las frases donde sobraba."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) My umbrella was stolen. (sin «by someone», no aporta información). 2) Hamlet was written by Shakespeare. (con «by», el autor es clave). 3) Portuguese is spoken in Brazil. (sin «by people», es obvio). 4) The postman was bitten by a dog. (con «by», explica quién lo mordió). Respuestas del paso 2: 1) with (instrumento), 2) by (persona/agente), 3) with (material o ingrediente)."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "linguee",
+            "spanishdict"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Elige la opción correcta para completar la frase: «This olive oil ___ in Spain.»",
+          "o": [
+            "is make",
+            "are made",
+            "is made",
+            "makes"
+          ],
+          "c": 2,
+          "e": "«Olive oil» es singular, así que requiere «is» seguido del participio pasado irregular de «make», que es «made»."
+        },
+        {
+          "p": "¿Cómo se pregunta «¿Se aceptan tarjetas aquí?» en inglés?",
+          "o": [
+            "Are cards accepted here?",
+            "Do cards accepted here?",
+            "Is cards accepted here?",
+            "Cards are accepted here?"
+          ],
+          "c": 0,
+          "e": "En la pasiva presente nunca se usa «do». Como «cards» es plural, la pregunta empieza con «Are» seguido del sujeto y el participio «accepted»."
+        },
+        {
+          "p": "Completa la frase en pasado pasivo: «The museum ___ in 1998.»",
+          "o": [
+            "were built",
+            "was build",
+            "built was",
+            "was built"
+          ],
+          "c": 3,
+          "e": "«The museum» es singular, por eso lleva «was» (y no «were»), junto con el participio irregular de «build», que es «built»."
+        },
+        {
+          "p": "¿Cuál es la forma natural en inglés de decir «Nací en Bogotá»?",
+          "o": [
+            "I born in Bogotá.",
+            "I was born in Bogotá.",
+            "I am born in Bogotá.",
+            "I did born in Bogotá."
+          ],
+          "c": 1,
+          "e": "En inglés, «nacer» se expresa en pasado pasivo con «was born» (para I/he/she/it) o «were born» (para you/we/they)."
+        },
+        {
+          "p": "Elige la preposición correcta: «The song was written ___ a famous singer.»",
+          "o": [
+            "for",
+            "with",
+            "by",
+            "of"
+          ],
+          "c": 2,
+          "e": "En voz pasiva se utiliza «by» para introducir a la persona o entidad que realiza la acción. «With» se usa para instrumentos o materiales."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Fórmula de la pasiva en presente",
+          "r": "am / is / are + participio pasado (ej.: It is made in Italy.)"
+        },
+        {
+          "f": "Fórmula de la pasiva en pasado",
+          "r": "was / were + participio pasado (ej.: They were invited.)"
+        },
+        {
+          "f": "English is spoken here.",
+          "r": "Aquí se habla inglés."
+        },
+        {
+          "f": "Las llaves se encontraron ayer.",
+          "r": "The keys were found yesterday."
+        },
+        {
+          "f": "Participio pasado de «speak», «write» y «sell»",
+          "r": "spoken, written, sold"
+        },
+        {
+          "f": "Diferencia entre «by» y «with» en pasiva",
+          "r": "«by» indica quién hace la acción (by Picasso); «with» indica el instrumento o material (with a knife)."
+        },
+        {
+          "f": "¿Cuándo omitimos «by + agente» en la pasiva?",
+          "r": "Cuando quien hace la acción es desconocido, obvio o irrelevante (ej.: My car was stolen.)."
+        }
+      ]
+    },
+    {
+      "id": "f09-m2",
+      "titulo": "Oraciones de relativo",
+      "lecciones": [
+        {
+          "id": "f09-m2-l1",
+          "titulo": "who, which, that",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar who, which y that para dar información sobre personas, cosas o animales sin cortar la frase.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En español usamos **que** para casi todo («el amigo que vive allí», «el libro que compré»). En inglés, en cambio, se distingue si hablas de personas o de cosas, usando palabras llamadas **pronombres relativos**: **who**, **which** y **that**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Relativo",
+                "Se usa para",
+                "Ejemplo en inglés",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "who",
+                  "Personas",
+                  "The woman who works here",
+                  "La mujer que trabaja aquí"
+                ],
+                [
+                  "which",
+                  "Cosas y animales",
+                  "The bus which goes downtown",
+                  "El autobús que va al centro"
+                ],
+                [
+                  "that",
+                  "Personas, cosas y animales",
+                  "The phone that I bought",
+                  "El teléfono que compré"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo funcionan en una frase real"
+            },
+            {
+              "t": "p",
+              "x": "El pronombre relativo va **justo detrás del sustantivo** al que describe y sirve de puente para añadir un dato clave. En cuanto a pronunciación, recuerda que **who** suena muy parecido a «ju» (con h aspirada suave) y **which** suena parecido a «uich»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I have a friend who speaks three languages.",
+                  "es": "Tengo un amigo que habla tres idiomas."
+                },
+                {
+                  "en": "She lives in a flat which has a sunny terrace.",
+                  "es": "Ella vive en un piso que tiene una terraza soleada."
+                },
+                {
+                  "en": "The dog that barked all night belongs to my neighbor.",
+                  "es": "El perro que ladró toda la noche es de mi vecina."
+                },
+                {
+                  "en": "Did you read the email that I sent you this morning?",
+                  "es": "¿Leíste el correo que te envié esta mañana?"
+                },
+                {
+                  "en": "People who read every day learn vocabulary faster.",
+                  "es": "Las personas que leen cada día aprenden vocabulario más rápido."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "¿Es mejor usar that o who / which?"
+            },
+            {
+              "t": "p",
+              "x": "Cuando la información es esencial para identificar de quién o de qué hablas (sin comas), **that** sirve tanto para personas como para cosas y es muy común al hablar. Aun así, **who** suele sonar más natural y cercano para personas, y **which** suena un poco más formal para cosas."
+            },
+            {
+              "t": "aviso",
+              "x": "Dos errores muy frecuentes: 1) Usar **what** detrás de un sustantivo: «The book what I read» ✗ → «The book that I read» ✓ («what» significa «lo que», nunca va tras un nombre). 2) Repetir el pronombre sujeto después del relativo: «The man who he lives next door» ✗ → «The man who lives next door» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "En inglés británico se oye mucho **which** para cosas en frases cotidianas, mientras que en inglés estadounidense se prefiere claramente **that** cuando no hay comas. Ambos son correctos."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige y construye con who, which y that",
+            "pasos": [
+              "Copia y completa con who o which: 1) The girl ___ sits next to me is from Chile. 2) The movie ___ we watched was funny. 3) The waiter ___ served us was very polite. 4) Where is the key ___ opens this door?",
+              "Reescribe las frases 1 y 2 cambiando who y which por that.",
+              "Traduce al inglés estas dos frases: «El coche que compré es rojo» y «Conozco a un médico que vive en Madrid».",
+              "Lee en voz alta todas las frases completas dos veces, cuidando que who suene como «ju» y which como «uich»."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) who, 2) which, 3) who, 4) which. Paso 2: «The girl that sits next to me is from Chile.» y «The movie that we watched was funny.» Paso 3: «The car that/which I bought is red.» y «I know a doctor who/that lives in Madrid.» Comprueba que no hayas usado «what» ni repetido ningún pronombre (nada de «who he lives»)."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english",
+            "wordreference"
+          ]
+        },
+        {
+          "id": "f09-m2-l2",
+          "titulo": "where, when, whose",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar where, when y whose para expresar lugar, momento y posesión dentro de una oración de relativo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "No siempre describimos personas o cosas; muchas veces queremos situar un **lugar**, recordar un **momento** o indicar **a quién pertenece algo**. Para eso usamos **where**, **when** y **whose** justo detrás del sustantivo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Relativo",
+                "Función",
+                "Ejemplo en inglés",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "where",
+                  "Lugar (donde)",
+                  "The café where we met",
+                  "La cafetería donde nos conocimos"
+                ],
+                [
+                  "when",
+                  "Tiempo (en que / cuando)",
+                  "The day when I arrived",
+                  "El día en que llegué"
+                ],
+                [
+                  "whose",
+                  "Posesión (cuyo / cuya)",
+                  "A friend whose car broke down",
+                  "Un amigo cuyo coche se averió"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Lugares y momentos: where y when"
+            },
+            {
+              "t": "p",
+              "x": "Usamos **where** después de nombres de lugares (*city, house, restaurant, office*) cuando algo ocurre allí. Usamos **when** después de palabras de tiempo (*day, year, summer, moment*). Fíjate en que **where** ya incluye la idea de «en ese lugar», así que nunca necesitas repetir *there* al final."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This is the town where my parents grew up.",
+                  "es": "Este es el pueblo donde crecieron mis padres."
+                },
+                {
+                  "en": "I remember the restaurant where we had dinner last month.",
+                  "es": "Recuerdo el restaurante donde cenamos el mes pasado."
+                },
+                {
+                  "en": "July is the month when most people go on holiday.",
+                  "es": "Julio es el mes en que la mayoría de la gente se va de vacaciones."
+                },
+                {
+                  "en": "That was the moment when everything changed.",
+                  "es": "Ese fue el momento en que todo cambió."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Posesión en inglés cotidiano: whose"
+            },
+            {
+              "t": "p",
+              "x": "En español, «cuyo / cuya» suena muy formal y al hablar solemos evitarlo. En inglés ocurre justo lo contrario: **whose** es completamente normal en conversaciones diarias. Siempre va seguido **directamente del sustantivo poseído**, sin *the* ni *a* (*whose brother*, nunca *whose the brother*). Se pronuncia aproximadamente como «jus»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I met a girl whose brother plays in a band.",
+                  "es": "Conocí a una chica cuyo hermano toca en un grupo."
+                },
+                {
+                  "en": "That's the neighbor whose dog loves chasing balls.",
+                  "es": "Ese es el vecino cuyo perro adora perseguir pelotas."
+                },
+                {
+                  "en": "We stayed at a hotel whose rooms were huge.",
+                  "es": "Nos alojamos en un hotel cuyas habitaciones eran enormes."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Cuidado con **whose** vs **who's**: suenan exactamente igual («jus»), pero **who's** significa *who is* o *who has* («The man who's waiting» = el hombre que está esperando), mientras que **whose** indica posesión («The man whose bag is here»). Además, con **where** no añadas *there* al final: «The city where I live there» ✗ → «The city where I live» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Si hablas de un lugar como objeto directo (por ejemplo, visitarlo o fotografiarlo) y no como «el sitio donde ocurre algo», usa **that** o **which**, no *where*: «The city that I visited» ✓ (no «where I visited»)."
+            }
+          ],
+          "practica": {
+            "titulo": "Practica where, when y whose",
+            "pasos": [
+              "Elige entre where, when o whose: 1) That's the office ___ my sister works. 2) Do you remember the year ___ we graduated? 3) I know a writer ___ books are very famous. 4) Is this the park ___ you run every morning?",
+              "Corrige el error en estas dos frases: A) «The house where I live there is old.» B) «The boy who's bike is red is my cousin.»",
+              "Escribe una frase sobre ti con where (un lugar que frecuentes) y otra con whose (alguien que conozcas y algo suyo).",
+              "Lee en voz alta tus frases, comprobando que detrás de whose pusiste el sustantivo sin artículo (sin the ni a)."
+            ],
+            "comprobacion": "Paso 1: 1) where, 2) when, 3) whose, 4) where. Paso 2: A) «The house where I live is old.» (sobra «there»). B) «The boy whose bike is red is my cousin.» (posesión, no «who's»). Paso 3: Deben seguir los patrones «sustantivo + where + sujeto + verbo» (p. ej. «The café where I study is quiet») y «sustantivo + whose + sustantivo + verbo» (p. ej. «My friend whose car is blue lives nearby»)."
+          },
+          "recursos": [
+            "test-english",
+            "cambridge-dic",
+            "spanishdict"
+          ]
+        },
+        {
+          "id": "f09-m2-l3",
+          "titulo": "Omitir el relativo y unir frases",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás decidir cuándo omitir who, which o that y combinar dos frases cortas en una oración fluida.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En español nunca podemos quitar el «que» (*el libro que leí* ✓, *el libro leí* ✗). Sin embargo, en inglés hablado y escrito es muy habitual omitir **who**, **which** y **that**. Entender cuándo se puede quitar hará que entiendas mejor a los nativos y suenes más natural."
+            },
+            {
+              "t": "h",
+              "x": "La regla de oro para omitir el relativo"
+            },
+            {
+              "t": "p",
+              "x": "Puedes omitir **who**, **which** o **that** **únicamente cuando el relativo es el objeto** de la acción, es decir, cuando **justo después viene otro sujeto** (como *I, you, she, my dad, the teacher*). Si justo después del relativo va directamente un **verbo**, el relativo hace de sujeto y **NO se puede quitar**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Función del relativo",
+                "Qué va detrás",
+                "¿Se omite?",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Objeto",
+                  "Otro sujeto + verbo (I saw)",
+                  "Sí",
+                  "The film (that) I saw",
+                  "La película que vi"
+                ],
+                [
+                  "Sujeto",
+                  "Verbo directo (lives)",
+                  "No",
+                  "The man who lives here",
+                  "El hombre que vive aquí"
+                ]
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "The coffee you made is delicious.",
+                  "es": "El café que hiciste está delicioso."
+                },
+                {
+                  "en": "She's the person I called yesterday.",
+                  "es": "Es la persona a la que llamé ayer."
+                },
+                {
+                  "en": "I lost the keys that were on the table.",
+                  "es": "Perdí las llaves que estaban en la mesa."
+                },
+                {
+                  "en": "People who work from home save time.",
+                  "es": "Las personas que trabajan desde casa ahorran tiempo."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo unir dos frases cortas en una"
+            },
+            {
+              "t": "p",
+              "x": "Para sonar menos entrecortado, une dos ideas siguiendo tres pasos sencillos: 1) localiza el elemento que se repite; 2) cambia la segunda mención (normalmente *he, she, it, they*) por el relativo adecuado; 3) coloca esa descripción justo después del sustantivo en la frase principal."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I bought a jacket. It was on sale. → The jacket I bought was on sale.",
+                  "es": "Compré una chaqueta. Estaba rebajada. → La chaqueta que compré estaba rebajada."
+                },
+                {
+                  "en": "We met a chef. He studied in Rome. → We met a chef who studied in Rome.",
+                  "es": "Conocimos a un chef. Él estudió en Roma. → Conocimos a un chef que estudió en Roma."
+                },
+                {
+                  "en": "Where is the book? You were reading it. → Where is the book you were reading?",
+                  "es": "¿Dónde está el libro? Lo estabas leyendo. → ¿Dónde está el libro que estabas leyendo?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: intentar omitir el relativo cuando va seguido de un verbo: «The woman lives next door is a nurse» ✗ → «The woman **who** lives next door is a nurse» ✓. Recuerda también que **whose** nunca se puede omitir."
+            },
+            {
+              "t": "nota",
+              "x": "Cuando hay una preposición (*to, for, with, about*), en inglés cotidiano suele ir al final de la frase y se omite el relativo: «The friend **I talked to**» («El amigo con el que hablé») suena mucho más natural que «The friend to whom I talked»."
+            }
+          ],
+          "practica": {
+            "titulo": "Omite cuando toque y une frases",
+            "pasos": [
+              "Indica si el relativo entre paréntesis se puede omitir (SÍ o NO): 1) The song (that) you sent me is great. 2) The bus (which) goes to the airport is late. 3) The cake (that) my dad baked tastes amazing. 4) I admire people (who) never give up.",
+              "Une cada pareja en una sola frase natural (omite el relativo si es posible): A) «I'm reading a novel. My friend recommended it.» B) «She works with a colleague. He speaks Japanese.»",
+              "Escribe una frase en inglés omitiendo el relativo sobre algo que compraste o comiste esta semana.",
+              "Di en voz alta las frases sin relativo para entrenar el oído a pasar directo del sustantivo al sujeto siguiente."
+            ],
+            "comprobacion": "Paso 1: 1) SÍ (va «you» detrás), 2) NO (va el verbo «goes» detrás), 3) SÍ (va «my dad» detrás), 4) NO (va el verbo «never give up» detrás). Paso 2: A) «I'm reading a novel my friend recommended.» (o con «that», pero sin «it»). B) «She works with a colleague who speaks Japanese.» (no se puede omitir «who»). Paso 3: Debe seguir «sustantivo + sujeto + verbo», p. ej. «The pizza I ate yesterday was great»."
+          },
+          "recursos": [
+            "bbc-learning",
+            "englishclub",
+            "youglish"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Elige la opción correcta para completar la frase: «The woman ___ lives across the street is a pilot.»",
+          "o": [
+            "which",
+            "what",
+            "who",
+            "whose"
+          ],
+          "c": 2,
+          "e": "Para personas usamos «who» (o «that»). «Which» es para cosas o animales, «what» no lleva sustantivo delante y «whose» expresa posesión."
+        },
+        {
+          "p": "¿Cuál de estas frases está escrita correctamente en inglés?",
+          "o": [
+            "The café where we met is closed now.",
+            "The café where we met there is closed now.",
+            "The café what we met is closed now.",
+            "The café which we met is closed now."
+          ],
+          "c": 0,
+          "e": "«Where» ya indica el lugar («donde»), por lo que no se repite «there» al final ni se usa «what». Con «which» haría falta una preposición («which we met at»)."
+        },
+        {
+          "p": "Completa con el relativo adecuado: «I have a cousin ___ daughter studies medicine.»",
+          "o": [
+            "who's",
+            "who",
+            "which",
+            "whose"
+          ],
+          "c": 3,
+          "e": "«Whose» indica posesión («cuya hija»). Aunque suena igual que «who's», «who's» equivale a «who is» o «who has» y no encaja aquí."
+        },
+        {
+          "p": "¿En qué frase NO se puede omitir el pronombre relativo entre paréntesis?",
+          "o": [
+            "The phone (that) I bought works well.",
+            "The train (that) arrives at six is fast.",
+            "The pasta (which) she cooked was great.",
+            "The film (that) we watched made me laugh."
+          ],
+          "c": 1,
+          "e": "En «The train that arrives at six», justo después de «that» va un verbo («arrives»), así que es el sujeto y no puede omitirse. En las otras tres opciones va otro sujeto detrás («I», «she», «we»)."
+        },
+        {
+          "p": "Elige la forma natural de unir estas frases: «I lost the notebook. I keep my notes in it.»",
+          "o": [
+            "I lost the notebook what I keep my notes.",
+            "I lost the notebook whose I keep my notes.",
+            "I lost the notebook where I keep my notes.",
+            "I lost the notebook who I keep my notes in."
+          ],
+          "c": 2,
+          "e": "Al sustituir «in it» como el lugar donde guardas tus apuntes, «where» encaja de forma natural y elimina «in it»."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "who / which / that",
+          "r": "who = personas; which = cosas o animales; that = ambos en frases esenciales (sin comas)."
+        },
+        {
+          "f": "¿Cuándo puedes omitir who, which o that?",
+          "r": "Cuando actúa como objeto, es decir, cuando justo después viene otro sujeto + verbo (p. ej. «The song I heard»)."
+        },
+        {
+          "f": "The hotel whose rooms were huge",
+          "r": "El hotel cuyas habitaciones eran enormes (después de whose va el sustantivo sin artículo)."
+        },
+        {
+          "f": "Diferencia entre whose y who's",
+          "r": "Suenan igual («jus»), pero whose indica posesión (cuyo/a) y who's es contracción de who is o who has."
+        },
+        {
+          "f": "Traduce al inglés: «La ciudad donde crecí»",
+          "r": "The city where I grew up (sin añadir «there» al final)."
+        },
+        {
+          "f": "Error típico: «The book what I read»",
+          "r": "Incorrecto. Detrás de un sustantivo se usa that o which (o se omite), nunca what: «The book (that) I read»."
+        },
+        {
+          "f": "The friend I talked to",
+          "r": "El amigo con el que hablé (en inglés hablado, la preposición suele quedar al final y se omite el relativo)."
+        }
+      ]
+    },
+    {
+      "id": "f09-m3",
+      "titulo": "Estilo indirecto (reported speech)",
+      "lecciones": [
+        {
+          "id": "f09-m3-l1",
+          "titulo": "say y tell",
+          "minutos": 30,
+          "objetivo": "Al terminar podrás elegir correctamente entre say y tell al contar lo que otra persona dijo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En inglés, cuando contamos lo que alguien dijo, casi siempre usamos los verbos **say** (pasado: **said**) o **tell** (pasado: **told**). Aunque ambos se traducen muchas veces como «decir» o «contar», la regla que los separa es muy sencilla: **tell** necesita saber quién escucha y **say** no."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Verbo",
+                "Estructura habitual",
+                "Ejemplo en inglés",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "say",
+                  "say + (that) + frase",
+                  "She said she was tired.",
+                  "Ella dijo que estaba cansada."
+                ],
+                [
+                  "say ... to",
+                  "say + algo + to + persona",
+                  "He said hello to me.",
+                  "Él me saludó (me dijo hola)."
+                ],
+                [
+                  "tell",
+                  "tell + persona + (that) + frase",
+                  "She told me she was tired.",
+                  "Ella me dijo que estaba cansada."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usar say (sin persona directa)"
+            },
+            {
+              "t": "p",
+              "x": "Usa **say / said** cuando te centras en las palabras y no mencionas a quién se las dijeron, o cuando mencionas a la persona al final con **to**. Nunca pongas un pronombre de persona justo detrás de *said*."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Mark said he liked the film.",
+                  "es": "Mark dijo que le gustó la película."
+                },
+                {
+                  "en": "They said that the train was late.",
+                  "es": "Dijeron que el tren venía con retraso."
+                },
+                {
+                  "en": "She said goodbye to everyone.",
+                  "es": "Se despidió de todos."
+                },
+                {
+                  "en": "What did he say to you?",
+                  "es": "¿Qué te dijo él?"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usar tell (siempre con oyente)"
+            },
+            {
+              "t": "p",
+              "x": "Usa **tell / told** cuando nombras a la persona que recibe el mensaje (*me, you, him, her, us, them* o un nombre propio). También se usa *tell* en expresiones fijas como **tell the truth** (decir la verdad), **tell a lie** (decir una mentira) o **tell a story** (contar una historia)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Anna told me she had a new job.",
+                  "es": "Anna me dijo que tenía un trabajo nuevo."
+                },
+                {
+                  "en": "We told him about the meeting.",
+                  "es": "Le contamos lo de la reunión."
+                },
+                {
+                  "en": "Please tell us the truth.",
+                  "es": "Por favor, dinos la verdad."
+                },
+                {
+                  "en": "My grandfather told a funny story.",
+                  "es": "Mi abuelo contó una historia graciosa."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner la persona directamente tras *said* o quitarla tras *told*. «He said me that he was busy» ✗ → «He told me that he was busy» ✓ (o «He said to me...» ✓). Tampoco digas «She told that she was ready» ✗ → «She said that she was ready» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Pronunciación y estilo: **said** se pronuncia casi como «sed» (no «seid»), y **told** suena parecido a «tould». Además, en inglés hablado se suele omitir *that*: «She told me she was ready» suena más natural que repetir *that*."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige entre said, say y told",
+            "pasos": [
+              "Copia y completa con said, say o told: 1) She ___ me a secret. 2) Tom ___ he was hungry. 3) They ___ us the shop was closed. 4) What did she ___ to you?",
+              "Corrige estas dos frases incorrectas en tu cuaderno: a) He said me he lived in Madrid. b) Laura told that the exam was easy.",
+              "Lee en voz alta todas las frases ya corregidas, asegurándote de pronunciar «said» como «sed».",
+              "Escribe 2 frases reales sobre algo que te dijo ayer un amigo o familiar: una con «said» y otra con «told»."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) told (lleva «me»), 2) said (no menciona oyente), 3) told (lleva «us»), 4) say (va con «did» y «to you»). Correcciones del paso 2: a) «He told me he lived in Madrid» (o «He said to me...»), b) «Laura said that the exam was easy» (o «Laura told me that...»). Tus 2 frases deben seguir los modelos «Persona + said + frase» y «Persona + told + persona + frase»."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english",
+            "spanishdict"
+          ]
+        },
+        {
+          "id": "f09-m3-l2",
+          "titulo": "Reportar afirmaciones y el cambio de tiempo",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás contar lo que alguien afirmó aplicando el retroceso de tiempos verbales y ajustando pronombres y referencias de tiempo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando pasamos del **estilo directo** (repetir las palabras exactas entre comillas) al **estilo indirecto** (*reported speech*) usando un verbo en pasado como *said* o *told me*, el verbo del mensaje suele dar un «paso atrás» hacia el pasado. Es muy parecido al español: de «Tengo prisa» pasamos a «Dijo que *tenía* prisa»."
+            },
+            {
+              "t": "h",
+              "x": "El paso atrás de los tiempos verbales"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estilo directo",
+                "Estilo indirecto",
+                "Ejemplo completo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Present simple",
+                  "Past simple",
+                  "\"I work here.\" → She said she worked there.",
+                  "Dijo que trabajaba allí."
+                ],
+                [
+                  "Present continuous",
+                  "Past continuous",
+                  "\"I'm waiting.\" → He said he was waiting.",
+                  "Dijo que estaba esperando."
+                ],
+                [
+                  "Past simple",
+                  "Past perfect",
+                  "\"I saw Paul.\" → She said she had seen Paul.",
+                  "Dijo que había visto a Paul."
+                ],
+                [
+                  "Present perfect",
+                  "Past perfect",
+                  "\"I've finished.\" → He told me he had finished.",
+                  "Me dijo que había terminado."
+                ],
+                [
+                  "will / can",
+                  "would / could",
+                  "\"I'll help you.\" → She said she would help me.",
+                  "Dijo que me ayudaría."
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Además del verbo, cambia los **pronombres** según quién hable y a quién se lo cuentes (*I* → *he/she*, *my* → *his/her*) y adapta las palabras de tiempo y lugar: *now* → *then*, *today* → *that day*, *tomorrow* → *the next day*, *yesterday* → *the day before* y *here* → *there*."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Direct: \"I love jazz.\" → He said he loved jazz.",
+                  "es": "Directo: «Me encanta el jazz.» → Dijo que le encantaba el jazz."
+                },
+                {
+                  "en": "Direct: \"We are leaving now.\" → They told me they were leaving then.",
+                  "es": "Directo: «Nos vamos ahora.» → Me dijeron que se iban en ese momento."
+                },
+                {
+                  "en": "Direct: \"I didn't buy the tickets.\" → Ana said she hadn't bought the tickets.",
+                  "es": "Directo: «No compré las entradas.» → Ana dijo que no había comprado las entradas."
+                },
+                {
+                  "en": "Direct: \"I can call you tomorrow.\" → Leo told me he could call me the next day.",
+                  "es": "Directo: «Puedo llamarte mañana.» → Leo me dijo que podía llamarme al día siguiente."
+                },
+                {
+                  "en": "Direct: \"I will be at home.\" → She said she would be at home.",
+                  "es": "Directo: «Estaré en casa.» → Dijo que estaría en casa."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo no hace falta cambiar el tiempo"
+            },
+            {
+              "t": "p",
+              "x": "Si el verbo introductor está en presente (*She says she is tired* → «Ella dice que está cansada»), el tiempo verbal no retrocede. Tampoco es obligatorio cambiarlo si la información sigue siendo verdad hoy en día, como en *He told me he lives in Seville* (si sigue viviendo allí), aunque pasarlo a pasado (*lived*) siempre es correcto."
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: dejar *will* o *can* sin cambiar cuando hablas de algo que te dijeron en el pasado. «She said she will come» ✗ → «She said she would come» ✓. Recuerda también que verbos como *would*, *could*, *should* y *might* no retroceden más: se quedan igual."
+            },
+            {
+              "t": "nota",
+              "x": "En conversaciones informales, cuando el orden de los hechos está claro, muchos nativos mantienen el *past simple* sin pasarlo a *past perfect*. Sin embargo, en escritura cuidada y exámenes, pasar *past simple* a *had + participio* es la norma esperada."
+            }
+          ],
+          "practica": {
+            "titulo": "Transforma afirmaciones al estilo indirecto",
+            "pasos": [
+              "Pasa estas frases a estilo indirecto empezando como se indica: a) \"I live in Bilbao.\" (She said...) b) \"I'm cooking dinner.\" (He told me...) c) \"I can't find my keys.\" (She said...) d) \"I'll send the email tomorrow.\" (He told me...)",
+              "Transforma también esta frase en pasado simple: \"I visited Rome last year.\" (Tom said...).",
+              "Lee en voz alta tus cinco frases completas para practicar el ritmo sin comillas.",
+              "Traduce al inglés: «María me dijo que había terminado el proyecto.»"
+            ],
+            "comprobacion": "Paso 1: a) She said (that) she lived in Bilbao. b) He told me (that) he was cooking dinner. c) She said (that) she couldn't find her keys. d) He told me (that) he would send the email the next day. Paso 2: Tom said (that) he had visited Rome the year before (o «the previous year»). Paso 4: «María told me (that) she had finished the project.»"
+          },
+          "recursos": [
+            "perfect-english",
+            "test-english",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f09-m3-l3",
+          "titulo": "Reportar preguntas y peticiones",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás reportar preguntas abiertas, preguntas de sí o no y peticiones u órdenes usando ask y tell.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para reportar preguntas usamos verbos como **ask** (preguntar) o **want to know** (querer saber). La regla de oro es que **una pregunta reportada deja de tener forma de pregunta**: desaparecen los auxiliares *do / does / did*, el orden vuelve a ser el de una afirmación (**sujeto + verbo**) y no se pone signo de interrogación."
+            },
+            {
+              "t": "h",
+              "x": "Preguntas con palabra interrogativa (Wh- questions)"
+            },
+            {
+              "t": "p",
+              "x": "Conservamos la palabra interrogativa (*where, what, when, why, how, who*) y colocamos detrás el sujeto seguido del verbo con el paso atrás habitual."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "\"Where do you live?\" → She asked me where I lived.",
+                  "es": "«¿Dónde vives?» → Me preguntó dónde vivía."
+                },
+                {
+                  "en": "\"What is he doing?\" → They asked what he was doing.",
+                  "es": "«¿Qué está haciendo?» → Preguntaron qué estaba haciendo."
+                },
+                {
+                  "en": "\"Why did you leave early?\" → He asked why I had left early.",
+                  "es": "«¿Por qué te fuiste temprano?» → Preguntó por qué me había ido temprano."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Preguntas de sí o no (con if o whether)"
+            },
+            {
+              "t": "p",
+              "x": "Si la pregunta original no tiene palabra interrogativa (*Are you...?*, *Do you...?*, *Can you...?*), la introducimos con **if** o **whether** («si») y orden normal de sujeto + verbo. *Whether* suena un poco más formal que *if*."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "\"Are you hungry?\" → She asked if I was hungry.",
+                  "es": "«¿Tienes hambre?» → Preguntó si tenía hambre."
+                },
+                {
+                  "en": "\"Do you speak French?\" → He asked me if I spoke French.",
+                  "es": "«¿Hablas francés?» → Me preguntó si hablaba francés."
+                },
+                {
+                  "en": "\"Have you seen my phone?\" → Mark asked whether I had seen his phone.",
+                  "es": "«¿Has visto mi teléfono?» → Mark preguntó si había visto su teléfono."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Peticiones y órdenes (ask / tell + persona + to)"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Intención",
+                "Estructura",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Petición amable",
+                  "ask + persona + to + infinitivo",
+                  "\"Please wait here.\" → She asked me to wait there.",
+                  "Me pidió que esperara allí."
+                ],
+                [
+                  "Petición negativa",
+                  "ask + persona + not to + infinitivo",
+                  "\"Please don't tell anyone.\" → He asked me not to tell anyone.",
+                  "Me pidió que no se lo dijera a nadie."
+                ],
+                [
+                  "Orden o instrucción",
+                  "tell + persona + (not) to + infinitivo",
+                  "\"Sit down!\" → The teacher told us to sit down.",
+                  "El profesor nos dijo que nos sentáramos."
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Dos fallos muy comunes: 1) Mantener el orden interrogativo o el auxiliar *did*: «She asked where did I live» ✗ → «She asked where I lived» ✓. 2) Poner *to* antes de *not* en negaciones: «He told me to not go» ✗ → «He told me not to go» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Fíjate en el doble uso de **ask**: *ask (+ persona) + if / wh-* significa «preguntar», mientras que *ask + persona + to + verbo* significa «pedir a alguien que haga algo»."
+            }
+          ],
+          "practica": {
+            "titulo": "Reporta preguntas y peticiones",
+            "pasos": [
+              "Transforma estas preguntas empezando por «He asked me...»: a) \"Where are you from?\" b) \"Did you enjoy the concert?\" c) \"What time does the bus arrive?\"",
+              "Transforma estas peticiones y órdenes usando «asked me» o «told me»: a) \"Please open the window.\" b) \"Don't touch that!\"",
+              "Di las cinco frases resultantes en voz alta comprobando que ninguna conserva «do», «does» ni «did».",
+              "Traduce al inglés: «Ella me preguntó si podía ayudarla.»"
+            ],
+            "comprobacion": "Paso 1: a) He asked me where I was from. b) He asked me if (o whether) I had enjoyed the concert. c) He asked me what time the bus arrived. Paso 2: a) She/He asked me to open the window. b) She/He told me not to touch that. Paso 4: «She asked me if I could help her.»"
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english",
+            "ego4u"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Elige la opción correcta: Laura ___ me that she couldn't come to the party.",
+          "o": [
+            "said",
+            "told",
+            "spoke",
+            "talked"
+          ],
+          "c": 1,
+          "e": "Cuando aparece justo después la persona que escucha («me»), se usa «told». «Said» necesitaría «to me» o ir sin persona."
+        },
+        {
+          "p": "¿Qué frase es gramaticalmente correcta?",
+          "o": [
+            "He told that he was very tired.",
+            "He said me that he was very tired.",
+            "He said that he was very tired.",
+            "He told to me that he was very tired."
+          ],
+          "c": 2,
+          "e": "«Say» no lleva persona directamente detrás («said me» es incorrecto), y «tell» siempre exige la persona sin «to» («told me», nunca «told that» ni «told to me»)."
+        },
+        {
+          "p": "Pasa a estilo indirecto: \"I will call you later,\" Mark said.",
+          "o": [
+            "Mark said he would call me later.",
+            "Mark said he will call me later.",
+            "Mark said he called me later.",
+            "Mark said he is calling me later."
+          ],
+          "c": 0,
+          "e": "Cuando el verbo introductor está en pasado («said»), «will» retrocede a «would» y el pronombre «you» cambia a «me» según el contexto."
+        },
+        {
+          "p": "Elige la forma correcta para reportar \"Where do you work?\":",
+          "o": [
+            "She asked me where did I work.",
+            "She asked me where do I work.",
+            "She asked me where I working.",
+            "She asked me where I worked."
+          ],
+          "c": 3,
+          "e": "En las preguntas reportadas desaparece el auxiliar «do/did» y se usa el orden normal de afirmación (sujeto + verbo en pasado): «where I worked»."
+        },
+        {
+          "p": "¿Cómo se reporta la petición \"Please don't be late\"?",
+          "o": [
+            "He asked me to not be late.",
+            "He asked me not to be late.",
+            "He asked if I wasn't late.",
+            "He said me not to be late."
+          ],
+          "c": 1,
+          "e": "Las peticiones negativas siguen la estructura «ask + persona + not to + infinitivo». El «not» siempre va delante de «to»."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Diferencia clave entre say y tell",
+          "r": "say (+ to persona) + frase / tell + persona + frase (tell siempre menciona quién escucha)"
+        },
+        {
+          "f": "Pronunciación aproximada de «said»",
+          "r": "«sed» (como la palabra española sed, no «seid»)"
+        },
+        {
+          "f": "She told me she was busy.",
+          "r": "Ella me dijo que estaba ocupada."
+        },
+        {
+          "f": "En estilo indirecto: tomorrow → ...",
+          "r": "the next day / the following day"
+        },
+        {
+          "f": "Conector para preguntas de sí o no en estilo indirecto",
+          "r": "if o whether (p. ej., She asked if I was ready.)"
+        },
+        {
+          "f": "Ella nos pidió que no hiciéramos ruido.",
+          "r": "She asked us not to make noise."
+        },
+        {
+          "f": "Cambio de «can» y «will» tras «said»",
+          "r": "can → could / will → would"
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Reescribe con estilo",
+    "descripcion": "Toma un texto breve en inglés compuesto por 6 a 8 frases simples (por ejemplo, una pequeña noticia sobre un evento local o una anécdota cotidiana) y reescríbelo en un relato más fluido de entre 80 y 120 palabras. Deberás transformar partes del texto aplicando la voz pasiva, unir ideas mediante oraciones de relativo y contar lo que dijo otra persona usando el estilo indirecto.",
+    "criterios": [
+      "Incluye al menos dos oraciones en voz pasiva con el verbo to be en el tiempo adecuado y el participio pasado bien formado.",
+      "Enlaza al menos dos pares de ideas mediante oraciones de relativo usando who, which, that o where sin duplicar pronombres.",
+      "Transforma al menos dos intervenciones o mensajes al estilo indirecto, ajustando correctamente tiempos verbales, pronombres y conectores.",
+      "Conserva el sentido original del texto base dentro de una extensión de entre 80 y 120 palabras con buena cohesión.",
+      "Mantiene ortografía, puntuación y orden de palabras correctos en inglés, evitando traducciones literales del español."
+    ]
+  }
+}

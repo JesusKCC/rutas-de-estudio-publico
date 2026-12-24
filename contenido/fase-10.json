@@ -1,0 +1,944 @@
+{
+  "id": "f10",
+  "numero": 10,
+  "titulo": "Especialización y empleo",
+  "resumen": "Sabrás elegir una especialidad, construir un portafolio con lo que has practicado y preparar una búsqueda de empleo con un plan realista para los próximos meses.",
+  "modulos": [
+    {
+      "id": "f10-m1",
+      "titulo": "Elegir camino",
+      "lecciones": [
+        {
+          "id": "f10-m1-l1",
+          "titulo": "Defensa, ofensiva, nube o gobierno",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás comparar cuatro caminos profesionales de la ciberseguridad y elegir uno provisional justificándolo con tus propias prácticas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Después de diez fases tienes una visión amplia. Ahora toca decidir hacia dónde quieres ir, aunque sea provisionalmente. Ningún camino es mejor que otro en general: cada uno exige habilidades y un tipo de trabajo diferentes, y te conviene elegir según lo que disfrutas practicando, no según lo que suena más atractivo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Camino",
+                "Qué se hace a diario",
+                "Habilidades clave"
+              ],
+              "filas": [
+                [
+                  "Defensa (SOC y respuesta)",
+                  "Vigilar alertas, investigar incidentes y documentar",
+                  "Registros, redes, Windows, Linux y paciencia"
+                ],
+                [
+                  "Ofensiva (pruebas de penetración)",
+                  "Probar sistemas con permiso y redactar informes",
+                  "Redes, web, scripting y comunicación escrita"
+                ],
+                [
+                  "Nube",
+                  "Configurar identidades, permisos y registros en la nube",
+                  "Identidad, redes virtuales, servicios gestionados"
+                ],
+                [
+                  "Gobierno y cumplimiento",
+                  "Redactar políticas, evaluar riesgos y auditar",
+                  "Marcos de referencia, riesgo y comunicación con directivos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo elegir con tus datos"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Repasa tus notas de las fases 07 y 08: ¿qué práctica te costó menos tiempo y cuál te hizo querer seguir?",
+                "Mira los proyectos que entregaste y pregúntate cuál repetirías con gusto.",
+                "Revisa las descripciones de puestos reales y marca tres tareas que te atraigan y tres que te aburran.",
+                "Escribe una elección provisional y una frase de por qué."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Una elección provisional no es un contrato. Muchos profesionales cambian de camino tras dos o tres años, y la base común (redes, sistemas, registros) sirve para todos."
+            },
+            {
+              "t": "aviso",
+              "x": "Desconfía de quien promete un salario alto en seis meses por seguir un único camino. Los puestos de entrada exigen práctica verificable y paciencia, no atajos."
+            }
+          ],
+          "practica": {
+            "titulo": "Decide tu camino provisional",
+            "pasos": [
+              "Abre tu cuaderno de notas y busca las prácticas de las fases 07 y 08.",
+              "Puntúa del 1 al 5 cada práctica según lo que te gustó y lo que te costó.",
+              "Lee la descripción de dos puestos de cada camino en la referencia del marco NICE.",
+              "Escribe la elección provisional en una frase con dos razones basadas en tus puntuaciones.",
+              "Guarda la frase en la portada de tu cuaderno."
+            ],
+            "comprobacion": "Tienes una tabla de puntuaciones, una elección provisional escrita y dos razones que se apoyan en datos de tus propias prácticas, no en impresiones generales."
+          },
+          "recursos": [
+            "nice",
+            "cyberdefenders"
+          ]
+        },
+        {
+          "id": "f10-m1-l2",
+          "titulo": "Certificaciones y cómo elegirlas",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás distinguir una certificación de un conocimiento demostrado y elegir una certificación de entrada según tu camino y tu situación.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **certificación** es un examen que acredita que alguien conoce un conjunto de temas definido por el organismo que la emite. Puede ayudar a que un reclutador te lea con atención, pero no sustituye a la práctica. Un examen aprobado sin haber configurado nunca un cortafuegos demuestra memoria; un laboratorio documentado demuestra habilidad."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Certificación",
+                "Enfoque",
+                "Encaja con"
+              ],
+              "filas": [
+                [
+                  "ISC2 Certified in Cybersecurity",
+                  "Introducción general, de entrada",
+                  "Quien empieza y quiere una base amplia"
+                ],
+                [
+                  "CompTIA Security+",
+                  "Fundamentos de seguridad con perspectiva práctica",
+                  "Defensa, operaciones y administración"
+                ],
+                [
+                  "CompTIA Network+",
+                  "Fundamentos de redes",
+                  "Quien quiere reforzar redes antes de seguridad"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Criterios para elegir"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Lee siempre los objetivos oficiales del examen y compáralos con lo que ya dominas.",
+                "Comprueba si el idioma del examen y de los materiales te resulta cómodo.",
+                "Pregunta a tu posible empleador si la valora, en lugar de suponerlo.",
+                "Prioriza una certificación de base antes que varias especializadas."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Antes de decidir, escribe qué quieres demostrar con la certificación: abrirte la puerta de una primera entrevista, cambiar de área o confirmar que el tema te interesa de verdad. Si tu única razón es «quedar bien», el esfuerzo se invierte mejor en laboratorios documentados, que además te preparan para el examen."
+            },
+            {
+              "t": "aviso",
+              "x": "No pagues cursos ni exámenes sin revisar primero el temario oficial y las condiciones del proveedor. Desconfía de los «paquetes» que garantizan aprobar o un empleo."
+            },
+            {
+              "t": "nota",
+              "x": "Los precios y las condiciones cambian. No los des por ciertos hasta comprobarlos en la web oficial de cada organismo."
+            }
+          ],
+          "practica": {
+            "titulo": "Compara objetivos oficiales de dos certificaciones",
+            "pasos": [
+              "Abre la página oficial de la certificación de entrada desde el recurso enlazado.",
+              "Localiza el documento de objetivos o temario del examen.",
+              "Haz la misma búsqueda para la segunda certificación.",
+              "Marca tres temas que ya dominas por tus prácticas y tres que te faltan.",
+              "Decide cuál encaja mejor con tu camino y escribe el motivo."
+            ],
+            "comprobacion": "Tienes dos listas de temas comparadas con tus prácticas, una decisión escrita y una frase que explica por qué la certificación elegida encaja con tu camino."
+          },
+          "recursos": [
+            "isc2-cc",
+            "security-plus"
+          ]
+        },
+        {
+          "id": "f10-m1-l3",
+          "titulo": "Plan de los próximos seis meses",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás redactar un plan de seis meses con objetivos mensuales medibles, horas semanales y criterios para revisarlo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un buen plan no es una lista de temas, sino una serie de objetivos que puedes comprobar. «Estudiar redes» no se puede verificar. «Dividir una red en subredes para 200 equipos y explicar cada cálculo» sí. Un plan de seis meses cabe en una página si cada mes tiene un entregable y una forma de comprobarlo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Mes",
+                "Objetivo medible",
+                "Comprobación"
+              ],
+              "filas": [
+                [
+                  "1",
+                  "Repasar las fases 00 a 03 y resolver el laboratorio de Linux",
+                  "Una práctica documentada por fase"
+                ],
+                [
+                  "2",
+                  "Completar redes y el laboratorio de capturas",
+                  "Un análisis de tráfico con conclusiones"
+                ],
+                [
+                  "3",
+                  "Seguridad web con prácticas en un laboratorio",
+                  "Dos fallos explotados y corregidos en tu entorno"
+                ],
+                [
+                  "4",
+                  "Detección y respuesta con registros",
+                  "Una regla de detección probada"
+                ],
+                [
+                  "5",
+                  "Preparar el portafolio",
+                  "Tres publicaciones revisadas"
+                ],
+                [
+                  "6",
+                  "Búsqueda de empleo y entrevistas simuladas",
+                  "Currículum final y cinco entrevistas practicadas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo ajustarlo"
+            },
+            {
+              "t": "p",
+              "x": "Calcula cuántas horas semanales puedes dedicar de verdad, con tu trabajo y tu vida. Si tu plan exige veinte horas y tienes cinco, reduce los objetivos, no alargues el plazo sin revisar nada. Cada fin de mes, revisa tres cosas: qué se cumplió, qué no y por qué."
+            },
+            {
+              "t": "h",
+              "x": "Objetivos mal y bien planteados"
+            },
+            {
+              "t": "p",
+              "x": "Un objetivo como «aprender criptografía este mes» no dice cuánto ni cómo sabrás que se cumplió. Versión mejorada: «explicar con mis palabras la diferencia entre cifrado simétrico y asimétrico, y resolver cinco ejercicios de la fase 05 sin ayuda». Si al final de mes puedes mostrar esos ejercicios, el objetivo se cumplió; si no, sabes exactamente qué falta."
+            },
+            {
+              "t": "aviso",
+              "x": "Una semana sin estudiar no es un fracaso. Un plan que se abandona tras el primer mes sí lo es. Mejor un objetivo menor cumplido que uno ambicioso sin revisar."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe tu plan de seis meses",
+            "pasos": [
+              "Calcula tus horas semanales reales y escríbelas en una hoja.",
+              "Copia la tabla de la lección y adapta cada mes a tu situación.",
+              "Para cada mes, define un entregable y la forma exacta de comprobarlo.",
+              "Fija una fecha de revisión al final de cada mes en tu calendario.",
+              "Guarda el plan junto a tu cuaderno de notas."
+            ],
+            "comprobacion": "Tienes seis meses con un entregable y una comprobación cada uno, horas semanales realistas y seis fechas de revisión ya puestas en el calendario."
+          },
+          "recursos": [
+            "anki",
+            "splunk-training"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué camino profesional se centra en vigilar alertas e investigar incidentes?",
+          "o": [
+            "Pruebas de penetración con autorización",
+            "Gobierno y cumplimiento",
+            "Configuración de identidades y permisos en la nube",
+            "Defensa y respuesta a incidentes"
+          ],
+          "c": 3,
+          "e": "La defensa y la respuesta vigilan alertas y gestionan incidentes. Las pruebas de penetración prueban sistemas con permiso."
+        },
+        {
+          "p": "¿Qué demuestra mejor una habilidad real?",
+          "o": [
+            "Un examen aprobado con buena nota",
+            "Un laboratorio documentado con resultados verificables",
+            "Una lista de cursos completados, con sus horas y sus diplomas correspondientes",
+            "Un currículum que enumera todas las herramientas de seguridad que has oído nombrar"
+          ],
+          "c": 1,
+          "e": "Un laboratorio documentado muestra qué sabes hacer. Un examen acredita conocimientos, y las listas no demuestran nada por sí solas."
+        },
+        {
+          "p": "¿Cuál de estos objetivos es comprobable?",
+          "o": [
+            "Entender mejor cómo funcionan las redes",
+            "Estudiar redes una hora todos los días hasta que me sienta seguro",
+            "Dividir una red para 200 equipos y explicar cada cálculo",
+            "Ver todos los vídeos de un curso de redes en cuanto tenga tiempo libre"
+          ],
+          "c": 2,
+          "e": "Un objetivo comprobable describe un resultado que puedes verificar. Los otros dependen de una impresión."
+        },
+        {
+          "p": "Antes de pagar un curso o un examen, ¿qué conviene hacer?",
+          "o": [
+            "Revisar el temario oficial y las condiciones del proveedor",
+            "Buscar el curso que garantice aprobar el examen y pagarlo antes de que suba de precio",
+            "Fiarte solo del resumen de la academia",
+            "Elegir la certificación más avanzada que encuentres, porque incluye las de entrada"
+          ],
+          "c": 0,
+          "e": "El temario oficial y las condiciones son la referencia para decidir. Los paquetes que prometen resultados garantizados deben levantar sospechas."
+        },
+        {
+          "p": "Si tu plan exige más horas semanales de las que puedes dedicar, ¿qué es lo más sensato?",
+          "o": [
+            "Mantener los objetivos y alargar el plazo de todos los meses sin revisar nada más",
+            "Reducir o reajustar los objetivos con una revisión, no abandonar",
+            "Recuperar las horas que faltan estudiando de madrugada hasta ponerte al día",
+            "Cambiar a otro camino profesional que parezca exigir menos horas de estudio"
+          ],
+          "c": 1,
+          "e": "Un plan realista se ajusta con revisiones periódicas. Abandonarlo o forzarlo sin descanso suele fracasar."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Certificación",
+          "r": "Examen que acredita conocimientos sobre un temario definido por un organismo."
+        },
+        {
+          "f": "Objetivo comprobable",
+          "r": "Resultado que se puede verificar con una evidencia concreta."
+        },
+        {
+          "f": "Pentester",
+          "r": "Profesional que prueba sistemas con permiso escrito para encontrar fallos antes que un atacante."
+        },
+        {
+          "f": "Analista SOC",
+          "r": "Profesional que vigila alertas en un centro de operaciones de seguridad."
+        },
+        {
+          "f": "Revisión mensual",
+          "r": "Momento fijo para comparar lo cumplido con lo planificado y ajustar el plan."
+        },
+        {
+          "f": "Temario oficial",
+          "r": "Lista de temas publicada por el organismo que emite una certificación, la referencia para estudiar."
+        }
+      ]
+    },
+    {
+      "id": "f10-m2",
+      "titulo": "Portafolio",
+      "lecciones": [
+        {
+          "id": "f10-m2-l1",
+          "titulo": "Qué publicar y qué no",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás decidir qué parte de tu trabajo puedes publicar sin riesgo y detectar los datos que nunca deben aparecer.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **portafolio** es una colección de pruebas de lo que sabes hacer: proyectos, análisis, informes y laboratorios documentados. Un reclutador no busca perfección. Busca criterio: que elijas bien qué mostrar, expliques tu razonamiento y no expongas nada que no debieras."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sí conviene publicar",
+                "No publicar nunca"
+              ],
+              "filas": [
+                [
+                  "Tu laboratorio propio y cómo lo montaste",
+                  "Contraseñas, tokens o claves de cualquier sistema"
+                ],
+                [
+                  "Scripts escritos por ti, con explicaciones",
+                  "Datos personales o de clientes de un empleador"
+                ],
+                [
+                  "Informes de laboratorios y retos oficiales, resumidos",
+                  "Direcciones IP o nombres internos de empresas reales"
+                ],
+                [
+                  "Notas de estudio sobre conceptos",
+                  "Código de un empleador o material confidencial"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Antes de publicar, revisa"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Busca en el texto y en el código palabras como password, token, key o secret.",
+                "Sustituye nombres reales de máquinas por nombres genéricos del laboratorio.",
+                "Confirma que no hay fotos de documentos, pantallas con datos personales ni rutas de tu equipo.",
+                "Comprueba que las normas de la plataforma de práctica permiten publicar lo que escribiste."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Un fallo de seguridad en tu propio portafolio es la primera impresión que dará a quien lo revise. Publicar credenciales, aunque sean de un laboratorio, enseña un mal hábito."
+            },
+            {
+              "t": "p",
+              "x": "Ten en cuenta también a quien aparece en tus textos. Un nombre de compañero de clase, el de un profesor o la captura de un chat con una persona identificable son datos de terceros. Si no tienes su permiso, elimínalos o sustitúyelos por un nombre genérico."
+            },
+            {
+              "t": "nota",
+              "x": "Si publicas un archivo que luego te arrepientes de haber subido, retíralo y, si contenía secretos, cámbialos de inmediato. Borrarlo no basta porque pudo copiarse."
+            }
+          ],
+          "practica": {
+            "titulo": "Audita tu material antes de publicarlo",
+            "pasos": [
+              "Reúne tus notas, scripts e informes de laboratorio en una carpeta nueva.",
+              "Busca en esa carpeta las palabras password, token, key y secret.",
+              "Sustituye cualquier dato real por valores genéricos.",
+              "Revisa en cada archivo que no aparezcan rutas de tu usuario de Windows.",
+              "Anota en una lista lo que publicarás y lo que has decidido guardar."
+            ],
+            "comprobacion": "La búsqueda de palabras sensibles no devuelve secretos reales, cada dato de máquina es genérico y tienes una lista de lo que se publica. Si una búsqueda devuelve algo real, elimínalo antes de seguir."
+          },
+          "recursos": [
+            "github-docs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f10-m2-l2",
+          "titulo": "Redactar writeups",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás escribir un writeup de laboratorio con contexto, método, evidencias y conclusión, sin revelar soluciones de retos activos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **writeup** es el relato escrito de cómo resolviste un reto o un laboratorio: qué había, qué probaste, qué encontraste y qué aprendiste. Es uno de los textos que más valoran los equipos técnicos, porque muestran cómo piensas, no solo el resultado."
+            },
+            {
+              "t": "h",
+              "x": "Estructura recomendada"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Contexto: qué plataforma o laboratorio, qué objetivo y qué reglas aplicaban.",
+                "Reconocimiento: qué observaste primero y cómo lo anotaste.",
+                "Método: pasos seguidos, con comandos y motivo de cada uno.",
+                "Evidencias: salidas reales, recortadas para quitar lo que no aporta.",
+                "Conclusión: qué fallo había, cómo se corrige y qué aprendiste."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Contexto: laboratorio propio, máquina Metasploitable 2 en red solo anfitrión.\nReconocimiento: escaneo de puertos abiertos con Nmap, servicios web activos.\nMétodo: revisión de la versión del servicio y comprobación de su configuración.\nConclusión: configuración por defecto insegura; corrección: cambiar credenciales y cerrar el servicio."
+            },
+            {
+              "t": "aviso",
+              "x": "No publiques la solución completa de un reto activo de una plataforma. Muchas normas lo prohíben, y también perjudican a quien está aprendiendo. Escribe sobre el método y las lecciones, no sobre la respuesta exacta."
+            },
+            {
+              "t": "p",
+              "x": "Lee tu writeup como si fueras una persona que empieza. ¿Entiende por qué elegiste cada comando? ¿Puede repetir el proceso con tus notas? Si la respuesta es no, añade el motivo de los pasos y elimina los comandos que no sirven."
+            },
+            {
+              "t": "nota",
+              "x": "Escribir en español es una ventaja. Muchos recursos están en inglés, y un writeup claro en tu idioma demuestra comprensión y comunicación."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe un writeup de un laboratorio propio",
+            "pasos": [
+              "Elige una práctica documentada de la fase 08 o de tu cuaderno.",
+              "Escribe el contexto en tres frases, con el tipo de laboratorio y las reglas.",
+              "Redacta el método con cada comando y su motivo.",
+              "Recorta las evidencias para dejar solo las líneas que sostienen tu conclusión.",
+              "Revisa el texto y elimina cualquier dato que no sea genérico."
+            ],
+            "comprobacion": "El writeup tiene las cinco secciones, cada comando explica su motivo y alguien que no estuvo en la práctica podría repetirla sin ayuda. No aparecen datos reales ni soluciones de retos activos."
+          },
+          "recursos": [
+            "portswigger",
+            "owasp-wstg"
+          ]
+        },
+        {
+          "id": "f10-m2-l3",
+          "titulo": "Laboratorio propio documentado",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás documentar tu laboratorio de forma que otra persona pueda reproducirlo, con versiones, pasos y registro de cambios.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Tu laboratorio es, probablemente, la pieza más valiosa de tu portafolio. Un laboratorio documentado demuestra que sabes instalar, configurar, romper y reparar sistemas. Para que tenga valor, otra persona debe poder reproducirlo siguiendo tu documentación, sin llamarte."
+            },
+            {
+              "t": "h",
+              "x": "Qué documentar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Qué anotar",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Máquinas",
+                  "Nombre, función, sistema y red",
+                  "Ubuntu Server, servidor de pruebas, red solo anfitrión"
+                ],
+                [
+                  "Red",
+                  "Rango de direcciones y reglas de aislamiento",
+                  "Rango privado con salida a internet bloqueada"
+                ],
+                [
+                  "Cambios",
+                  "Fecha, qué cambiaste y por qué",
+                  "Abrir el puerto 22 para practicar SSH"
+                ],
+                [
+                  "Instantáneas",
+                  "Nombre y motivo de cada una",
+                  "Base limpia tras instalar"
+                ],
+                [
+                  "Incidencias",
+                  "Qué falló y cómo se resolvió",
+                  "Ping que no respondía por un adaptador mal configurado"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Guarda la documentación en un repositorio de Git. Así cada cambio queda registrado con fecha y autor, y puedes volver atrás si una modificación rompe algo. Un repositorio público debe seguir la regla del portafolio: sin secretos ni datos reales."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git init laboratorio-documentado\ncd laboratorio-documentado\necho \"# Mi laboratorio\" > README.md\ngit add README.md\ngit commit -m \"Documenta red y máquinas del laboratorio\""
+            },
+            {
+              "t": "aviso",
+              "x": "Si el laboratorio tiene claves SSH privadas, contraseñas o certificados reales, no los subas al repositorio. Añádelos a .gitignore antes del primer commit."
+            },
+            {
+              "t": "p",
+              "x": "Un buen laboratorio documentado sigue una secuencia: primero el diagrama de red o una descripción de las máquinas, después los pasos de instalación en orden, luego las pruebas que demuestran que funciona y, por último, los problemas encontrados y cómo se resolvieron. Quien lea tu documentación debe poder seguirla sin improvisar."
+            },
+            {
+              "t": "nota",
+              "x": "Un README claro con los pasos de instalación vale más que una lista larga de herramientas instaladas."
+            }
+          ],
+          "practica": {
+            "titulo": "Documenta tu laboratorio en un repositorio",
+            "pasos": [
+              "Crea una carpeta laboratorio-documentado y entra en ella.",
+              "Crea un README.md con las máquinas, la red y los pasos de arranque.",
+              "Añade una tabla de cambios con fecha y motivo para los cambios que has hecho en la fase 00.",
+              "Inicializa el repositorio con git init y guarda el primer commit.",
+              "Revisa con git status que no hay archivos con secretos incluidos."
+            ],
+            "comprobacion": "El repositorio tiene un historial con al menos un commit y el README permite reproducir el laboratorio. git status no muestra claves, contraseñas ni archivos de máquinas virtuales."
+          },
+          "recursos": [
+            "git-libro",
+            "docker-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué no debe aparecer nunca en un portafolio?",
+          "o": [
+            "Una contraseña o un token de cualquier sistema",
+            "La descripción de tu laboratorio",
+            "Un script escrito por ti con su explicación",
+            "Un informe de un laboratorio propio"
+          ],
+          "c": 0,
+          "e": "Las contraseñas y los tokens nunca se publican, aunque provengan de un laboratorio."
+        },
+        {
+          "p": "¿Qué debe evitar un writeup de un reto activo?",
+          "o": [
+            "Explicar el método general que seguiste y por qué elegiste cada paso",
+            "Mostrar las herramientas que usaste y la versión de cada una de ellas",
+            "Revelar la solución completa del reto",
+            "Incluir una conclusión"
+          ],
+          "c": 2,
+          "e": "Publicar la solución de un reto activo suele estar prohibido por las normas de las plataformas y perjudica a quien aprende."
+        },
+        {
+          "p": "En la estructura recomendada de un writeup, ¿qué sección explica por qué elegiste cada comando?",
+          "o": [
+            "Contexto",
+            "Evidencias",
+            "Conclusión",
+            "Método"
+          ],
+          "c": 3,
+          "e": "El método es la parte donde se describen los pasos, los comandos y su motivo. Las evidencias muestran salidas, sin explicar la decisión."
+        },
+        {
+          "p": "¿Por qué conviene llevar el laboratorio en un repositorio de Git?",
+          "o": [
+            "Para registrar cada cambio con fecha y poder volver atrás",
+            "Para guardar una copia completa de los discos de las máquinas virtuales por si se estropean",
+            "Para que las instantáneas de VirtualBox se creen solas cada vez que modificas algo",
+            "Para ocultar en el historial las contraseñas que se escribieron en los archivos"
+          ],
+          "c": 1,
+          "e": "Git registra la historia de cambios y permite recuperar versiones anteriores. No acelera máquinas ni sustituye copias de seguridad."
+        },
+        {
+          "p": "¿Qué debes hacer si una clave privada SSH está en la carpeta que vas a subir?",
+          "o": [
+            "Subirla igualmente, porque es de un laboratorio",
+            "Cambiarle el nombre y subirla",
+            "Añadirla a .gitignore antes del primer commit",
+            "Publicarla en un archivo oculto"
+          ],
+          "c": 2,
+          "e": "Los secretos deben quedar fuera del repositorio. Excluirlos con .gitignore antes del primer commit evita que queden en el historial."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Portafolio",
+          "r": "Colección de pruebas de tus habilidades: proyectos, scripts, informes y laboratorios documentados."
+        },
+        {
+          "f": "Writeup",
+          "r": "Relato escrito de cómo resolviste un laboratorio o reto, con contexto, método, evidencias y conclusión."
+        },
+        {
+          "f": "Dato sensible",
+          "r": "Contraseña, token, clave o información de terceros que nunca debe publicarse."
+        },
+        {
+          "f": ".gitignore",
+          "r": "Archivo de Git que indica qué archivos no deben incluirse en el repositorio."
+        },
+        {
+          "f": "Reproducibilidad",
+          "r": "Capacidad de que otra persona obtenga el mismo resultado siguiendo tu documentación."
+        },
+        {
+          "f": "Commit",
+          "r": "Registro de Git que guarda un conjunto de cambios con un mensaje y una fecha."
+        }
+      ]
+    },
+    {
+      "id": "f10-m3",
+      "titulo": "Conseguir trabajo",
+      "lecciones": [
+        {
+          "id": "f10-m3-l1",
+          "titulo": "Currículum y perfil",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás redactar un currículum de una página centrado en habilidades comprobables y adaptarlo a una oferta concreta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un currículum de perfil junior en ciberseguridad tiene una tarea: que quien lo lea entienda en menos de un minuto qué sabes hacer y dónde puede comprobarlo. Como no tienes experiencia profesional larga, las pruebas valen más que los años. Por eso la sección de proyectos y laboratorios es la más importante."
+            },
+            {
+              "t": "h",
+              "x": "Estructura práctica"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Datos de contacto y enlace a tu portafolio, con una frase de presentación de dos líneas.",
+                "Habilidades técnicas agrupadas: redes, sistemas, scripting, herramientas, con nivel honesto.",
+                "Proyectos y laboratorios: título, qué hiciste, qué herramientas usaste y el resultado.",
+                "Formación y certificaciones, si las tienes, con fecha de obtención.",
+                "Idiomas y disponibilidad."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Frase débil",
+                "Frase comprobable"
+              ],
+              "filas": [
+                [
+                  "Conocimientos de redes",
+                  "Configuré una red solo anfitrión y documenté el aislamiento"
+                ],
+                [
+                  "Experiencia en seguridad",
+                  "Analicé capturas de tráfico con Wireshark en tres prácticas"
+                ],
+                [
+                  "Buen comunicador",
+                  "Redacté tres writeups técnicos con método y conclusión"
+                ],
+                [
+                  "Sé Linux",
+                  "Administré un servidor Ubuntu con permisos, SSH y cortafuegos básico"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "No incluyas certificaciones que no tienes ni habilidades que no puedes demostrar en una entrevista. Te lo preguntarán, y una mentira se nota rápido."
+            },
+            {
+              "t": "p",
+              "x": "Un error frecuente es llenar la página con cursos de una tarde y olvidar los proyectos. Si tienes un laboratorio documentado, una práctica de análisis de tráfico y un writeup, esas tres piezas valen más que diez líneas de formación. Ordena cada sección de mayor a menor relevancia para el puesto, no por fecha."
+            },
+            {
+              "t": "nota",
+              "x": "Adapta el currículum a cada oferta: lee la descripción y destaca las habilidades que aparecen en ella y que ya tienes."
+            }
+          ],
+          "practica": {
+            "titulo": "Reescribe tu currículum con frases comprobables",
+            "pasos": [
+              "Escribe tu currículum en una página, con las cinco secciones de la lección.",
+              "Sustituye cada frase débil por una frase que indique qué hiciste y dónde se puede ver.",
+              "Enlaza en la sección de proyectos tu portafolio o el repositorio de documentación.",
+              "Elige una oferta real y marca las palabras clave de su descripción que tienes.",
+              "Adapta la presentación para que incluya dos de esas palabras con evidencias reales."
+            ],
+            "comprobacion": "Cada habilidad del currículum tiene una práctica o un enlace que la respalda, y la adaptación incluye al menos dos palabras clave de la oferta, siempre con evidencias reales."
+          },
+          "recursos": [
+            "nice",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f10-m3-l2",
+          "titulo": "Entrevista técnica",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás preparar respuestas a preguntas técnicas básicas con una estructura clara: concepto, ejemplo y cómo se detecta o corrige.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una entrevista técnica de perfil junior, rara vez te pedirán memorizar definiciones. Lo habitual es que te den un escenario y observen cómo razonas. Un buen método es responder en tres partes: qué es, un ejemplo concreto y cómo se detecta o se corrige. Ese orden muestra que entiendes el tema de extremo a extremo."
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo de respuesta estructurada"
+            },
+            {
+              "t": "p",
+              "x": "Pregunta: «¿Qué es una inyección SQL?». Respuesta: es un fallo en el que la entrada del usuario cambia el significado de una consulta. Ejemplo: una búsqueda que concatena texto directamente en la consulta. Corrección: usar consultas preparadas y validar la entrada, y detección: buscar errores de base de datos en los registros de la aplicación."
+            },
+            {
+              "t": "h",
+              "x": "Preguntas típicas y cómo prepararlas"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Diferencia entre amenaza, vulnerabilidad y riesgo: usa tu tienda online de la fase 00.",
+                "Qué ocurre cuando escribes una dirección en el navegador: usa el ciclo de petición y respuesta de la fase 01.",
+                "Por qué no conviene usar una cuenta de administrador a diario: habla de privilegios y mínimo privilegio.",
+                "Qué harías si sospechas que un equipo está infectado: describe la contención y la preservación de evidencia."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Si no sabes algo, dilo y explica cómo lo averiguarías. Inventar una respuesta es lo que más penaliza, porque el entrevistador puede comprobarla en el momento."
+            },
+            {
+              "t": "p",
+              "x": "Practica en voz alta y, si puedes, con otra persona. Grabarte respondiendo dos minutos a cada pregunta revela muletillas y saltos de razonamiento que no notas al leer."
+            }
+          ],
+          "practica": {
+            "titulo": "Simula tres respuestas técnicas",
+            "pasos": [
+              "Escribe tres preguntas de la lista de la lección y añade una que te inquiete.",
+              "Responde a cada una en voz alta con las tres partes: qué es, ejemplo y detección o corrección.",
+              "Graba una respuesta con el móvil y escúchala.",
+              "Anota una muletilla y una parte del razonamiento que quedó confusa.",
+              "Vuelve a responder esa pregunta corrigiendo lo anotado."
+            ],
+            "comprobacion": "Tienes tres respuestas escritas con las tres partes y una grabación de la segunda versión. Si una respuesta no incluye un ejemplo concreto, repítela hasta que lo incluya."
+          },
+          "recursos": [
+            "owasp-top10",
+            "attack"
+          ]
+        },
+        {
+          "id": "f10-m3-l3",
+          "titulo": "Primeros meses y aprendizaje continuo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás planificar los primeros meses en un puesto de entrada y mantener un hábito de aprendizaje que no dependa de la motivación del momento.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Conseguir el primer puesto no es el final del aprendizaje, sino el comienzo de la parte más útil. Los primeros meses sirven para entender cómo funciona una organización real: sus procesos, sus herramientas y a quién pedir ayuda. Un profesional que pregunta bien y documenta lo que aprende avanza mucho más rápido que el que espera a saberlo todo."
+            },
+            {
+              "t": "h",
+              "x": "Qué priorizar en los primeros meses"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Aprender las herramientas que el equipo usa, aunque no sean las que estudiaste.",
+                "Conocer los procedimientos escritos y seguirlos al pie de la letra.",
+                "Llevar un registro de lo aprendido, como en tu cuaderno de notas.",
+                "Pedir retroalimentación periódica a tu responsable."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Hábito de aprendizaje continuo"
+            },
+            {
+              "t": "p",
+              "x": "Mantén una sesión semanal fija, aunque sea corta, en la que practiques algo que no hace tu trabajo diario. Puede ser un reto de una plataforma permitida, un capítulo de documentación o un repaso con tus tarjetas. La constancia pesa más que la intensidad."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca pruebes en sistemas de tu empleador técnicas que no están aprobadas por escrito, aunque tengas acceso. Tener acceso técnico no significa tener permiso para usarlo."
+            },
+            {
+              "t": "p",
+              "x": "En las primeras semanas de un puesto es normal sentirse perdido ante herramientas que no conoces. Anota cada término nuevo en tus tarjetas de repaso espaciado y busca su definición en la documentación del propio equipo. Con el tiempo, esa lista de términos se convierte en tu mapa del entorno."
+            },
+            {
+              "t": "nota",
+              "x": "Revisa tu plan de seis meses al empezar el puesto y ajústalo. Lo que te propusiste al principio puede haber cambiado, y es normal."
+            }
+          ],
+          "practica": {
+            "titulo": "Diseña tu hábito semanal de aprendizaje",
+            "pasos": [
+              "Elige un día y una hora fijos para tu sesión semanal de aprendizaje.",
+              "Escribe tres actividades posibles para esa sesión, de tipos distintos.",
+              "Define qué revisarás al final de cada mes: horas cumplidas y temas dominados.",
+              "Anota las dos primeras preguntas que harás a tu futuro responsable.",
+              "Guarda el plan junto a tu plan de seis meses."
+            ],
+            "comprobacion": "Tienes una sesión semanal con día y hora, tres actividades alternativas, una revisión mensual y dos preguntas preparadas. Si el hábito no sobrevive a dos semanas, reduce su duración antes de abandonarlo."
+          },
+          "recursos": [
+            "anki",
+            "github-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué sección de un currículum de perfil junior suele tener más peso?",
+          "o": [
+            "Una lista larga de herramientas",
+            "Los proyectos y laboratorios con evidencias",
+            "La presentación personal, donde explicas tu motivación y tu pasión por el sector",
+            "La experiencia laboral anterior, aunque no tenga relación con la informática"
+          ],
+          "c": 1,
+          "e": "Como hay poca experiencia profesional, las pruebas verificables como proyectos y laboratorios son lo que más valor aporta."
+        },
+        {
+          "p": "¿Cuál es la forma más sólida de responder a una pregunta técnica en una entrevista?",
+          "o": [
+            "Recitar la definición exacta que aparece en un manual, sin añadir nada que pueda estar mal",
+            "Nombrar varias herramientas relacionadas con el tema para demostrar que las conoces todas",
+            "Contar con detalle todo lo que sabes del área, empezando por su historia y sus siglas",
+            "Decir qué es, dar un ejemplo y explicar cómo se detecta o corrige"
+          ],
+          "c": 3,
+          "e": "La estructura de tres partes muestra que entiendes el tema de principio a fin. Las respuestas breves no demuestran comprensión."
+        },
+        {
+          "p": "Si no sabes la respuesta en una entrevista, ¿qué conviene hacer?",
+          "o": [
+            "Decir que no lo sabes y explicar cómo lo averiguarías",
+            "Dar la respuesta que te suene más plausible con seguridad, para no transmitir dudas",
+            "Cambiar de tema sin avisar",
+            "Decir que no lo sabes y esperar en silencio a que pasen a la siguiente pregunta"
+          ],
+          "c": 0,
+          "e": "Admitir lo que no sabes y explicar cómo lo verificarías es una respuesta profesional. Inventar es lo que más penaliza."
+        },
+        {
+          "p": "¿Qué frase del currículum es comprobable?",
+          "o": [
+            "Soy muy buen comunicador y sé explicar conceptos técnicos a cualquier persona",
+            "Tengo conocimientos avanzados de redes",
+            "Analicé capturas de tráfico con Wireshark en tres prácticas documentadas",
+            "Me apasiona la ciberseguridad y dedico mucho tiempo libre a aprender cosas nuevas"
+          ],
+          "c": 2,
+          "e": "La frase comprobable indica qué hiciste, con qué herramienta y dónde se puede verificar. Las demás son afirmaciones vagas."
+        },
+        {
+          "p": "En tus primeros meses, ¿qué actitud acelera más el aprendizaje?",
+          "o": [
+            "Esperar a saberlo todo antes de preguntar",
+            "Probar técnicas no aprobadas en los sistemas de la empresa",
+            "Evitar cualquier retroalimentación para no equivocarse",
+            "Preguntar bien, seguir los procedimientos y documentar lo aprendido"
+          ],
+          "c": 3,
+          "e": "Preguntar bien, seguir procedimientos y documentar acelera el aprendizaje. Probar técnicas sin aprobación es un riesgo legal y profesional."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Frase comprobable",
+          "r": "Afirmación en el currículum que indica qué hiciste, con qué herramienta y dónde verificarlo."
+        },
+        {
+          "f": "Respuesta en tres partes",
+          "r": "Estructura de entrevista: qué es, un ejemplo concreto y cómo se detecta o corrige."
+        },
+        {
+          "f": "Mínimo privilegio",
+          "r": "Principio de dar a cada cuenta solo los permisos que necesita para su tarea."
+        },
+        {
+          "f": "Sesión semanal fija",
+          "r": "Bloque de tiempo recurrente dedicado a aprender algo fuera del trabajo diario."
+        },
+        {
+          "f": "Retroalimentación",
+          "r": "Información periódica sobre cómo lo estás haciendo, que sirve para ajustar el aprendizaje."
+        },
+        {
+          "f": "Práctica autorizada",
+          "r": "Actividad técnica que tiene permiso escrito o se realiza en una plataforma que lo autoriza."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Plan de seis meses y portafolio inicial",
+    "descripcion": "Entregable de la fase: un plan de seis meses, un portafolio publicado con material revisado y un currículum adaptado a una oferta real, listo para tu primera búsqueda de empleo.",
+    "criterios": [
+      "El plan de seis meses tiene un entregable y una comprobación por mes, con horas semanales realistas.",
+      "El portafolio contiene al menos dos piezas: un writeup de laboratorio propio y el repositorio documentado.",
+      "Ninguna pieza publicada contiene contraseñas, tokens, datos reales ni soluciones de retos activos.",
+      "El currículum tiene frases comprobables que enlazan con una evidencia del portafolio.",
+      "Existe una sesión semanal fija de aprendizaje con revisión mensual escrita."
+    ]
+  }
+}

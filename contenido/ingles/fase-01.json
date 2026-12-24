@@ -1,0 +1,420 @@
+{
+  "id": "f01",
+  "numero": 1,
+  "titulo": "Lo básico cada día: personas y cosas",
+  "resumen": "Usas los artículos y los plurales para hablar de objetos, manejas números, la hora y las fechas, y formas negativas y preguntas con to be.",
+  "modulos": [
+    {
+      "id": "f01-m1",
+      "titulo": "Artículos y sustantivos",
+      "lecciones": [
+        {
+          "id": "f01-m1-l1",
+          "titulo": "Los artículos a, an y the",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás elegir entre a, an y the delante de un sustantivo según sea nuevo, concreto o general.",
+          "contenido": [
+            {"t":"p","x":"Los **artículos** acompañan al sustantivo. En español tenemos el, la, los, las, un, una, unos y unas; en inglés solo hay **tres**: **a**, **an** y **the**. Para elegir bien hay que fijarse en dos cosas: si el sustantivo es **contable** (se puede contar: one book, two books) y si es **concreto** o **general**."},
+            {"t":"tabla","cab":["Artículo","Cuándo se usa","Ejemplo"],"filas":[["a","Singular contable, sonido de consonante","a car (un coche)"],["an","Singular contable, sonido de vocal","an apple (una manzana)"],["the","Algo concreto o ya conocido","the car (el coche de antes)"],["(sin artículo)","Plural o incontable en general","Cars are expensive. (Los coches son caros.)"]]},
+            {"t":"h","x":"A y AN: algo indefinido"},
+            {"t":"p","x":"Usa **a** delante de un sonido de consonante y **an** delante de un sonido de vocal (a, e, i, o, u). Lo que importa es el **sonido**, no la letra. Por eso se dice **a university**, porque la u suena como «yu», y **an hour**, porque la h no suena."},
+            {"t":"ejemplos","x":[
+              {"en":"I have a dog.","es":"Tengo un perro."},
+              {"en":"She is an engineer.","es":"Ella es ingeniera."},
+              {"en":"He is a university student.","es":"Él es estudiante universitario."},
+              {"en":"It takes an hour.","es":"Tarda una hora."}
+            ]},
+            {"t":"h","x":"THE: algo concreto o conocido"},
+            {"t":"p","x":"**The** se usa cuando el que escucha sabe a qué te refieres: porque ya lo mencionaste, porque es único (the sun, the Earth) o porque está claro por el contexto. Delante de consonante se pronuncia algo como «de», y delante de vocal, como «di»."},
+            {"t":"ejemplos","x":[
+              {"en":"The sun is hot today.","es":"El sol está caliente hoy."},
+              {"en":"I bought a shirt. The shirt is blue.","es":"Compré una camisa. La camisa es azul."},
+              {"en":"Close the door, please.","es":"Cierra la puerta, por favor."},
+              {"en":"The Spanish are friendly.","es":"Los españoles son amables."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar el artículo en generalizaciones como en español. «I like the music» indica una música concreta; para hablar de la música en general se dice «I like music». Y no digas «the Spain» ni «the Madrid»: los países y ciudades normalmente no llevan artículo."},
+            {"t":"nota","x":"Con sustantivos en plural o incontables que hablan de algo en general, no se usa artículo: «Dogs are friendly» (Los perros son amables)."}
+          ],
+          "practica": {
+            "titulo": "Elige a, an o the",
+            "pasos": [
+              "Escribe a o an delante de estas palabras: apple, car, hour, university, book, egg.",
+              "Completa estas frases: 1) I see ___ dog in the park. 2) ___ dog is brown. 3) She is ___ actress. 4) ___ sun is bright today.",
+              "Escribe tres frases sobre tu casa usando a, an o the con un objeto cada una."
+            ],
+            "comprobacion": "Paso 1: an apple, a car, an hour, a university, a book, an egg. Paso 2: 1) a, 2) The (ya lo mencionaste), 3) an, 4) The. Criterio del paso 3: cada sustantivo contable en singular lleva a, an o the, según sea nuevo para el oyente o conocido."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f01-m1-l2",
+          "titulo": "El plural de los sustantivos",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás formar el plural de los sustantivos ingleses regulares e irregulares más comunes.",
+          "contenido": [
+            {"t":"p","x":"En inglés, la mayoría de los sustantivos forman el plural añadiendo **-s**, como en español: book → books. Pero hay reglas con **-es** y también plurales irregulares que hay que memorizar. Además, algunos sustantivos son **incontables** y no admiten plural."},
+            {"t":"tabla","cab":["Regla","Singular","Plural"],"filas":[["Normal: +s","car","cars"],["Termina en s, x, ch, sh: +es","bus / box / class","buses / boxes / classes"],["Consonante + y: y → ies","city / baby","cities / babies"],["Vocal + y: solo +s","boy / day","boys / days"],["Irregulares","man / woman / child / person","men / women / children / people"]]},
+            {"t":"h","x":"Ojo con los irregulares"},
+            {"t":"p","x":"Los plurales irregulares no siguen ninguna regla, así que conviene aprenderlos de memoria. Los más comunes son **man → men**, **woman → women**, **child → children**, **person → people**, **foot → feet** y **tooth → teeth**."},
+            {"t":"ejemplos","x":[
+              {"en":"There are three children in the room.","es":"Hay tres niños en la habitación."},
+              {"en":"Many people like this city.","es":"A mucha gente le gusta esta ciudad."},
+              {"en":"I have two dogs and three cats.","es":"Tengo dos perros y tres gatos."},
+              {"en":"The babies are sleeping.","es":"Los bebés están durmiendo."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «childs» o «peoples». Son plurales irregulares: children y people. Además, «people» ya es plural, así que no digas «the peoples» para decir «la gente»."},
+            {"t":"h","x":"Sustantivos incontables"},
+            {"t":"p","x":"Palabras como **information** (información), **water** (agua), **advice** (consejo) o **money** (dinero) no se cuentan en plural. No digas «informations» ni «advices». Para cuantificarlas se usan expresiones como **a piece of** (un trozo de) o **a bit of** (un poco de), que veremos más adelante."},
+            {"t":"ejemplos","x":[
+              {"en":"I need some information.","es":"Necesito algo de información."},
+              {"en":"Can I have a glass of water?","es":"¿Me das un vaso de agua?"},
+              {"en":"She gave me good advice.","es":"Ella me dio un buen consejo."}
+            ]},
+            {"t":"nota","x":"Si no estás seguro del plural de una palabra, mira en un diccionario como Cambridge. Muestra el plural de los irregulares y te avisa de los incontables."}
+          ],
+          "practica": {
+            "titulo": "Escribe el plural",
+            "pasos": [
+              "Escribe el plural de: book, bus, city, box, man, child, day, person.",
+              "Corrige estas frases: 1) I have three childs. 2) There are two boxs on the table. 3) The peoples are happy.",
+              "Escribe cinco frases con plurales sobre tu familia, tus amigos o tus animales."
+            ],
+            "comprobacion": "Plurales: books, buses, cities, boxes, men, children, days, people. Correcciones: 1) three children, 2) two boxes, 3) The people are happy. Criterio: el plural es correcto según la regla o es irregular; los incontables como information o water no llevan -s."
+          },
+          "recursos": ["englishclub","britishcouncil-grammar"]
+        },
+        {
+          "id": "f01-m1-l3",
+          "titulo": "Esto y aquello: this, that, these, those",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás señalar objetos y personas cercanos o lejanos con this, that, these y those.",
+          "contenido": [
+            {"t":"p","x":"Para señalar cosas o personas en inglés usamos **this** y **that** en singular, y **these** y **those** en plural. La diferencia está en la distancia: **this** y **these** son lo que está **cerca** de ti, y **that** y **those** lo que está **lejos**. En inglés solo hay dos niveles de distancia, así que es muy fácil de recordar."},
+            {"t":"tabla","cab":["Distancia","Singular","Plural"],"filas":[["Cerca","this (este, esta, esto)","these (estos, estas)"],["Lejos","that (ese, esa, aquel, aquella)","those (esos, esas, aquellos)"]]},
+            {"t":"h","x":"Cómo se usan"},
+            {"t":"p","x":"Para presentar algo usa **this is** (singular) o **these are** (plural). Para preguntar qué es algo, usa **What is this?** o **What is that?**. Con los plurales, el verbo siempre es **are**. Esto te servirá para señalar objetos en una tienda o en tu mesa."},
+            {"t":"ejemplos","x":[
+              {"en":"This is my phone.","es":"Este es mi teléfono."},
+              {"en":"That is my car over there.","es":"Ese es mi coche, allí."},
+              {"en":"These are my keys.","es":"Estas son mis llaves."},
+              {"en":"Those are the new books.","es":"Esos son los libros nuevos."},
+              {"en":"What is this?","es":"¿Qué es esto?"}
+            ]},
+            {"t":"aviso","x":"Error típico: usar this con plural. «This books» ✗ → «these books» ✓. Y con plural el verbo es are, no is: «These is» ✗ → «These are» ✓."},
+            {"t":"h","x":"Para presentar a personas"},
+            {"t":"p","x":"Para presentar a alguien también se usa **this is**: «This is my friend Ana» (Esta es mi amiga Ana). Y para preguntar quién es alguien, usa **Who is that?** (¿Quién es ese?). Por teléfono, en lugar de «I am Mark» se dice «Hi, this is Mark», que suena más natural."},
+            {"t":"ejemplos","x":[
+              {"en":"This is my friend Ana.","es":"Esta es mi amiga Ana."},
+              {"en":"Who is that man?","es":"¿Quién es ese hombre?"},
+              {"en":"Those are my cousins.","es":"Esos son mis primos."}
+            ]},
+            {"t":"nota","x":"Con that y those no hace falta gesticular siempre; la distancia se entiende por el contexto y, si hace falta, por el tono de voz."}
+          ],
+          "practica": {
+            "titulo": "Señala con this, that, these y those",
+            "pasos": [
+              "Escribe la forma correcta: 1) ___ is my bag (cerca de ti). 2) ___ are my shoes (cerca de ti). 3) ___ mountains are very high (lejos). 4) ___ is my house (lejos, en la distancia).",
+              "Imagina tu mesa de trabajo y escribe tres frases con this is o these are.",
+              "Di en voz alta: «What is that?» y responde en inglés con this o that según la distancia."
+            ],
+            "comprobacion": "Respuestas: 1) This, 2) These, 3) Those, 4) That. Criterio: this y these para lo cercano, that y those para lo lejano; los plurales llevan are. En tus frases de la mesa debe aparecer this is (singular) o these are (plural)."
+          },
+          "recursos": ["britishcouncil-grammar","ego4u"]
+        }
+      ],
+      "quiz": [
+        {"p":"Completa: «I have ___ apple.»","o":["a","an","the","his"],"c":1,"e":"Apple empieza por sonido de vocal, así que se usa an: an apple."},
+        {"p":"¿Cuál es el plural correcto de «child»?","o":["childs","childrens","children","childes"],"c":2,"e":"Child es irregular: su plural es children. No sigue la regla de añadir -s."},
+        {"p":"Completa: «___ sun is very hot today.»","o":["A","An","The","Some"],"c":2,"e":"Sun es único y concreto, algo que todos identifican. Por eso se usa the."},
+        {"p":"¿Cuál es el plural de «city»?","o":["citys","cityes","citis","cities"],"c":3,"e":"Cuando la y va detrás de consonante, se cambia por -ies: city → cities."},
+        {"p":"¿Qué frase es correcta?","o":["I like the music in general.","I like music.","I like the music.","I like musics."],"c":1,"e":"Para hablar de la música en general no se usa artículo: I like music. Musics no existe en inglés."}
+      ],
+      "tarjetas": [
+        {"f":"¿Cuándo se usa «an» en lugar de «a»?","r":"Delante de un sonido de vocal: an apple, an hour"},
+        {"f":"Plural de «child»","r":"children (irregular)"},
+        {"f":"Plural de «city»","r":"cities (la y pasa a ies)"},
+        {"f":"Plural de «box»","r":"boxes (se añade -es)"},
+        {"f":"¿Cuándo se usa «the»?","r":"Cuando el oyente sabe a qué te refieres: the sun, the door"},
+        {"f":"Plural de «man»","r":"men"},
+        {"f":"Sustantivo que no tiene plural: «información»","r":"information (incontable)"}
+      ]
+    },
+    {
+      "id": "f01-m2",
+      "titulo": "Números, hora y fechas",
+      "lecciones": [
+        {
+          "id": "f01-m2-l1",
+          "titulo": "Los números y cuánto cuesta",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir y escribir números hasta el millón y preguntar y decir el precio de las cosas.",
+          "contenido": [
+            {"t":"p","x":"Los números en inglés se parecen a los españoles en su lógica, pero tienen trampas. Los números del **13 al 19** terminan en **-teen** y los de **20 a 90** en **-ty**. Suenan parecidos, así que en los del -teen la sílaba fuerte va al final (thirTEEN) y en los del -ty va al principio (THIRty)."},
+            {"t":"tabla","cab":["Grupo","Ejemplos","Nota"],"filas":[["0 a 10","zero, one, two, three, four, five, six, seven, eight, nine, ten","Los básicos"],["11 y 12","eleven, twelve","Son únicos; no hay «onteen»"],["13 a 19","thirteen, fourteen… nineteen","Terminan en -teen"],["20 a 90","twenty, thirty, forty, fifty…","Terminan en -ty"],["100 y 1000","one hundred, one thousand","Se usa one delante"]]},
+            {"t":"h","x":"Preguntar el precio"},
+            {"t":"p","x":"Para preguntar cuánto cuesta algo, usa **How much is it?** (¿Cuánto cuesta?). Si son varios objetos en plural, usa **How much are they?** o **How much are these…?**. Los precios se dicen con la cifra y la moneda: **five euros** (cinco euros) o **ten dollars** (diez dólares)."},
+            {"t":"ejemplos","x":[
+              {"en":"How much is the coffee?","es":"¿Cuánto cuesta el café?"},
+              {"en":"It's three euros.","es":"Son tres euros."},
+              {"en":"How much are these shoes?","es":"¿Cuánto cuestan estos zapatos?"},
+              {"en":"They are forty-five dollars.","es":"Son cuarenta y cinco dólares."},
+              {"en":"It's one hundred and twenty euros.","es":"Son ciento veinte euros."}
+            ]},
+            {"t":"aviso","x":"Error típico: escribir «fortyfive» sin guion. Se escribe forty-five con guion. Y en inglés británico se dice «one hundred and twenty», con and antes de las decenas."},
+            {"t":"nota","x":"En inglés, el decimal se escribe con punto y los miles con coma: 3.50 se lee «three fifty» y 1,000 se lee «one thousand». Es al revés que en español."},
+            {"t":"p","x":"Los números de teléfono se dicen de uno en uno o en grupos: «five five five» para 555. El doble se dice con double: «double three» para 33."}
+          ],
+          "practica": {
+            "titulo": "Di los números y los precios",
+            "pasos": [
+              "Escribe en letras: 7, 13, 16, 20, 45, 100 y 1.500.",
+              "Escribe cómo preguntarías el precio de un café, de unos zapatos y de un billete de tren.",
+              "Escribe en inglés tres precios de tu última compra en euros, por ejemplo «It's eight euros»."
+            ],
+            "comprobacion": "Respuestas: seven, thirteen, sixteen, twenty, forty-five, one hundred y one thousand five hundred. Preguntas: How much is the coffee? / How much are these shoes? / How much is the train ticket? Criterio: cada cifra se escribe bien y los precios llevan la moneda (euros, dollars)."
+          },
+          "recursos": ["britishcouncil","englishclub"]
+        },
+        {
+          "id": "f01-m2-l2",
+          "titulo": "Decir la hora",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás preguntar la hora y decirla con past, to, half, a quarter u o'clock.",
+          "contenido": [
+            {"t":"p","x":"En inglés se puede decir la hora de dos formas: con **past** (y) y **to** (menos), que es lo más habitual en la conversación, o con **o'clock** para las horas exactas. El reloj de 24 horas se usa sobre todo en horarios de transporte y en contextos oficiales."},
+            {"t":"tabla","cab":["Hora","Forma en inglés","Lectura en español"],"filas":[["3:00","three o'clock","las tres en punto"],["3:10","ten past three","las tres y diez"],["3:15","a quarter past three","las tres y cuarto"],["3:30","half past three","las tres y media"],["3:45","a quarter to four","las cuatro menos cuarto"],["3:50","ten to four","las cuatro menos diez"]]},
+            {"t":"h","x":"Preguntar y responder"},
+            {"t":"p","x":"Para preguntar la hora usa **What time is it?** o, de forma más educada, **Do you have the time?**. La respuesta empieza siempre con **It's…**. Para decir «a las…» con una hora concreta usa **at**: «at three o'clock» (a las tres en punto)."},
+            {"t":"ejemplos","x":[
+              {"en":"What time is it?","es":"¿Qué hora es?"},
+              {"en":"It's a quarter past nine.","es":"Son las nueve y cuarto."},
+              {"en":"It's half past two in the afternoon.","es":"Son las dos y media de la tarde."},
+              {"en":"The class starts at ten to eight.","es":"La clase empieza a las ocho menos diez."},
+              {"en":"Lunch is at one o'clock.","es":"El almuerzo es a la una en punto."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «three and half» para las tres y media. La forma correcta es half past three. Y no se dice «It's the one», sino «It's one o'clock»."},
+            {"t":"p","x":"Para indicar la franja del día se usan **a.m.** (de medianoche a mediodía) y **p.m.** (de mediodía a medianoche). Por ejemplo: «I wake up at 7 a.m.» (Me despierto a las 7 de la mañana)."},
+            {"t":"nota","x":"Con horarios de tren, avión o médico, es habitual el reloj de 24 horas: «The train leaves at fifteen hundred» (El tren sale a las 15:00)."},
+            {"t":"ejemplos","x":[
+              {"en":"I wake up at 7 a.m.","es":"Me despierto a las 7 de la mañana."},
+              {"en":"The shop closes at 9 p.m.","es":"La tienda cierra a las 9 de la noche."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Di la hora",
+            "pasos": [
+              "Escribe la hora en inglés para: 2:00, 4:15, 6:30, 9:45 y 11:10.",
+              "Escribe la pregunta «What time is it?» y dos respuestas: una con hora exacta y otra con y cuarto.",
+              "Di en voz alta la hora actual en inglés cada vez que mires el reloj durante un día."
+            ],
+            "comprobacion": "Respuestas: two o'clock; a quarter past four; half past six; a quarter to ten; ten past eleven (o eleven ten). Criterio: past para las y, to para las menos, half para la y media, a quarter para el cuarto, y o'clock solo en horas exactas."
+          },
+          "recursos": ["englishclub","forvo"]
+        },
+        {
+          "id": "f01-m2-l3",
+          "titulo": "Días, meses, fechas y la edad",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir los días, los meses, la fecha de hoy y tu edad en inglés.",
+          "contenido": [
+            {"t":"p","x":"Los días de la semana y los meses se escriben con **mayúscula inicial** en inglés, aunque no sean nombres propios. Ten en cuenta que en muchos países de habla inglesa la semana empieza el domingo, mientras que en España suele empezar el lunes. Los nombres son **Monday** (lunes) y **Sunday** (domingo)."},
+            {"t":"tabla","cab":["Día en inglés","Significado"],"filas":[["Monday","lunes"],["Tuesday","martes"],["Wednesday","miércoles"],["Thursday","jueves"],["Friday","viernes"],["Saturday","sábado"],["Sunday","domingo"]]},
+            {"t":"p","x":"Los meses son: January (enero), February (febrero), March (marzo), April (abril), May (mayo), June (junio), July (julio), August (agosto), September (septiembre), October (octubre), November (noviembre) y December (diciembre)."},
+            {"t":"h","x":"Decir la fecha"},
+            {"t":"p","x":"Para decir la fecha usas el número ordinal, precedido de **the**: **the first** (el primero), **the second**, **the third**, **the fourth**… En inglés británico se dice primero el día: **the fifth of May**. En inglés americano se dice primero el mes: **May fifth**."},
+            {"t":"ejemplos","x":[
+              {"en":"Today is Monday.","es":"Hoy es lunes."},
+              {"en":"My birthday is on the fifth of May.","es":"Mi cumpleaños es el 5 de mayo."},
+              {"en":"It's the first of January.","es":"Es el 1 de enero."},
+              {"en":"Our meeting is on Friday.","es":"Nuestra reunión es el viernes."}
+            ]},
+            {"t":"aviso","x":"Error típico: escribir los días y los meses en minúscula. «monday» ✗ → «Monday» ✓. Y en fechas no digas «the five of May», sino «the fifth of May»."},
+            {"t":"h","x":"La edad"},
+            {"t":"p","x":"Para decir la edad usa **I am** + número + **years old**: «I am thirty years old». En la conversación basta con **I'm thirty**. Recuerda que en inglés no se usa «have» para la edad: no digas «I have thirty years»."},
+            {"t":"ejemplos","x":[
+              {"en":"I'm thirty years old.","es":"Tengo treinta años."},
+              {"en":"How old are you?","es":"¿Cuántos años tienes?"},
+              {"en":"She is seven.","es":"Ella tiene siete años."},
+              {"en":"My brother is older than me.","es":"Mi hermano es mayor que yo."}
+            ]},
+            {"t":"nota","x":"Para preguntar la fecha de hoy: «What's the date today?» (¿Qué fecha es hoy?). Los años se dicen en dos partes: 2026 es «twenty twenty-six»."}
+          ],
+          "practica": {
+            "titulo": "Fechas, días y edad",
+            "pasos": [
+              "Escribe en inglés el día de la semana de hoy y el de otros tres días de tu semana.",
+              "Escribe tu fecha de nacimiento en inglés con día, mes y año.",
+              "Responde en voz alta a «How old are you?» y a «What's the date today?»."
+            ],
+            "comprobacion": "Criterio: días y meses con mayúscula inicial (Monday, March); fechas con el ordinal y the (the first of May); edad con I am + número + years old o I'm + número, sin have. Ejemplo: «I was born on the fourteenth of July, nineteen ninety.»"
+          },
+          "recursos": ["englishclub","cambridge-dic"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cómo se escribe el número 13?","o":["thirteen","thirtin","threeteen","thirteenth"],"c":0,"e":"Thirteen es el número 13. Thirteenth es el ordinal, «decimotercero»."},
+        {"p":"¿Cuál es la forma correcta de preguntar el precio de unos zapatos?","o":["How many is the shoes?","How much are these shoes?","How much is these shoes?","What price is shoes?"],"c":1,"e":"Con un plural, como shoes, el verbo es are: How much are these shoes?"},
+        {"p":"¿Qué significa «It's half past three»?","o":["Son las tres en punto","Son las tres y cuarto","Son las tres y media","Son las tres menos cuarto"],"c":2,"e":"Half past three significa «las tres y media», la mitad de la hora después de las tres."},
+        {"p":"¿Cómo se dice «las nueve menos cuarto»?","o":["a quarter past nine","half to nine","nine minus a quarter","a quarter to nine"],"c":3,"e":"A quarter to nine es «las nueve menos cuarto», para decir cuánto falta para la hora en punto."},
+        {"p":"¿Cuál de estas frases dice la edad correctamente?","o":["I have 30 years of age and more.","I am 30 years old.","I'm have 30.","I am 30 ages."],"c":1,"e":"Con la edad se usa I am + número + years old. La forma con have no se usa en inglés."}
+      ],
+      "tarjetas": [
+        {"f":"Número 13 en inglés","r":"Thirteen (-teen, con el acento en TEEN)"},
+        {"f":"Número 20 en inglés","r":"Twenty (-ty, con el acento al principio)"},
+        {"f":"¿Cómo se pregunta el precio de algo?","r":"How much is it? / How much are they?"},
+        {"f":"Son las tres y cuarto","r":"It's a quarter past three"},
+        {"f":"Son las cuatro menos diez","r":"It's ten to four"},
+        {"f":"¿Cómo se pregunta la hora?","r":"What time is it?"},
+        {"f":"Tengo 25 años (en inglés)","r":"I'm twenty-five (years old)"}
+      ]
+    },
+    {
+      "id": "f01-m3",
+      "titulo": "Preguntas y negaciones con to be",
+      "lecciones": [
+        {
+          "id": "f01-m3-l1",
+          "titulo": "El negativo de to be",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás negar frases con am, is y are usando not y sus contracciones.",
+          "contenido": [
+            {"t":"p","x":"Para negar una frase con **to be** solo tienes que añadir **not** justo después del verbo: **I am not** (no soy o no estoy), **you are not** (no eres o no estás), **she is not** (ella no es o no está). En la conversación casi siempre se usan contracciones, que son más naturales."},
+            {"t":"tabla","cab":["Pronombre","Forma completa","Contracción"],"filas":[["I","I am not","I'm not"],["you","you are not","you aren't / you're not"],["he / she / it","he is not","he isn't / he's not"],["we / they","we are not","we aren't / we're not"]]},
+            {"t":"h","x":"Ojo con I"},
+            {"t":"p","x":"Con **I** no existe la forma **I aren't**. Solo se dice **I'm not**. Con **you**, **we** y **they** puedes usar **aren't** o **you're not**, pero nunca *you not are*. Con **he**, **she** e **it** puedes usar **isn't** o **'s not**."},
+            {"t":"ejemplos","x":[
+              {"en":"I'm not tired.","es":"No estoy cansado."},
+              {"en":"You aren't late.","es":"No llegas tarde."},
+              {"en":"She isn't at home.","es":"Ella no está en casa."},
+              {"en":"It's not expensive.","es":"No es caro."},
+              {"en":"They're not from Spain.","es":"No son de España."}
+            ]},
+            {"t":"aviso","x":"Error típico: poner not antes del verbo, como «I not am happy» ✗ → «I am not happy» ✓. Y no uses doble negación: en inglés se niega una sola vez."},
+            {"t":"h","x":"Negar una frase que ya conoces"},
+            {"t":"p","x":"Puedes negar cualquier frase con to be que ya conoces. Si dices «It's cold» (hace frío), la negación es «It's not cold» (no hace frío). El verbo se queda en su sitio y solo añades not."},
+            {"t":"ejemplos","x":[
+              {"en":"It's not cold today.","es":"Hoy no hace frío."},
+              {"en":"We're not ready.","es":"No estamos listos."},
+              {"en":"He isn't my brother. He's my cousin.","es":"No es mi hermano. Es mi primo."}
+            ]},
+            {"t":"nota","x":"En la conversación, «It isn't» y «It's not» significan lo mismo. Ambas son correctas; la contracción con n't suele sonar más natural."}
+          ],
+          "practica": {
+            "titulo": "Niega las frases",
+            "pasos": [
+              "Escribe la forma negativa (con not) de: I am tired. You are late. She is here. It is hot. We are ready. They are students.",
+              "Escribe la contracción negativa de cada frase anterior, usando aren't o isn't cuando sea posible.",
+              "Escribe tres frases negativas sobre ti: tu trabajo, tu casa y tu estado de ánimo."
+            ],
+            "comprobacion": "Negativo: I am not tired / You are not late / She is not here / It is not hot / We are not ready / They are not students. Contracciones: I'm not tired / You aren't late / She isn't here / It isn't hot / We aren't ready / They aren't students. Criterio: not va después de am, is o are, y con I solo sirve I'm not."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f01-m3-l2",
+          "titulo": "Preguntas sí/no y respuestas cortas",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás hacer preguntas sí/no con to be y responderlas con respuestas cortas completas.",
+          "contenido": [
+            {"t":"p","x":"Para hacer una pregunta con **to be**, el verbo se coloca **delante** del sujeto: «You are tired» → «Are you tired?». Esta inversión es la clave. Las respuestas cortas repiten el verbo: **Yes, I am** o **No, I'm not**. En inglés una respuesta solo con «yes» o «no» suena incompleta en la escritura y en los exámenes."},
+            {"t":"tabla","cab":["Afirmación","Pregunta","Respuesta corta"],"filas":[["I am late.","Am I late?","Yes, you are. / No, you aren't."],["She is at home.","Is she at home?","Yes, she is. / No, she isn't."],["They are ready.","Are they ready?","Yes, they are. / No, they aren't."],["It is cold.","Is it cold?","Yes, it is. / No, it isn't."]]},
+            {"t":"h","x":"Responder en la práctica"},
+            {"t":"p","x":"Muchos hispanohablantes responden solo «yes» o «no», pero en inglés la respuesta completa incluye el sujeto y el verbo de la pregunta. Si te preguntan «Are you Spanish?», responde «Yes, I am». En la conversación informal también se oye «yes» solo, pero la forma completa es la segura."},
+            {"t":"ejemplos","x":[
+              {"en":"Is this your bag?","es":"¿Es esta tu bolsa?"},
+              {"en":"Yes, it is.","es":"Sí, lo es."},
+              {"en":"Are you ready?","es":"¿Estás listo?"},
+              {"en":"No, I'm not. Wait a minute.","es":"No, no estoy listo. Espera un minuto."},
+              {"en":"Is she your sister?","es":"¿Es ella tu hermana?"},
+              {"en":"Yes, she is.","es":"Sí, lo es."}
+            ]},
+            {"t":"aviso","x":"Error típico: responder a una pregunta con to be usando have, como «Yes, I have». La respuesta siempre repite el verbo de la pregunta: «Yes, I am»."},
+            {"t":"nota","x":"En las preguntas sí/no el orden es verbo + sujeto. Si la pregunta empieza por una palabra como what o where, el orden es el mismo, pero con una palabra delante; lo verás en la última lección."},
+            {"t":"h","x":"Preguntas sobre ti"},
+            {"t":"ejemplos","x":[
+              {"en":"Are you from Mexico?","es":"¿Eres de México?"},
+              {"en":"No, I'm from Chile.","es":"No, soy de Chile."},
+              {"en":"Is your house big?","es":"¿Es grande tu casa?"}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Pregunta y responde",
+            "pasos": [
+              "Escribe la pregunta para cada afirmación: 1) You are happy. 2) He is at school. 3) We are late. 4) It is ready.",
+              "Responde a cada pregunta del paso 1 con una respuesta corta afirmativa y otra negativa.",
+              "Di en voz alta las preguntas y respuestas, como si hablaras con un compañero."
+            ],
+            "comprobacion": "Preguntas: 1) Are you happy? 2) Is he at school? 3) Are we late? 4) Is it ready? Respuestas: Yes, I am / No, I'm not (o you, he, we, it según la pregunta). Criterio: el verbo va antes del sujeto y la respuesta corta repite el verbo."
+          },
+          "recursos": ["ego4u","englishpage"]
+        },
+        {
+          "id": "f01-m3-l3",
+          "titulo": "Palabras interrogativas (what, where, who, how, why)",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás hacer preguntas de información con what, where, who, how, why y when.",
+          "contenido": [
+            {"t":"p","x":"Las **palabras interrogativas** (las llamadas *wh-words*) van **al principio** de la pregunta, seguidas del verbo y del sujeto: **What is your name?** (¿Cuál es tu nombre?). Sirven para pedir información: qué, dónde, quién, cómo, por qué y cuándo."},
+            {"t":"tabla","cab":["Palabra","Significado","Ejemplo"],"filas":[["What","qué, cuál","What is this? (¿Qué es esto?)"],["Where","dónde","Where are you? (¿Dónde estás?)"],["Who","quién","Who is he? (¿Quién es él?)"],["How","cómo, qué tal","How are you? (¿Cómo estás?)"],["Why","por qué","Why are you sad? (¿Por qué estás triste?)"],["When","cuándo","When is the party? (¿Cuándo es la fiesta?)"]]},
+            {"t":"h","x":"La estructura"},
+            {"t":"p","x":"La estructura es: **palabra interrogativa + to be + sujeto**. Por ejemplo, **Where + is + the bank?** (¿Dónde está el banco?). Con **you**, **we** o **they**, el verbo es **are**: **Where are you?**. Con **I** el verbo es **am**: **What am I doing?** (¿Qué estoy haciendo?)."},
+            {"t":"ejemplos","x":[
+              {"en":"Where is the station?","es":"¿Dónde está la estación?"},
+              {"en":"Who is your teacher?","es":"¿Quién es tu profesor?"},
+              {"en":"How old are you?","es":"¿Cuántos años tienes?"},
+              {"en":"Why is it closed?","es":"¿Por qué está cerrado?"},
+              {"en":"What are these?","es":"¿Qué son estos?"}
+            ]},
+            {"t":"aviso","x":"Error típico: no invertir el orden, como en «Where you are?» ✗ → «Where are you?» ✓. En español el orden es flexible; en inglés es obligatorio: palabra interrogativa + verbo + sujeto."},
+            {"t":"h","x":"Responder a preguntas de información"},
+            {"t":"p","x":"Las preguntas con wh- no se responden con sí o no. Hay que dar la información que piden: «Where is the bank?» → «It's on the corner» (Está en la esquina)."},
+            {"t":"ejemplos","x":[
+              {"en":"What is your name? My name is Ana.","es":"¿Cuál es tu nombre? Me llamo Ana."},
+              {"en":"Where are you from? I'm from Bogotá.","es":"¿De dónde eres? Soy de Bogotá."},
+              {"en":"How are you today? I'm fine, thanks.","es":"¿Cómo estás hoy? Bien, gracias."}
+            ]},
+            {"t":"nota","x":"«What's» es la contracción de «what is», y «Where's» de «where is». Son muy comunes en la conversación, así que las oirás a menudo."}
+          ],
+          "practica": {
+            "titulo": "Haz preguntas",
+            "pasos": [
+              "Escribe la pregunta con la palabra indicada: 1) (what) ___ this? 2) (where) ___ you from? 3) (who) ___ that? 4) (how) ___ you? 5) (why) ___ he late?",
+              "Escribe tres preguntas para un compañero usando when, where y what.",
+              "Di en voz alta cada pregunta del paso 1 y respóndete tú mismo con una frase completa."
+            ],
+            "comprobacion": "Respuestas: 1) What is this? 2) Where are you from? 3) Who is that? 4) How are you? 5) Why is he late? Criterio: la palabra interrogativa va al principio, seguida del verbo y del sujeto. Con you el verbo es are."
+          },
+          "recursos": ["ego4u","britishcouncil-grammar"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cuál es la forma negativa correcta de «She is tired»?","o":["She not is tired.","She is no tired.","She isn't tired.","She not tired is."],"c":2,"e":"El negativo se forma con not después de is: She isn't tired (o She is not tired)."},
+        {"p":"¿Cuál es la respuesta corta correcta a «Are you ready?»","o":["Yes, I do.","Yes, I am.","Yes, I have.","Yes, I ready."],"c":1,"e":"La respuesta corta repite el verbo de la pregunta: Yes, I am."},
+        {"p":"Completa la pregunta: «___ it cold outside?»","o":["Is","Are","Am","Be"],"c":0,"e":"Con it se usa is: Is it cold outside? (¿Hace frío fuera?)."},
+        {"p":"¿Cuál es la pregunta correcta?","o":["Where you are?","Where is you?","Where you is?","Where are you?"],"c":3,"e":"Con una palabra interrogativa: palabra + verbo + sujeto. Where are you?"},
+        {"p":"¿Cuál es la contracción negativa correcta de «I am not»?","o":["I amn't","I aren't","I'm not","I isn't"],"c":2,"e":"Con I la forma negativa es I'm not. I aren't y I isn't no existen; I amn't no es habitual."}
+      ],
+      "tarjetas": [
+        {"f":"Negativo de «you are»","r":"you are not (you aren't / you're not)"},
+        {"f":"Negativo de «I am»","r":"I'm not (nunca «I aren't»)"},
+        {"f":"Respuesta corta a «Is he at home?» (sí)","r":"Yes, he is."},
+        {"f":"Respuesta corta a «Are they late?» (no)","r":"No, they aren't."},
+        {"f":"Significado de «Where»","r":"Dónde"},
+        {"f":"Significado de «Why»","r":"Por qué"},
+        {"f":"¿Cómo se dice «¿Quién es ella?»?","r":"Who is she?"}
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Mi mundo en números",
+    "descripcion": "Escribe entre 8 y 10 frases describiendo tu habitación o tu casa: qué objetos hay y dónde están, cuánto cuestan dos de ellos, qué hora es ahora y cuántos años tienes. Usa this, that, these y those con is y are, junto con números y la hora.",
+    "criterios": [
+      "Usas this y these para lo cercano, y that y those para lo lejano.",
+      "Usas a, an o the correctamente delante de cada sustantivo.",
+      "Incluyes al menos tres números (precio, cantidad o edad) escritos correctamente.",
+      "Dices la hora con la forma correcta (o'clock, past, to, half o a quarter).",
+      "Escribes al menos una frase negativa con not y una pregunta con to be.",
+      "Tu texto tiene entre 8 y 10 frases, con mayúscula inicial y punto final."
+    ]
+  }
+}

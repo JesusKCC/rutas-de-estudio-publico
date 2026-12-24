@@ -1,0 +1,498 @@
+{
+  "id": "f03",
+  "numero": 3,
+  "titulo": "Describir el mundo",
+  "resumen": "Aprenderás a decir qué hay en un lugar, a describir personas y cosas, a hablar de habilidades con can y a expresar de quién es algo con los posesivos.",
+  "modulos": [
+    {
+      "id": "f03-m1",
+      "titulo": "Hay: there is / there are",
+      "lecciones": [
+        {
+          "id": "f03-m1-l1",
+          "titulo": "there is / there are",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir qué hay en un lugar, en singular o en plural, y hacer preguntas y negaciones con there is y there are.",
+          "contenido": [
+            {"t":"p","x":"Para decir que **hay** algo en un lugar, en inglés usas **there is** (si es uno) o **there are** (si son varios). Aquí **there** no significa «allí»: es solo una palabra que introduce la frase. En español decimos «hay» sin sujeto; en inglés el **there** hace de sujeto y nunca se puede omitir."},
+            {"t":"tabla","cab":["Forma","Cuándo se usa","Ejemplo","Traducción"],"filas":[["there is","uno o algo que no se cuenta","There is a book on the table.","Hay un libro sobre la mesa."],["there are","dos o más cosas","There are two chairs.","Hay dos sillas."],["there isn't","negativo singular","There isn't a bank here.","Aquí no hay ningún banco."],["there aren't","negativo plural","There aren't any shops.","No hay ninguna tienda."]]},
+            {"t":"h","x":"Preguntas y respuestas cortas"},
+            {"t":"p","x":"Para preguntar, **there** pasa detrás del verbo: **Is there…?** (¿hay…?) o **Are there…?** (¿hay…? en plural). La respuesta corta repite el verbo: **Yes, there is** / **No, there isn't**, o **Yes, there are** / **No, there aren't**."},
+            {"t":"ejemplos","x":[
+              {"en":"There is a park near my house.","es":"Hay un parque cerca de mi casa."},
+              {"en":"There are five people in the room.","es":"Hay cinco personas en la habitación."},
+              {"en":"There is a problem.","es":"Hay un problema."},
+              {"en":"Is there a supermarket near here?","es":"¿Hay un supermercado cerca de aquí?"},
+              {"en":"Yes, there is. It's over there.","es":"Sí, hay uno. Está allí."},
+              {"en":"Are there any buses at night?","es":"¿Hay autobuses por la noche?"}
+            ]},
+            {"t":"aviso","x":"Error típico: olvidar el there. «Is a bank near here?» ✗ → «Is there a bank near here?» ✓. Tampoco uses «have» para decir «hay»: «There is a car» significa «hay un coche»; «I have a car» significa «yo tengo un coche»."},
+            {"t":"h","x":"Singular o plural: la regla práctica"},
+            {"t":"p","x":"Mira lo que viene detrás de there. Si es una sola cosa, o algo que no se cuenta (water, money, time), usa **is**. Si son varias cosas contables, usa **are**. Al hablar, **there is** se une casi en una sola palabra: «there's a» (suena como «derz a»)."},
+            {"t":"ul","x":["There is some water in the glass. → Hay agua en el vaso. (agua: incontable, singular)","There is a lot of traffic today. → Hoy hay mucho tráfico. (tráfico: singular)","There are many cars on the road. → Hay muchos coches en la carretera. (plural)"]},
+            {"t":"nota","x":"En inglés británico y americano se usa igual there is / there are. Las diferencias de vocabulario (lift o elevator, por ejemplo) las verás más adelante."}
+          ],
+          "practica": {
+            "titulo": "Describe tu casa con there is / there are",
+            "pasos": [
+              "Escribe 5 frases sobre tu casa o tu calle: 3 con there is y 2 con there are.",
+              "Escribe 2 preguntas con Is there… ? o Are there… ? y responde cada una en voz alta con Yes / No y la forma corta.",
+              "Traduce al inglés: «Hay un perro en el jardín. No hay ascensor. ¿Hay wifi aquí?»"
+            ],
+            "comprobacion": "Traducción de referencia: «There is a dog in the garden.» «There isn't a lift.» (en americano, elevator) «Is there Wi-Fi here?». Revisa que cada frase lleve there seguido de is o are, que uses are con plurales y que las preguntas empiecen por Is there o Are there."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f03-m1-l2",
+          "titulo": "some y any; a lot of",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar some, any y a lot of para hablar de cantidades indefinidas en afirmativas, negativas y preguntas.",
+          "contenido": [
+            {"t":"p","x":"**Some** y **any** significan «algo de», «algunos» o «ninguno», según la frase. El español no siempre marca la diferencia, así que conviene aprender la regla: **some** va sobre todo en afirmativas; **any** va en negativas y en preguntas. Sirven tanto con cosas contables (apples) como con cosas incontables (water)."},
+            {"t":"tabla","cab":["Tipo de frase","Palabra","Ejemplo","Traducción"],"filas":[["Afirmativa","some","There is some milk.","Hay algo de leche."],["Negativa","any","There isn't any milk.","No hay leche."],["Pregunta","any","Are there any apples?","¿Hay manzanas?"],["Oferta o petición amable","some","Would you like some tea?","¿Quieres un poco de té?"]]},
+            {"t":"h","x":"Cosas contables e incontables"},
+            {"t":"p","x":"Con plurales contables usas **some apples** y **any apples**. Con incontables usas **some water** y **any water**. Para decir «mucho» o «muchos» sirve **a lot of**, que funciona en afirmativas, negativas y preguntas, así que es la opción más segura al principio."},
+            {"t":"ejemplos","x":[
+              {"en":"I have some friends in London.","es":"Tengo algunos amigos en Londres."},
+              {"en":"We don't have any time.","es":"No tenemos tiempo."},
+              {"en":"Do you have any questions?","es":"¿Tienes alguna pregunta?"},
+              {"en":"There are a lot of people here.","es":"Hay mucha gente aquí."},
+              {"en":"She drinks a lot of water.","es":"Ella bebe mucha agua."},
+              {"en":"Can I have some bread, please?","es":"¿Me das un poco de pan, por favor?"}
+            ]},
+            {"t":"aviso","x":"Falso amigo: any no siempre significa «cualquier». En una negativa, not any equivale a «ningún» o «ninguno»: «I don't have any money» significa «No tengo dinero», no «No tengo cualquier dinero». Y en afirmativas evita much: di «a lot of money», no «much money»."},
+            {"t":"nota","x":"Lots of significa lo mismo que a lot of, pero es más informal: «lots of friends» (muchos amigos). En una conversación con amigos, las dos valen."},
+            {"t":"p","x":"Piensa en una regla fácil: si la frase es positiva y ofreces algo, **some**. Si la frase es negativa o preguntas si existe algo, **any**. Con **a lot of** no tienes que decidir, y eso te quita muchos errores."}
+          ],
+          "practica": {
+            "titulo": "Elige some o any",
+            "pasos": [
+              "Rellena los huecos: 1) There is ___ milk in the fridge. 2) There aren't ___ eggs. 3) Are there ___ biscuits? 4) I have ___ friends in Madrid.",
+              "Escribe 3 frases: una afirmativa con some, una negativa con any y una pregunta con any.",
+              "Di en voz alta «a lot of people» y «a lot of time» varias veces, con naturalidad."
+            ],
+            "comprobacion": "Respuestas: 1) some 2) any 3) any 4) some. En el paso 2, ejemplos válidos: «There is some sugar.», «There isn't any coffee.», «Is there any bread?». Si usaste some en una pregunta sin oferta, la frase suena rara: en preguntas normales usa any."
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f03-m1-l3",
+          "titulo": "Preposiciones de lugar (in, on, under, next to, between)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir dónde está algo usando in, on, under, next to, between, in front of y behind.",
+          "contenido": [
+            {"t":"p","x":"Las preposiciones de lugar indican **dónde** está algo. Muchas se traducen igual que en español, pero **in** y **on** se confunden con facilidad. Empieza por estas siete: in, on, under, next to, between, in front of y behind. Con ellas puedes describir casi cualquier habitación."},
+            {"t":"tabla","cab":["Preposición","Significa","Ejemplo","Traducción"],"filas":[["in","dentro de","The keys are in the bag.","Las llaves están en la bolsa."],["on","encima de, sobre","The cup is on the table.","La taza está sobre la mesa."],["under","debajo de","The cat is under the bed.","El gato está debajo de la cama."],["next to","al lado de","The bank is next to the station.","El banco está al lado de la estación."],["between","entre (dos cosas)","The shop is between the bakery and the bar.","La tienda está entre la panadería y el bar."],["in front of","delante de","My car is in front of the house.","Mi coche está delante de la casa."],["behind","detrás de","The garden is behind the house.","El jardín está detrás de la casa."]]},
+            {"t":"h","x":"Cuidado con in y on"},
+            {"t":"p","x":"Con **in** piensas en algo que está dentro de un espacio (una caja, una habitación, un país, una ciudad). Con **on** piensas en una superficie (la mesa, la pared, el suelo). Son las dos preposiciones que más errores provocan, así que practícalas con objetos de tu alrededor."},
+            {"t":"ejemplos","x":[
+              {"en":"The book is in my bag.","es":"El libro está en mi bolso."},
+              {"en":"The picture is on the wall.","es":"El cuadro está en la pared."},
+              {"en":"She lives in London.","es":"Ella vive en Londres."},
+              {"en":"The glasses are on the table.","es":"Las gafas están sobre la mesa."},
+              {"en":"The dog is in front of the door.","es":"El perro está delante de la puerta."},
+              {"en":"There is a mirror between the windows.","es":"Hay un espejo entre las ventanas."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar in para una superficie. «The phone is in the table» ✗ → «The phone is on the table» ✓. Y no pongas of detrás de next to ni de near: se dice «next to the station» y «near the station», sin of."},
+            {"t":"h","x":"Practica en tu casa"},
+            {"t":"p","x":"Mira tu habitación y describe tres objetos con preposiciones distintas. Es la forma más rápida de fijar el vocabulario, porque lo asocias a algo que ves todos los días."},
+            {"t":"nota","x":"«In front of» lleva of al final, y «next to» lleva to. Memorízalas como bloques fijos, no como palabras sueltas."}
+          ],
+          "practica": {
+            "titulo": "Describe tu habitación con preposiciones",
+            "pasos": [
+              "Elige 5 objetos de tu habitación y escribe una frase por cada uno con una preposición distinta (in, on, under, next to, between…).",
+              "Di las 5 frases en voz alta, dos veces cada una.",
+              "Traduce al inglés: «El reloj está en la pared. La silla está al lado de la mesa. El bolso está debajo de la cama.»"
+            ],
+            "comprobacion": "Traducción de referencia: «The clock is on the wall. The chair is next to the table. The bag is under the bed.» Revisa que uses on para superficies (on the wall, on the table), in para espacios cerrados (in the box) y que next to no lleve of."
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        }
+      ],
+      "quiz": [
+        {"p":"Elige la forma correcta: ___ two chairs in the room.","o":["There is","It are","They is","There are"],"c":3,"e":"«Two chairs» es plural, así que va there are. «It are» y «They is» son incorrectos."},
+        {"p":"¿Cómo se pregunta «¿Hay un banco cerca de aquí?»?","o":["Is a bank near here?","Have a bank near here?","Is there a bank near here?","Are there a bank near here?"],"c":2,"e":"Las preguntas con there empiezan por Is there… cuando lo que sigue es singular. «Are there a bank» mezcla plural y singular, y «Is a bank» olvida el there."},
+        {"p":"Completa: There are some eggs, but there ___ any milk.","o":["isn't","aren't","doesn't","hasn't"],"c":0,"e":"Con milk (incontable, singular) se usa there isn't. Aren't es para plurales y doesn't o hasn't no son formas de there."},
+        {"p":"¿Qué preposición significa «debajo de»?","o":["between","behind","on","under"],"c":3,"e":"Under significa debajo de. On es «sobre», between es «entre dos cosas» y behind es «detrás de»."},
+        {"p":"Completa: The cup is ___ the table. (la taza está sobre la mesa)","o":["in","at","on","under"],"c":2,"e":"Para una superficie se usa on: on the table. In indica dentro de un espacio y under indica debajo."}
+      ],
+      "tarjetas": [
+        {"f":"Hay un libro sobre la mesa.","r":"There is a book on the table."},
+        {"f":"Hay dos sillas.","r":"There are two chairs."},
+        {"f":"No hay ningún banco aquí.","r":"There isn't a bank here."},
+        {"f":"Hay algo de leche (afirmativa)","r":"There is some milk."},
+        {"f":"Negativa con cosas incontables: no hay leche","r":"There isn't any milk."},
+        {"f":"debajo de","r":"under"},
+        {"f":"entre (dos cosas)","r":"between"},
+        {"f":"Hay mucha gente","r":"There are a lot of people."}
+      ]
+    },
+    {
+      "id": "f03-m2",
+      "titulo": "Adjetivos y descripciones",
+      "lecciones": [
+        {
+          "id": "f03-m2-l1",
+          "titulo": "Adjetivos: dónde van y que no cambian",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás colocar los adjetivos en su sitio, delante o detrás de to be, sin cambiarlos nunca en plural.",
+          "contenido": [
+            {"t":"p","x":"En inglés el adjetivo va **antes** del sustantivo y **no cambia nunca**: no tiene plural ni femenino. Esta es la gran diferencia con el español, donde decimos «casas grandes» y «coches grandes». En inglés siempre es **big**, da igual cuántas cosas haya."},
+            {"t":"ejemplos","x":[
+              {"en":"a big house","es":"una casa grande"},
+              {"en":"two big houses","es":"dos casas grandes"},
+              {"en":"a red car","es":"un coche rojo"},
+              {"en":"red cars","es":"coches rojos"},
+              {"en":"a new phone","es":"un teléfono nuevo"},
+              {"en":"a beautiful city","es":"una ciudad bonita"}
+            ]},
+            {"t":"h","x":"El adjetivo después de to be"},
+            {"t":"p","x":"Cuando el adjetivo va con **to be**, va **después** del verbo. Es lo mismo que en español: «la casa es grande». Así que la regla es: delante del sustantivo si está solo, detrás de to be si lo describes con el verbo."},
+            {"t":"tabla","cab":["Posición del adjetivo","Ejemplo","Traducción"],"filas":[["Delante del sustantivo","a nice dog","un perro simpático"],["Detrás de to be","The dog is nice.","El perro es simpático."],["Delante del sustantivo (plural)","two nice dogs","dos perros simpáticos"]]},
+            {"t":"ejemplos","x":[
+              {"en":"The room is small.","es":"La habitación es pequeña."},
+              {"en":"My brother is tall.","es":"Mi hermano es alto."},
+              {"en":"The students are tired.","es":"Los estudiantes están cansados."}
+            ]},
+            {"t":"aviso","x":"Error típico: poner el adjetivo detrás del sustantivo. «A house big» ✗ → «a big house» ✓. Y no añadas -s al adjetivo en plural: «big houses» ✓, «bigs houses» ✗. Los adjetivos ingleses no cambian nunca."},
+            {"t":"nota","x":"Con dos adjetivos delante del sustantivo, la opinión va antes que el tamaño o el color: «a nice small house» (una casa pequeña y bonita), no «a small nice house»."}
+          ],
+          "practica": {
+            "titulo": "Pon los adjetivos en su sitio",
+            "pasos": [
+              "Ordena las palabras: 1) house / a / small  2) the / is / expensive / car  3) red / shoes / two.",
+              "Escribe 3 frases: dos con adjetivo delante del sustantivo y una con adjetivo después de to be.",
+              "Pasa a plural: a happy girl / a green table / a tall man. Di el plural en voz alta."
+            ],
+            "comprobacion": "Respuestas: 1) a small house 2) The car is expensive. 3) two red shoes. Paso 3: happy girls, green tables, tall men. Fíjate: el adjetivo no cambia, lo que cambia es el sustantivo."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f03-m2-l2",
+          "titulo": "Describir personas (aspecto y carácter)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás describir el aspecto y el carácter de una persona con be y have.",
+          "contenido": [
+            {"t":"p","x":"Para describir a alguien hablas de su **aspecto** (tall, short, slim, young, old) y de su **carácter** (kind, funny, shy, lazy, patient). Con el aspecto usas a menudo **has**: «She has long hair». Con el carácter usas **is**: «She is kind»."},
+            {"t":"tabla","cab":["Tipo","Adjetivos","Traducción"],"filas":[["Altura","tall / short","alto / bajo (de estatura)"],["Complexión","slim / thin / strong","delgado / flaco / fuerte"],["Edad","young / old / middle-aged","joven / mayor / de mediana edad"],["Pelo","short / long / curly / straight","corto / largo / rizado / liso"],["Carácter","kind / funny / shy / lazy","amable / gracioso / tímido / vago"]]},
+            {"t":"h","x":"Cómo construir la frase"},
+            {"t":"p","x":"Usa **He is…** o **She is…** para el carácter y el aspecto general, y **He has…** o **She has…** para el pelo y los rasgos. También puedes usar **with**: «a man with glasses» (un hombre con gafas). Para la edad, di «He's thirty» o «He is thirty years old»."},
+            {"t":"ejemplos","x":[
+              {"en":"My sister is tall and slim.","es":"Mi hermana es alta y delgada."},
+              {"en":"He has short, curly hair.","es":"Tiene el pelo corto y rizado."},
+              {"en":"My teacher is very patient.","es":"Mi profesora es muy paciente."},
+              {"en":"She is shy at first, but she is very funny.","es":"Es tímida al principio, pero es muy graciosa."},
+              {"en":"A woman with long, straight hair.","es":"Una mujer de pelo largo y liso."},
+              {"en":"He's thirty years old.","es":"Tiene treinta años."}
+            ]},
+            {"t":"aviso","x":"Falso amigo: embarrassed significa «avergonzado», no «embarazada». Para decir embarazada se dice pregnant. Y para la edad no uses have: «I'm 20» ✓, «I have 20 years» ✗."},
+            {"t":"nota","x":"La palabra shy se pronuncia como «shai», y rima con «hi». Acuérdate de la y final: suena como una i larga."},
+            {"t":"ul","x":["Aspecto: be o have + adjetivo de altura, complexión o pelo.","Carácter: be + adjetivo de personalidad.","Matices: añade very, quite o really delante del adjetivo (lección 3)."]}
+          ],
+          "practica": {
+            "titulo": "Describe a una persona",
+            "pasos": [
+              "Piensa en un familiar o amigo y escribe 5 frases: 2 sobre el aspecto, 2 sobre el carácter y 1 sobre la edad.",
+              "Di tus frases en voz alta sin mirar el papel.",
+              "Traduce al inglés: «Mi padre es alto y tiene el pelo corto. Es muy amable y divertido.»"
+            ],
+            "comprobacion": "Traducción de referencia: «My father is tall and he has short hair. He is very kind and funny.» Revisa que cada frase lleve be (carácter, edad) o have (pelo), y que los adjetivos no tengan -s."
+          },
+          "recursos": ["englishclub","britishcouncil-grammar"]
+        },
+        {
+          "id": "f03-m2-l3",
+          "titulo": "Intensificadores: very, quite, really, too",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás matizar un adjetivo con very, quite, really, a bit y too, y usar enough para decir «lo bastante».",
+          "contenido": [
+            {"t":"p","x":"Los **intensificadores** hacen que el adjetivo sea más fuerte o más suave. Van **antes** del adjetivo. Con ellos puedes decir «bastante bueno», «muy bueno» o «demasiado caro», y sonar mucho más natural que con un adjetivo solo."},
+            {"t":"tabla","cab":["Palabra","Intensidad","Ejemplo","Traducción"],"filas":[["a bit / a little","un poco (suave)","It's a bit cold.","Hace un poco de frío."],["quite","bastante","The film is quite good.","La película es bastante buena."],["very","muy","The food is very tasty.","La comida está muy rica."],["really","de verdad, muy (enfático)","I'm really tired.","Estoy realmente cansado."],["too","demasiado (casi siempre algo malo)","This coffee is too hot.","Este café está demasiado caliente."]]},
+            {"t":"h","x":"Too y enough"},
+            {"t":"p","x":"**Too** significa «demasiado» y casi siempre suena negativo: «too expensive» (demasiado caro). **Enough** significa «lo bastante» y va **después** del adjetivo: «big enough» (lo bastante grande). Así que too va delante y enough va detrás."},
+            {"t":"ejemplos","x":[
+              {"en":"It's too late to call.","es":"Es demasiado tarde para llamar."},
+              {"en":"Is the room big enough?","es":"¿La habitación es lo bastante grande?"},
+              {"en":"She is very happy today.","es":"Hoy está muy contenta."},
+              {"en":"This dress is quite expensive.","es":"Este vestido es bastante caro."},
+              {"en":"I'm really sorry.","es":"Lo siento de verdad."}
+            ]},
+            {"t":"aviso","x":"Error típico: no pongas very delante de adjetivos que ya son muy fuertes, como «amazing» o «excellent». Mejor di «really amazing» o simplemente «amazing». Y ojo con too al final de la frase: «I like it too» significa «a mí también me gusta», es otra cosa."},
+            {"t":"nota","x":"En la conversación diaria, «so» y «really» son muy frecuentes: «It's so nice!» (¡qué bonito!). Escúchalos en series y vídeos para acostumbrar el oído."}
+          ],
+          "practica": {
+            "titulo": "Matiza la intensidad",
+            "pasos": [
+              "Completa con el intensificador adecuado: 1) The soup is ___ hot. (demasiado) 2) I'm ___ tired. (muy) 3) The exam was ___ easy. (bastante)",
+              "Escribe 3 frases tuyas: una con too, una con enough y una con quite.",
+              "Ordena: «a bit / is / the / cold / room» para formar una frase."
+            ],
+            "comprobacion": "Respuestas: 1) too 2) very (o really) 3) quite. Paso 2, ejemplos válidos: «It's too big», «It's big enough», «It's quite nice». Paso 3: «The room is a bit cold.»"
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cuál es el orden correcto para «una casa grande»?","o":["a house big","big a house","house a big","a big house"],"c":3,"e":"En inglés el adjetivo va antes del sustantivo: a big house. Las otras opciones copian el orden del español o lo desordenan."},
+        {"p":"¿Cuál es el plural correcto de «a happy girl»?","o":["happies girls","two happy girls","two happys girls","two happiers girl"],"c":1,"e":"El adjetivo no cambia en plural: happy queda igual. Solo el sustantivo pasa a girls."},
+        {"p":"Traduce: «El café está demasiado caliente».","o":["The coffee is hot too","The coffee is very too hot","The coffee is too hot","The coffee too is hot"],"c":2,"e":"Too va delante del adjetivo: too hot significa demasiado caliente. «Very too» no existe y too al final significa «también»."},
+        {"p":"¿Qué adjetivo describe a alguien amable?","o":["kind","shy","lazy","tall"],"c":0,"e":"Kind significa amable. Shy es tímido, lazy es vago y tall es alto."},
+        {"p":"Completa: She ___ tall. (ella es alta)","o":["have","be","are","is"],"c":3,"e":"Con el sujeto she se usa is (to be): She is tall. Are se usa con you, we o they."}
+      ],
+      "tarjetas": [
+        {"f":"un coche rojo","r":"a red car"},
+        {"f":"dos casas grandes","r":"two big houses"},
+        {"f":"La habitación es pequeña.","r":"The room is small."},
+        {"f":"amable","r":"kind"},
+        {"f":"tímido","r":"shy"},
+        {"f":"bastante","r":"quite"},
+        {"f":"demasiado (delante del adjetivo)","r":"too"}
+      ]
+    },
+    {
+      "id": "f03-m3",
+      "titulo": "Can: poder y saber",
+      "lecciones": [
+        {
+          "id": "f03-m3-l1",
+          "titulo": "can / can't para habilidad",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir lo que sabes o no sabes hacer con can y can't, y hacer preguntas sobre habilidades.",
+          "contenido": [
+            {"t":"p","x":"**Can** expresa que sabes hacer algo o que eres capaz de hacerlo. Es un **verbo modal**, y los modales se comportan distinto a los verbos normales: no llevan -s en la tercera persona, no necesitan do ni does para el negativo y el verbo que va detrás va sin **to**."},
+            {"t":"tabla","cab":["Forma","Ejemplo","Traducción"],"filas":[["Afirmativa: can","I can swim.","Sé nadar."],["Tercera persona: sin -s","She can speak English.","Ella sabe hablar inglés."],["Negativa: can't (cannot)","I can't drive.","No sé conducir."],["Pregunta: Can + sujeto","Can you cook?","¿Sabes cocinar?"],["Respuesta corta","Yes, I can. / No, I can't.","Sí, sé. / No, no sé."]]},
+            {"t":"p","x":"Ojo: para saber un hecho, es decir, que algo es así, se usa **know**, no can. «I know the answer» significa «sé la respuesta». Para una habilidad que tienes, usa can: «I can play the guitar» (sé tocar la guitarra)."},
+            {"t":"ejemplos","x":[
+              {"en":"I can play the piano.","es":"Sé tocar el piano."},
+              {"en":"He can't read music.","es":"No sabe leer partituras."},
+              {"en":"Can you speak French?","es":"¿Sabes hablar francés?"},
+              {"en":"We can see the sea from here.","es":"Desde aquí se ve el mar."},
+              {"en":"My grandmother can use a computer.","es":"Mi abuela sabe usar un ordenador."}
+            ]},
+            {"t":"aviso","x":"Error típico: «I can to swim» ✗ → «I can swim» ✓. Y no uses do al hacer el negativo: «I don't can swim» ✗ → «I can't swim» ✓. Tampoco digas «she cans»: en tercera persona can no cambia."},
+            {"t":"h","x":"Verbos de habilidad frecuentes"},
+            {"t":"ul","x":["swim (nadar)","cook (cocinar)","drive (conducir)","speak (hablar un idioma)","play (tocar un instrumento o jugar)"]},
+            {"t":"nota","x":"La diferencia entre can (suave, /kən/) y can't (con la t final, /kɑːnt/) es clave. Escucha bien la t de can't: es lo que cambia el sentido de la frase."}
+          ],
+          "practica": {
+            "titulo": "Habla de tus habilidades",
+            "pasos": [
+              "Escribe 4 frases con can sobre cosas que sabes hacer y 2 con can't sobre cosas que no sabes.",
+              "Escribe 2 preguntas con Can you… ? a un compañero y responde tú mismo en voz alta.",
+              "Di cinco veces «I can / I can't / She can / She can't», marcando la t final de can't."
+            ],
+            "comprobacion": "Ejemplos correctos: «I can cook pasta.», «I can't ski.», «Can you swim?» → «Yes, I can.». Revisa que tras can nunca haya to, que en tercera persona no haya -s y que la respuesta corta sea Yes, I can o No, I can't."
+          },
+          "recursos": ["britishcouncil-grammar","test-english"]
+        },
+        {
+          "id": "f03-m3-l2",
+          "titulo": "can para permiso y peticiones",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pedir permiso, dar o negar permiso y hacer peticiones educadas con can.",
+          "contenido": [
+            {"t":"p","x":"**Can** también sirve para pedir **permiso** (¿puedo…?) y para hacer **peticiones** (¿puedes…?). Es la forma más habitual en la vida diaria, sobre todo en conversaciones informales, en tiendas y restaurantes."},
+            {"t":"tabla","cab":["Uso","Frase","Traducción"],"filas":[["Pedir permiso","Can I sit here?","¿Puedo sentarme aquí?"],["Dar permiso","Yes, you can.","Sí, puedes."],["Negar permiso","No, you can't.","No, no puedes."],["Petición a una persona","Can you help me, please?","¿Me ayudas, por favor?"],["Petición de algo","Can I have a coffee?","¿Me pones un café?"]]},
+            {"t":"h","x":"Con naturalidad en un restaurante"},
+            {"t":"p","x":"En una tienda o un restaurante, «Can I have…?» es la fórmula más usada. Con **please** al final suena muy educado: «Can I have a table for two?» (¿tendría una mesa para dos?). Es sencillo y funciona en casi cualquier situación."},
+            {"t":"ejemplos","x":[
+              {"en":"Can I open the window?","es":"¿Puedo abrir la ventana?"},
+              {"en":"Can you repeat that, please?","es":"¿Puedes repetir eso, por favor?"},
+              {"en":"Can I have the bill, please?","es":"¿Me trae la cuenta, por favor?"},
+              {"en":"You can use my pen.","es":"Puedes usar mi bolígrafo."},
+              {"en":"Can we talk later?","es":"¿Podemos hablar más tarde?"}
+            ]},
+            {"t":"aviso","x":"Error típico: no uses to después de can en preguntas: «Can I to go?» ✗ → «Can I go?» ✓. Y en un contexto muy formal, como una entrevista o una carta, se prefiere Could I… o May I…, que verás más adelante."},
+            {"t":"nota","x":"Can para pedir permiso es informal. Con un jefe o un profesor suena más cortés «Could I…?», pero para el día a día «Can I…?» es perfecto."}
+          ],
+          "practica": {
+            "titulo": "Pide y da permiso",
+            "pasos": [
+              "Escribe 3 peticiones educadas con can: una en un restaurante, una en una tienda y una a un amigo.",
+              "Responde a estas preguntas dando permiso y negándolo: «Can I use your phone?»",
+              "Di en voz alta «Can I have…, please?» con tres cosas distintas."
+            ],
+            "comprobacion": "Ejemplos: «Can I have a menu, please?», «Can I pay by card?», «Can you help me with this bag?». Respuestas: «Yes, you can.» y «No, you can't.». Revisa que las peticiones lleven please para sonar cortés."
+          },
+          "recursos": ["britishcouncil-grammar","englishclub"]
+        },
+        {
+          "id": "f03-m3-l3",
+          "titulo": "Vocabulario: el tiempo (weather) y las estaciones",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar del tiempo que hace y de las estaciones del año en inglés.",
+          "contenido": [
+            {"t":"p","x":"Hablar del tiempo es una de las conversaciones más frecuentes en inglés, sobre todo al empezar a hablar con alguien. Para decir cómo hace usas **it's** (it is) más un adjetivo. En inglés el sujeto siempre es **it**, aunque en español no haya sujeto."},
+            {"t":"tabla","cab":["Inglés","Español","Frase"],"filas":[["sunny","soleado","It's sunny today."],["cloudy","nublado","It's cloudy in the morning."],["rainy","lluvioso","It's rainy in London."],["windy","ventoso","It's very windy."],["cold / hot","frío / caliente","It's cold in winter."],["snowy","nevado","It's snowy in the mountains."]]},
+            {"t":"h","x":"Las estaciones"},
+            {"t":"p","x":"Las cuatro estaciones son **spring** (primavera), **summer** (verano), **autumn** (otoño) y **winter** (invierno). En inglés de Estados Unidos, el otoño se dice **fall**. Todas se usan con **in**: «in summer» (en verano)."},
+            {"t":"ejemplos","x":[
+              {"en":"What's the weather like today?","es":"¿Qué tiempo hace hoy?"},
+              {"en":"It's raining, so take an umbrella.","es":"Está lloviendo, así que lleva un paraguas."},
+              {"en":"I love summer, but I hate winter.","es":"Me encanta el verano, pero odio el invierno."},
+              {"en":"It's a beautiful spring day.","es":"Es un día precioso de primavera."},
+              {"en":"In autumn the leaves fall.","es":"En otoño caen las hojas."}
+            ]},
+            {"t":"aviso","x":"Error típico: para decir que tú tienes frío o calor usa I'm cold o I'm hot, no «I have cold» ✗. «It's hot» significa «hace calor» (del tiempo), mientras que «I'm hot» significa «tengo calor» (tú)."},
+            {"t":"nota","x":"Autumn y fall son correctos los dos. Si hablas con alguien de Estados Unidos, te entenderá mejor con fall."}
+          ],
+          "practica": {
+            "titulo": "Habla del tiempo de hoy",
+            "pasos": [
+              "Escribe 3 frases sobre el tiempo de hoy usando It's + adjetivo.",
+              "Escribe la estación de tu cumpleaños y tu estación favorita, con la frase «My birthday is in…» y «My favourite season is…».",
+              "Traduce al inglés: «Hace frío en invierno y llueve mucho en otoño.»"
+            ],
+            "comprobacion": "Traducción de referencia: «It's cold in winter and it rains a lot in autumn.» (también se acepta «it's very rainy»). Revisa que «hace frío» sea it's cold, no I have cold, y que las estaciones vayan con in."
+          },
+          "recursos": ["wordreference","britishcouncil"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cómo se dice «No sé nadar»?","o":["I don't can swim","I can't swim","I can't to swim","I no can swim"],"c":1,"e":"Can es modal: su negativo es can't, sin do ni don't, y el verbo que va detrás no lleva to."},
+        {"p":"Elige la forma correcta: She ___ speak three languages.","o":["cans","can to","can","can's"],"c":2,"e":"Can no cambia en tercera persona: she can, nunca she cans."},
+        {"p":"¿Qué frase pide permiso de forma educada?","o":["I can to sit here?","Can I sit here, please?","Can sit I here?","You can sit here?"],"c":1,"e":"Para preguntar se pone can delante del sujeto y sin to: Can I sit here, please? Las demás tienen errores de orden o no preguntan."},
+        {"p":"Traduce: «¿Puedes repetir eso?»","o":["Can you repeat that?","Are you can repeat that?","Do you can repeat that?","You can repeat that?"],"c":0,"e":"Para preguntar con can se pone can antes del sujeto: Can you repeat that? Do o are no van con can."},
+        {"p":"Completa: It's cold ___ winter.","o":["at","of","on","in"],"c":3,"e":"Las estaciones van con in: in winter (en invierno), in summer (en verano)."}
+      ],
+      "tarjetas": [
+        {"f":"Sé nadar.","r":"I can swim."},
+        {"f":"No sé conducir.","r":"I can't drive."},
+        {"f":"¿Puedo sentarme aquí?","r":"Can I sit here?"},
+        {"f":"Hace frío en invierno.","r":"It's cold in winter."},
+        {"f":"soleado","r":"sunny"},
+        {"f":"«Sé la respuesta» (un hecho, no una habilidad)","r":"I know the answer. (aquí no se usa can)"},
+        {"f":"lluvioso","r":"rainy"}
+      ]
+    },
+    {
+      "id": "f03-m4",
+      "titulo": "Posesión",
+      "lecciones": [
+        {
+          "id": "f03-m4-l1",
+          "titulo": "Adjetivos posesivos (my, your, his, her…)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar my, your, his, her, its, our y their para indicar de quién es algo.",
+          "contenido": [
+            {"t":"p","x":"Los **adjetivos posesivos** indican de quién es algo. Van **antes** del sustantivo y no cambian según el objeto: «my car» y «my cars» llevan el mismo posesivo. Lo que cambia es la persona que posee."},
+            {"t":"tabla","cab":["Pronombre","Posesivo","Ejemplo","Traducción"],"filas":[["I","my","my car","mi coche"],["you","your","your house","tu casa (o su casa, de usted)"],["he","his","his brother","su hermano (de él)"],["she","her","her bag","su bolso (de ella)"],["it","its","its tail","su cola (de un animal o una cosa)"],["we","our","our school","nuestro colegio"],["they","their","their children","sus hijos (de ellos)"]]},
+            {"t":"h","x":"Lo que no se traduce como en español"},
+            {"t":"p","x":"En español decimos «su coche» sin saber si es de él o de ella. En inglés **his** y **her** dependen del poseedor, no del objeto: «her car» es el coche de ella, «his car» es el coche de él. Fíjate en que el posesivo concuerda con quien lo tiene, no con lo que se posee."},
+            {"t":"ejemplos","x":[
+              {"en":"This is my sister.","es":"Esta es mi hermana."},
+              {"en":"Where is your phone?","es":"¿Dónde está tu teléfono?"},
+              {"en":"Her name is Laura.","es":"Se llama Laura."},
+              {"en":"His dog is very friendly.","es":"Su perro es muy amigable."},
+              {"en":"Our house is near the park.","es":"Nuestra casa está cerca del parque."},
+              {"en":"They love their new teacher.","es":"Adoran a su nueva profesora."}
+            ]},
+            {"t":"aviso","x":"Error típico: no pongas the delante de una parte del cuerpo o de una cosa propia cuando ya hay posesivo: «I brush my teeth» ✓, «I brush the my teeth» ✗. Y no confundas its (posesivo) con it's (it is)."},
+            {"t":"nota","x":"Your (tu) y you're (you are) suenan igual pero se escriben distinto. Comprueba siempre que la frase lleve un sustantivo detrás: your + sustantivo."}
+          ],
+          "practica": {
+            "titulo": "Elige el posesivo",
+            "pasos": [
+              "Completa con my, your, his, her, our o their: 1) This is ___ house. (yo) 2) Is that ___ bag? (tú) 3) ___ children are at school. (ellos) 4) Maria loves ___ job. (ella) 5) We wash ___ hands before lunch. (nosotros)",
+              "Escribe 3 frases con your sobre objetos de un compañero y 2 con his o her.",
+              "Di en voz alta my y her varias veces hasta notar la diferencia: my suena «mai» y her suena «jer»."
+            ],
+            "comprobacion": "Respuestas: 1) my 2) your 3) Their 4) her 5) our. Paso 2, ejemplos: «Is this your pen?», «Where is your phone?», «Is that his book?». Revisa que el posesivo vaya siempre antes del sustantivo."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f03-m4-l2",
+          "titulo": "El genitivo sajón: 's",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás expresar posesión con 's y con el apóstrofo en plurales, en lugar de usar «de».",
+          "contenido": [
+            {"t":"p","x":"Para decir de quién es algo usando un nombre o una persona, en inglés añades **'s** al poseedor: «Maria's car» (el coche de María). Es la misma idea que el «de» español, pero el poseedor va **delante** y lo que se posee va detrás."},
+            {"t":"tabla","cab":["Español","Inglés","Ejemplo"],"filas":[["el coche de Ana","Ana's car","Ana's car is red."],["el perro de mi hermano","my brother's dog","My brother's dog is black."],["la casa de mis padres","my parents' house","My parents' house is big."],["los juguetes de los niños","the children's toys","The children's toys are here."]]},
+            {"t":"h","x":"Plurales en -s: solo el apóstrofo"},
+            {"t":"p","x":"Si el poseedor es plural y ya termina en -s, solo añades el apóstrofo: «the students' books» (los libros de los estudiantes). Si el plural no acaba en -s, como children, añades 's: «the children's books»."},
+            {"t":"ejemplos","x":[
+              {"en":"Tom's bike is new.","es":"La bici de Tom es nueva."},
+              {"en":"My mother's name is Carmen.","es":"El nombre de mi madre es Carmen."},
+              {"en":"The girls' room is upstairs.","es":"El cuarto de las chicas está arriba."},
+              {"en":"Is this Lucía's pen?","es":"¿Este bolígrafo es de Lucía?"}
+            ]},
+            {"t":"aviso","x":"Error típico: no confundas it's (it is) con its (su, de una cosa o un animal). «The dog wags its tail» (el perro mueve su cola) ✓, «The dog wags it's tail» ✗."},
+            {"t":"nota","x":"Para cosas sin dueño claro se usa of: «the top of the page» (la parte de arriba de la página). Con personas y animales lo natural es 's."}
+          ],
+          "practica": {
+            "titulo": "Pasa de «de» a 's",
+            "pasos": [
+              "Traduce al inglés: 1) el coche de mi padre 2) la casa de Juan 3) los juguetes de los niños 4) las llaves de mis amigos.",
+              "Escribe 3 frases tuyas: una con nombre + 's, una con plural en -s + apóstrofo y una con children's.",
+              "Di en voz alta «Ana's bag» y «my parents' car», marcando la -s del genitivo."
+            ],
+            "comprobacion": "Traducciones: 1) my father's car 2) Juan's house 3) the children's toys 4) my friends' keys. En el paso 2, revisa que el plural en -s lleve solo apóstrofo y que children lleve 's."
+          },
+          "recursos": ["britishcouncil-grammar","perfect-english"]
+        },
+        {
+          "id": "f03-m4-l3",
+          "titulo": "Pronombres posesivos y whose",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar mine, yours, hers, ours y theirs para no repetir el sustantivo, y preguntar de quién es algo con whose.",
+          "contenido": [
+            {"t":"p","x":"Los **pronombres posesivos** (mine, yours, his, hers, ours, theirs) sustituyen al sustantivo para no repetirlo. En lugar de «my book» puedes decir «mine». No llevan sustantivo detrás: «This book is mine» (este libro es mío). Y para preguntar de quién es algo usamos **whose**."},
+            {"t":"tabla","cab":["Adjetivo posesivo + sustantivo","Pronombre posesivo","Ejemplo"],"filas":[["my book","mine","That bag is mine. (Esa bolsa es mía.)"],["your book","yours","Is this yours? (¿Esto es tuyo?)"],["his book","his","The car is his. (El coche es suyo, de él.)"],["her book","hers","The house is hers. (La casa es suya, de ella.)"],["our book","ours","The keys are ours. (Las llaves son nuestras.)"],["their book","theirs","The dog is theirs. (El perro es suyo, de ellos.)"]]},
+            {"t":"h","x":"Whose: ¿de quién es?"},
+            {"t":"p","x":"**Whose** significa «¿de quién?» y va al principio de la pregunta: «Whose bag is this?» (¿de quién es esta bolsa?). La respuesta puede usar un pronombre posesivo: «It's mine» (es mía). Fíjate en que his sirve como posesivo (his car) y como pronombre (the car is his)."},
+            {"t":"ejemplos","x":[
+              {"en":"Whose phone is this?","es":"¿De quién es este teléfono?"},
+              {"en":"It's mine.","es":"Es mío."},
+              {"en":"Whose keys are these? They're hers.","es":"¿De quién son estas llaves? Son de ella."},
+              {"en":"The blue car is ours.","es":"El coche azul es nuestro."},
+              {"en":"Whose jacket is on the chair? It's yours.","es":"¿De quién es la chaqueta de la silla? Es tuya."}
+            ]},
+            {"t":"aviso","x":"Error típico: no digas «mine book» ✗; si repites el sustantivo usa my («my book» ✓) y reserva mine para cuando no lo repites. Y para decir «un amigo mío» usa «a friend of mine» ✓, nunca «a friend of me» ✗."},
+            {"t":"nota","x":"Con los posesivos, muchos estudiantes creen que hay que decir «yours» con el sustantivo delante. No: el pronombre va solo, nunca «yours book»."}
+          ],
+          "practica": {
+            "titulo": "Responde con pronombres posesivos",
+            "pasos": [
+              "Reescribe cada frase usando un pronombre posesivo: 1) That pen is my pen. 2) This house is your house. 3) The car is her car. 4) Those keys are our keys.",
+              "Pregunta a un compañero «Whose … is this?» con tres objetos de la mesa y responde con un posesivo.",
+              "Escribe 2 frases con «a friend of mine» y con «mine», sin repetir el sustantivo."
+            ],
+            "comprobacion": "Respuestas: 1) That pen is mine. 2) This house is yours. 3) The car is hers. 4) Those keys are ours. Paso 2, ejemplo: «Whose pen is this?» → «It's mine.» Paso 3, ejemplo: «He is a friend of mine.»"
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        }
+      ],
+      "quiz": [
+        {"p":"Completa: This is ___ house. (mi casa)","o":["mine","my","I","me"],"c":1,"e":"Mi (adjetivo posesivo) es my. Mine es el pronombre posesivo (mío), e I y me son pronombres personales."},
+        {"p":"Completa: ___ name is Pablo. (su nombre, de él)","o":["Him","Her","His","He"],"c":2,"e":"His significa su, de él. Her es de ella; he y him son pronombres personales."},
+        {"p":"Elige el posesivo para «sus hijos» (de ellos).","o":["her children","your children","their children","his children"],"c":2,"e":"Ellos se traduce por their: their children. Her sería de ella y your de tú."},
+        {"p":"¿Qué frase es correcta?","o":["I brush the my teeth","I brush the teeth","I brush teeth my","I brush my teeth"],"c":3,"e":"Con posesivo no se añade the: I brush my teeth. La opción con the my es doble determinante y no existe."},
+        {"p":"¿Cuál es el posesivo de «we» (nosotros)?","o":["our","we're","ours","us"],"c":0,"e":"El posesivo es our (nuestro + sustantivo). Ours es el pronombre sin sustantivo, y us significa «nos»."}
+      ],
+      "tarjetas": [
+        {"f":"su hermano (de él)","r":"his brother"},
+        {"f":"nuestro colegio","r":"our school"},
+        {"f":"Ese bolso es mío.","r":"That bag is mine."},
+        {"f":"el coche de Ana","r":"Ana's car"},
+        {"f":"los juguetes de los niños","r":"the children's toys"},
+        {"f":"¿De quién es esto?","r":"Whose is this?"},
+        {"f":"un amigo mío","r":"a friend of mine"}
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Las personas y mi ciudad",
+    "descripcion": "Escribe un texto de 10 a 12 frases en inglés sobre tu familia y tu ciudad. Usa there is / there are para lo que hay en la ciudad, adjetivos para describir a tu familia, can para habilidades y posesivos para indicar de quién es cada cosa. Incluye la traducción al español de cada frase.",
+    "criterios": [
+      "Usa there is o there are correctamente, con al menos una frase en negativo o una pregunta.",
+      "Describe a dos personas de tu familia con adjetivos bien colocados (delante del sustantivo o después de to be) y sin -s en los adjetivos.",
+      "Incluye al menos dos frases con can o can't sobre habilidades y una petición o permiso con can.",
+      "Usa posesivos (my, your, his, her, our, their) y al menos un genitivo con 's.",
+      "Cada frase en inglés tiene su traducción al español natural, no literal."
+    ]
+  }
+}

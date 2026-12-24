@@ -1,0 +1,26 @@
+{
+  "cursos": [
+    {
+      "id": "cyber",
+      "titulo": "Ciberruta",
+      "subtitulo": "Ciberseguridad desde cero",
+      "descripcion": "Monta tu laboratorio y aprende ciberseguridad paso a paso: redes, Linux, seguridad web, defensa (SOC) y pruebas de penetración, con prácticas en máquinas virtuales.",
+      "icono": "escudo",
+      "clave": "ciberruta.v1",
+      "dir": ".",
+      "recursos": "recursos.json",
+      "modulos": [3, 3, 4, 4, 4, 6, 4, 5, 4, 3, 3]
+    },
+    {
+      "id": "ingles",
+      "titulo": "Ruta de inglés",
+      "subtitulo": "Inglés desde cero para hispanohablantes",
+      "descripcion": "Aprende inglés desde el alfabeto hasta un nivel intermedio: gramática explicada en español, miles de ejemplos con traducción, vocabulario y práctica de escritura, lectura y conversación.",
+      "icono": "charla",
+      "clave": "ingles.v1",
+      "dir": "ingles",
+      "recursos": "ingles/recursos.json",
+      "modulos": [3, 3, 4, 4, 4, 6, 4, 5, 4, 3, 3]
+    }
+  ]
+}

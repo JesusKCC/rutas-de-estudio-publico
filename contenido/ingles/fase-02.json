@@ -1,0 +1,499 @@
+{
+  "id": "f02",
+  "numero": 2,
+  "titulo": "Mi vida: presente simple",
+  "resumen": "Hablas de tus rutinas, hábitos y gustos con el presente simple, y formas negativas, preguntas y adverbios de frecuencia.",
+  "modulos": [
+    {
+      "id": "f02-m1",
+      "titulo": "Presente simple afirmativo",
+      "lecciones": [
+        {
+          "id": "f02-m1-l1",
+          "titulo": "Rutinas y hechos (I work, I live)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar de rutinas y hechos generales con el presente simple en afirmativo.",
+          "contenido": [
+            {"t":"p","x":"El **presente simple** se usa para rutinas, hábitos y hechos que son siempre verdad: «Trabajo de lunes a viernes» o «El agua hierve a cien grados». No se usa para lo que pasa justo ahora, que es el presente continuo (lo verás en la fase 4). En afirmativo, la forma es la del verbo base, sin *to*, salvo en la tercera persona del singular."},
+            {"t":"tabla","cab":["Pronombre","Verbo work","Ejemplo"],"filas":[["I","work","I work in an office."],["you","work","You work on Saturdays."],["he / she / it","works","He works in a bank."],["we","work","We work from home."],["they","work","They work in Madrid."]]},
+            {"t":"h","x":"Cuándo se usa"},
+            {"t":"p","x":"Es la forma que usas para hablar de lo que haces con regularidad y de lo que es estable. Fíjate en la diferencia: «I live in Valencia» (vivo en Valencia) es un hecho estable. Si dices «I am living in Valencia», suena temporal, como si te hubieras mudado hace poco."},
+            {"t":"ejemplos","x":[
+              {"en":"I live in Valencia.","es":"Vivo en Valencia."},
+              {"en":"We have lunch at two.","es":"Almorzamos a las dos."},
+              {"en":"Water boils at one hundred degrees.","es":"El agua hierve a cien grados."},
+              {"en":"They play football on Sundays.","es":"Juegan al fútbol los domingos."},
+              {"en":"You speak English very well.","es":"Hablas inglés muy bien."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar el presente continuo para hablar de rutinas. «I am work in a bank» ✗ → «I work in a bank» ✓. Y ojo al español: «trabajo ahora» se dice «I'm working now», no «I work now»."},
+            {"t":"nota","x":"Los verbos con he, she o it llevan -s, pero con I, you, we y they no. Escribe «I work», no «I works»."},
+            {"t":"h","x":"Verbos de uso diario"},
+            {"t":"p","x":"Algunos verbos muy frecuentes en el presente simple son **have** (tener), **go** (ir), **live** (vivir), **like** (gustar) y **work** (trabajar). Son los que vas a usar más en tus primeras conversaciones."},
+            {"t":"ejemplos","x":[
+              {"en":"I go to school by bus.","es":"Voy al colegio en autobús."},
+              {"en":"She has two brothers.","es":"Ella tiene dos hermanos."},
+              {"en":"My friends like pizza.","es":"A mis amigos les gusta la pizza."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Escribe tu rutina en presente simple",
+            "pasos": [
+              "Escribe cinco hechos o rutinas tuyas con I: I work, I live, I study… una por línea.",
+              "Escribe las formas de he, she e it de work, live y have.",
+              "Di en voz alta tres frases sobre tu familia usando we o they."
+            ],
+            "comprobacion": "Ejemplo: I work in a shop. I live in Lima. Para he, she e it: works, lives, has. Criterio: con I, you, we y they no llevas -s; con he, she e it sí la llevas (works, lives). Para las frases de familia: We live in… / They work at…"
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f02-m1-l2",
+          "titulo": "La -s de la tercera persona",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás añadir la -s correctamente con he, she e it y pronunciarla bien.",
+          "contenido": [
+            {"t":"p","x":"En presente simple, la tercera persona del singular (**he**, **she**, **it**) lleva **-s** en el verbo. Es uno de los errores más frecuentes de los hispanohablantes, así que merece atención. Además, esa -s no se pronuncia siempre igual: depende del último sonido del verbo."},
+            {"t":"tabla","cab":["Último sonido del verbo","Cómo suena la -s","Ejemplos"],"filas":[["Sordo (p, t, k, f)","suave, como una «s» sin voz","he gets, she likes, it stops"],["Sonoro (b, d, g, l, m, n, r, v, vocales)","como una «s» con vibración","he lives, she plays, it runs"],["Silbante (s, sh, ch, x, z, ge)","como «iz»","she watches, he fixes, it changes"]]},
+            {"t":"h","x":"Ejemplos en contexto"},
+            {"t":"ejemplos","x":[
+              {"en":"She likes coffee.","es":"A ella le gusta el café."},
+              {"en":"He lives near the park.","es":"Él vive cerca del parque."},
+              {"en":"It rains a lot here.","es":"Aquí llueve mucho."},
+              {"en":"My brother works at a hospital.","es":"Mi hermano trabaja en un hospital."},
+              {"en":"Our teacher speaks three languages.","es":"Nuestro profesor habla tres idiomas."}
+            ]},
+            {"t":"aviso","x":"Error típico: olvidar la -s con he, she e it. «She work in a school» ✗ → «She works in a school» ✓. Y al revés: no añadas -s a I, you, we o they."},
+            {"t":"h","x":"Verbos que cambian más"},
+            {"t":"p","x":"Algunos verbos son irregulares en la tercera persona: **have** pasa a **has**, **go** pasa a **goes** y **do** pasa a **does**. Son muy frecuentes, así que conviene memorizarlos desde el principio."},
+            {"t":"ejemplos","x":[
+              {"en":"He has a new car.","es":"Él tiene un coche nuevo."},
+              {"en":"She goes to the gym on Mondays.","es":"Ella va al gimnasio los lunes."},
+              {"en":"It does not work.","es":"No funciona."}
+            ]},
+            {"t":"nota","x":"Con el verbo be, la tercera persona es is: he is, she is, it is. Lo viste en la fase 0."}
+          ],
+          "practica": {
+            "titulo": "Añade la -s",
+            "pasos": [
+              "Escribe la forma de he, she e it de: work, live, like, go, have, watch, fix, study.",
+              "Di en voz alta, en tres grupos, los verbos que llevan /s/ (likes), /z/ (lives) y /ɪz/ (watches).",
+              "Escribe cuatro frases sobre una persona de tu familia usando he o she."
+            ],
+            "comprobacion": "Formas: works, lives, likes, goes, has, watches, fixes, studies. Pronunciación: likes con /s/, lives con /z/, watches con /ɪz/. Criterio: el verbo lleva -s con he, she o it, y no lleva -s con I, you, we o they."
+          },
+          "recursos": ["forvo","britishcouncil-grammar"]
+        },
+        {
+          "id": "f02-m1-l3",
+          "titulo": "Cambios de ortografía: -es, -ies (goes, studies)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás escribir correctamente la tercera persona de los verbos que cambian de ortografía.",
+          "contenido": [
+            {"t":"p","x":"No todos los verbos añaden solo -s. Hay tres casos: añadir **-es** cuando el verbo termina en s, ch, sh, x, z o o; cambiar **y por ies** cuando la y va detrás de consonante; y añadir solo **-s** cuando la y va detrás de vocal. Y **have** es irregular: **has**."},
+            {"t":"tabla","cab":["Terminación del verbo","Regla","Ejemplo (he / she / it)"],"filas":[["s, ch, sh, x, z","+es","kiss → kisses, watch → watches, fix → fixes"],["o","+es","go → goes, do → does"],["consonante + y","y → ies","study → studies, cry → cries"],["vocal + y","+s","play → plays, enjoy → enjoys"]]},
+            {"t":"h","x":"Ejemplos"},
+            {"t":"ejemplos","x":[
+              {"en":"She studies English every day.","es":"Ella estudia inglés todos los días."},
+              {"en":"He watches TV in the evening.","es":"Él ve la tele por la noche."},
+              {"en":"My dad goes to the market on Sundays.","es":"Mi padre va al mercado los domingos."},
+              {"en":"Anna enjoys cooking.","es":"A Anna le gusta cocinar."},
+              {"en":"It finishes at six.","es":"Termina a las seis."}
+            ]},
+            {"t":"aviso","x":"Error típico: escribir «studys» o «goos». La y tras consonante se convierte en ies, y la o lleva -es. Y «enjoys» no se escribe «enjoies»: la y tras vocal solo lleva -s."},
+            {"t":"nota","x":"Escribe la forma correcta y repítela en voz alta: el oído te ayudará más que memorizar reglas. Con el tiempo, lo harás sin pensar."},
+            {"t":"p","x":"Si una forma te cuesta, di primero el verbo en voz alta sin ninguna terminación y, después, añade la -s, -es o -ies según la tabla. Así te darás cuenta de si la sílaba extra suena bien y de si te estás olvidando de algún cambio."}
+          ],
+          "practica": {
+            "titulo": "Forma la tercera persona",
+            "pasos": [
+              "Escribe la forma de he, she e it de: watch, go, study, play, fix, do, cry, enjoy, say, teach.",
+              "Corrige estas frases: 1) She studys at night. 2) He go to work by bike. 3) It finishs at five. 4) My sister enjoies music.",
+              "Escribe tres frases con verbos que terminen en -y usando he, she o it."
+            ],
+            "comprobacion": "Formas: watches, goes, studies, plays, fixes, does, cries, enjoys, says, teaches. Correcciones: 1) studies, 2) goes, 3) finishes, 4) enjoys. Criterio: el verbo termina en -es, -ies o -s según la regla, sin errores de ortografía."
+          },
+          "recursos": ["britishcouncil-grammar","englishclub"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cómo se dice «Ella trabaja en un hospital»?","o":["She work in a hospital.","She works in a hospital.","She is work in a hospital.","She working in a hospital."],"c":1,"e":"Con she el verbo lleva -s: She works in a hospital."},
+        {"p":"¿Cuál es la forma de he, she o it del verbo go?","o":["goes","gos","go","goed"],"c":0,"e":"Go es un verbo con -es en la tercera persona: goes."},
+        {"p":"¿Cuál es la tercera persona de «study»?","o":["studyes","studys","studies","studied"],"c":2,"e":"Study termina en consonante + y, así que la y pasa a ies: studies."},
+        {"p":"Completa: «My brother ___ two cats.» (have)","o":["have","has","haves","having"],"c":1,"e":"Have es irregular con he, she o it: has. Con my brother se usa has."},
+        {"p":"Completa: «She ___ English very well.» (speak)","o":["speakes","speaking","speak","speaks"],"c":3,"e":"Con she, el verbo lleva -s: speaks."}
+      ],
+      "tarjetas": [
+        {"f":"Forma de he, she o it de «work»","r":"works"},
+        {"f":"Forma de he, she o it de «go»","r":"goes (-es)"},
+        {"f":"Forma de he, she o it de «have»","r":"has (irregular)"},
+        {"f":"Forma de he, she o it de «study»","r":"studies (y pasa a ies)"},
+        {"f":"Forma de he, she o it de «watch»","r":"watches (añade -es)"},
+        {"f":"¿Se añade -s con I, you, we o they?","r":"No, solo con he, she e it"},
+        {"f":"¿Cómo se dice «Ella trabaja en un banco»?","r":"She works in a bank."}
+      ]
+    },
+    {
+      "id": "f02-m2",
+      "titulo": "Negativo y preguntas con do/does",
+      "lecciones": [
+        {
+          "id": "f02-m2-l1",
+          "titulo": "El negativo: don't y doesn't",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás negar frases en presente simple usando don't y doesn't.",
+          "contenido": [
+            {"t":"p","x":"Para negar en presente simple usas un **auxiliar**, **do** o **does**, seguido de **not**. El verbo principal va siempre en su forma base, sin -s. Con **I**, **you**, **we** y **they** usas **do not** (**don't**); con **he**, **she** e **it** usas **does not** (**doesn't**)."},
+            {"t":"tabla","cab":["Pronombre","Forma completa","Contracción","Ejemplo"],"filas":[["I / you / we / they","do not","don't","I don't like rain."],["he / she / it","does not","doesn't","She doesn't eat meat."]]},
+            {"t":"h","x":"La regla clave"},
+            {"t":"p","x":"Con **doesn't** el verbo **no** lleva -s, porque la marca de la tercera persona ya está en el auxiliar. Por eso se dice «He doesn't work», no «He doesn't works». Lo mismo con do: «She does not like», no «She does not likes»."},
+            {"t":"ejemplos","x":[
+              {"en":"I don't drink coffee at night.","es":"No bebo café por la noche."},
+              {"en":"We don't live here.","es":"No vivimos aquí."},
+              {"en":"He doesn't work on Sundays.","es":"Él no trabaja los domingos."},
+              {"en":"It doesn't rain much in summer.","es":"No llueve mucho en verano."},
+              {"en":"They don't like spicy food.","es":"A ellos no les gusta la comida picante."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar don't con he, she o it. «She don't like it» ✗ → «She doesn't like it» ✓. Y no pongas -s en el verbo después de doesn't."},
+            {"t":"nota","x":"Con el verbo be no se usa do: se niega con not directamente (I am not, she isn't). «I don't am» no existe."}
+          ],
+          "practica": {
+            "titulo": "Niega las frases",
+            "pasos": [
+              "Escribe la forma negativa de: I work here. She speaks French. We live in town. He likes fish. They play tennis. It works well.",
+              "Escribe la contracción de cada negativo que has escrito.",
+              "Escribe tres frases negativas sobre tus hábitos, empezando por I don't…"
+            ],
+            "comprobacion": "Negativos: I don't work here / She doesn't speak French / We don't live in town / He doesn't like fish / They don't play tennis / It doesn't work well. Criterio: don't con I, you, we y they; doesn't con he, she e it; el verbo siempre sin -s."
+          },
+          "recursos": ["ego4u","perfect-english"]
+        },
+        {
+          "id": "f02-m2-l2",
+          "titulo": "Preguntas: do you…? does he…?",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás hacer preguntas sí/no en presente simple con do y does y responderlas bien.",
+          "contenido": [
+            {"t":"p","x":"Para preguntar en presente simple pones **do** o **does** al principio de la frase, seguido del sujeto y del verbo base: «Do you work here?» (¿Trabajas aquí?). Con he, she e it usas **does**, y el verbo vuelve a ir sin -s."},
+            {"t":"tabla","cab":["Sujeto","Pregunta","Respuesta corta"],"filas":[["I / you","Do you work here?","Yes, I do. / No, I don't."],["he / she / it","Does he work here?","Yes, he does. / No, he doesn't."],["we / they","Do they live near?","Yes, they do. / No, they don't."]]},
+            {"t":"h","x":"Respuestas cortas"},
+            {"t":"p","x":"La respuesta corta repite el auxiliar: **Yes, I do** / **No, I don't**, o **Yes, she does** / **No, she doesn't**. No se repite el verbo principal en la respuesta corta."},
+            {"t":"ejemplos","x":[
+              {"en":"Do you like music?","es":"¿Te gusta la música?"},
+              {"en":"Yes, I do. I love it.","es":"Sí, me encanta."},
+              {"en":"Does she speak English?","es":"¿Ella habla inglés?"},
+              {"en":"No, she doesn't. She speaks Spanish.","es":"No, no lo habla. Habla español."},
+              {"en":"Do they live on this street?","es":"¿Viven ellos en esta calle?"}
+            ]},
+            {"t":"aviso","x":"Error típico: poner -s en el verbo de la pregunta. «Does she likes it?» ✗ → «Does she like it?» ✓. El auxiliar lleva la -s; el verbo, no."},
+            {"t":"nota","x":"No confundas el auxiliar do con el verbo hacer (do). En las preguntas sí/no, do y does son solo auxiliares y no se traducen."},
+            {"t":"ejemplos","x":[
+              {"en":"Does Maria work at the bank?","es":"¿Trabaja María en el banco?"},
+              {"en":"Do your parents have a car?","es":"¿Tienen tus padres un coche?"}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Haz las preguntas",
+            "pasos": [
+              "Escribe la pregunta con do o does: 1) you / like / coffee 2) she / live / here 3) they / play / football 4) he / work / hard 5) we / study / English.",
+              "Responde a cada pregunta del paso 1 con una respuesta corta afirmativa.",
+              "Pregunta a una persona de tu casa tres cosas y responde por ella en inglés."
+            ],
+            "comprobacion": "Preguntas: 1) Do you like coffee? 2) Does she live here? 3) Do they play football? 4) Does he work hard? 5) Do we study English? Respuestas: Yes, I do / Yes, she does / Yes, they do / Yes, he does / Yes, we do. Criterio: do con I, you, we y they; does con he, she e it; el verbo va sin -s."
+          },
+          "recursos": ["ego4u","englishpage"]
+        },
+        {
+          "id": "f02-m2-l3",
+          "titulo": "Preguntas con wh- en presente",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás pedir información en presente simple con what, where, when, who, how y why.",
+          "contenido": [
+            {"t":"p","x":"Las preguntas de información en presente simple siguen esta estructura: **palabra interrogativa + do/does + sujeto + verbo base**. Por ejemplo, **Where do you live?** (¿Dónde vives?). Es la misma idea que las preguntas con to be, pero con do o does en medio."},
+            {"t":"tabla","cab":["Palabra","Pregunta","Respuesta"],"filas":[["What","What do you do? (¿A qué te dedicas?)","I'm a teacher."],["Where","Where does she work? (¿Dónde trabaja ella?)","She works in a bank."],["When","When do they arrive? (¿Cuándo llegan?)","They arrive at nine."],["Who","Who does he live with? (¿Con quién vive él?)","He lives with his parents."],["How","How do you go to school? (¿Cómo vas al colegio?)","I go by bus."],["Why","Why do you study English? (¿Por qué estudias inglés?)","Because I want to travel."]]},
+            {"t":"h","x":"Errores típicos"},
+            {"t":"ejemplos","x":[
+              {"en":"What time does the shop open?","es":"¿A qué hora abre la tienda?"},
+              {"en":"Where do you usually eat?","es":"¿Dónde sueles comer?"},
+              {"en":"How does this machine work?","es":"¿Cómo funciona esta máquina?"},
+              {"en":"Why do you like this song?","es":"¿Por qué te gusta esta canción?"}
+            ]},
+            {"t":"aviso","x":"Error típico: no poner do o does: «Where you live?» ✗ → «Where do you live?» ✓. Y no pongas -s en el verbo después de do o does: «Where does she works?» ✗ → «Where does she work?» ✓."},
+            {"t":"p","x":"Cuidado con **who** cuando es el sujeto de la pregunta, es decir, cuando pregunta quién hace algo. En ese caso no hay do ni does, y el verbo sí lleva -s."},
+            {"t":"ejemplos","x":[
+              {"en":"Who lives here?","es":"¿Quién vive aquí?"},
+              {"en":"Who calls you every day?","es":"¿Quién te llama todos los días?"}
+            ]},
+            {"t":"nota","x":"Because (porque) es la respuesta más común a why. Puedes contestar «Because I like it» (porque me gusta)."}
+          ],
+          "practica": {
+            "titulo": "Pregunta con wh-",
+            "pasos": [
+              "Escribe una pregunta con la palabra indicada: 1) (where / you / work) 2) (what / she / do) 3) (when / they / leave) 4) (why / he / study) 5) (how / you / cook).",
+              "Responde a cada pregunta con una frase completa en presente simple.",
+              "Pregunta en voz alta «Where do you live?» y «What do you do?» y responde tú mismo."
+            ],
+            "comprobacion": "Preguntas: 1) Where do you work? 2) What does she do? 3) When do they leave? 4) Why does he study? 5) How do you cook? Criterio: palabra interrogativa + do/does + sujeto + verbo sin -s. Las respuestas valen si son coherentes y están en presente simple."
+          },
+          "recursos": ["ego4u","britishcouncil-grammar"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cuál es la forma negativa correcta de «He likes fish»?","o":["He not likes fish.","He doesn't likes fish.","He doesn't like fish.","He don't like fish."],"c":2,"e":"Con he se usa doesn't y el verbo va sin -s: He doesn't like fish."},
+        {"p":"Completa: «___ you like coffee?»","o":["Do","Does","Is","Are"],"c":0,"e":"Con you se usa do: Do you like coffee?"},
+        {"p":"¿Cómo se responde «Does she speak French?» afirmativamente?","o":["Yes, she speaks.","Yes, she does.","Yes, she is.","Yes, she speak."],"c":1,"e":"La respuesta corta repite el auxiliar: Yes, she does."},
+        {"p":"Completa: «Where ___ they live?»","o":["are","is","does","do"],"c":3,"e":"Con they se usa do: Where do they live? (¿Dónde viven?)"},
+        {"p":"¿Cuál es la pregunta correcta?","o":["Does he works here?","Do he works here?","Does he work here?","He does work here?"],"c":2,"e":"Con he la pregunta usa does y el verbo va sin -s: Does he work here?"}
+      ],
+      "tarjetas": [
+        {"f":"Negativo de «I work»","r":"I don't work"},
+        {"f":"Negativo de «she works»","r":"She doesn't work"},
+        {"f":"¿Cómo se pregunta «¿Vives aquí?»?","r":"Do you live here?"},
+        {"f":"¿Cómo se pregunta «¿Vive él aquí?»?","r":"Does he live here?"},
+        {"f":"Respuesta corta a «Do they play?» (sí)","r":"Yes, they do."},
+        {"f":"¿Cómo se pregunta «¿Dónde trabajas?»?","r":"Where do you work?"}
+      ]
+    },
+    {
+      "id": "f02-m3",
+      "titulo": "Adverbios de frecuencia y rutina",
+      "lecciones": [
+        {
+          "id": "f02-m3-l1",
+          "titulo": "always, usually, sometimes, never: dónde van",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás colocar always, usually, sometimes y never en su sitio para hablar de la frecuencia.",
+          "contenido": [
+            {"t":"p","x":"Los **adverbios de frecuencia** indican con qué frecuencia haces algo. Van **antes del verbo principal**, y **después del verbo to be**. Es la regla que más se olvida, así que repítela en voz alta cuando hables."},
+            {"t":"tabla","cab":["Adverbio","Frecuencia aproximada","Ejemplo"],"filas":[["always","100 %, siempre","I always drink tea."],["usually","casi siempre","She usually walks to work."],["often","a menudo","We often eat out."],["sometimes","a veces","They sometimes go to the cinema."],["rarely","raramente","He rarely calls me."],["never","0 %, nunca","I never eat meat."]]},
+            {"t":"h","x":"Dónde van"},
+            {"t":"ejemplos","x":[
+              {"en":"I always wake up early.","es":"Siempre me despierto temprano."},
+              {"en":"She is usually at home on Sundays.","es":"Ella suele estar en casa los domingos."},
+              {"en":"We sometimes watch films at night.","es":"A veces vemos películas por la noche."},
+              {"en":"He never forgets his keys.","es":"Él nunca olvida sus llaves."},
+              {"en":"You are always welcome here.","es":"Aquí siempre eres bienvenido."}
+            ]},
+            {"t":"aviso","x":"Error típico: poner el adverbio al final de la frase. «I drink always tea» ✗ → «I always drink tea» ✓. Con to be es al revés: el adverbio va después: «I am always tired» ✓."},
+            {"t":"nota","x":"Never ya tiene sentido negativo, así que no se usa con not. «I never don't eat» ✗ → «I never eat» ✓."},
+            {"t":"ejemplos","x":[
+              {"en":"I rarely watch TV.","es":"Veo la tele muy pocas veces."},
+              {"en":"They are often late on Mondays.","es":"Llegan tarde a menudo los lunes."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Coloca el adverbio",
+            "pasos": [
+              "Coloca el adverbio entre paréntesis en su sitio: 1) I drink coffee. (always) 2) She is late. (never) 3) We go to the gym. (usually) 4) He is tired. (sometimes).",
+              "Escribe cuatro frases sobre tu rutina con always, usually, sometimes y never.",
+              "Di en voz alta las frases y decide si el adverbio va antes o después del verbo."
+            ],
+            "comprobacion": "Respuestas: 1) I always drink coffee. 2) She is never late. 3) We usually go to the gym. 4) He is sometimes tired. Criterio: el adverbio va antes del verbo principal y después de am, is o are."
+          },
+          "recursos": ["englishclub","britishcouncil-grammar"]
+        },
+        {
+          "id": "f02-m3-l2",
+          "titulo": "Contar tu día: la rutina diaria",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás contar tu rutina diaria con una secuencia de verbos y expresiones de tiempo.",
+          "contenido": [
+            {"t":"p","x":"Para contar tu día en inglés usas el presente simple en secuencia, con expresiones de tiempo como **in the morning**, **in the afternoon**, **in the evening** y **at night**. Una rutina se cuenta como una lista de acciones, enlazadas con conectores sencillos como **then** (luego) y **after that** (después de eso)."},
+            {"t":"tabla","cab":["Momento","Expresión","Ejemplo"],"filas":[["Mañana","in the morning","I have breakfast in the morning."],["Mediodía","at noon / at lunchtime","We eat at noon."],["Tarde","in the afternoon","I study in the afternoon."],["Noche","in the evening / at night","She reads at night."]]},
+            {"t":"h","x":"Un día típico"},
+            {"t":"ejemplos","x":[
+              {"en":"I wake up at seven.","es":"Me despierto a las siete."},
+              {"en":"Then I have a shower and I have breakfast.","es":"Luego me ducho y desayuno."},
+              {"en":"I go to work by bus.","es":"Voy al trabajo en autobús."},
+              {"en":"After that, I study English for an hour.","es":"Después de eso, estudio inglés durante una hora."},
+              {"en":"At night I watch a series and I go to bed at eleven.","es":"Por la noche veo una serie y me acuesto a las once."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «I go to bed at eleven o'clock in the night». Basta con at night o con at eleven. Y no digas «I make a shower»: en inglés se dice have a shower (ducharse)."},
+            {"t":"p","x":"Verbos muy útiles para hablar de la rutina: **have breakfast** (desayunar), **have lunch** (almorzar), **have dinner** (cenar) y **get home** (llegar a casa). En estas expresiones se usa have, no make ni do."},
+            {"t":"nota","x":"Para contar tu día no hace falta traducir palabra por palabra. Las frases cortas y directas suenan muy naturales en inglés."}
+          ],
+          "practica": {
+            "titulo": "Cuenta tu día",
+            "pasos": [
+              "Escribe cinco frases de tu rutina: una por la mañana, una al mediodía, una por la tarde, una por la noche y una con then.",
+              "Revisa que los verbos de tercera persona (si hablas de alguien) lleven -s.",
+              "Di en voz alta tu rutina en un minuto, sin mirar el papel."
+            ],
+            "comprobacion": "Ejemplo: I wake up at seven. I have breakfast at eight. Then I go to work. In the afternoon I study English. At night I read a book. Criterio: hay una frase por momento del día, los verbos son correctos y usas have para comidas y duchas."
+          },
+          "recursos": ["britishcouncil","englishclub"]
+        },
+        {
+          "id": "f02-m3-l3",
+          "titulo": "How often? (every day, twice a week)",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás preguntar y responder con qué frecuencia haces algo usando How often?",
+          "contenido": [
+            {"t":"p","x":"Para preguntar con qué frecuencia hace alguien algo, usa **How often** + do o does + sujeto + verbo base. La respuesta usa expresiones como **every day** (todos los días), **once a week** (una vez por semana), **twice a month** (dos veces al mes) o **three times a year** (tres veces al año)."},
+            {"t":"tabla","cab":["Frecuencia","Expresión","Significado"],"filas":[["Diaria","every day","todos los días"],["Una vez","once a week","una vez por semana"],["Dos veces","twice a month","dos veces al mes"],["Tres o más","three times a year","tres veces al año"],["Un día concreto","every Monday","cada lunes"],["Casi nunca","hardly ever","casi nunca"]]},
+            {"t":"h","x":"Preguntar y responder"},
+            {"t":"ejemplos","x":[
+              {"en":"How often do you go to the gym?","es":"¿Con qué frecuencia vas al gimnasio?"},
+              {"en":"Three times a week.","es":"Tres veces por semana."},
+              {"en":"How often does she call her mother?","es":"¿Con qué frecuencia llama a su madre?"},
+              {"en":"Every day.","es":"Todos los días."},
+              {"en":"We visit our grandparents once a month.","es":"Visitamos a nuestros abuelos una vez al mes."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «one time a week» para una vez por semana. Lo natural es «once a week». Para dos, se dice «twice», y para tres o más, «three times»."},
+            {"t":"nota","x":"Once y twice son las excepciones. A partir de tres se usa times: «three times a day» (tres veces al día)."},
+            {"t":"p","x":"También puedes responder con una frase completa: «I go to the gym three times a week» (Voy al gimnasio tres veces por semana)."}
+          ],
+          "practica": {
+            "titulo": "Pregunta y responde sobre frecuencia",
+            "pasos": [
+              "Escribe cinco preguntas con How often do you…? sobre: go to the cinema, cook at home, read books, see your family, play sport.",
+              "Responde a cada pregunta con una expresión de frecuencia distinta: every day, twice a week, once a month…",
+              "Pregúntate en voz alta o a un compañero y responde con una frase completa."
+            ],
+            "comprobacion": "Preguntas: How often do you go to the cinema? / How often do you cook at home? / How often do you read books? / How often do you see your family? / How often do you play sport? Criterio: How often + do/does + sujeto + verbo base; respuestas con every, once, twice o times."
+          },
+          "recursos": ["englishclub","ego4u"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Dónde va always en «I drink tea»?","o":["I always drink tea.","I drink always tea.","I drink tea always.","Always I drink tea."],"c":0,"e":"Los adverbios de frecuencia van antes del verbo principal: I always drink tea."},
+        {"p":"¿Cuál es la frase correcta?","o":["She always is late.","Always she is late.","She is late always.","She is always late."],"c":3,"e":"Con el verbo to be, el adverbio de frecuencia va después: She is always late."},
+        {"p":"¿Qué expresión significa «todos los días»?","o":["once day","every day","each days","everyday day"],"c":1,"e":"Every day significa todos los días. Everyday, junto, es un adjetivo: everyday life."},
+        {"p":"¿Cómo se pregunta «¿Con qué frecuencia vas al cine?»?","o":["How often you go to the cinema?","How many do you go to cinema?","How often do you go to the cinema?","How much goes you to cinema?"],"c":2,"e":"How often + do + sujeto + verbo base: How often do you go to the cinema?"},
+        {"p":"¿Cómo se dice «una vez por semana»?","o":["one time a week","once a week","one a week","once the week"],"c":1,"e":"Para una vez se dice once a week. «One time a week» se entiende, pero no es lo natural."}
+      ],
+      "tarjetas": [
+        {"f":"Posición de always en «Bebo café siempre»","r":"I always drink coffee."},
+        {"f":"«Ella nunca llega tarde» (con to be)","r":"She is never late."},
+        {"f":"¿Cómo se dice «todos los lunes»?","r":"every Monday"},
+        {"f":"¿Cómo se dice «casi nunca»?","r":"hardly ever"},
+        {"f":"¿Cómo se dice «a menudo»?","r":"often"},
+        {"f":"¿Cómo se dice «a veces»?","r":"sometimes"}
+      ]
+    },
+    {
+      "id": "f02-m4",
+      "titulo": "Gustos y preferencias",
+      "lecciones": [
+        {
+          "id": "f02-m4-l1",
+          "titulo": "like, love, hate + -ing",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás expresar gustos y aversiones con like, love y hate seguidos de -ing.",
+          "contenido": [
+            {"t":"p","x":"Para decir lo que te gusta o no te gusta, usa **like** (gustar), **love** (encantar) o **hate** (odiar, detestar) seguidos de un verbo en **-ing**, que funciona como sustantivo: «I like swimming» (Me gusta nadar). Son los verbos de gusto más frecuentes."},
+            {"t":"tabla","cab":["Verbo","Significado","Ejemplo"],"filas":[["like","gustar","I like reading."],["love","encantar","She loves dancing."],["don't like","no gustar","We don't like waiting."],["hate","odiar, detestar","He hates getting up early."]]},
+            {"t":"h","x":"Cómo se forma el -ing"},
+            {"t":"p","x":"En verbos regulares se añade **-ing** al verbo base: work → working, play → playing. Si el verbo termina en -e, la e se quita: live → living, make → making. Y si termina en una consonante precedida de una sola vocal, esa consonante se duplica: run → running."},
+            {"t":"ejemplos","x":[
+              {"en":"I like listening to music.","es":"Me gusta escuchar música."},
+              {"en":"She loves cooking for her friends.","es":"A ella le encanta cocinar para sus amigos."},
+              {"en":"They hate getting up early.","es":"Odian levantarse temprano."},
+              {"en":"He doesn't like swimming in the sea.","es":"A él no le gusta nadar en el mar."}
+            ]},
+            {"t":"aviso","x":"Error típico: escribir «swiming» con una sola m. Swimming lleva doble m, como running. Y con love y hate lo natural es el -ing: «I love swimming», no «I love to swim», aunque ambas se entienden."},
+            {"t":"nota","x":"Like con to + infinitivo y like con -ing significan casi lo mismo, y ambas son correctas. El -ing suena más general."},
+            {"t":"p","x":"Con el verbo **enjoy** (disfrutar) también se usa -ing: «I enjoy reading» (disfruto leyendo)."}
+          ],
+          "practica": {
+            "titulo": "Escribe tus gustos",
+            "pasos": [
+              "Escribe cuatro frases con like, love, don't like o hate sobre estas actividades: music, cooking, shopping, running, traveling.",
+              "Escribe la forma -ing de: write, dance, make, swim, run, watch.",
+              "Di en voz alta tres cosas que te gustan y tres que odias."
+            ],
+            "comprobacion": "-ing: writing, dancing, making, swimming, running, watching. Criterio: después de like, love, hate o don't like va un verbo en -ing; swimming y running duplican la consonante; writing y making pierden la -e."
+          },
+          "recursos": ["britishcouncil-grammar","englishpage"]
+        },
+        {
+          "id": "f02-m4-l2",
+          "titulo": "would like / want",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pedir cosas con would like y expresar deseos con want to.",
+          "contenido": [
+            {"t":"p","x":"Para pedir algo de forma educada usa **I would like** (me gustaría o quisiera). En la conversación se contrae: **I'd like**. Para decir lo que quieres hacer usa **want to** + verbo base: «I want to travel» (quiero viajar). Hay una diferencia de tono: would like es más cortés que want."},
+            {"t":"tabla","cab":["Forma","Uso","Ejemplo"],"filas":[["I'd like + sustantivo","pedir algo con cortesía","I'd like a coffee, please."],["I'd like to + verbo","decir qué te gustaría hacer","I'd like to visit London."],["I want + sustantivo","querer algo (más directo)","I want a new phone."],["I want to + verbo","querer hacer algo","I want to learn English."]]},
+            {"t":"h","x":"Pedir en un restaurante o una tienda"},
+            {"t":"ejemplos","x":[
+              {"en":"Would you like a drink?","es":"¿Quieres algo de beber?"},
+              {"en":"Yes, I'd like a glass of water, please.","es":"Sí, quisiera un vaso de agua, por favor."},
+              {"en":"We'd like to order now.","es":"Nos gustaría pedir ahora."},
+              {"en":"She wants to be a doctor.","es":"Ella quiere ser médica."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «I would to visit» o «I want a coffee, please» en un restaurante. Después de would like va to + verbo: «I'd like to visit». Y «I want» es correcto, pero suena muy directo; «I'd like» es más amable."},
+            {"t":"nota","x":"Para ofrecer algo con cortesía usa «Would you like…?» (¿Te gustaría…?). Es más educado que «Do you want…?»."},
+            {"t":"p","x":"Para responder a una oferta puedes decir «Yes, please» (sí, por favor) o «No, thanks» (no, gracias). Si te apetece mucho, añade «I'd love one» (me encantaría)."}
+          ],
+          "practica": {
+            "titulo": "Pide con cortesía",
+            "pasos": [
+              "Escribe cómo pedirías en una cafetería: un café, un té y un bocadillo, usando I'd like.",
+              "Escribe tres frases con want to sobre tus planes para este año.",
+              "Escribe una oferta con Would you like…? para un amigo."
+            ],
+            "comprobacion": "Ejemplo: I'd like a coffee, please. / I'd like a tea and a sandwich, please. Planes: I want to learn English / I want to travel. Oferta: Would you like a coffee? Criterio: would like o I'd like + sustantivo, o + to + verbo base; want to + verbo base."
+          },
+          "recursos": ["englishclub","spanishdict"]
+        },
+        {
+          "id": "f02-m4-l3",
+          "titulo": "Pronombres de objeto (me, him, us, them)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar los pronombres de objeto me, you, him, her, it, us y them después del verbo.",
+          "contenido": [
+            {"t":"p","x":"Los **pronombres de objeto** reciben la acción del verbo. En «I see John», John es el objeto; si lo sustituyes, dices «I see him». Van **después del verbo** y no cambian según el género o el número de la palabra que sustituyen. Fíjate en que la forma cambia respecto al sujeto: I pasa a **me**, he pasa a **him**."},
+            {"t":"tabla","cab":["Pronombre sujeto","Pronombre objeto","Ejemplo"],"filas":[["I","me","He calls me every day."],["you","you","I love you."],["he","him","We know him well."],["she","her","Do you like her?"],["it","it","I need it now."],["we","us","They invite us to dinner."],["they","them","I see them on Fridays."]]},
+            {"t":"h","x":"Dónde va"},
+            {"t":"ejemplos","x":[
+              {"en":"My sister helps me with English.","es":"Mi hermana me ayuda con el inglés."},
+              {"en":"Do you know him?","es":"¿Lo conoces?"},
+              {"en":"I miss her a lot.","es":"La echo mucho de menos."},
+              {"en":"Can you help us, please?","es":"¿Puedes ayudarnos, por favor?"},
+              {"en":"I like them very much.","es":"Me gustan mucho."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar el pronombre de sujeto en lugar del de objeto. «Help I» ✗ → «Help me» ✓. «I see she» ✗ → «I see her» ✓. Después del verbo siempre va el pronombre de objeto."},
+            {"t":"nota","x":"You sirve para ambas funciones: «You are kind» (sujeto) y «I love you» (objeto). Es una de las pocas formas que no cambian."},
+            {"t":"p","x":"Los pronombres de objeto también aparecen detrás de preposiciones: «with me» (conmigo), «for her» (para ella) o «to them» (a ellos). Es la misma forma que usas después del verbo."}
+          ],
+          "practica": {
+            "titulo": "Cambia al pronombre de objeto",
+            "pasos": [
+              "Sustituye las palabras en negrita por un pronombre de objeto: 1) I call **Ana** every day. 2) They know **my brother**. 3) We see **the children** on Sundays. 4) My parents visit **my sister and me** on Fridays.",
+              "Escribe tres frases con me, him y them sobre tus amigos o tu familia.",
+              "Di en voz alta las frases con pronombre de objeto, sin pausas."
+            ],
+            "comprobacion": "Respuestas: 1) I call her every day. 2) They know him. 3) We see them on Sundays. 4) My parents visit us on Fridays. Criterio: después del verbo va el pronombre de objeto (me, you, him, her, it, us, them)."
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        }
+      ],
+      "quiz": [
+        {"p":"Completa: «I love ___ music.»","o":["listen","to listen","listening","listened"],"c":2,"e":"Después de love va un verbo en -ing: I love listening to music."},
+        {"p":"¿Cómo se escribe el -ing de «swim»?","o":["swimming","swiming","swimmingg","swimmin"],"c":0,"e":"Swim es un verbo de una sola vocal y consonante final, así que se duplica la m: swimming."},
+        {"p":"¿Cuál es la forma más cortés de pedir algo en un restaurante?","o":["I want a coffee.","Give me a coffee.","I'd like a coffee, please.","Coffee now."],"c":2,"e":"I'd like es la forma más cortés y natural para pedir algo."},
+        {"p":"Completa: «I'd like ___ visit Italy.»","o":["visit","to visit","visiting","for visit"],"c":1,"e":"Después de would like va to + verbo base: I'd like to visit Italy."},
+        {"p":"¿Cuál es el pronombre de objeto para «nosotros»?","o":["we","our","ours","us"],"c":3,"e":"Nosotros como objeto es us: They invite us. We es el sujeto."}
+      ],
+      "tarjetas": [
+        {"f":"«Me gusta leer» (en inglés)","r":"I like reading."},
+        {"f":"«Odio madrugar»","r":"I hate getting up early."},
+        {"f":"«Me gustaría un café» (cortés)","r":"I'd like a coffee."},
+        {"f":"«Quiero viajar» (en inglés)","r":"I want to travel."},
+        {"f":"Pronombre de objeto de «I»","r":"me (He calls me)"},
+        {"f":"Pronombre de objeto de «we»","r":"us"}
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Un día en mi vida",
+    "descripcion": "Escribe entre 10 y 12 frases sobre tu rutina diaria en presente simple: qué haces en cada momento del día, con qué frecuencia lo haces y qué te gusta o no te gusta hacer.",
+    "criterios": [
+      "Usas el presente simple correctamente, con -s en he, she e it.",
+      "Incluyes al menos tres adverbios de frecuencia en su posición correcta (always, usually, never…).",
+      "Usas expresiones de momento del día (in the morning, at night…).",
+      "Incluyes al menos dos frases negativas con don't o doesn't.",
+      "Expresas al menos dos gustos con like, love o hate seguidos de -ing.",
+      "Tu texto tiene entre 10 y 12 frases, con mayúscula inicial y punto final."
+    ]
+  }
+}

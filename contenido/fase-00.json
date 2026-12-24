@@ -1,0 +1,1033 @@
+{
+  "id": "f00",
+  "numero": 0,
+  "titulo": "Punto de partida",
+  "resumen": "Sabrás qué estudia la ciberseguridad, montarás un laboratorio aislado en tu propio ordenador y organizarás tu estudio para avanzar sin abandonar.",
+  "modulos": [
+    {
+      "id": "f00-m1",
+      "titulo": "Qué es la ciberseguridad",
+      "lecciones": [
+        {
+          "id": "f00-m1-l1",
+          "titulo": "Qué protege la ciberseguridad y de quién",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás explicar con tus palabras qué es un activo y distinguir amenaza, vulnerabilidad y riesgo con un ejemplo propio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La ciberseguridad es el conjunto de medidas que protegen los sistemas informáticos, las redes y los datos frente a accesos, robos, daños o interrupciones no autorizados. Lo que se protege se llama **activo**: un servidor, una base de datos con clientes, una cuenta bancaria, una fotografía personal o la capacidad de una fábrica para seguir produciendo."
+            },
+            {
+              "t": "p",
+              "x": "Para entender el riesgo conviene separar tres ideas. Una **amenaza** es cualquier cosa que pueda causar daño, como un correo falso. Una **vulnerabilidad** es un punto débil, como una contraseña repetida o un programa sin actualizar. El **riesgo** es la probabilidad de que una amenaza aproveche una vulnerabilidad, multiplicada por el daño que produciría."
+            },
+            {
+              "t": "h",
+              "x": "Un ejemplo concreto"
+            },
+            {
+              "t": "p",
+              "x": "Imagina una tienda online. La amenaza es un grupo que quiere robar datos de tarjetas. La vulnerabilidad es un formulario que no comprueba lo que escribe el usuario. El riesgo crece si la tienda guarda miles de tarjetas sin cifrar. Reducir el riesgo puede significar corregir el formulario, cifrar los datos o guardar solo lo imprescindible."
+            },
+            {
+              "t": "h",
+              "x": "Quién ataca y por qué"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo de atacante",
+                "Motivación habitual",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Delincuente",
+                  "Dinero",
+                  "Ransomware que cifra archivos a cambio de un rescate"
+                ],
+                [
+                  "Espionaje",
+                  "Información",
+                  "Robo de planos o de correos de una empresa"
+                ],
+                [
+                  "Activista",
+                  "Causa política o social",
+                  "Cambiar el contenido de una web pública"
+                ],
+                [
+                  "Interno descuidado",
+                  "Ninguna, pero comete errores",
+                  "Enviar un documento confidencial al destinatario equivocado"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Distingue la intención (quién quiere hacer daño) de la capacidad (qué sabe hacer).",
+                "Muchos incidentes reales no son ataques sofisticados, sino contraseñas débiles o errores humanos.",
+                "El mismo problema puede afectar a una persona y a una empresa de formas muy distintas."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Un activo también puede ser intangible. La reputación de una marca o la confianza de sus clientes se pierden en un incidente y cuestan tiempo y dinero recuperarlas."
+            },
+            {
+              "t": "aviso",
+              "x": "Estudiar ciberseguridad no te convierte en atacante. Sí te obliga a tratar cada técnica como algo que solo se usa con permiso y en entornos propios, como verás en la última lección de este módulo."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasifica tres incidentes reales",
+            "pasos": [
+              "Abre la web de INCIBE desde el recurso enlazado y localiza su sección de avisos o noticias.",
+              "Elige tres incidentes distintos publicados en los últimos meses.",
+              "Crea una tabla con una fila por incidente y las columnas activo, amenaza, vulnerabilidad y daño.",
+              "Rellena cada celda con una frase corta, sin copiar el titular.",
+              "Clasifica el atacante según la tabla de esta lección, o escribe «desconocido» si no se sabe."
+            ],
+            "comprobacion": "Tienes una tabla con tres filas y, en cada una, amenaza, vulnerabilidad y daño aparecen en celdas distintas. Si una vulnerabilidad aparece escrita como amenaza, repite el ejercicio."
+          },
+          "recursos": [
+            "incibe",
+            "owasp-top10"
+          ]
+        },
+        {
+          "id": "f00-m1-l2",
+          "titulo": "Áreas y roles de trabajo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás nombrar cinco áreas de la ciberseguridad y relacionar cada una con un rol profesional concreto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La ciberseguridad no es un solo trabajo. Es un conjunto de áreas que se apoyan unas en otras. Un mismo equipo puede tener personas que defienden, otras que prueban los sistemas desde fuera, otras que auditan procesos y otras que investigan incidentes. Saber qué hace cada área te ayudará a elegir por dónde empezar."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Área",
+                "Qué hace",
+                "Rol habitual"
+              ],
+              "filas": [
+                [
+                  "Operaciones de seguridad",
+                  "Vigila alertas y responde a eventos",
+                  "Analista SOC"
+                ],
+                [
+                  "Respuesta a incidentes",
+                  "Contiene y recupera tras un ataque",
+                  "Respondedor de incidentes"
+                ],
+                [
+                  "Pruebas de penetración",
+                  "Busca fallos antes que un atacante, con permiso",
+                  "Pentester"
+                ],
+                [
+                  "Gobierno y cumplimiento",
+                  "Define políticas y revisa que se cumplan",
+                  "Analista GRC o auditor"
+                ],
+                [
+                  "Desarrollo seguro",
+                  "Escribe software sin errores de seguridad conocidos",
+                  "Desarrollador con formación en seguridad"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo usar esta tabla"
+            },
+            {
+              "t": "p",
+              "x": "Una empresa pequeña puede tener una sola persona que cubre varias áreas. Una grande separa los equipos. Para orientarte, pregúntate qué te gusta más: mirar registros y detectar anomalías, romper cosas en un laboratorio para entender por qué fallan, o escribir normas claras que la gente sí siga."
+            },
+            {
+              "t": "p",
+              "x": "Por ejemplo, si te atrae investigar qué pasó en un ordenador infectado, el área de respuesta a incidentes y el análisis forense encajan contigo. Si disfrutas leyendo código, el desarrollo seguro es un buen punto de partida. Estas preferencias cambian con el tiempo, y eso es normal."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "El marco NICE describe roles y tareas con un lenguaje común que usan muchas organizaciones.",
+                "Los puestos de entrada suelen pedir conocimientos de redes, sistemas operativos y pensamiento ordenado más que un título concreto.",
+                "Ninguna área se domina en un mes: lo que sí puedes hacer es probar un poco de cada una."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Las denominaciones de puesto varían mucho entre empresas. Lee siempre la descripción de funciones y no te fíes solo del título."
+            }
+          ],
+          "practica": {
+            "titulo": "Compara dos roles con el marco NICE",
+            "pasos": [
+              "Abre el marco NICE desde el recurso enlazado.",
+              "Busca dos roles que te parezcan interesantes.",
+              "Para cada uno, anota tres tareas principales que aparecen en su descripción.",
+              "Escribe en una frase cuál de los dos encaja mejor con lo que te gusta hacer y por qué."
+            ],
+            "comprobacion": "Tienes dos roles con tres tareas cada uno, copiadas con tus palabras, y una frase que justifica tu preferencia."
+          },
+          "recursos": [
+            "nice",
+            "nist-csf"
+          ]
+        },
+        {
+          "id": "f00-m1-l3",
+          "titulo": "Ética, ley y autorización por escrito",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás explicar por qué ninguna prueba de seguridad se hace sin permiso escrito y enumerar lo que debe incluir ese permiso.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Probar la seguridad de un sistema que no es tuyo es, en la mayoría de los países, un delito, aunque la intención sea ayudar. Según el lugar, el acceso no autorizado, la interceptación de datos o el daño a un sistema pueden tener consecuencias penales y civiles. Consulta siempre la legislación de tu país, porque las reglas concretas no son iguales en todas partes."
+            },
+            {
+              "t": "p",
+              "x": "En el trabajo profesional, la protección jurídica de quien prueba un sistema es un documento: el **permiso por escrito**, también llamado contrato de prueba o carta de autorización. Sin él, un profesional puede tener el mismo código y la misma intención que uno con permiso, pero con una situación legal muy distinta."
+            },
+            {
+              "t": "h",
+              "x": "Qué debe contener el permiso"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Quién autoriza y quién ejecuta la prueba, con nombre y cargo.",
+                "Qué sistemas están dentro del alcance, por dirección IP, dominio o aplicación.",
+                "Qué técnicas están permitidas y cuáles quedan excluidas.",
+                "Fechas y franja horaria en la que se puede actuar.",
+                "A quién avisar si algo sale mal, y cómo."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo de alcance"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Alcance: aplicación de pruebas de la empresa, IP 10.0.0.20\nFuera de alcance: servidor de correo y red de clientes\nVentana: martes de 22:00 a 02:00"
+            },
+            {
+              "t": "aviso",
+              "x": "Una prueba sin permiso no se convierte en legal porque el resultado sea útil, ni porque el sistema esté mal protegido. Si encuentras un fallo en un sistema ajeno, deja de tocarlo y comunícalo al responsable."
+            },
+            {
+              "t": "p",
+              "x": "Tu laboratorio es distinto. Son máquinas que tú creas y que no están conectadas a nada ajeno. Esa es la regla de todo este curso: practicar solo en sistemas propios o en plataformas que lo autorizan, como las que verás en los recursos."
+            }
+          ],
+          "practica": {
+            "titulo": "Redacta un alcance de prueba para tu laboratorio",
+            "pasos": [
+              "Abre un documento de texto nuevo en tu carpeta de estudio.",
+              "Escribe el nombre de quien autoriza, que serás tú mismo, y la fecha.",
+              "Lista las máquinas dentro del alcance por su nombre: Kali, Ubuntu Server y Metasploitable 2. Deja un hueco para la IP de cada una.",
+              "Lista como fuera de alcance cualquier equipo de tu red doméstica.",
+              "Guarda el documento con el nombre alcance-laboratorio.txt. Completarás las IP al acabar el módulo 2."
+            ],
+            "comprobacion": "El documento tiene autorización, fecha y máquinas dentro y fuera del alcance. Al acabar el módulo 2, vuelve a abrirlo y comprueba que las IP que anotes coinciden con las reales de tu laboratorio."
+          },
+          "recursos": [
+            "cis",
+            "nist-csf"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué es una vulnerabilidad?",
+          "o": [
+            "Un ataque que ya se ha ejecutado contra un sistema",
+            "Un punto débil que una amenaza puede aprovechar",
+            "Una persona o un grupo que tiene intención de hacer daño",
+            "La probabilidad de que un ataque cause pérdidas"
+          ],
+          "c": 1,
+          "e": "La vulnerabilidad es el punto débil. La amenaza es quien o lo que podría aprovecharlo y el ataque es la acción concreta."
+        },
+        {
+          "p": "En la tienda online del ejemplo, ¿cuál es la vulnerabilidad?",
+          "o": [
+            "El grupo de ladrones que quiere robar datos de tarjetas",
+            "La tienda online en sí",
+            "Las miles de tarjetas de clientes que guarda la tienda",
+            "Un formulario que no valida lo que escribe el usuario"
+          ],
+          "c": 3,
+          "e": "Los ladrones son la amenaza, las tarjetas son activos y la tienda es el sistema. El fallo concreto es el formulario sin validación."
+        },
+        {
+          "p": "¿Qué atacante suele tener como motivación principal el dinero?",
+          "o": [
+            "El delincuente que usa ransomware",
+            "El activista que cambia una web pública",
+            "El espía corporativo",
+            "El interno que envía un correo por error"
+          ],
+          "c": 0,
+          "e": "El ransomware cifra archivos y pide un rescate, por lo que la motivación económica es la habitual en ese caso."
+        },
+        {
+          "p": "¿Qué debe incluir un permiso escrito de prueba?",
+          "o": [
+            "La fecha de la firma y la promesa de no causar daños en el sistema",
+            "Solo el nombre de quien ataca",
+            "Alcance, técnicas permitidas, ventana de tiempo y a quién avisar",
+            "Una copia de los datos del cliente para comprobar después que siguen intactos"
+          ],
+          "c": 2,
+          "e": "Un permiso completo fija qué se prueba, cómo, cuándo y qué hacer si algo sale mal. La fecha sola no protege a nadie."
+        },
+        {
+          "p": "Si encuentras un fallo en un sistema ajeno, ¿qué debes hacer?",
+          "o": [
+            "Explotarlo para demostrar que existe",
+            "Dejar de tocarlo y comunicarlo al responsable",
+            "Publicarlo en redes para presionar a la empresa",
+            "Probar otras partes del sistema para confirmar el alcance"
+          ],
+          "c": 1,
+          "e": "Seguir tocando un sistema ajeno sin permiso puede ser delito. Lo correcto es parar y avisar al responsable."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Activo",
+          "r": "Cualquier cosa con valor para una persona u organización que hay que proteger."
+        },
+        {
+          "f": "Amenaza",
+          "r": "Algo que puede causar daño a un activo, como un atacante o un correo fraudulento."
+        },
+        {
+          "f": "Vulnerabilidad",
+          "r": "Un punto débil del sistema que una amenaza puede aprovechar."
+        },
+        {
+          "f": "Riesgo",
+          "r": "Probabilidad de que una amenaza aproveche una vulnerabilidad, junto con el daño que causaría."
+        },
+        {
+          "f": "Permiso escrito",
+          "r": "Documento que autoriza una prueba de seguridad y fija su alcance, fechas y reglas."
+        },
+        {
+          "f": "Analista SOC",
+          "r": "Profesional que vigila alertas de seguridad y decide si son incidentes reales."
+        }
+      ]
+    },
+    {
+      "id": "f00-m2",
+      "titulo": "Tu laboratorio",
+      "lecciones": [
+        {
+          "id": "f00-m2-l1",
+          "titulo": "Virtualización e instalación de VirtualBox",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás comprobar que tu equipo admite virtualización e instalar VirtualBox verificando la integridad del instalador.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **hipervisor** crea máquinas virtuales: ordenadores simulados que funcionan dentro del tuyo, cada uno con su sistema operativo, su disco y su red. VirtualBox es un hipervisor gratuito y de código abierto. Gracias a él puedes tener un Kali Linux y un Ubuntu Server funcionando a la vez en tu Windows, sin tocar tus archivos."
+            },
+            {
+              "t": "p",
+              "x": "Esto es clave para practicar con seguridad. Si una máquina virtual se rompe o se infecta, la borras o la restauras y tu sistema principal no se entera."
+            },
+            {
+              "t": "h",
+              "x": "Requisitos antes de instalar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "El procesador debe admitir virtualización: Intel VT-x o AMD-V.",
+                "Esa función debe estar activada en la BIOS o UEFI si aparece desactivada.",
+                "Reserva espacio en disco: cada máquina ocupa decenas de gigas."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En Windows puedes comprobarlo en el Administrador de tareas, pestaña Rendimiento, apartado CPU. Si aparece «Virtualización: habilitada», estás listo."
+            },
+            {
+              "t": "aviso",
+              "x": "Hyper-V, Windows Sandbox o la seguridad basada en virtualización pueden hacer que VirtualBox vaya más lento o muestre avisos. No las desactives a ciegas: primero lee qué hace cada una."
+            },
+            {
+              "t": "h",
+              "x": "Verificar el instalador antes de ejecutarlo"
+            },
+            {
+              "t": "p",
+              "x": "Un instalador descargado de una fuente falsa puede llevar código malicioso. La forma de comprobarlo es calcular su huella digital, llamada hash, y compararla con la publicada por el fabricante."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-FileHash \"ruta\\del\\instalador.exe\" -Algorithm SHA256"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Concepto",
+                "Qué es",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Máquina virtual",
+                  "Sistema simulado dentro de tu equipo",
+                  "Kali Linux en VirtualBox"
+                ],
+                [
+                  "Disco virtual",
+                  "Archivo que guarda el disco de la máquina",
+                  "Un archivo .vdi de varios gigas"
+                ],
+                [
+                  "Adaptador de red",
+                  "Conexión virtual de la máquina con tu equipo",
+                  "Red solo anfitrión"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Si el hash calculado no coincide con el publicado, no instales el archivo. Vuelve a descargarlo desde la web oficial y repite la comprobación."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprueba la virtualización e instala VirtualBox",
+            "pasos": [
+              "Abre el Administrador de tareas y ve a la pestaña Rendimiento, apartado CPU.",
+              "Anota si aparece «Virtualización: habilitada».",
+              "Descarga el instalador de VirtualBox desde su web oficial.",
+              "Calcula el hash SHA256 con Get-FileHash y compáralo con el publicado en la web.",
+              "Instala VirtualBox con las opciones por defecto y ábrelo."
+            ],
+            "comprobacion": "VirtualBox abre sin errores y muestra la lista de máquinas vacía. El hash calculado es idéntico al publicado por el fabricante."
+          },
+          "recursos": [
+            "virtualbox"
+          ]
+        },
+        {
+          "id": "f00-m2-l2",
+          "titulo": "Instalar Kali y Ubuntu Server",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás crear dos máquinas virtuales, Kali y Ubuntu Server, y actualizarlas con una conexión NAT.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Kali Linux es una distribución de Linux basada en Debian que incluye muchas herramientas de seguridad ya instaladas. Ubuntu Server es una versión de Linux sin entorno gráfico, pensada para administrar servicios. Usarás Kali como máquina desde la que estudias y Ubuntu como sistema que administras y defiendes."
+            },
+            {
+              "t": "p",
+              "x": "En esta lección las dos tendrán un solo adaptador de red en modo **NAT** (traducción de direcciones de red): la máquina virtual sale a internet a través de tu Windows. Así puedes instalar y actualizar. El laboratorio aislado lo montarás en la siguiente lección."
+            },
+            {
+              "t": "h",
+              "x": "Kali: imagen ya preparada"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "En la web oficial de Kali, descarga la imagen para VirtualBox de la sección de máquinas virtuales. Es un archivo comprimido.",
+                "Extráelo en una carpeta que vayas a conservar. Si es un archivo .7z, necesitas un programa como 7-Zip.",
+                "En VirtualBox, pulsa Agregar y abre el archivo .vbox que has extraído.",
+                "Comprueba en Configuración, apartado Red, que el adaptador 1 está en NAT.",
+                "Arráncala y entra con el usuario `kali` y la contraseña `kali`. Abre una terminal y cambia la contraseña con `passwd`."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ubuntu Server: instalación desde la ISO"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Descarga desde la web oficial la imagen ISO de Ubuntu Server, en la versión LTS (de soporte prolongado) vigente.",
+                "Crea una máquina nueva en VirtualBox, de tipo Linux y versión Ubuntu 64 bits, y asígnale la ISO.",
+                "Deja el adaptador 1 en NAT y sigue el instalador en modo texto con las opciones por defecto.",
+                "Elige tu propio usuario y contraseña, y marca la instalación del servidor OpenSSH."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Comprobar la descarga"
+            },
+            {
+              "t": "p",
+              "x": "Igual que con VirtualBox, calcula el hash de cada archivo descargado y compáralo con el publicado. Una imagen alterada puede arrancar con software no deseado, por eso no se omite este paso."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-FileHash \"ruta\\del\\archivo-descargado\" -Algorithm SHA256"
+            },
+            {
+              "t": "h",
+              "x": "Actualizar ambas máquinas"
+            },
+            {
+              "t": "p",
+              "x": "Con el sistema ya arrancado, ejecuta en cada una el comando siguiente. `sudo` pide permisos de administrador y `apt update` descarga la lista de programas disponibles."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo apt update"
+            },
+            {
+              "t": "aviso",
+              "x": "Cambia la contraseña por defecto de Kali antes de hacer nada más: `kali`/`kali` la conoce todo el mundo. Guarda tus contraseñas en un gestor."
+            }
+          ],
+          "practica": {
+            "titulo": "Instala Kali y Ubuntu Server y actualízalas",
+            "pasos": [
+              "Calcula el hash de la imagen de Kali y de la ISO de Ubuntu Server y compáralos con los publicados.",
+              "Extrae la imagen de Kali y añade su archivo .vbox a VirtualBox con Agregar.",
+              "Arranca Kali, entra con kali / kali y cambia la contraseña con `passwd`.",
+              "Crea la máquina Ubuntu Server desde la ISO, con el adaptador 1 en NAT, e instala el sistema.",
+              "En las dos máquinas, ejecuta `sudo apt update`.",
+              "Apaga ambas máquinas desde su sistema."
+            ],
+            "comprobacion": "Las dos máquinas arrancan, puedes iniciar sesión y `sudo apt update` termina sin errores de conexión en ambas."
+          },
+          "recursos": [
+            "kali-docs",
+            "ubuntu-server"
+          ]
+        },
+        {
+          "id": "f00-m2-l3",
+          "titulo": "Red aislada, Metasploitable 2 e instantáneas",
+          "minutos": 75,
+          "objetivo": "Al terminar podrás montar una red solo anfitrión, aislar el laboratorio y crear instantáneas de tus máquinas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **red solo anfitrión** (host-only) es una red privada entre tu Windows y las máquinas virtuales, sin salida a tu red doméstica ni a internet. **Metasploitable 2** es una máquina vulnerable a propósito: solo puede vivir en esa red."
+            },
+            {
+              "t": "h",
+              "x": "1. Crear la red"
+            },
+            {
+              "t": "p",
+              "x": "En VirtualBox abre el Administrador de red (menú Archivo, Herramientas) y crea una red solo anfitrión con dirección `192.168.56.1` y máscara `255.255.255.0`, es decir, la red 192.168.56.0/24. Activa su servidor **DHCP**, que reparte las direcciones automáticamente. Con las máquinas apagadas, añade a Kali y a Ubuntu un adaptador 2 de tipo solo anfitrión conectado a esa red."
+            },
+            {
+              "t": "h",
+              "x": "2. Activar la segunda interfaz en Ubuntu"
+            },
+            {
+              "t": "p",
+              "x": "Kali suele configurar la nueva interfaz sola. Ubuntu Server puede necesitar ayuda: mira el nombre real con `ip -br link` (a menudo es `enp0s8`), crea un archivo con `sudo nano /etc/netplan/60-solo-anfitrion.yaml`, escribe lo siguiente con los mismos espacios y aplica los cambios con `sudo netplan apply`."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "network:\n  version: 2\n  ethernets:\n    enp0s8:\n      dhcp4: true"
+            },
+            {
+              "t": "h",
+              "x": "3. Añadir Metasploitable 2"
+            },
+            {
+              "t": "p",
+              "x": "Descarga y extrae Metasploitable 2 siguiendo su guía. Crea una máquina nueva de tipo Linux, Ubuntu 32 bits, y en el disco elige **usar un archivo de disco existente**: su archivo `.vmdk`. Configura un único adaptador, solo anfitrión, y ningún otro. El usuario y la contraseña son `msfadmin` / `msfadmin`."
+            },
+            {
+              "t": "aviso",
+              "x": "Regla para todo el curso: el adaptador NAT de Kali y Ubuntu se conecta solo para instalar o actualizar. Antes de encender Metasploitable 2, desactiva «Cable conectado» en el adaptador 1 (Configuración, Red, Avanzadas) de Kali y de Ubuntu."
+            },
+            {
+              "t": "h",
+              "x": "4. Comprobar el aislamiento"
+            },
+            {
+              "t": "p",
+              "x": "Con el NAT desconectado, desde Kali el ping a las otras máquinas debe responder y el ping a `8.8.8.8` debe fallar. Usa las direcciones que te muestre `ip -br addr`; las de abajo son un ejemplo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ip -br addr\nping -c 3 192.168.56.102\nping -c 3 8.8.8.8"
+            },
+            {
+              "t": "h",
+              "x": "5. Instantáneas"
+            },
+            {
+              "t": "p",
+              "x": "Una **instantánea** (snapshot) guarda el estado de una máquina. Si algo sale mal, vuelves a ese punto. Apaga cada máquina y crea una llamada «base limpia»."
+            }
+          ],
+          "practica": {
+            "titulo": "Aísla el laboratorio y crea las instantáneas",
+            "pasos": [
+              "Crea la red solo anfitrión 192.168.56.0/24 con DHCP y añade el adaptador 2 a Kali y a Ubuntu.",
+              "Arranca Ubuntu, activa su segunda interfaz si no tiene dirección y anótala con `ip -br addr`.",
+              "Crea Metasploitable 2 con su archivo .vmdk y un solo adaptador, solo anfitrión.",
+              "Desactiva «Cable conectado» en el adaptador NAT de Kali y de Ubuntu.",
+              "Arranca las tres máquinas y anota sus direcciones 192.168.56.x, también en alcance-laboratorio.txt.",
+              "Desde Kali haz ping a Ubuntu y a Metasploitable 2: ambos deben responder.",
+              "Desde Kali y Ubuntu haz ping a 8.8.8.8: debe fallar.",
+              "Apaga las tres máquinas y crea en cada una una instantánea llamada base limpia."
+            ],
+            "comprobacion": "El ping entre máquinas funciona, el ping a 8.8.8.8 falla y cada máquina tiene su instantánea. Si 8.8.8.8 responde, revisa que el cable del adaptador NAT esté desconectado."
+          },
+          "recursos": [
+            "metasploitable",
+            "virtualbox"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué hace un hipervisor como VirtualBox?",
+          "o": [
+            "Vende licencias de sistemas operativos",
+            "Cifra el disco duro del anfitrión",
+            "Crea máquinas virtuales que funcionan dentro de tu equipo",
+            "Sustituye al procesador por uno más rápido"
+          ],
+          "c": 2,
+          "e": "Un hipervisor simula ordenadores completos dentro de tu equipo. No cifra discos ni cambia el procesador."
+        },
+        {
+          "p": "¿Para qué se compara un hash del instalador con el publicado?",
+          "o": [
+            "Para comprobar que el archivo no fue alterado",
+            "Para saber si el programa es la versión más reciente publicada",
+            "Para descifrar el instalador antes de poder ejecutarlo",
+            "Para acelerar la instalación"
+          ],
+          "c": 0,
+          "e": "El hash es una huella del contenido. Si no coincide, el archivo cambió respecto al original."
+        },
+        {
+          "p": "Un hash SHA256 de un instalador tiene que coincidir con el publicado. ¿Qué haces si no coincide?",
+          "o": [
+            "Instalarlo igualmente, porque la diferencia suele deberse a que la web tarda en actualizar el hash",
+            "Cambiar el nombre del archivo por el original y calcular de nuevo el hash",
+            "Analizarlo con el antivirus y, si no detecta nada, instalarlo con normalidad",
+            "Descargarlo de nuevo desde la web oficial y repetir la comprobación"
+          ],
+          "c": 3,
+          "e": "Una diferencia de hash indica que el archivo no es el original. La solución es volver a descargarlo desde la fuente oficial."
+        },
+        {
+          "p": "Vas a encender Metasploitable 2. ¿Qué haces antes con Kali y Ubuntu?",
+          "o": [
+            "Dejarles el NAT conectado para que puedan vigilarla mejor desde internet",
+            "Desconectar el cable de su adaptador NAT",
+            "Quitarles el adaptador solo anfitrión para que no puedan alcanzarla",
+            "Cambiar el adaptador solo anfitrión a modo puente con tu red de casa"
+          ],
+          "c": 1,
+          "e": "El NAT se conecta solo para instalar o actualizar. Con Metasploitable 2 encendida, Kali y Ubuntu se quedan únicamente en la red solo anfitrión."
+        },
+        {
+          "p": "¿Para qué sirve una instantánea de una máquina virtual?",
+          "o": [
+            "Para duplicar la máquina y usar la copia en otro equipo distinto",
+            "Para tener una copia de seguridad que sobreviva aunque falle el disco del anfitrión",
+            "Para volver a un estado anterior si un cambio sale mal",
+            "Para ampliar su memoria"
+          ],
+          "c": 2,
+          "e": "La instantánea guarda un estado concreto. Su función es permitir volver atrás sin reinstalar."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Hipervisor",
+          "r": "Programa que crea y ejecuta máquinas virtuales dentro de un equipo físico."
+        },
+        {
+          "f": "Hash SHA256",
+          "r": "Huella digital de un archivo; sirve para comprobar que no fue alterado."
+        },
+        {
+          "f": "Red solo anfitrión",
+          "r": "Red privada que conecta el anfitrión con sus máquinas virtuales y no con internet."
+        },
+        {
+          "f": "Instantánea",
+          "r": "Copia del estado de una máquina virtual en un momento concreto, para poder volver a él."
+        },
+        {
+          "f": "Máquina vulnerable a propósito",
+          "r": "Sistema creado con fallos conocidos para practicar en un entorno propio y aislado."
+        },
+        {
+          "f": "Dirección IP privada",
+          "r": "Dirección dentro de un rango reservado para redes internas, como 192.168.56.0/24 en tu laboratorio."
+        },
+        {
+          "f": "¿Cuándo se conecta el adaptador NAT?",
+          "r": "Solo para instalar o actualizar. Antes de encender Metasploitable 2 se desactiva su «Cable conectado»."
+        }
+      ]
+    },
+    {
+      "id": "f00-m3",
+      "titulo": "Aprender bien",
+      "lecciones": [
+        {
+          "id": "f00-m3-l1",
+          "titulo": "Método de estudio y repaso espaciado",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás organizar una semana de estudio con sesiones cortas y aplicar un sistema de repaso espaciado con cajas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La ciberseguridad tiene muchos términos nuevos, herramientas y comandos. Estudiarla bien no depende de leer más horas, sino de repetir a intervalos crecientes hasta que el recuerdo se mantenga. Este fenómeno se conoce como **repaso espaciado**: un concepto que repasas hoy, mañana y dentro de una semana se queda más firme que uno que repasas cinco veces seguidas."
+            },
+            {
+              "t": "h",
+              "x": "El método de cajas de Leitner"
+            },
+            {
+              "t": "p",
+              "x": "Con tarjetas de pregunta y respuesta se puede aplicar un método muy sencillo. Hay cinco cajas. Cada tarjeta nueva empieza en la caja 1. Si la respondes bien, pasa a la siguiente caja, que se repasa con menos frecuencia. Si la fallas, vuelve a la caja 1."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Caja",
+                "Cada cuántos días se repasa",
+                "Qué significa"
+              ],
+              "filas": [
+                [
+                  "1",
+                  "1 día",
+                  "Todavía no la dominas"
+                ],
+                [
+                  "2",
+                  "3 días",
+                  "La recuerdas con esfuerzo"
+                ],
+                [
+                  "3",
+                  "7 días",
+                  "La recuerdas bien"
+                ],
+                [
+                  "4",
+                  "14 días",
+                  "La recuerdas casi siempre"
+                ],
+                [
+                  "5",
+                  "30 días",
+                  "La dominas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Una semana tipo"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Sesiones de 30 a 50 minutos, cuatro o cinco días por semana.",
+                "Cada sesión: un tema nuevo, después un repaso de tarjetas pendientes.",
+                "Un día a la semana sin contenido nuevo, solo repaso y práctica libre."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Estudiar cuatro horas un domingo y no volver a tocar el tema hasta el siguiente es el método que más olvido produce. Mejor poco y frecuente."
+            },
+            {
+              "t": "nota",
+              "x": "Si una tarjeta te cuesta siempre, no la abandones: escribe una versión más corta o un ejemplo propio para entenderla mejor."
+            }
+          ],
+          "practica": {
+            "titulo": "Monta tu semana y tus primeras tarjetas",
+            "pasos": [
+              "Elige tres días de la semana y una hora fija para estudiar.",
+              "Escribe en una hoja qué harás en cada sesión: contenido nuevo y repaso.",
+              "Crea diez tarjetas con términos de esta fase, una pregunta en un lado y la respuesta en el otro.",
+              "Colócalas en la caja 1 y repasa las tarjetas de la caja que toque cada día.",
+              "Al final de la semana, cuenta cuántas tarjetas avanzaron de caja."
+            ],
+            "comprobacion": "Tienes un horario semanal escrito y diez tarjetas repartidas en cajas. Al final de la semana, algunas han subido de caja y las falladas han vuelto a la 1."
+          },
+          "recursos": [
+            "anki"
+          ]
+        },
+        {
+          "id": "f00-m3-l2",
+          "titulo": "Tomar notas y documentar",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás documentar un comando o una práctica con entrada, salida y conclusión para poder repetirla meses después.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En seguridad, una nota útil no dice «configuré la red». Dice qué comando usaste, qué salió y qué significa. Cuando dentro de tres meses vuelvas a necesitarlo, esa información te ahorrará horas. Documentar también es una habilidad profesional: los informes y los registros de incidentes se leen por otras personas."
+            },
+            {
+              "t": "h",
+              "x": "Plantilla mínima de nota"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Fecha: 12 de marzo\nObjetivo: comprobar la red del laboratorio\nComando: ping -c 3 192.168.56.101\nSalida: 3 paquetes enviados, 3 recibidos, 0 % de pérdida\nConclusión: Ubuntu Server responde desde Kali\nDudas: ¿por qué tarda 40 ms la primera respuesta?"
+            },
+            {
+              "t": "p",
+              "x": "Los cuatro campos cumplen una función. El objetivo explica por qué lo hiciste. El comando permite repetirlo. La salida es la prueba real, y la conclusión resume lo que significa. Las dudas te dan una lista de próximos temas."
+            },
+            {
+              "t": "h",
+              "x": "Guardar notas de forma útil"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Usa un único lugar para todas las notas, con carpetas por fase.",
+                "Pega la salida tal cual, sin resumirla, para que sea verificable.",
+                "Quita siempre contraseñas, tokens y direcciones de clientes antes de guardar algo."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Un archivo de notas con contraseñas o claves privadas es un fallo de seguridad en sí mismo. Si copias una salida que contiene un secreto, sustitúyelo por «[REDACTADO]» antes de guardarla."
+            },
+            {
+              "t": "p",
+              "x": "Mantén también un registro de cambios del laboratorio: qué máquina cambiaste, cuándo y con qué instantánea de respaldo. Así, si algo deja de funcionar, puedes saber qué lo rompió."
+            }
+          ],
+          "practica": {
+            "titulo": "Documenta tu primera práctica de red",
+            "pasos": [
+              "Crea una carpeta llamada notas-ciberseguridad en tu equipo.",
+              "Dentro, crea un archivo de texto para la práctica de red de la fase 0.",
+              "Copia la plantilla de esta lección y rellénala con el ping que hiciste.",
+              "Pega la salida real del comando sin modificarla.",
+              "Escribe una duda que te haya surgido y guárdala para una sesión futura."
+            ],
+            "comprobacion": "El archivo contiene objetivo, comando, salida pegada, conclusión y una duda. Si puedes repetir el comando leyendo solo la nota, la documentación está bien hecha."
+          },
+          "recursos": [
+            "github-docs"
+          ]
+        },
+        {
+          "id": "f00-m3-l3",
+          "titulo": "Pedir ayuda y buscar información fiable",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás buscar la solución a un error con fuentes oficiales y formular una pregunta que otra persona pueda responder.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Te vas a encontrar errores sin explicación. Es normal. La diferencia entre quien avanza y quien se bloquea suele estar en cómo busca. Antes de preguntar, reproduce el problema, lee el mensaje de error completo y busca el texto exacto entre comillas."
+            },
+            {
+              "t": "h",
+              "x": "Qué fuentes merecen confianza"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fuente",
+                "Cuándo usarla",
+                "Cuidado con"
+              ],
+              "filas": [
+                [
+                  "Documentación oficial",
+                  "Comandos, opciones y versiones",
+                  "Puede estar en inglés; usa un traductor para dudas"
+                ],
+                [
+                  "Guías de organismos públicos",
+                  "Avisos y buenas prácticas",
+                  "Revisa la fecha de publicación"
+                ],
+                [
+                  "Foros de la comunidad",
+                  "Errores concretos de instalación",
+                  "Las respuestas pueden estar desactualizadas"
+                ],
+                [
+                  "Vídeos y blogs personales",
+                  "Explicaciones intuitivas",
+                  "Comprueba cada comando en la documentación oficial"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo formular una pregunta útil"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Describe el sistema: versión, máquina virtual y qué intentabas hacer.",
+                "Escribe los pasos exactos que seguiste, incluidos los comandos.",
+                "Pega el error completo, no solo la última línea.",
+                "Di qué has probado ya y qué resultado obtuviste."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Una pregunta con estos cuatro puntos suele recibir respuesta en minutos. «No me funciona» casi nunca la recibe."
+            },
+            {
+              "t": "aviso",
+              "x": "No pegues contraseñas, tokens ni la salida completa de un sistema real en foros públicos. Describe el problema con el mínimo de datos necesarios."
+            },
+            {
+              "t": "h",
+              "x": "Cuándo dejar de buscar y preguntar"
+            },
+            {
+              "t": "p",
+              "x": "Una regla práctica es darte un tiempo fijo, por ejemplo veinte minutos, para resolver un error por tu cuenta. Si pasado ese tiempo no avanzas, pregunta. Así aprendes a buscar sin perder una tarde entera en un bloqueo que otra persona resolvería en dos minutos."
+            },
+            {
+              "t": "p",
+              "x": "Cuando recibas una respuesta, no la copies sin entenderla. Pregúntate qué cambió, por qué ese cambio corrige el error y qué harías si el problema apareciera en otra máquina. Si no lo sabes responder, vuelve a la documentación con esa pregunta concreta."
+            }
+          ],
+          "practica": {
+            "titulo": "Resuelve un error con fuentes fiables",
+            "pasos": [
+              "Provoca un error controlado en tu laboratorio, por ejemplo escribiendo mal un comando.",
+              "Copia el mensaje de error completo en un archivo.",
+              "Busca el texto del error entre comillas en la documentación oficial del programa.",
+              "Si no encuentras la solución, redacta la pregunta con los cuatro puntos de la lección.",
+              "Anota en tus notas la solución y la fuente que la explicaba."
+            ],
+            "comprobacion": "Tienes el error copiado, una fuente oficial o una pregunta redactada con los cuatro puntos y una nota con la solución. La respuesta debe servir para repetir el arreglo sin ayuda."
+          },
+          "recursos": [
+            "mdn",
+            "bash-manual"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué describe mejor el repaso espaciado?",
+          "o": [
+            "Estudiar muchas horas seguidas el día antes del examen",
+            "Leer el mismo tema una sola vez en profundidad",
+            "Memorizar solo las definiciones largas",
+            "Repasar a intervalos crecientes para fijar lo aprendido"
+          ],
+          "c": 3,
+          "e": "El repaso espaciado consiste en repasar a intervalos que se alargan, lo que consolida la memoria a largo plazo."
+        },
+        {
+          "p": "En el método de cajas, ¿a dónde vuelve una tarjeta que fallas?",
+          "o": [
+            "A la caja 5",
+            "A la caja 1",
+            "Se elimina",
+            "Se queda donde estaba"
+          ],
+          "c": 1,
+          "e": "Una tarjeta fallada vuelve a la caja 1 para repasarse pronto. Así se corrige antes el olvido."
+        },
+        {
+          "p": "¿Qué debe incluir una nota de práctica para ser útil dentro de meses?",
+          "o": [
+            "Objetivo, comando, salida real y conclusión",
+            "Solo la conclusión final, redactada con tus propias palabras",
+            "El objetivo y el comando, porque la salida se puede volver a generar",
+            "Capturas de pantalla sin texto"
+          ],
+          "c": 0,
+          "e": "Con objetivo, comando y salida real puedes repetir y verificar la práctica. La conclusión resume el resultado."
+        },
+        {
+          "p": "¿Qué debes hacer antes de publicar un error en un foro?",
+          "o": [
+            "Pegar el archivo de configuración entero, con sus contraseñas, para dar contexto",
+            "Publicar una captura completa del escritorio para que se vea todo el entorno",
+            "Quitar secretos y describir el problema con el mínimo de datos",
+            "Borrar el mensaje de error y explicar con tus palabras que algo no funciona"
+          ],
+          "c": 2,
+          "e": "Las contraseñas y tokens nunca se publican. Basta con describir el problema con datos mínimos y exactos."
+        },
+        {
+          "p": "¿Qué fuente es más fiable para confirmar las opciones de un comando?",
+          "o": [
+            "Un comentario anónimo de hace diez años",
+            "La documentación oficial del programa",
+            "Un resumen generado sin revisar",
+            "El primer vídeo que aparezca"
+          ],
+          "c": 1,
+          "e": "La documentación oficial es la referencia del propio programa. Otras fuentes pueden estar desactualizadas o ser incorrectas."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Repaso espaciado",
+          "r": "Repasar un contenido a intervalos cada vez más largos para retenerlo mejor."
+        },
+        {
+          "f": "Caja 1 de Leitner",
+          "r": "Caja de las tarjetas que aún no dominas; se repasa cada día."
+        },
+        {
+          "f": "Instantánea de documentación",
+          "r": "Nota que guarda objetivo, comando, salida y conclusión de una práctica."
+        },
+        {
+          "f": "Dato sensible",
+          "r": "Contraseña, token o clave que nunca debe aparecer en notas compartidas ni en foros."
+        },
+        {
+          "f": "Mensaje de error completo",
+          "r": "Texto íntegro que devuelve el programa; es la mejor pista para buscar la solución."
+        },
+        {
+          "f": "Documentación oficial",
+          "r": "Manual publicado por los autores del programa, la referencia más fiable."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Mapa personal y laboratorio listo",
+    "descripcion": "Entregable de la fase: un documento que describe tu laboratorio, tu horario de estudio y tu primera práctica documentada, útil como base de tu portafolio.",
+    "criterios": [
+      "El laboratorio tiene Kali y Ubuntu Server arrancados y comunicados por la red solo anfitrión.",
+      "Con el adaptador NAT desconectado, el ping a 8.8.8.8 falla y la comprobación está documentada.",
+      "Existe una instantánea llamada base limpia de cada máquina.",
+      "El documento de notas contiene al menos una práctica con objetivo, comando, salida y conclusión.",
+      "El horario semanal está escrito y tiene al menos tres sesiones."
+    ]
+  }
+}

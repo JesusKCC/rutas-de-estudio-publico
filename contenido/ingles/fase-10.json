@@ -1,0 +1,1419 @@
+{
+  "id": "f10",
+  "numero": 10,
+  "titulo": "Inglés para la vida real: fluidez y empleo",
+  "resumen": "En esta fase final consolidarás tu inglés para desenvolverte con mayor soltura en conversaciones cotidianas, situaciones prácticas y contextos laborales. Aprenderás a redactar correos formales, presentar tu perfil profesional y responder con seguridad en entrevistas de trabajo.",
+  "modulos": [
+    {
+      "id": "f10-m1",
+      "titulo": "Entender inglés real",
+      "lecciones": [
+        {
+          "id": "f10-m1-l1",
+          "titulo": "Estrategias para escuchar",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás captar la idea principal de audios y conversaciones reales en inglés sin necesidad de entender cada palabra.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando escuchas inglés real, parece que la gente habla demasiado rápido. Esto pasa porque los hablantes nativos unen unas palabras con otras y acortan las palabras pequeñas. **La clave no es oírlo todo**, sino entrenar el oído para atrapar las palabras que llevan el mensaje."
+            },
+            {
+              "t": "h",
+              "x": "1. Palabras fuertes frente a palabras débiles"
+            },
+            {
+              "t": "p",
+              "x": "En inglés hay un ritmo marcado: los sustantivos, verbos principales, adjetivos y números suenan más altos y claros. En cambio, palabras como *to*, *for*, *at* o *the* se dicen muy bajito y rápido (por ejemplo, *to* suena casi como «ta» y *and* como una «n» corta)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabras fuertes (clave)",
+                "Palabras débiles",
+                "Frase completa",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "WANT · COFfee · NOW",
+                  "I / some / right",
+                  "I want some coffee right now.",
+                  "Quiero un café ahora mismo."
+                ],
+                [
+                  "TRAIN · LEAVES · FIVE",
+                  "The / at",
+                  "The train leaves at five.",
+                  "El tren sale a las cinco."
+                ],
+                [
+                  "DIDn't · SEE · YESTerday",
+                  "I / him",
+                  "I didn't see him yesterday.",
+                  "No lo vi ayer."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "2. Usa el contexto y pide aclaración"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Sorry, could you say that again?",
+                  "es": "Perdona, ¿podrías repetir eso?"
+                },
+                {
+                  "en": "Could you speak a bit slower, please?",
+                  "es": "¿Podrías hablar un poco más despacio, por favor?"
+                },
+                {
+                  "en": "Wait, did you say Tuesday or Thursday?",
+                  "es": "Espera, ¿dijiste martes o jueves?"
+                },
+                {
+                  "en": "So, you mean we meet at six.",
+                  "es": "Entonces, quieres decir que quedamos a las seis."
+                },
+                {
+                  "en": "I didn't catch the last part.",
+                  "es": "No entendí la última parte."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "3. Método de escucha en tres pasadas"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Primera pasada sin subtítulos: concéntrate solo en el tema general (¿de qué hablan?, ¿están contentos o preocupados?).",
+                "Segunda pasada: busca datos concretos como horas, lugares o acciones principales.",
+                "Tercera pasada con subtítulos en inglés o transcripción: comprueba qué palabras unieron y repite dos o tres frases en voz alta imitando el ritmo."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: intentar traducir palabra por palabra mientras escuchas. Si te quedas bloqueado pensando en una palabra suelta, pierdes las tres frases siguientes. Además, cuidado con el falso amigo **actually**: significa «en realidad», no «actualmente» (que se dice *currently*)."
+            },
+            {
+              "t": "nota",
+              "x": "Es mucho mejor escuchar un audio corto de un minuto tres veces seguidas que escuchar veinte minutos seguidos sin entender casi nada."
+            }
+          ],
+          "practica": {
+            "titulo": "Entrena el ritmo y las palabras clave",
+            "pasos": [
+              "Lee estas tres frases en voz alta pronunciando con más fuerza las sílabas en mayúsculas: 1) I NEED to BUY some MILK. 2) My SISter LIVES in MAdrid. 3) We're GOing to the PARK at FOUR.",
+              "Subraya o anota las dos palabras clave que dan la información esencial en cada frase: a) «The flight arrives at ten past eight.» b) «Let's meet outside the station.» c) «He called me last Friday.»",
+              "Traduce al inglés estas dos frases para pedir que hablen más claro: 1) «¿Podrías hablar un poco más despacio, por favor?» 2) «No entendí la última parte.»",
+              "Di tus dos traducciones en voz alta tres veces con entonación amable."
+            ],
+            "comprobacion": "Paso 2: las palabras clave son a) flight / ten past eight, b) meet / outside (the) station, c) called / last Friday. Paso 3: 1) «Could you speak a bit slower, please?», 2) «I didn't catch the last part.» (o «I didn't understand the last part.»). En los pasos 1 y 4, asegúrate de que las palabras pequeñas (to, in, at, the) suenen cortas y ligeras."
+          },
+          "recursos": [
+            "elllo",
+            "bbc-learning",
+            "youglish"
+          ]
+        },
+        {
+          "id": "f10-m1-l2",
+          "titulo": "Inglés rápido: gonna, wanna, gotta",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás reconocer y comprender las reducciones más habituales del inglés hablado como gonna, wanna y gotta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En conversaciones reales, series, películas y mensajes de voz, los hablantes nativos juntan verbos muy frecuentes con la palabra *to* para hablar con más soltura. Formas como **gonna**, **wanna** y **gotta** no son errores: son parte normal del inglés informal hablado."
+            },
+            {
+              "t": "h",
+              "x": "Las cinco reducciones esenciales"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Inglés rápido",
+                "Forma completa",
+                "Significado",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "gonna",
+                  "going to",
+                  "ir a (futuro)",
+                  "I'm gonna call you. (Te voy a llamar.)"
+                ],
+                [
+                  "wanna",
+                  "want to / want a",
+                  "querer",
+                  "Do you wanna go? (¿Quieres ir?)"
+                ],
+                [
+                  "gotta",
+                  "have got to",
+                  "tener que",
+                  "I gotta leave now. (Me tengo que ir ya.)"
+                ],
+                [
+                  "kinda",
+                  "kind of",
+                  "un poco / algo",
+                  "It's kinda cold. (Hace algo de frío.)"
+                ],
+                [
+                  "dunno",
+                  "don't know",
+                  "no sé",
+                  "I dunno where he is. (No sé dónde está.)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo suenan y cómo se usan"
+            },
+            {
+              "t": "p",
+              "x": "De forma aproximada, *gonna* suena como «góna», *wanna* como «uóna» y *gotta* como «góra» en inglés americano o «góta» en británico. Fíjate en que la palabra **to** ya está metida dentro de la contracción, así que nunca la repitas detrás."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "We're gonna have dinner at eight.",
+                  "es": "Vamos a cenar a las ocho."
+                },
+                {
+                  "en": "Do you wanna watch a movie tonight?",
+                  "es": "¿Quieres ver una película esta noche?"
+                },
+                {
+                  "en": "Sorry, I gotta go back to work.",
+                  "es": "Perdona, me tengo que volver al trabajo."
+                },
+                {
+                  "en": "I'm kinda tired after that long walk.",
+                  "es": "Estoy un poco cansado después de esa caminata larga."
+                },
+                {
+                  "en": "I dunno if the shop is open today.",
+                  "es": "No sé si la tienda está abierta hoy."
+                },
+                {
+                  "en": "What are you gonna do this weekend?",
+                  "es": "¿Qué vas a hacer este fin de semana?"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Otras uniones rápidas frecuentes"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Lemme check my calendar first. (let me)",
+                  "es": "Déjame revisar mi agenda primero."
+                },
+                {
+                  "en": "Gimme a second, please. (give me)",
+                  "es": "Dame un segundo, por favor."
+                },
+                {
+                  "en": "Whatcha doing right now? (what are you)",
+                  "es": "¿Qué estás haciendo ahora mismo?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Dos errores muy comunes: primero, nunca pongas *to* después de *gonna*, *wanna* o *gotta* («I wanna to go» ✗ → «I wanna go» ✓). Segundo, no olvides el verbo *to be* delante de *gonna* («She gonna study» ✗ → «She's gonna study» ✓). Además, evita estas formas en correos formales o entrevistas de trabajo."
+            },
+            {
+              "t": "nota",
+              "x": "Con *he*, *she* o *it*, en presente se dice «She wants to stay», no «She wanna stay». En cambio, *gonna* sí funciona con todas las personas usando *am*, *is* o *are*."
+            }
+          ],
+          "practica": {
+            "titulo": "De inglés informal a estándar y al revés",
+            "pasos": [
+              "Reescribe estas cuatro frases en inglés estándar completo: 1) I'm gonna buy a ticket. 2) Do you wanna eat now? 3) We gotta hurry up. 4) I dunno his name.",
+              "Encuentra y corrige el error en estas tres frases: a) She gonna call later. b) I wanna to rest. c) He wanna a coffee.",
+              "Lee en voz alta cada frase del paso 1 primero en versión estándar y luego en versión rápida, notando cómo se acorta el ritmo."
+            ],
+            "comprobacion": "Paso 1: 1) I am going to buy a ticket. 2) Do you want to eat now? 3) We have got to hurry up. 4) I don't know his name. Paso 2: a) She is going to call later (o She's gonna call later: faltaba «is»). b) I want to rest / I wanna rest (sobraba «to»). c) He wants a coffee (con «he» se usa «wants», no «wanna»)."
+          },
+          "recursos": [
+            "youglish",
+            "engvid",
+            "elllo"
+          ]
+        },
+        {
+          "id": "f10-m1-l3",
+          "titulo": "Acentos: británico vs americano",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás identificar las diferencias más frecuentes de pronunciación, vocabulario y ortografía entre el inglés británico y el americano.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El inglés británico (UK) y el inglés americano (US) son el mismo idioma, igual que el español de España y el de Latinoamérica. Sus hablantes se entienden sin problemas, pero hay pistas claras en el sonido, en palabras del día a día y en la escritura."
+            },
+            {
+              "t": "h",
+              "x": "1. Tres pistas rápidas de pronunciación"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**La letra R al final de sílaba**: en americano se pronuncia claramente (*car* ≈ «car», *park* ≈ «park»). En británico estándar casi no se pronuncia y solo alarga la vocal (*car* ≈ «caa», *park* ≈ «paak»).",
+                "**La T entre vocales**: en americano suele sonar como una «r» suave española (*water* ≈ «uórer», *better* ≈ «bérer»), mientras que en británico suele oírse la «t» clara (*water* ≈ «uóta»).",
+                "**La vocal en palabras como *can't*, *ask*, *dance***: en británico suena con una «a» abierta y larga («caant», «daans»), y en americano con una vocal más plana entre «a» y «e» («kent», «dens»)."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "2. Palabras cotidianas que cambian"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Español",
+                "Británico (UK)",
+                "Americano (US)",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Piso / apartamento",
+                  "flat",
+                  "apartment",
+                  "My flat / apartment is bright. (Mi piso es luminoso.)"
+                ],
+                [
+                  "Metro",
+                  "the underground / Tube",
+                  "the subway",
+                  "Take the subway. (Toma el metro.)"
+                ],
+                [
+                  "Vacaciones",
+                  "holiday",
+                  "vacation",
+                  "I'm on holiday / vacation. (Estoy de vacaciones.)"
+                ],
+                [
+                  "La cuenta",
+                  "the bill",
+                  "the check",
+                  "Could we have the bill? (¿Nos trae la cuenta?)"
+                ],
+                [
+                  "Patatas de bolsa",
+                  "crisps",
+                  "chips",
+                  "A bag of crisps / chips. (Una bolsa de patatas.)"
+                ],
+                [
+                  "Patatas fritas calientes",
+                  "chips",
+                  "French fries",
+                  "A burger and French fries. (Una hamburguesa con patatas.)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "3. Diferencias de ortografía"
+            },
+            {
+              "t": "p",
+              "x": "Muchas palabras terminan en **-our** en británico y **-or** en americano (*colour / color*, *favourite / favorite*), o en **-re** frente a **-er** (*centre / center*, *theatre / theater*). Las dos formas son correctas."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "We live in a small flat near the Tube. (UK)",
+                  "es": "Vivimos en un piso pequeño cerca del metro."
+                },
+                {
+                  "en": "We live in a small apartment near the subway. (US)",
+                  "es": "Vivimos en un apartamento pequeño cerca del metro."
+                },
+                {
+                  "en": "What's your favourite colour? (UK) / What's your favorite color? (US)",
+                  "es": "¿Cuál es tu color favorito?"
+                },
+                {
+                  "en": "Excuse me, could we get the check, please? (US)",
+                  "es": "Disculpe, ¿nos podría traer la cuenta, por favor?"
+                },
+                {
+                  "en": "I'm going on holiday next week. (UK)",
+                  "es": "Me voy de vacaciones la semana que viene."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Cuidado con **chips** y **pants**. En Reino Unido, *chips* son patatas fritas gruesas de plato (como en *fish and chips*), mientras que en Estados Unidos son patatas fritas crujientes de bolsa. Además, en Reino Unido *pants* significa «ropa interior» (los pantalones son *trousers*), pero en Estados Unidos *pants* significa «pantalones»."
+            },
+            {
+              "t": "nota",
+              "x": "No hace falta que imites un acento perfecto ni que te sepas todas las variantes. Lo importante es mantener coherencia cuando escribas un texto formal o un currículum."
+            }
+          ],
+          "practica": {
+            "titulo": "Contrasta británico y americano",
+            "pasos": [
+              "Empareja cada palabra británica (1-4) con su equivalente americana (a-d): 1) flat, 2) holiday, 3) bill, 4) underground — a) check, b) subway, c) apartment, d) vacation.",
+              "Pasa estas cuatro palabras de ortografía británica a americana: 1) colour, 2) centre, 3) favourite, 4) theatre.",
+              "Pronuncia en voz alta «water», «car» y «better» primero con estilo británico (t marcada y r final muy suave) y después con estilo americano (r final clara y t suave entre vocales).",
+              "Escribe dos frases cortas diciendo dónde vives o adónde vas de vacaciones: una con vocabulario UK y otra con vocabulario US."
+            ],
+            "comprobacion": "Paso 1: 1-c (flat / apartment), 2-d (holiday / vacation), 3-a (bill / check), 4-b (underground / subway). Paso 2: 1) color, 2) center, 3) favorite, 4) theater. Paso 4: comprueba que cada frase sea coherente, por ejemplo «I live in a flat and I'm on holiday» (UK) frente a «I live in an apartment and I'm on vacation» (US)."
+          },
+          "recursos": [
+            "oxford-learners",
+            "cambridge-dic",
+            "forvo"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al escuchar una conversación en inglés rápido, ¿qué tipo de palabras conviene captar primero para entender la idea general?",
+          "o": [
+            "Solo los artículos y preposiciones",
+            "Los sustantivos, verbos principales y números",
+            "Únicamente las contracciones como don't",
+            "Las palabras desconocidas para traducirlas al momento"
+          ],
+          "c": 1,
+          "e": "Las palabras con carga de significado (sustantivos, verbos principales, adjetivos y números) se pronuncian con más fuerza y te dan el sentido general aunque pierdas palabras pequeñas."
+        },
+        {
+          "p": "Elige la frase correcta en inglés informal hablado:",
+          "o": [
+            "I wanna to buy a sandwich.",
+            "We gonna leave at seven.",
+            "She wanna go home early.",
+            "I gotta finish this today."
+          ],
+          "c": 3,
+          "e": "«I gotta finish this today» equivale a «I have got to finish this today». En las demás falta «are» («We're gonna»), sobra «to» tras «wanna», o con «she» se requiere «wants to»."
+        },
+        {
+          "p": "¿Qué significa la frase «I dunno, it's kinda late»?",
+          "o": [
+            "No sé, es un poco tarde.",
+            "Lo sé, es muy temprano.",
+            "No quiero llegar tan tarde.",
+            "Tengo que salir un poco tarde."
+          ],
+          "c": 0,
+          "e": "«Dunno» es la forma rápida de «don't know» (no sé) y «kinda» equivale a «kind of» (un poco / algo)."
+        },
+        {
+          "p": "Si estás en Londres y quieres pedir la cuenta en un restaurante, ¿qué expresión es más habitual en inglés británico?",
+          "o": [
+            "the subway",
+            "the crisps",
+            "the bill",
+            "the vacation"
+          ],
+          "c": 2,
+          "e": "En inglés británico se pide «the bill», mientras que en inglés americano suele pedirse «the check»."
+        },
+        {
+          "p": "¿Cuál de estas parejas muestra correctamente la ortografía británica (UK) y americana (US)?",
+          "o": [
+            "color (UK) / colour (US)",
+            "centre (UK) / center (US)",
+            "theater (UK) / theatre (US)",
+            "favor (UK) / favour (US)"
+          ],
+          "c": 1,
+          "e": "En inglés británico se usa «-re» («centre», «theatre») y «-our» («colour», «favour»); en americano se usa «-er» («center», «theater») y «-or» («color», «favor»)."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "I'm gonna + verbo",
+          "r": "Voy a + verbo (reducción hablada de «I am going to»)"
+        },
+        {
+          "f": "I gotta go.",
+          "r": "Me tengo que ir. (de «I have got to go»)"
+        },
+        {
+          "f": "Déjame revisar / Dame un segundo (inglés rápido)",
+          "r": "Lemme check / Gimme a second"
+        },
+        {
+          "f": "Actually (falso amigo)",
+          "r": "En realidad (no «actualmente», que es «currently»)"
+        },
+        {
+          "f": "Flat (UK) → equivalente en inglés americano",
+          "r": "Apartment (piso / apartamento)"
+        },
+        {
+          "f": "Vacation (US) → equivalente en inglés británico",
+          "r": "Holiday (vacaciones)"
+        },
+        {
+          "f": "No entendí la última parte.",
+          "r": "I didn't catch the last part."
+        }
+      ]
+    },
+    {
+      "id": "f10-m2",
+      "titulo": "Conversar con soltura",
+      "lecciones": [
+        {
+          "id": "f10-m2-l1",
+          "titulo": "Small talk y muletillas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás iniciar y mantener una charla informal breve usando muletillas naturales para sonar cercano y fluido.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En inglés, el **small talk** es la charla ligera sobre temas cotidianos —como el tiempo, el fin de semana o el café— que sirve para romper el hielo antes de hablar de trabajo o simplemente para ser amable. No busca respuestas profundas, sino crear un ambiente cómodo."
+            },
+            {
+              "t": "h",
+              "x": "Frases para romper el hielo"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Lovely weather today, isn't it?",
+                  "es": "Hace un día precioso hoy, ¿verdad?"
+                },
+                {
+                  "en": "How was your weekend?",
+                  "es": "¿Qué tal estuvo tu fin de semana?"
+                },
+                {
+                  "en": "Has it been a busy week for you?",
+                  "es": "¿Has tenido una semana ajetreada?"
+                },
+                {
+                  "en": "I love your jacket, where did you get it?",
+                  "es": "Me encanta tu chaqueta, ¿dónde la compraste?"
+                },
+                {
+                  "en": "Are you waiting for the 8:15 train too?",
+                  "es": "¿Tú también esperas el tren de las 8:15?"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Muletillas útiles para sonar natural"
+            },
+            {
+              "t": "p",
+              "x": "Las **muletillas** son palabras cortas que unen ideas, suavizan una opinión y evitan silencios incómodos mientras piensas. Usarlas con moderación hace que tu inglés suene mucho más real."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Muletilla",
+                "Equivalente natural",
+                "Ejemplo con traducción"
+              ],
+              "filas": [
+                [
+                  "Well...",
+                  "Bueno... / Pues...",
+                  "Well, I think so. (Bueno, creo que sí.)"
+                ],
+                [
+                  "You know...",
+                  "Ya sabes... / O sea...",
+                  "It's hard, you know. (Es difícil, ya sabes.)"
+                ],
+                [
+                  "I mean...",
+                  "Es decir... / Quiero decir...",
+                  "I mean, it's not bad. (Quiero decir, no está mal.)"
+                ],
+                [
+                  "Actually...",
+                  "De hecho... / En realidad...",
+                  "Actually, I'm new here. (De hecho, soy nuevo aquí.)"
+                ],
+                [
+                  "Kind of / Sort of",
+                  "Más o menos / Algo así",
+                  "I'm kind of tired. (Estoy algo cansado.)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Reaccionar y cerrar la charla"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Oh, really? That sounds great!",
+                  "es": "¿Ah, en serio? ¡Suena genial!"
+                },
+                {
+                  "en": "I know what you mean.",
+                  "es": "Sé a qué te refieres."
+                },
+                {
+                  "en": "It was great talking to you, have a nice day!",
+                  "es": "Qué gusto hablar contigo, ¡que tengas un buen día!"
+                },
+                {
+                  "en": "Anyway, I should get going. See you around!",
+                  "es": "En fin, debería irme ya. ¡Nos vemos!"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Falso amigo muy común: **actually** no significa «actualmente», sino «en realidad» o «de hecho». Para decir «actualmente» usa **currently** («I currently live in Madrid» = «Actualmente vivo en Madrid»). Evita también repetir demasiado «like» en contextos formales."
+            },
+            {
+              "t": "nota",
+              "x": "Pronunciación sencilla: en habla rápida, «kind of» suena casi como «káinda», «actually» como «ákchuali» y «isn't it» como «ísent it»."
+            }
+          ],
+          "practica": {
+            "titulo": "Rompe el hielo y responde con muletillas",
+            "pasos": [
+              "Imagina dos situaciones (esperar un café con un compañero y entrar a una videollamada dos minutos antes) y escribe una frase de small talk en inglés para cada una.",
+              "Completa estos minidiálogos con una muletilla (Well, Actually, I mean): A) Do you like coffee? — ___, I prefer tea. B) Is the station far? — ___, it takes about twenty minutes. C) So you grew up in Valencia? — ___, I was born there, but I live in Bilbao.",
+              "Di en voz alta las cuatro frases de reacción y cierre del último bloque de ejemplos, subiendo el tono en «Oh, really?».",
+              "Haz una miniconversación oral de 4 turnos contigo mismo sin leer: saludo, comentario sobre el tiempo, respuesta con muletilla y despedida."
+            ],
+            "comprobacion": "Respuestas del paso 2: A) Actually (para corregir con suavidad: «En realidad, prefiero el té»), B) Well (para introducir una respuesta calculada: «Bueno, se tarda unos veinte minutos»), C) Well o Actually (ambas encajan: «Bueno/De hecho, nací allí, pero vivo en Bilbao»). En tus frases propias, verifica que no hayas usado «actually» con el sentido de «actualmente» y que cierres con una despedida amable como «See you around!»."
+          },
+          "recursos": [
+            "bbc-learning",
+            "elllo",
+            "youglish"
+          ]
+        },
+        {
+          "id": "f10-m2-l2",
+          "titulo": "Pedir que repitan y ganar tiempo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pedir que repitan o hablen más despacio con educación y ganar unos segundos para pensar tu respuesta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En conversaciones reales, la gente habla rápido, usa acentos distintos o se entrecorta una llamada. Quedarse callado por miedo a no entender bloquea el diálogo; tener preparadas unas pocas frases educadas te devuelve el control al instante."
+            },
+            {
+              "t": "h",
+              "x": "Pedir que repitan o aclaren"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Situación",
+                "Frase en inglés",
+                "Traducción natural"
+              ],
+              "filas": [
+                [
+                  "No oíste bien",
+                  "Sorry, could you say that again?",
+                  "Perdona, ¿podrías repetir eso?"
+                ],
+                [
+                  "Hablan muy rápido",
+                  "Could you speak a bit slower, please?",
+                  "¿Podrías hablar un poco más despacio, por favor?"
+                ],
+                [
+                  "No conoces una palabra",
+                  "What does «deadline» mean?",
+                  "¿Qué significa «deadline»?"
+                ],
+                [
+                  "Confirmar lo entendido",
+                  "So, do you mean we meet at five?",
+                  "Entonces, ¿quieres decir que quedamos a las cinco?"
+                ],
+                [
+                  "Mala conexión",
+                  "Sorry, you're breaking up a bit.",
+                  "Perdona, se te oye entrecortado."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ganar tiempo para pensar"
+            },
+            {
+              "t": "p",
+              "x": "Incluso los hablantes nativos necesitan unos segundos antes de contestar una pregunta compleja. En vez de quedarte en silencio absoluto, usa expresiones breves que indiquen que estás ordenando tus ideas."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Let me think for a second...",
+                  "es": "Déjame pensar un segundo..."
+                },
+                {
+                  "en": "That's a good question. Let me see...",
+                  "es": "Es una buena pregunta. A ver..."
+                },
+                {
+                  "en": "How can I put this?",
+                  "es": "¿Cómo te diría yo?"
+                },
+                {
+                  "en": "Give me a moment, I'm trying to remember the word.",
+                  "es": "Dame un momento, intento acordarme de la palabra."
+                },
+                {
+                  "en": "Wait, let me check if I got that right.",
+                  "es": "Espera, déjame comprobar si lo entendí bien."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico de cortesía: decir solo «What?» («¿Qué?») o «Repeat, please» («Repite, por favor») suena brusco en inglés. Usa mejor «Sorry?» con entonación de pregunta, «Pardon?» o «Could you repeat that, please?». Y recuerda evitar la doble negación: se dice «I didn't catch anything» ✓, no «I didn't catch nothing» ✗."
+            },
+            {
+              "t": "nota",
+              "x": "Pronunciación práctica: en «Could you...?», la «d» y la «y» suelen juntarse y sonar casi como «cúdyu» o «cúchu». Practica toda la pregunta seguida: «Cúdyu speak a bit slower?»."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "No te disculpes diez veces: un «Sorry» corto y amable es suficiente.",
+                "Si olvidas una palabra, descríbela con «It's something you use to...» («Es algo que usas para...»).",
+                "Confirmar con «So, do you mean...?» demuestra atención y evita malentendidos."
+              ]
+            }
+          ],
+          "practica": {
+            "titulo": "Rescata la conversación en 4 pasos",
+            "pasos": [
+              "Traduce al inglés estas tres peticiones: 1) Perdona, ¿podrías hablar un poco más despacio? 2) ¿Qué significa esa palabra? 3) Es una buena pregunta, déjame pensar un segundo.",
+              "Convierte estas frases bruscas o incorrectas en opciones naturales y educadas: A) Repeat! B) What? C) I don't understand nothing.",
+              "Elige un objeto cotidiano de tu escritorio o habitación, imagina que olvidaste su nombre en inglés y descríbelo en 2 frases en voz alta usando «It's something you use to...».",
+              "Lee en voz alta las cinco filas de la tabla cuidando la entonación ascendente al final de cada pregunta."
+            ],
+            "comprobacion": "Paso 1: 1) Sorry, could you speak a bit slower, please? 2) What does that word mean? 3) That's a good question, let me think for a second. Paso 2: A) Could you say that again, please? o Could you repeat that, please? B) Sorry? o Pardon? C) I didn't quite catch that o I don't understand anything (sin doble negación)."
+          },
+          "recursos": [
+            "britishcouncil",
+            "forvo",
+            "elllo"
+          ]
+        },
+        {
+          "id": "f10-m2-l3",
+          "titulo": "Expresiones y modismos frecuentes",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás reconocer y usar modismos y expresiones cotidianas muy comunes en conversaciones y entornos de trabajo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los **modismos** (*idioms*) son frases hechas cuyo significado no sale de sumar las palabras sueltas. No hace falta aprender cientos de memoria: basta con dominar los más habituales para entender chistes, reuniones y charlas diarias sin perder el hilo."
+            },
+            {
+              "t": "h",
+              "x": "Modismos muy comunes del día a día"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Don't worry, it's a piece of cake.",
+                  "es": "No te preocupes, es pan comido."
+                },
+                {
+                  "en": "I'm feeling a bit under the weather today.",
+                  "es": "Hoy me encuentro un poco pachucho."
+                },
+                {
+                  "en": "Let's call it a day and finish tomorrow.",
+                  "es": "Dejémoslo por hoy y terminamos mañana."
+                },
+                {
+                  "en": "It's raining cats and dogs outside.",
+                  "es": "Está lloviendo a cántaros ahí fuera."
+                },
+                {
+                  "en": "Break a leg in your interview today!",
+                  "es": "¡Mucha suerte en tu entrevista de hoy!"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Expresiones útiles en el trabajo y para conectar ideas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Expresión",
+                "Significado real",
+                "Ejemplo con traducción"
+              ],
+              "filas": [
+                [
+                  "To be on the same page",
+                  "Estar de acuerdo / en sintonía",
+                  "Are we all on the same page? (¿Estamos todos de acuerdo?)"
+                ],
+                [
+                  "By the way",
+                  "Por cierto",
+                  "By the way, did you send the email? (Por cierto, ¿enviaste el correo?)"
+                ],
+                [
+                  "Make up your mind",
+                  "Decidirse",
+                  "I can't make up my mind. (No logro decidirme.)"
+                ],
+                [
+                  "So far, so good",
+                  "Por ahora, todo bien",
+                  "How's the new job? — So far, so good. (¿Qué tal el trabajo nuevo? — Por ahora, todo bien.)"
+                ],
+                [
+                  "Long story short",
+                  "Resumiendo / En resumen",
+                  "Long story short, we missed the flight. (En resumen, perdimos el vuelo.)"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Expresiones cortas como **by the way** o **long story short** funcionan como puentes en la conversación: avisan al oyente de que vas a cambiar de tema o a ir directo al grano."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Make yourself at home while I make some coffee.",
+                  "es": "Ponte cómodo mientras preparo café."
+                },
+                {
+                  "en": "Better late than never, right?",
+                  "es": "Más vale tarde que nunca, ¿verdad?"
+                },
+                {
+                  "en": "It's up to you, I don't mind either way.",
+                  "es": "Depende de ti, a mí me da igual."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: nunca traduzcas ni modifiques un modismo palabra por palabra. «Break a leg» significa «mucha suerte» (no «rómpete una pierna» en sentido literal) y nunca se cambia a «break two legs». Igual pasa con «make up your mind»: significa «decidirte», no «inventar tu mente»."
+            },
+            {
+              "t": "nota",
+              "x": "Consejo práctico: es mucho mejor entender 15 modismos frecuentes y usar con naturalidad 4 o 5 (como «By the way» o «So far, so good») que forzar demasiados en una misma frase."
+            }
+          ],
+          "practica": {
+            "titulo": "Asocia y usa modismos reales",
+            "pasos": [
+              "Asocia cada situación con la expresión adecuada (piece of cake, under the weather, call it a day, on the same page): 1) Lleváis horas trabajando y decidís parar hasta mañana. 2) Un compañero pregunta si un trámite es difícil y es facilísimo. 3) Quieres confirmar que todo el equipo entendió el plan igual. 4) Tienes algo de fiebre y cancelas la cena.",
+              "Escribe 3 frases reales sobre tu semana usando: «By the way», «So far, so good» y «It's up to you».",
+              "Lee tus 3 frases en voz alta haciendo una pausa breve después de «By the way» y «Long story short».",
+              "Explica en español con tus palabras por qué «It's a piece of cake» no se puede traducir literalmente al hablar con alguien."
+            ],
+            "comprobacion": "Paso 1: 1) call it a day, 2) piece of cake, 3) on the same page, 4) under the weather. Paso 2: ejemplos válidos son «By the way, I have a dentist appointment tomorrow», «My new project is busy, but so far, so good» y «We can meet on Monday or Tuesday, it's up to you». Paso 4: porque es un modismo cuyo sentido completo («es facilísimo / pan comido») no sale de traducir «trozo de tarta»."
+          },
+          "recursos": [
+            "cambridge-dic",
+            "linguee",
+            "englishclub"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En mitad de una charla, un compañero dice: «Actually, I live in Seville now.» ¿Qué significa «actually» aquí?",
+          "o": [
+            "Actualmente",
+            "En realidad",
+            "Activamente",
+            "Por supuesto"
+          ],
+          "c": 1,
+          "e": "«Actually» es un falso amigo: significa «en realidad» o «de hecho». Para decir «actualmente» se usa «currently»."
+        },
+        {
+          "p": "Elige la forma más natural y educada de pedirle a alguien que hable más lento:",
+          "o": [
+            "You need to talk very slowly now.",
+            "Repeat all your words slowly, please.",
+            "Speak more slow with me, please.",
+            "Could you speak a bit slower, please?"
+          ],
+          "c": 3,
+          "e": "«Could you speak a bit slower, please?» suena amable y natural. Usar imperativos secos como «Repeat» o errores gramaticales como «more slow» resulta brusco o poco natural."
+        },
+        {
+          "p": "Llevas trabajando desde las ocho y a las seis dices: «Let's call it a day.» ¿Qué estás proponiendo?",
+          "o": [
+            "Dejar el trabajo por hoy",
+            "Hacer una llamada urgente",
+            "Empezar un proyecto nuevo",
+            "Trabajar hasta medianoche"
+          ],
+          "c": 0,
+          "e": "«Let's call it a day» es un modismo muy común que significa dar por terminada la jornada o la tarea por hoy."
+        },
+        {
+          "p": "Te hacen una pregunta difícil en una entrevista y necesitas dos segundos para pensar. ¿Qué frase es adecuada?",
+          "o": [
+            "Stop talking and wait for my answer.",
+            "I don't know nothing about that topic.",
+            "That's a good question, let me think.",
+            "Please repeat slowly because I forgot."
+          ],
+          "c": 2,
+          "e": "«That's a good question, let me think» es educada, natural y te da unos segundos para ordenar tus ideas sin quedarte en blanco."
+        },
+        {
+          "p": "Completa la frase para confirmar que todo el equipo entendió lo mismo: «So, are we all ___?»",
+          "o": [
+            "under the weather",
+            "on the same page",
+            "a piece of cake",
+            "breaking a leg"
+          ],
+          "c": 1,
+          "e": "«To be on the same page» significa estar de acuerdo o tener la misma idea sobre cómo proceder."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Small talk",
+          "r": "Charla ligera sobre temas cotidianos (tiempo, fin de semana) para romper el hielo."
+        },
+        {
+          "f": "¿Cómo dices «Se te oye entrecortado» en una llamada en inglés?",
+          "r": "You're breaking up (a bit)."
+        },
+        {
+          "f": "I'm kind of tired.",
+          "r": "Estoy algo cansado / un poco cansado."
+        },
+        {
+          "f": "Diferencia entre «actually» y «currently»",
+          "r": "«Actually» = en realidad / de hecho; «currently» = actualmente."
+        },
+        {
+          "f": "Long story short...",
+          "r": "Resumiendo... / En resumen..."
+        },
+        {
+          "f": "¿Qué significa «I didn't quite catch that»?",
+          "r": "No alcancé a entender eso (forma educada de pedir que repitan)."
+        },
+        {
+          "f": "Modismo en inglés para decir «pan comido» (muy fácil)",
+          "r": "A piece of cake."
+        }
+      ]
+    },
+    {
+      "id": "f10-m3",
+      "titulo": "Inglés para el trabajo",
+      "lecciones": [
+        {
+          "id": "f10-m3-l1",
+          "titulo": "Escribir un correo profesional",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás redactar correos electrónicos profesionales en inglés con un saludo, un cuerpo claro y una despedida adecuada.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un correo laboral en inglés suele ser más directo que en español. La estructura clara ayuda mucho: **asunto** (*subject*), **saludo** (*greeting*), **motivo del correo** (*opening*), **detalles o petición** (*body*) y **despedida** (*sign-off*)."
+            },
+            {
+              "t": "h",
+              "x": "Estructura básica de un correo"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Parte del correo",
+                "Inglés",
+                "Traducción al español"
+              ],
+              "filas": [
+                [
+                  "Asunto",
+                  "Meeting request: Friday",
+                  "Solicitud de reunión: viernes"
+                ],
+                [
+                  "Saludo formal",
+                  "Dear Ms. López,",
+                  "Estimada Sra. López:"
+                ],
+                [
+                  "Saludo cercano",
+                  "Hi David,",
+                  "Hola, David:"
+                ],
+                [
+                  "Despedida formal",
+                  "Best regards,",
+                  "Un cordial saludo,"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Frases clave para empezar y pedir algo"
+            },
+            {
+              "t": "p",
+              "x": "En inglés laboral no hace falta dar muchos rodeos. Usa `I am writing to...` (escribo para...) en la primera línea y `Could you please...?` (¿podrías por favor...?) para pedir algo con educación."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I am writing to ask about the schedule.",
+                  "es": "Le escribo para preguntar por el horario."
+                },
+                {
+                  "en": "I would like to confirm our meeting on Tuesday.",
+                  "es": "Me gustaría confirmar nuestra reunión del martes."
+                },
+                {
+                  "en": "Could you please send me the report by Friday?",
+                  "es": "¿Podría enviarme el informe antes del viernes, por favor?"
+                },
+                {
+                  "en": "Please find attached my invoice for March.",
+                  "es": "Adjunto encontrará mi factura de marzo."
+                },
+                {
+                  "en": "Thank you in advance for your help.",
+                  "es": "Gracias de antemano por su ayuda."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cerrar el correo con naturalidad"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Please let me know if you have any questions.",
+                  "es": "Por favor, avíseme si tiene alguna duda."
+                },
+                {
+                  "en": "I look forward to hearing from you.",
+                  "es": "Quedo a la espera de su respuesta."
+                },
+                {
+                  "en": "Kind regards,",
+                  "es": "Saludos cordiales,"
+                }
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Fíjate en la puntuación: en inglés se pone **coma** tras el saludo («Dear Ms. López,»), nunca dos puntos como en español. Además, después de «I look forward to» el verbo va acabado en **-ing** («hearing», no «hear»). Pronunciación: «attached» (adjunto) suena parecido a «atácht»."
+            },
+            {
+              "t": "aviso",
+              "x": "Falso amigo y error típico: «actually» significa «en realidad», NO «actualmente» (para eso usa «currently»). Tampoco traduzcas «te escribo para» como «I write you for...» ✗: lo natural es «I am writing to...» ✓. Y evita cerrar con «Greetings», porque suena raro; usa «Best regards» o «Kind regards»."
+            }
+          ],
+          "practica": {
+            "titulo": "Redacta y revisa un correo real",
+            "pasos": [
+              "Copia estas frases y elige la opción correcta: 1) Dear Mr. Ruiz___ (coma o dos puntos) 2) I am writing ___ ask about the invoice. (to / for) 3) I look forward to ___ from you. (hear / hearing)",
+              "Escribe en papel un correo breve (4 o 5 líneas) dirigido a «Sarah» para pedirle que te envíe un documento antes del jueves y agradecerle por adelantado.",
+              "Revisa que no hayas puesto dos puntos tras el saludo y que uses una despedida profesional.",
+              "Lee el correo completo en voz alta dos veces para coger soltura."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) coma («Dear Mr. Ruiz,»), 2) to, 3) hearing. Tu correo del paso 2 debe parecerse a: «Hi Sarah, I am writing to ask for the document. Could you please send it to me by Thursday? Thank you in advance for your help. Best regards, [tu nombre]»."
+          },
+          "recursos": [
+            "write-improve",
+            "bbc-learning",
+            "linguee"
+          ]
+        },
+        {
+          "id": "f10-m3-l2",
+          "titulo": "El CV y la carta de presentación",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás presentar tu experiencia laboral y redactar una carta de presentación sencilla en inglés.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En inglés británico y en Europa se habla de **CV** (*curriculum vitae*), mientras que en Estados Unidos se suele decir **résumé** (pronunciado aproximadamente «rézumei»). Muchas ofertas también piden una **cover letter** (carta de presentación breve) para explicar por qué encajas en el puesto."
+            },
+            {
+              "t": "h",
+              "x": "Secciones habituales de un CV"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sección en inglés",
+                "Traducción al español",
+                "Ejemplo breve"
+              ],
+              "filas": [
+                [
+                  "Contact information",
+                  "Datos de contacto",
+                  "Phone, email, city"
+                ],
+                [
+                  "Work experience",
+                  "Experiencia laboral",
+                  "Sales Assistant (2022–2024)"
+                ],
+                [
+                  "Education",
+                  "Formación académica",
+                  "Degree in Business (Grado)"
+                ],
+                [
+                  "Skills",
+                  "Habilidades",
+                  "Excel, customer service, English (B1)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Verbos de acción para describir tus tareas"
+            },
+            {
+              "t": "p",
+              "x": "En los puntos del CV se omite el pronombre `I` y se empieza directamente con un verbo de acción. Usa el **pasado** si el trabajo ya terminó y el **presente** si sigues en él."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Managed a small team of four people.",
+                  "es": "Dirigí un equipo pequeño de cuatro personas."
+                },
+                {
+                  "en": "Assisted customers in person and by phone.",
+                  "es": "Atendí a clientes en persona y por teléfono."
+                },
+                {
+                  "en": "Organized weekly schedules and deliveries.",
+                  "es": "Organicé horarios semanales y entregas."
+                },
+                {
+                  "en": "Fluent in Spanish and intermediate English.",
+                  "es": "Español fluido e inglés intermedio."
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Frases útiles para la carta de presentación"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I am writing to apply for the Administrative Assistant position.",
+                  "es": "Le escribo para postularme al puesto de Auxiliar Administrativo."
+                },
+                {
+                  "en": "I have three years of experience in retail.",
+                  "es": "Tengo tres años de experiencia en comercio minorista."
+                },
+                {
+                  "en": "I am a reliable and organized person.",
+                  "es": "Soy una persona fiable y organizada."
+                },
+                {
+                  "en": "Thank you for considering my application.",
+                  "es": "Gracias por tener en cuenta mi candidatura."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Falsos amigos clave: «career» significa «trayectoria profesional», NO «carrera universitaria» (para estudios di «degree»). Además, «experience» en el trabajo es incontable: no digas «many experiences» ✗, sino «three years of experience» ✓. Y recuerda la preposición correcta: «apply **for** a job» ✓, no «apply to a job» ✗."
+            },
+            {
+              "t": "nota",
+              "x": "Cuidado con las fechas: en EE. UU. se pone primero el mes (05/12/2025 es 12 de mayo) y en Reino Unido primero el día. Para evitar líos en tu CV, escribe el mes con letras, por ejemplo: «May 2024 – Present» (mayo de 2024 – actualidad)."
+            }
+          ],
+          "practica": {
+            "titulo": "Prepara tu perfil en inglés",
+            "pasos": [
+              "Elige la opción correcta en cada frase: 1) I want to apply ___ this position. (for / to) 2) She has five years of ___. (experience / experiences) 3) I finished my university ___ last year. (career / degree)",
+              "Escribe 3 viñetas de CV sobre un trabajo real o inventado usando verbos en pasado sin «I» (por ejemplo: Managed, Assisted, Prepared).",
+              "Redacta 2 frases de inicio para una cover letter postulándote al puesto que te interese.",
+              "Lee en voz alta tus 3 viñetas y tus 2 frases cuidando el sonido de la «-ed» final."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) for, 2) experience, 3) degree. Tus viñetas deben empezar con verbo en pasado sin sujeto (ej.: «Assisted clients by email», «Prepared monthly reports»). Tu inicio de carta debe incluir «apply for» y el nombre del puesto."
+          },
+          "recursos": [
+            "britishcouncil",
+            "cambridge-dic",
+            "write-improve"
+          ]
+        },
+        {
+          "id": "f10-m3-l3",
+          "titulo": "La entrevista de trabajo",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás responder a las preguntas más comunes de una entrevista de trabajo en inglés con claridad.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una entrevista en inglés se valoran las respuestas claras, breves y con ejemplos concretos. No necesitas un vocabulario complicadísimo: es mucho mejor usar frases sencillas y correctas que intentar traducir ideas largas palabra por palabra."
+            },
+            {
+              "t": "h",
+              "x": "Las 4 preguntas que casi siempre aparecen"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Pregunta en inglés",
+                "Traducción al español",
+                "Qué quiere saber quien entrevista"
+              ],
+              "filas": [
+                [
+                  "Tell me about yourself.",
+                  "Háblame de ti.",
+                  "Tu resumen profesional en 3 o 4 frases"
+                ],
+                [
+                  "Why do you want to work here?",
+                  "¿Por qué quieres trabajar aquí?",
+                  "Tu interés real en la empresa"
+                ],
+                [
+                  "What are your strengths?",
+                  "¿Cuáles son tus puntos fuertes?",
+                  "Qué se te da bien y cómo ayudas"
+                ],
+                [
+                  "Do you have any questions for us?",
+                  "¿Tienes alguna pregunta para nosotros?",
+                  "Tu motivación y preparación"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Modelos de respuesta seguros"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I have worked in customer service for four years.",
+                  "es": "He trabajado en atención al cliente durante cuatro años."
+                },
+                {
+                  "en": "I am good at solving problems under pressure.",
+                  "es": "Se me da bien resolver problemas bajo presión."
+                },
+                {
+                  "en": "I enjoy working in a team and learning new tools.",
+                  "es": "Disfruto trabajando en equipo y aprendiendo herramientas nuevas."
+                },
+                {
+                  "en": "I want to join your company because I admire your projects.",
+                  "es": "Quiero unirme a su empresa porque admiro sus proyectos."
+                },
+                {
+                  "en": "Could you tell me more about a typical day in this role?",
+                  "es": "¿Podría contarme cómo es un día normal en este puesto?"
+                }
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Qué decir si no entiendes una pregunta"
+            },
+            {
+              "t": "p",
+              "x": "Pedir que repitan algo con educación es totalmente normal, incluso para hablantes avanzados. Si no captas una palabra, usa una de estas frases en lugar de responder al azar:"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Sorry, could you repeat that, please?",
+                  "es": "Disculpe, ¿podría repetir eso, por favor?"
+                },
+                {
+                  "en": "Would you mind saying that a bit slower?",
+                  "es": "¿Le importaría decirlo un poco más despacio?"
+                },
+                {
+                  "en": "Are you asking about my previous job?",
+                  "es": "¿Me está preguntando por mi trabajo anterior?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Cuidado con preposiciones y falsos amigos: se dice «I am good **at**...» ✓ (NO «good in» ✗). Distingue también «I work **as** a designer» (tu profesión) de «I work **for** a local company» (la empresa). Y atención a «actual»: significa «real», NO «actual»; para hablar de tu empleo de ahora di «my **current** job»."
+            },
+            {
+              "t": "nota",
+              "x": "Truco de pronunciación: «interview» se dice parecido a «ínterviu» (fuerza al principio), y «strengths» (fortalezas) suena como «strenzs». Practica decir «I'm good at...» enlazado como «aim gúdat» para sonar más natural."
+            }
+          ],
+          "practica": {
+            "titulo": "Simulacro de entrevista en voz alta",
+            "pasos": [
+              "Completa estas frases con la palabra correcta: 1) I am good ___ organizing tasks. (at / in) 2) I work ___ a receptionist. (as / for) 3) In my ___ job, I answer emails every morning. (actual / current)",
+              "Escribe un guion de 3 frases para responder a «Tell me about yourself.» (tu profesión o estudios, tu experiencia y una fortaleza tuya).",
+              "Escribe 1 pregunta educada para hacerle al entrevistador al final.",
+              "Ponte frente a un espejo y responde en voz alta sin leer el papel."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) at, 2) as, 3) current. Tu guion del paso 2 puede seguir este modelo: «I am a technician. I have worked in support for two years. I am good at working in a team.»"
+          },
+          "recursos": [
+            "elllo",
+            "youglish",
+            "oxford-learners"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Elige la forma correcta para empezar y cerrar un correo formal a Laura Gómez:",
+          "o": [
+            "Dear Laura Gómez: / Greetings,",
+            "Hello Laura Gómez; / Bye,",
+            "Dear Ms. Gómez, / Best regards,",
+            "Hi Ms. Gómez: / See you,"
+          ],
+          "c": 2,
+          "e": "En inglés se escribe coma tras el saludo («Dear Ms. Gómez,»), no dos puntos, y «Best regards,» es una despedida profesional estándar."
+        },
+        {
+          "p": "Completa esta frase de despedida en un correo: «I look forward to ___ from you.»",
+          "o": [
+            "hearing",
+            "hear",
+            "heard",
+            "hears"
+          ],
+          "c": 0,
+          "e": "Después de la expresión «look forward to», el verbo siempre va en forma -ing («hearing»)."
+        },
+        {
+          "p": "¿Cómo dices correctamente «Quiero postularme para el puesto de recepcionista»?",
+          "o": [
+            "I want to apply at the receptionist career.",
+            "I want to apply to the receptionist career today.",
+            "I want to solicit the receptionist position.",
+            "I want to apply for the receptionist position."
+          ],
+          "c": 3,
+          "e": "Para postularse a un empleo se usa «apply for» + puesto («position» o «job»). «Career» significa trayectoria profesional, no puesto."
+        },
+        {
+          "p": "Elige la frase correcta para hablar de tus habilidades en una entrevista:",
+          "o": [
+            "I am good in organizing events.",
+            "I am good at organizing events.",
+            "I am good for organize events.",
+            "I am good on organizing events."
+          ],
+          "c": 1,
+          "e": "Para decir que se te da bien hacer algo se usa siempre la preposición «at» («good at» + verbo en -ing o sustantivo)."
+        },
+        {
+          "p": "Si en una entrevista en inglés no has entendido una pregunta, ¿qué es más natural y educado decir?",
+          "o": [
+            "What? Repeat.",
+            "I don't understand nothing.",
+            "Sorry, could you repeat that, please?",
+            "Speak slower, you talk very fast."
+          ],
+          "c": 2,
+          "e": "«Sorry, could you repeat that, please?» es amable y profesional. Decir «What?» o dar una orden directa suena brusco."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Please find attached...",
+          "r": "Adjunto encontrarás / Le adjunto... (muy usado en correos)"
+        },
+        {
+          "f": "Carta de presentación (en inglés)",
+          "r": "Cover letter"
+        },
+        {
+          "f": "Falso amigo: «career»",
+          "r": "Trayectoria profesional (NO «carrera universitaria», que es «degree»)"
+        },
+        {
+          "f": "Actualmente (en inglés)",
+          "r": "Currently (cuidado: «actually» significa «en realidad»)"
+        },
+        {
+          "f": "Work experience",
+          "r": "Experiencia laboral (es incontable: «years of experience», sin «s»)"
+        },
+        {
+          "f": "Mi trabajo actual (sin falso amigo)",
+          "r": "My current job (NO «actual job», porque «actual» significa «real»)"
+        },
+        {
+          "f": "Tell me about yourself.",
+          "r": "Háblame de ti. (Pregunta clásica para abrir una entrevista)"
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Listo para trabajar: email profesional, mini-CV y entrevista",
+    "descripcion": "Prepara en inglés un paquete completo de candidatura para un puesto real o simulado acorde con tu perfil. Redactarás un correo electrónico profesional de presentación, un mini-CV claro y bien organizado, y tus respuestas escritas y ensayadas en voz alta a cinco preguntas frecuentes de entrevista laboral.",
+    "criterios": [
+      "El correo profesional incluye asunto claro en inglés, saludo formal, presentación breve, motivo del mensaje y despedida apropiada sin faltas de ortografía.",
+      "El mini-CV recoge datos básicos de contacto, un resumen corto de tu perfil, formación, experiencia o proyectos y al menos cuatro habilidades clave con vocabulario laboral preciso.",
+      "Las respuestas a las 5 preguntas de entrevista (sobre tu perfil, motivación, fortalezas, punto de mejora y experiencia previa) están redactadas con oraciones completas y los tiempos verbales adecuados.",
+      "Todos los textos mantienen un registro profesional y natural en inglés, con puntuación y apóstrofos correctos y sin traducciones literales del español.",
+      "Has practicado en voz alta tus 5 respuestas de entrevista al menos dos veces seguidas con pausas naturales y pronunciación comprensible sin depender palabra por palabra del papel."
+    ]
+  }
+}

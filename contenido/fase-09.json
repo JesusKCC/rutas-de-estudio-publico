@@ -1,0 +1,1076 @@
+{
+  "id": "f09",
+  "numero": 9,
+  "titulo": "Infraestructura: Active Directory y nube",
+  "resumen": "Al terminar esta fase comprenderás cómo se organizan y protegen los entornos de Active Directory (AD), los servicios en la nube y los contenedores con Docker. Sabrás identificar errores frecuentes de identidad, permisos y despliegue, aplicar el principio de mínimo privilegio y gestionar vulnerabilidades y parches en el ciclo de desarrollo.",
+  "modulos": [
+    {
+      "id": "f09-m1",
+      "titulo": "Active Directory",
+      "lecciones": [
+        {
+          "id": "f09-m1-l1",
+          "titulo": "Dominios, usuarios y políticas de grupo",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar la estructura de un dominio de Active Directory y consultar sus usuarios, grupos y políticas aplicadas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Administrar cuentas locales en cinco ordenadores es manejable, pero en una empresa con doscientos equipos se vuelve inviable: cambiar una contraseña o bloquear un acceso exigiría ir máquina por máquina. **Active Directory (AD)** resuelve este problema centralizando identidades, equipos y reglas en un directorio único guardado en un **controlador de dominio (DC, Domain Controller)**."
+            },
+            {
+              "t": "h",
+              "x": "Estructura lógica del directorio"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Dominio**: frontera administrativa y de seguridad identificada por un nombre del sistema de nombres de dominio (DNS, Domain Name System), por ejemplo `taller.lab`.",
+                "**Objetos y LDAP**: cada usuario, grupo o equipo es un objeto guardado en la base de datos del directorio y consultado mediante el protocolo ligero de acceso a directorios (LDAP, Lightweight Directory Access Protocol).",
+                "**Unidad organizativa (OU, Organizational Unit)**: carpeta lógica dentro del dominio, como `OU=Ventas` u `OU=Sistemas`, que agrupa objetos para organizar permisos y aplicar reglas sin dar control total del dominio.",
+                "**Árbol y bosque**: varios dominios que comparten espacio de nombres forman un árbol, y uno o más árboles que comparten configuración forman un bosque."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Función principal",
+                "Ejemplo en taller.lab"
+              ],
+              "filas": [
+                [
+                  "Controlador de dominio (DC)",
+                  "Autentica cuentas y replica el directorio",
+                  "Servidor dc01.taller.lab"
+                ],
+                [
+                  "Unidad organizativa (OU)",
+                  "Ordena objetos y delega tareas",
+                  "OU=Recepcion para equipos de entrada"
+                ],
+                [
+                  "Grupo de seguridad",
+                  "Asigna permisos a carpetas o roles",
+                  "Grupo Lectura_Facturas"
+                ],
+                [
+                  "Objeto de directiva de grupo (GPO)",
+                  "Define configuraciones centralizadas",
+                  "Bloqueo de pantalla tras 10 minutos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Políticas de grupo y consulta básica"
+            },
+            {
+              "t": "p",
+              "x": "Un **objeto de directiva de grupo (GPO, Group Policy Object)** contiene reglas de seguridad o configuración que se vinculan al dominio o a una OU concreta. Por ejemplo, puedes impedir el uso de memorias de bus serie universal (USB) solo en `OU=Recepcion` mientras exiges contraseñas de doce caracteres en todo `taller.lab`. Los equipos actualizan sus directivas periódicamente o cuando ejecutas `gpupdate /force`."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "gpresult /r\nGet-ADUser -Filter * -Properties Enabled | Select-Object Name, Enabled\nGet-ADGroupMember -Identity \"Domain Admins\""
+            },
+            {
+              "t": "nota",
+              "x": "El comando `gpresult /r` funciona en cualquier equipo Windows para ver qué directivas se están aplicando. Los comandos `Get-ADUser` y `Get-ADGroupMember` requieren estar en un dominio con el módulo de PowerShell de AD instalado, y dependen de que el DNS del cliente apunte al DC para localizar LDAP."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar directivas y cuentas en entorno Windows o laboratorio",
+            "pasos": [
+              "Abre una terminal de PowerShell en tu equipo Windows o en una máquina virtual de una sala de Active Directory autorizada en TryHackMe.",
+              "Ejecuta `gpresult /r` y anota si el equipo pertenece a un grupo de trabajo local o a un dominio.",
+              "Lista los grupos locales con `Get-LocalGroup` (o los grupos de dominio con `Get-ADGroup -Filter *` si estás en una máquina unida a un dominio).",
+              "Dibuja un esquema simple para el dominio ficticio `taller.lab` con dos OU (`OU=Personal` y `OU=Servidores`) y anota una regla de GPO distinta para cada una."
+            ],
+            "comprobacion": "Has obtenido la salida de `gpresult /r`, diferenciado cuentas locales de cuentas de dominio y diseñado dos OU con políticas justificadas."
+          },
+          "recursos": [
+            "ms-learn",
+            "tryhackme",
+            "powershell-docs"
+          ]
+        },
+        {
+          "id": "f09-m1-l2",
+          "titulo": "Kerberos y NTLM",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diferenciar cómo autentican Kerberos y NTLM, y explicar sus riesgos principales.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando inicias sesión en un equipo del dominio y abres una carpeta compartida en `srv01.taller.lab`, Windows no debe enviar tu contraseña en texto claro por la red en cada acceso. Para evitarlo, AD utiliza **Kerberos** como protocolo principal y mantiene **NTLM (New Technology LAN Manager)** por compatibilidad con sistemas antiguos."
+            },
+            {
+              "t": "h",
+              "x": "Cómo funciona Kerberos paso a paso"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Obtención del tique inicial**: el equipo demuestra su identidad al **centro de distribución de claves (KDC, Key Distribution Center)** del DC cifrando una marca de tiempo con una clave derivada de tu contraseña. Si es válida, recibe un **tique de concesión de tiques (TGT, Ticket Granting Ticket)** firmado con la clave secreta de la cuenta `krbtgt`.",
+                "**Solicitud de tique de servicio**: cuando quieres abrir archivos mediante el **bloque de mensajes de servidor (SMB, Server Message Block)**, tu equipo presenta el TGT al KDC y pide un **tique de servicio (TGS, Ticket Granting Service)** asociado al **nombre principal de servicio (SPN, Service Principal Name)** del servidor, como `cifs/srv01.taller.lab`.",
+                "**Acceso al recurso**: el cliente envía el TGS a `srv01.taller.lab`, que lo valida con su propia clave sin consultar al DC en cada petición."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo funciona NTLM y por qué se limita"
+            },
+            {
+              "t": "p",
+              "x": "A diferencia de Kerberos, **NTLM** no usa tiques sino un intercambio de desafío y respuesta. El servidor envía un número aleatorio y el cliente lo cifra usando el hash de la contraseña del usuario. Como NTLM no verifica la identidad del servidor que responde, facilita ataques de retransmisión donde un atacante de red reenvía esa respuesta hacia otro equipo para autenticarse sin conocer la clave."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Característica",
+                "Kerberos",
+                "NTLM"
+              ],
+              "filas": [
+                [
+                  "Mecanismo",
+                  "Tiques emitidos por el KDC",
+                  "Desafío y respuesta con hash"
+                ],
+                [
+                  "Autenticación mutua",
+                  "Sí, cliente y servidor se validan",
+                  "No verifica al servidor"
+                ],
+                [
+                  "Transporte habitual",
+                  "Puertos 88 (TCP y UDP)",
+                  "Dentro de SMB (445) o HTTP"
+                ],
+                [
+                  "Uso recomendado",
+                  "Predeterminado en todo el dominio",
+                  "Deshabilitar siempre que sea posible"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "klist\nklist purge"
+            },
+            {
+              "t": "aviso",
+              "x": "Kerberos requiere relojes sincronizados (margen típico de cinco minutos); si el reloj falla o accedes por dirección de protocolo de internet (IP) en lugar de nombre DNS, Windows suele caer en NTLM. Prueba técnicas de retransmisión o captura solo en tu laboratorio aislado o plataformas autorizadas; los defensores las detectan en los eventos de seguridad de Windows (`4768`, `4769` y `4776`)."
+            }
+          ],
+          "practica": {
+            "titulo": "Observar tiques Kerberos y distinguir autenticación en red",
+            "pasos": [
+              "En una máquina virtual Windows de laboratorio o sala autorizada de TryHackMe, ejecuta `klist` en PowerShell para ver los tiques almacenados en tu sesión.",
+              "Identifica el campo de cliente, el servicio destino (`krbtgt/...` para el TGT o `cifs/...` para SMB) y la hora de expiración.",
+              "Limpia la caché de tiques de tu sesión de prueba con `klist purge` y comprueba con `klist` qué ocurre al volver a listarlos tras acceder a un recurso compartido.",
+              "Explica por escrito en dos líneas por qué `\\\\192.168.56.20\\datos` fuerza NTLM mientras `\\\\srv01.taller.lab\\datos` permite usar Kerberos."
+            ],
+            "comprobacion": "Has interpretado la salida de `klist` diferenciando TGT y TGS y justificado el papel del nombre DNS frente a la dirección IP."
+          },
+          "recursos": [
+            "ms-learn",
+            "wireshark-docs",
+            "tryhackme"
+          ]
+        },
+        {
+          "id": "f09-m1-l3",
+          "titulo": "Errores frecuentes y cómo proteger el dominio",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás identificar errores típicos de configuración en Active Directory y aplicar medidas concretas de endurecimiento y detección.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En Active Directory, comprometer un único equipo de usuario rara vez es el objetivo final. Los atacantes buscan fallos de configuración en permisos o cuentas de servicio para moverse lateralmente y alcanzar el grupo `Domain Admins`, que controla toda la infraestructura."
+            },
+            {
+              "t": "h",
+              "x": "Errores habituales y cómo corregirlos"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Cuentas de servicio con contraseñas débiles (Kerberoasting)**: cualquier usuario del dominio puede pedir un TGS para una cuenta con SPN. Si la contraseña es corta, en un laboratorio se puede intentar descifrar sin conexión. Se corrige usando **cuentas de servicio administradas de grupo (gMSA, Group Managed Service Account)** con rotación automática o claves aleatorias muy largas y **estándar de cifrado avanzado (AES, Advanced Encryption Standard)** en lugar de **RC4 (Rivest Cipher 4)**.",
+                "**Permisos excesivos en listas de control de acceso (ACL, Access Control List)**: otorgar permisos como `GenericAll` o `WriteDacl` a un grupo de soporte sobre cuentas sensibles permite modificar contraseñas o añadir miembros a grupos privilegiados.",
+                "**Sesiones privilegiadas en equipos de usuario**: iniciar sesión como administrador de dominio en un equipo normal deja credenciales en la memoria del **subsistema de autoridad de seguridad local (LSASS, Local Security Authority Subsystem Service)**, exponiéndolas si ese equipo cae."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Error frecuente",
+                "Riesgo",
+                "Cómo se detecta",
+                "Corrección principal"
+              ],
+              "filas": [
+                [
+                  "Cuenta con SPN y clave débil",
+                  "Descifrado sin conexión del TGS",
+                  "Picos de eventos 4769 con cifrado RC4",
+                  "Usar gMSA o claves largas con AES"
+                ],
+                [
+                  "ACL permisivas sobre grupos",
+                  "Escalada de privilegios interna",
+                  "Auditoría de cambios en grupos y permisos",
+                  "Aplicar mínimo privilegio en OU"
+                ],
+                [
+                  "Domain Admins en equipos de oficina",
+                  "Robo de credenciales en LSASS",
+                  "Eventos de inicio de sesión 4624 tipo 2",
+                  "Separar cuentas por niveles (tiering)"
+                ],
+                [
+                  "Firma SMB desactivada",
+                  "Retransmisión de sesiones NTLM",
+                  "Tráfico SMB sin firma en capturas de red",
+                  "Exigir firma SMB por GPO"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Comprobación rápida en PowerShell"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-SmbServerConfiguration | Select-Object RequireSecuritySignature\nGet-ADUser -Filter {ServicePrincipalName -ne \"$null\" -and Enabled -eq $true} -Properties ServicePrincipalName"
+            },
+            {
+              "t": "nota",
+              "x": "Aplica la separación por niveles: usa cuentas administrativas distintas para equipos de usuario, servidores y controladores de dominio. Exige **autenticación multifactor (MFA, Multi-Factor Authentication)** en el **protocolo de escritorio remoto (RDP, Remote Desktop Protocol)** y centraliza los registros del DC junto con **Sysmon (System Monitor)** en un **sistema de gestión de eventos e información de seguridad (SIEM, Security Information and Event Management)**."
+            },
+            {
+              "t": "aviso",
+              "x": "Todas las pruebas de enumeración de SPN, auditoría de ACL o validación de credenciales deben ejecutarse exclusivamente en tu laboratorio aislado o en plataformas autorizadas como TryHackMe y Hack The Box Academy, nunca sobre redes reales sin autorización escrita."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar configuración básica y redactar medidas de endurecimiento",
+            "pasos": [
+              "Abre PowerShell como administrador en tu máquina virtual de laboratorio o en una sala de Active Directory de Hack The Box Academy o TryHackMe.",
+              "Comprueba si la firma SMB es obligatoria ejecutando `Get-SmbServerConfiguration | Select-Object EnableSecuritySignature, RequireSecuritySignature`.",
+              "Lista las cuentas con máximos privilegios mediante `Get-LocalGroupMember -Group \"Administrators\"` (en Windows local) o `Get-ADGroupMember \"Domain Admins\"` (en dominio).",
+              "Consulta eventos recientes de autenticación con `Get-WinEvent -LogName Security -MaxEvents 10 | Select-Object TimeCreated, Id` y redacta tres medidas concretas para proteger ese entorno."
+            ],
+            "comprobacion": "Has verificado el estado de la firma SMB, inventariado las cuentas administrativas y documentado tres controles concretos con su evento de detección."
+          },
+          "recursos": [
+            "attack",
+            "cis",
+            "hackthebox"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En Active Directory, ¿para qué se utilizan principalmente las unidades organizativas (OU)?",
+          "o": [
+            "Para sustituir por completo a los servidores DNS internos de la red empresarial",
+            "Para cifrar el tráfico de archivos compartidos entre equipos mediante certificados digitales",
+            "Para agrupar objetos y aplicarles directivas o delegar administración",
+            "Para almacenar las contraseñas en texto claro fuera del controlador de dominio"
+          ],
+          "c": 2,
+          "e": "Las unidades organizativas (OU) ordenan usuarios, equipos y grupos dentro del dominio para vincular objetos de directiva de grupo (GPO) y delegar tareas administrativas."
+        },
+        {
+          "p": "En el flujo normal de Kerberos, ¿qué entrega el centro de distribución de claves (KDC) tras verificar inicialmente al usuario?",
+          "o": [
+            "Un TGT firmado con la clave de la cuenta krbtgt",
+            "El hash de la contraseña del servidor de archivos para que el cliente descifre la carpeta",
+            "Un certificado digital válido durante treinta días sin necesidad de sincronizar el reloj",
+            "La contraseña del administrador del dominio cifrada con NTLM"
+          ],
+          "c": 0,
+          "e": "Tras comprobar la identidad inicial, el KDC emite un TGT (tique de concesión de tiques) que el cliente usa luego para solicitar tiques de servicio (TGS) sin reenviar su contraseña."
+        },
+        {
+          "p": "¿Qué situación frecuente provoca que un equipo en dominio use NTLM en lugar de Kerberos al abrir una carpeta compartida?",
+          "o": [
+            "Tener activada la firma digital obligatoria en el servidor SMB",
+            "Aplicar una GPO que bloquea las unidades USB en la unidad organizativa",
+            "Iniciar sesión con una cuenta de servicio administrada de grupo (gMSA)",
+            "Acceder al recurso usando la dirección IP del servidor en vez de su nombre DNS"
+          ],
+          "c": 3,
+          "e": "Kerberos necesita asociar un nombre principal de servicio (SPN) al nombre DNS del servidor; cuando te conectas usando directamente la dirección IP, Windows suele recurrir a NTLM."
+        },
+        {
+          "p": "¿Cuál es la medida más efectiva para reducir el riesgo de ataques contra cuentas de servicio con SPN (Kerberoasting)?",
+          "o": [
+            "Cambiar el puerto del servicio DNS del 53 al 88 en todos los equipos de la red",
+            "Usar cuentas gMSA o contraseñas aleatorias muy largas con cifrado AES",
+            "Agregar todas las cuentas de servicio al grupo Domain Admins para evitar bloqueos de sesión",
+            "Desactivar el registro de eventos de seguridad 4769 en el controlador de dominio"
+          ],
+          "c": 1,
+          "e": "Cualquier usuario autenticado puede pedir un TGS para un SPN; la defensa eficaz consiste en usar cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES en vez de RC4."
+        },
+        {
+          "p": "¿Por qué se recomienda evitar iniciar sesión con una cuenta de Domain Admins en estaciones de trabajo de usuarios?",
+          "o": [
+            "Porque Windows impide aplicar objetos de directiva de grupo cuando existe una sesión administrativa local",
+            "Porque obliga al equipo a utilizar el protocolo LDAP sin cifrado en toda la subred corporativa",
+            "Porque expone credenciales privilegiadas en la memoria del equipo",
+            "Porque bloquea automáticamente la cuenta krbtgt tras cinco minutos de inactividad en la red"
+          ],
+          "c": 2,
+          "e": "Iniciar sesión con máximos privilegios en un equipo de usuario deja credenciales o tiques en memoria (LSASS), permitiendo que quien comprometa esa máquina escale al control del dominio."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Controlador de dominio (DC)",
+          "r": "Servidor que almacena el directorio de Active Directory, autentica a los usuarios y distribuye las directivas del dominio. Si un atacante lo compromete, obtiene el control total del dominio."
+        },
+        {
+          "f": "Unidad organizativa (OU) y GPO",
+          "r": "Una OU es un contenedor lógico para organizar usuarios o equipos, y un GPO es un conjunto de reglas de configuración. Vincular un GPO a una OU aplica esas normas solo a los objetos que contiene."
+        },
+        {
+          "f": "Diferencia entre TGT y TGS en Kerberos",
+          "r": "El TGT demuestra que el KDC ya autenticó al usuario y sirve para pedir acceso a servicios sin reenviar la contraseña. El TGS es el tique concreto que el cliente entrega al servidor al que desea acceder."
+        },
+        {
+          "f": "¿Por qué se limita NTLM frente a Kerberos?",
+          "r": "NTLM utiliza desafío y respuesta sin verificar la identidad del servidor, lo que facilita ataques de retransmisión si falta firma de tráfico. Kerberos realiza autenticación mutua mediante tiques."
+        },
+        {
+          "f": "Kerberoasting y cómo frenarlo",
+          "r": "Consiste en pedir tiques TGS de cuentas con SPN para intentar descifrar su clave sin conexión en un laboratorio. Se mitiga usando cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES."
+        },
+        {
+          "f": "Separación por niveles (tiering) en Active Directory",
+          "r": "Consiste en usar cuentas administrativas distintas para estaciones de trabajo, servidores y controladores de dominio. Evita que el robo de credenciales en LSASS de un equipo normal permita controlar toda la red."
+        }
+      ]
+    },
+    {
+      "id": "f09-m2",
+      "titulo": "Nube",
+      "lecciones": [
+        {
+          "id": "f09-m2-l1",
+          "titulo": "Modelos de servicio y responsabilidad compartida",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás diferenciar IaaS, PaaS y SaaS, y determinar qué controles de seguridad corresponden al proveedor y cuáles a tu organización en cada modelo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando mantienes servidores en un centro de datos propio, controlas desde el cableado hasta las aplicaciones. Al pasar a la nube, alquilas capacidad de cómputo y almacenamiento a un proveedor como **Amazon Web Services (AWS)** o **Microsoft Azure**. Entender qué capa administra cada parte evita graves descuidos de seguridad."
+            },
+            {
+              "t": "h",
+              "x": "Los tres modelos principales de servicio"
+            },
+            {
+              "t": "p",
+              "x": "En **Infraestructura como Servicio (IaaS)** alquilas máquinas virtuales, discos y redes; tú instalas y actualizas el sistema operativo, igual que harías en tu máquina `ubuntu` del laboratorio. En **Plataforma como Servicio (PaaS)** el proveedor mantiene el sistema y el entorno de ejecución, mientras tú gestionas el código o los datos, por ejemplo en una base de datos SQL administrada. En **Software como Servicio (SaaS)** utilizas una aplicación completa desde el navegador, como el correo corporativo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Modelo",
+                "Qué gestionas tú",
+                "Qué gestiona el proveedor",
+                "Ejemplo concreto"
+              ],
+              "filas": [
+                [
+                  "IaaS",
+                  "Sistema operativo, parches, firewall y datos",
+                  "Hardware físico, red física e hipervisor",
+                  "Servidor virtual Linux"
+                ],
+                [
+                  "PaaS",
+                  "Código, configuración de app y datos",
+                  "Hardware, sistema operativo y parches",
+                  "Base de datos gestionada"
+                ],
+                [
+                  "SaaS",
+                  "Cuentas, permisos y uso de datos",
+                  "Hardware, sistema, red y aplicación",
+                  "Correo en la nube"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "El modelo de responsabilidad compartida"
+            },
+            {
+              "t": "p",
+              "x": "El principio central distingue entre la seguridad **de** la nube y la seguridad **en** la nube. El proveedor protege sus edificios, servidores físicos y el software de virtualización. Tú proteges todo lo que colocas encima según el modelo contratado."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "En IaaS, si olvidas actualizar un servidor web expuesto y lo comprometen, el fallo es tuyo y no del proveedor.",
+                "En PaaS, aunque el proveedor parchee el sistema base, tú sigues siendo responsable si dejas una base de datos sin contraseña.",
+                "En SaaS, si no activas la autenticación multifactor (MFA), un atacante puede acceder usando credenciales robadas."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En los tres modelos, la clasificación de los datos, la gestión de identidades y los permisos de acceso siguen siendo responsabilidad de tu organización."
+            },
+            {
+              "t": "aviso",
+              "x": "Un error habitual al migrar es suponer que el proveedor realiza copias de seguridad automáticas o cifra tus archivos por defecto sin que tú lo configures."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasificar responsabilidades en un despliegue real",
+            "pasos": [
+              "Consulta el recurso del modelo de responsabilidad compartida de AWS e identifica las capas que cubre el proveedor frente a las que cubre el cliente.",
+              "Crea un archivo llamado responsabilidades.txt en tu máquina Kali o Ubuntu con tres secciones: IaaS, PaaS y SaaS.",
+              "Anota en cada sección quién se encarga de parchear el sistema operativo, configurar el firewall, proteger el centro de datos físico y revisar los permisos de usuario.",
+              "Añade un riesgo concreto por cada modelo si el cliente descuida su parte, como puertos abiertos o cuentas sin MFA."
+            ],
+            "comprobacion": "Tu resumen coincide con el esquema oficial: en los tres modelos el cliente conserva el control y la responsabilidad sobre identidades, configuraciones de acceso y datos."
+          },
+          "recursos": [
+            "aws-responsabilidad",
+            "aws-skill",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f09-m2-l2",
+          "titulo": "Identidad y permisos en la nube",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás leer una política de permisos en formato JSON y detectar concesiones excesivas que violen el principio de mínimo privilegio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una red tradicional confías en el perímetro de la oficina. En la nube, la consola y los servicios se administran por Internet, así que la identidad pasa a ser la frontera principal. La **Gestión de Identidades y Accesos (IAM)** determina qué usuario o programa puede ejecutar acciones sobre cada recurso."
+            },
+            {
+              "t": "h",
+              "x": "Cuenta raíz, usuarios, grupos y roles"
+            },
+            {
+              "t": "p",
+              "x": "Al abrir una cuenta en un proveedor nace la **cuenta raíz**, que posee control absoluto, incluido cerrarla o cambiar la facturación. Para el trabajo diario se crean usuarios sin privilegios totales, agrupados según su función mediante **control de acceso basado en roles (RBAC)**, y **roles temporales** para aplicaciones."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Activa autenticación multifactor (MFA) en la cuenta raíz y guárdala únicamente para tareas excepcionales.",
+                "Concede permisos a grupos o roles siguiendo el principio de mínimo privilegio, nunca a decenas de usuarios sueltos.",
+                "Asigna roles temporales a las máquinas virtuales en lugar de guardar claves fijas dentro del código."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se leen las políticas en JSON"
+            },
+            {
+              "t": "p",
+              "x": "Los permisos en la nube suelen definirse con documentos en formato **JavaScript Object Notation (JSON)**. Cada regla especifica un efecto (`Allow` o `Deny`), las acciones permitidas (`Action`) y los recursos afectados (`Resource`). Usar comodines como `*` equivale a entregar las llaves maestras de toda la cuenta."
+            },
+            {
+              "t": "code",
+              "lang": "json",
+              "x": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:GetObject\",\n      \"Resource\": \"arn:aws:s3:::facturas-lab-2026/*\"\n    }\n  ]\n}"
+            },
+            {
+              "t": "p",
+              "x": "Esta política autoriza únicamente la lectura de archivos (`s3:GetObject`) dentro del contenedor `facturas-lab-2026`. Un atacante que obtenga estas credenciales no podrá borrar archivos, crear máquinas nuevas ni consultar otros contenedores de la empresa. Si existiera una regla explícita con `Deny` para la misma acción, siempre ganaría sobre cualquier `Allow`."
+            },
+            {
+              "t": "aviso",
+              "x": "Publicar claves de acceso de la nube en un repositorio de Git permite que bots automatizados las encuentren en minutos para desplegar servidores no autorizados o extraer datos."
+            },
+            {
+              "t": "nota",
+              "x": "Revisa de forma periódica las credenciales inactivas y rota las claves de servicio que todavía dependan de secretos estáticos."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar una política IAM en JSON en tu laboratorio",
+            "pasos": [
+              "En tu máquina Kali o Ubuntu, crea un archivo llamado politica-insegura.json con Effect Allow, Action \"*\" y Resource \"*\".",
+              "Valida la sintaxis del archivo ejecutando python3 -m json.tool politica-insegura.json en la terminal.",
+              "Crea una segunda versión llamada politica-minima.json que permita únicamente s3:GetObject sobre el recurso arn:aws:s3:::informes-lab/*.",
+              "Añade una segunda declaración con Effect Deny para bloquear s3:DeleteObject sobre ese mismo recurso y vuelve a validar el JSON."
+            ],
+            "comprobacion": "El comando python3 -m json.tool muestra el archivo formateado sin errores de sintaxis y la política final restringe tanto la acción como el recurso concreto."
+          },
+          "recursos": [
+            "aws-skill",
+            "ms-learn",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f09-m2-l3",
+          "titulo": "Almacenamiento, redes y registros",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar riesgos comunes en almacenamiento de objetos, reglas de red virtual y auditoría de registros en la nube.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Gran parte de los incidentes en la nube no ocurren por vulnerabilidades complejas en el software del proveedor, sino por tres fallos de configuración: contenedores de almacenamiento abiertos al público, reglas de red demasiado permisivas y ausencia de registros de auditoría."
+            },
+            {
+              "t": "h",
+              "x": "Almacenamiento de objetos y exposiciones públicas"
+            },
+            {
+              "t": "p",
+              "x": "Servicios como **Simple Storage Service (S3)** guardan archivos como objetos dentro de contenedores llamados buckets. Cada contenedor tiene políticas propias y, en configuraciones antiguas, **listas de control de acceso (ACL)**. Dejar un contenedor público por descuido permite que cualquiera enumere y descargue copias de seguridad o documentos internos."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Habilita el bloqueo global de acceso público en toda la cuenta y desactiva las ACL heredadas siempre que sea posible.",
+                "Activa el cifrado en reposo y exige Seguridad de la Capa de Transporte (TLS) para proteger los datos en tránsito.",
+                "Enciende el control de versiones para recuperar archivos tras borrados accidentales o cifrado malicioso."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Redes virtuales y grupos de seguridad"
+            },
+            {
+              "t": "p",
+              "x": "Para aislar tus servidores creas una **nube privada virtual (VPC)** con un bloque de direcciones en notación de **enrutamiento entre dominios sin clases (CIDR)**, como `10.0.0.0/16`, dividido en subredes públicas y privadas. Los **grupos de seguridad** actúan como firewalls virtuales que deniegan todo tráfico entrante no autorizado."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Regla configurada",
+                "Significado",
+                "Evaluación de riesgo"
+              ],
+              "filas": [
+                [
+                  "TCP 22 desde 0.0.0.0/0",
+                  "SSH abierto a todo Internet",
+                  "Alto: ataques continuos de fuerza bruta"
+                ],
+                [
+                  "TCP 3306 desde 0.0.0.0/0",
+                  "Base de datos expuesta",
+                  "Crítico: acceso directo desde el exterior"
+                ],
+                [
+                  "TCP 5432 desde 10.0.1.0/24",
+                  "PostgreSQL solo desde subred privada",
+                  "Adecuado: restringido a servidores internos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Registros de auditoría y detección en SIEM"
+            },
+            {
+              "t": "p",
+              "x": "Toda acción en la nube pasa por la **interfaz de programación de aplicaciones (API)** del proveedor. Servicios de auditoría como CloudTrail en AWS o Activity Log en Azure registran quién realizó cada llamada, desde qué dirección IP y con qué resultado, permitiendo alimentar tu **gestión de información y eventos de seguridad (SIEM)**."
+            },
+            {
+              "t": "nota",
+              "x": "Configura alertas automáticas cuando alguien cree una clave de acceso nueva, abra el origen 0.0.0.0/0 en un puerto administrativo o desactive el bloqueo público de un contenedor."
+            },
+            {
+              "t": "aviso",
+              "x": "Si guardas los registros de auditoría en la misma cuenta sin protección de solo lectura, un atacante con permisos administrativos podría borrarlos o detener el registro para ocultar su actividad."
+            }
+          ],
+          "practica": {
+            "titulo": "Revisar reglas de firewall y acceso de almacenamiento",
+            "pasos": [
+              "En tu máquina Ubuntu o Kali, crea un archivo inventario-nube.txt que modele una aplicación web con balanceador público, servidor de aplicaciones privado y base de datos.",
+              "Define un rango CIDR para la VPC (por ejemplo 10.20.0.0/16) y divídelo en una subred pública (10.20.1.0/24) y otra privada (10.20.2.0/24).",
+              "Escribe las reglas de grupo de seguridad para cada capa indicando puerto, protocolo y origen permitido, evitando 0.0.0.0/0 en SSH y bases de datos.",
+              "Anota qué eventos de API enviarías al SIEM para detectar cambios en reglas de red o permisos de almacenamiento."
+            ],
+            "comprobacion": "Solo el balanceador acepta tráfico HTTPS (puerto 443) desde Internet, la base de datos solo acepta conexiones desde la subred privada de aplicaciones y existen alertas definidas para cambios críticos."
+          },
+          "recursos": [
+            "cis",
+            "ms-learn",
+            "incibe"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En un servicio de Plataforma como Servicio (PaaS), ¿qué elemento sigue bajo la responsabilidad directa de tu organización?",
+          "o": [
+            "La sustitución de hardware averiado y la seguridad física de los centros de datos",
+            "Los parches de seguridad del sistema operativo subyacente y del hipervisor",
+            "Los permisos y la protección de tus datos",
+            "La gestión eléctrica y la conectividad física de la red del proveedor"
+          ],
+          "c": 2,
+          "e": "En PaaS el proveedor gestiona el hardware, la red física, el hipervisor y el sistema operativo base, pero el cliente siempre es responsable de sus datos, cuentas y permisos de acceso."
+        },
+        {
+          "p": "¿Cuál es la práctica recomendada respecto a la cuenta raíz de un proveedor en la nube?",
+          "o": [
+            "Protegerla con MFA y reservarla para tareas excepcionales",
+            "Compartirla entre los administradores para evitar crear demasiados usuarios",
+            "Utilizarla en scripts de despliegue automático para que nunca fallen por falta de permisos",
+            "Desactivar sus alertas de inicio de sesión para reducir ruido en el correo"
+          ],
+          "c": 0,
+          "e": "La cuenta raíz tiene control absoluto sobre la cuenta y la facturación, por lo que debe protegerse con autenticación multifactor (MFA) y no usarse para administración cotidiana ni automatización."
+        },
+        {
+          "p": "Una política IAM tiene una regla Allow para s3:GetObject sobre un bucket y otra regla Deny explícita para la misma acción y recurso. ¿Qué ocurre cuando el usuario intenta leer un archivo?",
+          "o": [
+            "El acceso se permite porque la regla Allow se evalúa primero en la lista",
+            "El sistema solicita confirmación adicional por correo electrónico al administrador",
+            "El acceso se concede temporalmente durante quince minutos y genera una alerta",
+            "El acceso se bloquea porque Deny prevalece sobre Allow"
+          ],
+          "c": 3,
+          "e": "En la evaluación de políticas IAM, cualquier denegación explícita (Deny) anula cualquier permiso (Allow) que coincida con la misma acción y recurso."
+        },
+        {
+          "p": "Al revisar un grupo de seguridad en una nube privada virtual, ves una regla entrante para el puerto TCP 22 con origen 0.0.0.0/0. ¿Por qué conviene corregirla?",
+          "o": [
+            "Porque el protocolo SSH solo funciona cuando se configura mediante IPv6 en la nube",
+            "Porque expone el acceso SSH a todo Internet y atrae ataques de fuerza bruta",
+            "Porque el origen 0.0.0.0/0 bloquea cualquier conexión procedente de tu oficina",
+            "Porque el puerto 22 está reservado internamente para el cifrado de discos del proveedor"
+          ],
+          "c": 1,
+          "e": "El bloque 0.0.0.0/0 representa cualquier dirección IPv4 en Internet; dejar SSH abierto al mundo expone el servidor a escaneos constantes y pruebas automáticas de contraseñas."
+        },
+        {
+          "p": "¿Por qué es importante enviar los registros de auditoría de llamadas a la API hacia un SIEM o un almacenamiento protegido?",
+          "o": [
+            "Para acelerar la velocidad de descarga de los archivos guardados en los buckets",
+            "Para sustituir por completo la necesidad de aplicar parches en servidores IaaS",
+            "Para conservar evidencias de cambios y evitar que un atacante las borre",
+            "Para convertir automáticamente las políticas JSON en reglas físicas de switch"
+          ],
+          "c": 2,
+          "e": "Centralizar los registros de API en un SIEM o cuenta aislada permite detectar acciones sospechosas en tiempo real y preserva las pruebas aunque el atacante comprometa la cuenta principal."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Responsabilidad compartida en la nube",
+          "r": "Modelo que divide la seguridad entre el proveedor (seguridad de la infraestructura física y virtualización) y el cliente (datos, identidades y configuraciones)."
+        },
+        {
+          "f": "Diferencia entre IaaS, PaaS y SaaS",
+          "r": "En IaaS administras el sistema operativo; en PaaS gestionas tu código y datos; en SaaS solo controlas usuarios, permisos y datos."
+        },
+        {
+          "f": "IAM (Gestión de Identidades y Accesos)",
+          "r": "Sistema que define quién puede autenticarse en la nube y qué acciones tiene permitidas o denegadas sobre cada recurso."
+        },
+        {
+          "f": "Regla Deny frente a Allow en IAM",
+          "r": "Una denegación explícita (Deny) siempre prevalece sobre cualquier permiso concedido (Allow) para la misma acción y recurso."
+        },
+        {
+          "f": "Bucket público por error",
+          "r": "Contenedor de almacenamiento de objetos sin bloqueo de acceso público, lo que expone archivos internos a cualquier usuario en Internet."
+        },
+        {
+          "f": "Grupo de seguridad en una VPC",
+          "r": "Firewall virtual asociado a recursos en la nube privada virtual que filtra el tráfico según puertos, protocolos y orígenes permitidos."
+        }
+      ]
+    },
+    {
+      "id": "f09-m3",
+      "titulo": "Contenedores y automatización",
+      "lecciones": [
+        {
+          "id": "f09-m3-l1",
+          "titulo": "Docker y sus riesgos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar la diferencia entre un contenedor y una máquina virtual, identificar los riesgos de ejecutar contenedores como `root` o con el socket de Docker expuesto y aplicar medidas básicas de endurecimiento.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En la fase de laboratorio creaste máquinas virtuales completas en VirtualBox. Un **contenedor** (como los de Docker) resuelve otro problema: empaqueta una aplicación junto con sus bibliotecas para ejecutarla igual en cualquier servidor, pero sin emular hardware ni arrancar un sistema operativo completo. Los contenedores comparten el núcleo (`kernel`) del anfitrión Linux y se separan entre sí mediante funciones del propio núcleo, como los **espacios de nombres** (`namespaces`, que aíslan lo que ve cada proceso) y los **grupos de control** (`cgroups`, que limitan memoria y procesador)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Característica",
+                "Máquina virtual",
+                "Contenedor Docker"
+              ],
+              "filas": [
+                [
+                  "Núcleo del sistema",
+                  "Cada máquina tiene el suyo",
+                  "Comparte el núcleo Linux del anfitrión"
+                ],
+                [
+                  "Aislamiento",
+                  "Fuerte, separado por hipervisor",
+                  "Por procesos del mismo núcleo"
+                ],
+                [
+                  "Peso y arranque",
+                  "Gigabytes y decenas de segundos",
+                  "Megabytes y pocos segundos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Riesgos habituales al desplegar contenedores"
+            },
+            {
+              "t": "p",
+              "x": "Al compartir el núcleo con el anfitrión, una mala configuración rompe el aislamiento. Estos tres fallos aparecen con frecuencia en entornos reales:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Ejecutar procesos como `root` dentro del contenedor: el identificador de usuario (`UID`) 0 suele coincidir con el `root` del anfitrión si el proceso logra escapar del aislamiento.",
+                "Montar el **socket de Docker** (`/var/run/docker.sock`) dentro de un contenedor: ese archivo permite enviar órdenes al demonio `dockerd`, lo que equivale a control total sobre el servidor.",
+                "Activar el modo `--privileged`: desactiva casi todas las restricciones de aislamiento y concede acceso directo a dispositivos del anfitrión."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Endurecer un `Dockerfile` desde el inicio"
+            },
+            {
+              "t": "p",
+              "x": "Un `Dockerfile` es la receta para construir una imagen. Puedes reducir el riesgo eligiendo imágenes base mínimas (menos herramientas instaladas significa menos superficie de ataque), creando un usuario sin privilegios con `USER` y evitando copiar archivos con contraseñas."
+            },
+            {
+              "t": "code",
+              "lang": "dockerfile",
+              "x": "FROM python:3.12-slim\nRUN useradd --create-home appuser\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nUSER appuser\nCMD [\"python\", \"app.py\"]"
+            },
+            {
+              "t": "nota",
+              "x": "Docker construye las imágenes por capas. Si copias una clave en una instrucción y la borras en un `RUN` posterior, el secreto sigue existiendo en la capa anterior del historial."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca expongas la interfaz de red del demonio de Docker sin autenticación ni cifrado, ni montes `/var/run/docker.sock` en aplicaciones expuestas: cualquiera que alcance ese socket puede lanzar un contenedor montando `/` del anfitrión."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar usuarios y privilegios de un contenedor en Ubuntu",
+            "pasos": [
+              "En tu VM `ubuntu`, comprueba si Docker está instalado con `docker --version` y, si falta, instálalo con `sudo apt update && sudo apt install -y docker.io`.",
+              "Crea una carpeta vacía y dentro un archivo `Dockerfile` con `FROM alpine:latest`, `RUN adduser -D alumno` y `USER alumno`.",
+              "Construye la imagen con `sudo docker build -t demo-segura .` y ejecuta `sudo docker run --rm demo-segura id`.",
+              "Compara el resultado ejecutando `sudo docker run --rm alpine:latest id` sin usuario definido.",
+              "Prueba a lanzar la imagen segura añadiendo `--cap-drop=ALL --read-only` antes del nombre de la imagen para comprobar que sigue funcionando con mínimos privilegios."
+            ],
+            "comprobacion": "La ejecución sobre `demo-segura` devuelve `uid=1000(alumno)` (sin privilegios), mientras que `alpine:latest` sin `USER` devuelve `uid=0(root)`."
+          },
+          "recursos": [
+            "docker-docs",
+            "ubuntu-server",
+            "cis"
+          ]
+        },
+        {
+          "id": "f09-m3-l2",
+          "titulo": "Seguridad en el ciclo de desarrollo",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás situar controles de seguridad automatizados dentro de un flujo de integración y entrega continuas y explicar qué detecta cada tipo de análisis.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando un equipo usa **Git**, suele automatizar pruebas y despliegues cada vez que alguien sube cambios. A ese flujo automático se le llama **integración y entrega continuas** (`CI/CD`, por sus siglas en inglés). Integrar controles de seguridad dentro de ese flujo (enfoque conocido como **DevSecOps**, desarrollo, seguridad y operaciones unidos) permite detectar fallos antes de que el código llegue a producción."
+            },
+            {
+              "t": "h",
+              "x": "Qué revisa cada prueba automática"
+            },
+            {
+              "t": "p",
+              "x": "Ninguna herramienta detecta todo por sí sola, así que el flujo combina comprobaciones distintas según el momento del desarrollo. Un fallo encontrado al programar cuesta minutos de corregir; el mismo fallo en un servidor público exige respuesta urgente."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sigla",
+                "Tipo de análisis",
+                "Qué inspecciona",
+                "Ejemplo de hallazgo"
+              ],
+              "filas": [
+                [
+                  "SAST",
+                  "Análisis estático",
+                  "Código fuente sin ejecutarlo",
+                  "Consulta SQL concatenada"
+                ],
+                [
+                  "SCA",
+                  "Análisis de composición",
+                  "Bibliotecas de terceros",
+                  "Paquete con CVE conocido"
+                ],
+                [
+                  "DAST",
+                  "Análisis dinámico",
+                  "Aplicación en ejecución por HTTP",
+                  "Cabecera de seguridad ausente"
+                ],
+                [
+                  "Secretos",
+                  "Escáner de credenciales",
+                  "Archivos e historial Git",
+                  "Clave subida por descuido"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Proteger el propio flujo de automatización"
+            },
+            {
+              "t": "p",
+              "x": "El servidor que construye y publica la aplicación también es un objetivo valioso: si alguien altera el flujo automático, puede introducir código malicioso en el paquete final (**ataque a la cadena de suministro**). Por eso debes guardar las claves en el almacén cifrado de secretos de la plataforma, limitar los permisos del token automático y exigir revisión de cambios antes de fusionar en la rama principal."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "name: Revision de seguridad\non: [push, pull_request]\njobs:\n  dependencias:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - name: Auditar paquetes Python\n        run: pip install pip-audit && pip-audit"
+            },
+            {
+              "t": "p",
+              "x": "En este archivo en formato `YAML` (lenguaje legible para configuraciones), la línea `permissions` aplica el principio de mínimo privilegio dando solo lectura al código, mientras que `pip-audit` comprueba si las dependencias instaladas tienen vulnerabilidades públicas."
+            },
+            {
+              "t": "nota",
+              "x": "Muchos flujos generan además una **lista de materiales de software** (`SBOM`, *Software Bill of Materials*): un inventario exacto de cada biblioteca y versión incluida, muy útil para saber en minutos si una nueva vulnerabilidad te afecta."
+            },
+            {
+              "t": "aviso",
+              "x": "Las herramientas automáticas generan falsos positivos y no comprenden reglas de negocio ni fallos de autorización complejos. Úsalas como filtro temprano, nunca como sustituto de la revisión humana ni de las pruebas manuales."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar dependencias de un proyecto Python local",
+            "pasos": [
+              "En tu VM `ubuntu` o `kali`, crea una carpeta `proyecto-sca`, inicia un entorno virtual con `python3 -m venv venv` y actívalo con `source venv/bin/activate`.",
+              "Crea un archivo `requirements.txt` con una dependencia de ejemplo como `requests==2.31.0` e instálala con `pip install -r requirements.txt`.",
+              "Instala la herramienta de análisis de composición con `pip install pip-audit`.",
+              "Ejecuta `pip-audit -r requirements.txt` y observa qué paquetes aparecen revisados y si muestra algún identificador CVE.",
+              "Crea un archivo `revision.yml` con la estructura del ejemplo de la lección y añade un comentario explicando en qué paso revisarías secretos antes de desplegar."
+            ],
+            "comprobacion": "`pip-audit` completa la revisión listando las dependencias analizadas (con sus CVE si existen) sin errores de ejecución, y el archivo `revision.yml` queda guardado en tu carpeta de práctica."
+          },
+          "recursos": [
+            "github-docs",
+            "owasp-cheatsheets",
+            "nvd"
+          ]
+        },
+        {
+          "id": "f09-m3-l3",
+          "titulo": "Gestión de vulnerabilidades y parches",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás priorizar qué vulnerabilidades corregir primero combinando severidad, exposición y contexto, y aplicar un ciclo ordenado de parcheo y verificación.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Detectar fallos en contenedores, servidores o dependencias es solo el principio: lo importante es reducir el riesgo real antes de que alguien los aproveche. La **gestión de vulnerabilidades** organiza ese trabajo en un ciclo continuo con cuatro pasos: descubrir activos y fallos, priorizar según el peligro real, corregir o mitigar y verificar el cambio."
+            },
+            {
+              "t": "h",
+              "x": "Cómo priorizar cuando hay cientos de alertas"
+            },
+            {
+              "t": "p",
+              "x": "Como ya viste, los identificadores **CVE** nombran cada vulnerabilidad pública y el sistema **CVSS** puntúa su gravedad técnica de 0 a 10. Sin embargo, dos sistemas con un `CVSS` de 9,8 no exigen la misma prisa: un servicio web expuesto a internet con código de ataque público es urgente, mientras que un entorno aislado de pruebas puede esperar a la ventana de mantenimiento."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Factor de contexto",
+                "Pregunta clave",
+                "Sube la prioridad cuando..."
+              ],
+              "filas": [
+                [
+                  "Exposición de red",
+                  "¿Llega tráfico no confiable?",
+                  "El puerto escucha en internet sin filtro"
+                ],
+                [
+                  "Explotación activa",
+                  "¿Hay ataque público o uso real?",
+                  "Existen pruebas de concepto o campañas activas"
+                ],
+                [
+                  "Valor del activo",
+                  "¿Qué información protege?",
+                  "Guarda datos sensibles o credenciales"
+                ],
+                [
+                  "Controles previos",
+                  "¿Algo frena el vector?",
+                  "Falta segmentación o regla de firewall"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Actualizar servidores frente a reconstruir contenedores"
+            },
+            {
+              "t": "p",
+              "x": "En una máquina virtual o servidor clásico aplicas parches con el gestor de paquetes del sistema (`apt` en Ubuntu o Windows Update). En contenedores la regla es distinta: no entres con `docker exec` para ejecutar `apt upgrade`, porque esos cambios se pierden al recrear el contenedor. Actualiza la imagen base en el `Dockerfile`, vuelve a construir la imagen y reemplaza el contenedor en ejecución."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# En Ubuntu Server: comprobar parches pendientes\nsudo apt update\napt list --upgradable\n\n# En Docker: reconstruir imagen sin usar caché vieja\nsudo docker build --no-cache -t mi-app:1.0.1 ."
+            },
+            {
+              "t": "p",
+              "x": "Cuando el fabricante aún no ha publicado parche o una actualización rompe el servicio, aplica **controles compensatorios**: restringe el acceso con el firewall `ufw`, desactiva la función afectada o limita quién alcanza el puerto hasta poder actualizar."
+            },
+            {
+              "t": "nota",
+              "x": "Verifica siempre después de parchear repitiendo el escaneo o comprobando las versiones activas; es muy habitual construir una imagen corregida y olvidar reiniciar el contenedor antiguo que seguía usando la versión vulnerable."
+            },
+            {
+              "t": "aviso",
+              "x": "Antes de actualizar sistemas en producción, prueba los parches en un entorno previo y crea una instantánea (`snapshot`) o copia de seguridad para poder volver atrás si un cambio interrumpe el servicio."
+            }
+          ],
+          "practica": {
+            "titulo": "Aplicar parches en Ubuntu y redactar una priorización",
+            "pasos": [
+              "En VirtualBox, toma una instantánea de tu VM `ubuntu` antes de modificar paquetes del sistema.",
+              "Inicia sesión en `ubuntu` y actualiza el índice de repositorios con `sudo apt update`.",
+              "Lista los paquetes pendientes con `apt list --upgradable` e identifica cuáles provienen de repositorios de seguridad (`-security`).",
+              "Instala las actualizaciones con `sudo apt upgrade -y` y comprueba después con `apt list --upgradable` que la lista queda vacía.",
+              "Consulta en NVD dos CVE recientes (uno explotable por red y otro solo local) y escribe en un archivo de texto cuál parchearías primero justificando exposición, criticidad y controles previos."
+            ],
+            "comprobacion": "Después de `sudo apt upgrade -y`, el comando `apt list --upgradable` ya no muestra paquetes pendientes y tienes la instantánea previa guardada en VirtualBox."
+          },
+          "recursos": [
+            "nvd",
+            "cvss",
+            "cis"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué supone un riesgo grave montar `/var/run/docker.sock` dentro de un contenedor de aplicación?",
+          "o": [
+            "Porque el contenedor puede controlar el demonio de Docker del anfitrión",
+            "Porque borra automáticamente las imágenes antiguas almacenadas en el disco local",
+            "Porque expone todas las contraseñas del archivo `/etc/passwd` mediante tráfico HTTP sin cifrar",
+            "Porque desactiva el cortafuegos del sistema operativo anfitrión al iniciar cualquier servicio"
+          ],
+          "c": 0,
+          "e": "Quien accede al socket `/var/run/docker.sock` puede dar órdenes a `dockerd`, crear contenedores privilegiados y montar el sistema de archivos del servidor anfitrión."
+        },
+        {
+          "p": "Si una biblioteca del sistema dentro de un contenedor en producción tiene una vulnerabilidad crítica, ¿cuál es la práctica recomendada para corregirla?",
+          "o": [
+            "Entrar por terminal al contenedor en ejecución y actualizar manualmente sus paquetes",
+            "Activar el parámetro `--privileged` temporalmente para aislar el proceso afectado",
+            "Actualizar el `Dockerfile`, reconstruir la imagen y reemplazar el contenedor",
+            "Cambiar únicamente el nombre de la etiqueta `latest` sin volver a construir la imagen"
+          ],
+          "c": 2,
+          "e": "Los contenedores deben tratarse como piezas reemplazables: actualizar la definición, reconstruir la imagen y desplegar el nuevo contenedor garantiza reproducibilidad y evita cambios ocultos."
+        },
+        {
+          "p": "¿Qué análisis revisa las bibliotecas de terceros de un proyecto para detectar versiones con vulnerabilidades conocidas?",
+          "o": [
+            "Un análisis dinámico DAST lanzado mediante peticiones HTTP contra la aplicación desplegada",
+            "Un análisis de composición de software SCA sobre el archivo de dependencias",
+            "Una prueba manual de penetración sobre la red interna de VirtualBox",
+            "Un cortafuegos de aplicaciones web configurado delante del servidor HTTP"
+          ],
+          "c": 1,
+          "e": "El análisis de composición de software (SCA) inspecciona las dependencias declaradas por el proyecto y las compara con bases de datos de CVE conocidas."
+        },
+        {
+          "p": "¿Para qué sirve generar un SBOM durante el proceso de construcción de una aplicación?",
+          "o": [
+            "Para cifrar automáticamente todas las variables de entorno en los servidores",
+            "Para sustituir al gestor de contraseñas dentro del código fuente",
+            "Para bloquear puertos TCP no autorizados en el firewall del servidor",
+            "Para mantener un inventario exacto de componentes y versiones incluidos"
+          ],
+          "c": 3,
+          "e": "Un SBOM (lista de materiales de software) detalla cada biblioteca y versión integrada en la aplicación, lo que acelera saber si un nuevo CVE te afecta."
+        },
+        {
+          "p": "Tienes dos servidores con el mismo fallo de puntuación CVSS 9,8: uno atiende en internet sin cortafuegos delante y otro está aislado en una red de pruebas interna. ¿Cómo debes priorizar?",
+          "o": [
+            "Aplicar el parche primero en la red de pruebas aunque el servicio público siga expuesto sin mitigación",
+            "Priorizar el servidor expuesto en internet por su mayor riesgo real",
+            "Ignorar ambos avisos mientras la puntuación CVSS no llegue exactamente al valor máximo de 10,0",
+            "Tratar ambos equipos con la misma urgencia exacta por tener idéntica puntuación numérica"
+          ],
+          "c": 1,
+          "e": "La puntuación CVSS mide la gravedad técnica base, pero la prioridad real depende del contexto: exposición a internet, existencia de código de ataque y criticidad del activo."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Contenedor frente a máquina virtual",
+          "r": "Un contenedor comparte el núcleo (`kernel`) del anfitrión y aísla procesos, mientras que una máquina virtual emula hardware y ejecuta su propio sistema operativo completo."
+        },
+        {
+          "f": "¿Qué riesgo tiene el socket `/var/run/docker.sock`?",
+          "r": "Permite comunicarse con el demonio de Docker; si un contenedor comprometido accede a él, puede crear otros contenedores con privilegios sobre el anfitrión."
+        },
+        {
+          "f": "SAST (análisis estático)",
+          "r": "Revisa el código fuente o binario sin ejecutar la aplicación para localizar fallos de programación frecuentes antes de desplegar."
+        },
+        {
+          "f": "DAST (análisis dinámico)",
+          "r": "Prueba la aplicación ya en ejecución enviándole peticiones reales para detectar fallos de configuración, sesiones o inyecciones."
+        },
+        {
+          "f": "SCA y SBOM",
+          "r": "SCA analiza las dependencias de terceros en busca de CVE conocidos, y el SBOM es el inventario formal de todas esas bibliotecas y versiones."
+        },
+        {
+          "f": "Priorización de vulnerabilidades",
+          "r": "Consiste en ordenar qué corregir primero combinando la gravedad técnica (CVSS) con exposición de red, explotación activa y valor del activo."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Despliegue endurecido en Docker y guía de arquitectura híbrida segura",
+    "descripcion": "En tu máquina virtual ubuntu (dentro de la red aislada 192.168.56.0/24), desplegarás un servicio web sencillo en contenedores con Docker aplicando medidas de endurecimiento, control de versiones con Git y revisión de parches. Además, redactarás para tu portafolio la documentación técnica de un entorno híbrido de ejemplo que integre ese servicio con Active Directory (AD) y la nube, detallando controles de identidad, red, registros y corrección de fallos habituales.",
+    "criterios": [
+      "El contenedor se ejecuta en la máquina virtual ubuntu con un usuario sin privilegios de administrador, capacidades mínimas del sistema y sin secretos ni contraseñas en el archivo de construcción ni en el historial de Git.",
+      "La red de Docker publica únicamente el puerto necesario en la red solo anfitrión 192.168.56.0/24 y compruebas desde la máquina virtual kali que no quedan servicios internos expuestos.",
+      "El repositorio local de Git incluye una comprobación automatizada mediante un script en Bash o Python que verifica la ausencia de claves en el código y revisa si hay paquetes desactualizados en el sistema y en el contenedor.",
+      "La documentación de nube incluye una matriz de responsabilidad compartida, reglas de gestión de identidades y accesos (IAM, Identity and Access Management) basadas en mínimo privilegio y los registros necesarios para auditar la actividad.",
+      "El apartado de Active Directory explica cómo estructurar unidades organizativas, aplicar políticas de grupo (GPO, Group Policy Objects) de endurecimiento y mitigar riesgos frecuentes en Kerberos y NTLM (NT LAN Manager).",
+      "El informe final recoge un registro de vulnerabilidades conocidas (CVE, Common Vulnerabilities and Exposures) y actualizaciones aplicadas en tu laboratorio, con evidencias comprobables antes y después de cada corrección."
+    ]
+  }
+}

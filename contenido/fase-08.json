@@ -1,0 +1,1412 @@
+{
+  "id": "f08",
+  "numero": 8,
+  "titulo": "Pruebas de penetración",
+  "resumen": "Planificarás y ejecutarás pruebas de penetración completas dentro de tu laboratorio aislado, desde la definición del alcance y la enumeración hasta la explotación controlada y la escalada de privilegios. Al terminar sabrás valorar vulnerabilidades, documentar evidencias limpias, proponer correcciones priorizadas y comprobar que los fallos han quedado cerrados.",
+  "modulos": [
+    {
+      "id": "f08-m1",
+      "titulo": "Metodología",
+      "lecciones": [
+        {
+          "id": "f08-m1-l1",
+          "titulo": "Alcance, reglas y contrato",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás definir el alcance, las reglas de enfrentamiento y los documentos de autorización necesarios antes de iniciar una prueba de penetración.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **prueba de penetración** evalúa la seguridad de un sistema simulando un ataque controlado para hallar fallos antes de que alguien malintencionado los aproveche. Aunque tengas buenas intenciones, analizar equipos ajenos sin permiso escrito es ilegal y puede causar caídas de servicio. Un acuerdo verbal tampoco te protege si surge un incidente técnico."
+            },
+            {
+              "t": "h",
+              "x": "Documentos previos a cualquier prueba"
+            },
+            {
+              "t": "p",
+              "x": "Antes de enviar un solo paquete, necesitas tres elementos por escrito: un contrato con **NDA** (Acuerdo de Confidencialidad), el **alcance** y las **RoE** (Reglas de Enfrentamiento)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Qué define",
+                "Ejemplo concreto"
+              ],
+              "filas": [
+                [
+                  "Contrato y NDA",
+                  "Permiso legal, responsabilidad y confidencialidad de los hallazgos",
+                  "Prohibición de divulgar datos reales vistos durante la auditoría"
+                ],
+                [
+                  "Alcance",
+                  "Activos incluidos y excluidos con sus rangos exactos",
+                  "Incluir 192.168.56.102 y excluir el servidor de copias"
+                ],
+                [
+                  "RoE",
+                  "Horarios, técnicas admitidas y criterio de parada",
+                  "Probar de 22:00 a 06:00 sin ataques de denegación de servicio"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Enfoques según la información inicial"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Caja negra**: partes sin detalles internos para imitar a un atacante externo.",
+                "**Caja gris**: dispones de información parcial pactada, como cuentas estándar o diagramas básicos, para aprovechar mejor el tiempo.",
+                "**Caja blanca**: cuentas con arquitectura detallada y código fuente para revisar a fondo."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Para controlar y detectar la prueba, la organización suele informar al **SOC** (Centro de Operaciones de Seguridad) sobre tu dirección **IP** (Protocolo de Internet) de origen y el horario previsto, o bien decide no avisar para comprobar si saltan las alertas."
+            },
+            {
+              "t": "aviso",
+              "x": "Todas las prácticas ofensivas de este curso se realizan solo en máquinas propias dentro de tu laboratorio aislado (Kali y Metasploitable 2 en 192.168.56.0/24) o en plataformas autorizadas como TryHackMe o Hack The Box."
+            },
+            {
+              "t": "nota",
+              "x": "Acuerda siempre un teléfono o canal de emergencia con el responsable técnico para detener las pruebas de inmediato ante cualquier fallo inesperado."
+            }
+          ],
+          "practica": {
+            "titulo": "Redactar la ficha de alcance y RoE de tu laboratorio",
+            "pasos": [
+              "Abre VirtualBox y confirma en la configuración de red que Kali y Metasploitable 2 usan la red solo anfitrión 192.168.56.0/24.",
+              "Crea en Kali el directorio auditoria-lab y abre un archivo nuevo llamado alcance.md.",
+              "Anota en alcance.md la dirección IP de origen autorizada (tu máquina virtual Kali) y la IP objetivo incluida en el alcance.",
+              "Añade un apartado de exclusiones dejando fuera el anfitrión Windows y cualquier red externa.",
+              "Redacta tres reglas de enfrentamiento: ventana horaria de trabajo, prohibición de borrados destructivos y obligación de crear instantáneas previas."
+            ],
+            "comprobacion": "El archivo alcance.md recoge activos incluidos, exclusiones explícitas, direcciones verificadas y criterios de parada antes de ejecutar ningún escaneo."
+          },
+          "recursos": [
+            "nist-800-115",
+            "owasp-wstg",
+            "incibe"
+          ]
+        },
+        {
+          "id": "f08-m1-l2",
+          "titulo": "Reconocimiento pasivo",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás recopilar información pública sobre un objetivo mediante técnicas pasivas sin enviar tráfico directo a su infraestructura.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **reconocimiento pasivo** consiste en reunir datos sobre un objetivo usando fuentes públicas o de terceros, sin conectarte directamente a sus servidores. Forma parte de la disciplina **OSINT** (Inteligencia de Fuentes Abiertas). Al consultar intermediarios, los sistemas del objetivo no registran tu dirección IP."
+            },
+            {
+              "t": "h",
+              "x": "Fuentes públicas habituales"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Consultas WHOIS**: muestran la entidad titular de un dominio, fechas de alta y servidores de nombres.",
+                "**Registros DNS** (Sistema de Nombres de Dominio): revelan direcciones IP públicas, servidores de correo (**MX**) y registros de texto (**TXT**) con políticas como **SPF** (Marco de Políticas de Remitente).",
+                "**Registros CT** (Transparencia de Certificados): listados públicos donde figuran los certificados **TLS** (Seguridad de la Capa de Transporte) emitidos y los subdominios asociados.",
+                "**Metadatos y ofertas de empleo**: documentos **PDF** (Formato de Documento Portátil) u ofimáticos que filtran versiones de programas y nombres internos."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Consultar registros de correo y texto en un dominio autorizado\ndig +short MX <dominio-autorizado>\ndig +short TXT <dominio-autorizado>\n# Consultar datos públicos de registro\nwhois <dominio-autorizado>"
+            },
+            {
+              "t": "p",
+              "x": "El comando `dig` interroga a un servidor resolutor para ver qué máquinas gestionan el correo o qué proveedores autorizados aparecen en `TXT`, mientras que `whois` muestra la titularidad y el contacto técnico del dominio."
+            },
+            {
+              "t": "h",
+              "x": "Detección y reducción de la exposición"
+            },
+            {
+              "t": "p",
+              "x": "Dado que estas consultas no tocan los servidores de la empresa, un **SIEM** (Gestión de Eventos e Información de Seguridad) no recibe alertas directas. Por eso la defensa consiste en minimizar qué datos salen al exterior."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Dato expuesto",
+                "Riesgo",
+                "Cómo se corrige"
+              ],
+              "filas": [
+                [
+                  "Registros DNS antiguos",
+                  "Señalan equipos olvidados con menos parches",
+                  "Auditar la zona DNS y retirar entradas obsoletas"
+                ],
+                [
+                  "Subdominios internos en CT",
+                  "Revelan la estructura interna de servicios",
+                  "Usar certificados internos privados para redes internas"
+                ],
+                [
+                  "Metadatos en documentos",
+                  "Exponen usuarios reales y versiones de software",
+                  "Limpiar metadatos antes de publicar cualquier archivo"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Usar fuentes abiertas para investigar a personas privadas sin base legal o suplantar identidades es ilegal. Practica únicamente en tu laboratorio o en salas autorizadas como TryHackMe."
+            },
+            {
+              "t": "nota",
+              "x": "Separa siempre en tus notas los hechos verificados de las hipótesis que necesitarán confirmación en fases posteriores."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar metadatos y resolución local en el laboratorio",
+            "pasos": [
+              "En tu máquina virtual Kali, crea un documento de texto de prueba y expórtalo como archivo PDF en tu carpeta de trabajo.",
+              "Ejecuta exiftool sobre el PDF generado para observar qué campos de autor, herramienta creadora y fecha aparecen incrustados.",
+              "Comprueba la resolución de nombres local en el laboratorio ejecutando getent hosts localhost.",
+              "Anota en una tabla qué datos convendría eliminar antes de distribuir un archivo real fuera de la organización."
+            ],
+            "comprobacion": "Observas en la salida de exiftool los metadatos incrustados del archivo de prueba y verificas la resolución local sin enviar paquetes fuera de la red aislada."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "nist-800-115",
+            "tryhackme"
+          ]
+        },
+        {
+          "id": "f08-m1-l3",
+          "titulo": "Enumeración activa en el laboratorio",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás enumerar hosts activos, puertos abiertos, servicios y banners en tu red de laboratorio con Nmap, comprendiendo qué alertas genera.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "A diferencia de la fase pasiva, la **enumeración activa** envía paquetes directos a los equipos dentro del alcance para confirmar máquinas encendidas, puertos abiertos y versiones de servicios. Como interactúas con el objetivo, cada conexión deja rastro."
+            },
+            {
+              "t": "h",
+              "x": "De descubrir equipos a identificar versiones"
+            },
+            {
+              "t": "p",
+              "x": "Una enumeración ordenada en `192.168.56.0/24` sigue tres pasos: localizar hosts activos, escanear puertos **TCP** (Protocolo de Control de Transmisión) y **UDP** (Protocolo de Datagramas de Usuario), y capturar el **banner** (mensaje inicial del servicio) para conocer el software exacto."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# 1. Descubrir hosts activos sin escanear puertos\nnmap -sn 192.168.56.0/24\n\n# 2. Detectar versiones, scripts seguros y guardar resultados\nnmap -sV -sC -p 21,22,80 -oA enum-lab 192.168.56.102\n\n# 3. Leer el banner manual del puerto 21\nnc -nv 192.168.56.102 21"
+            },
+            {
+              "t": "p",
+              "x": "Con `-sn` evitas sondas a puertos y detectas qué direcciones responden; `-sV` interroga puertos abiertos para identificar versión; `-sC` lanza scripts seguros predeterminados; `-oA` guarda tres formatos útiles para documentar; y `nc` abre una conexión directa al puerto 21 de **FTP** (Protocolo de Transferencia de Archivos)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Puerto y servicio",
+                "Qué se enumera",
+                "Ejemplo en laboratorio"
+              ],
+              "filas": [
+                [
+                  "21 / FTP",
+                  "Versión y acceso anónimo",
+                  "Comprobar si acepta usuario anonymous"
+                ],
+                [
+                  "22 / SSH (Shell Seguro)",
+                  "Versión y algoritmos",
+                  "Leer la versión de OpenSSH en el banner"
+                ],
+                [
+                  "80 / HTTP (Protocolo de Transferencia de Hipertexto)",
+                  "Servidor web y cabeceras",
+                  "Revisar cabeceras Server y rutas visibles"
+                ],
+                [
+                  "139, 445 / SMB (Bloque de Mensajes de Servidor)",
+                  "Recursos compartidos",
+                  "Listar carpetas accesibles en Samba"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se detecta y cómo se protege"
+            },
+            {
+              "t": "p",
+              "x": "Las ráfagas de conexiones a puertos cerrados activan alertas en un **IDS** (Sistema de Detección de Intrusiones) y quedan reflejadas en registros del sistema objetivo, como `/var/log/auth.log` cuando pruebas conexiones **SSH**."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Cierra puertos innecesarios con **ufw** (Cortafuegos Sin Complicaciones) usando denegación por defecto.",
+                "Actualiza los servicios expuestos y oculta versiones detalladas en cabeceras cuando no sean necesarias.",
+                "Envía los registros a un SIEM para alertar sobre múltiples intentos desde una misma IP."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta Nmap y Netcat exclusivamente contra tus máquinas virtuales en 192.168.56.0/24 o en entornos autorizados como Hack The Box. Escanear redes ajenas sin contrato constituye una intrusión."
+            }
+          ],
+          "practica": {
+            "titulo": "Enumerar servicios de Metasploitable 2 desde Kali",
+            "pasos": [
+              "Arranca Kali y Metasploitable 2 en VirtualBox y verifica con ip addr show que ambas pertenecen a 192.168.56.0/24.",
+              "Crea una instantánea previa de Metasploitable 2 para poder restaurar su estado inicial cuando termines.",
+              "Ejecuta en Kali nmap -sn 192.168.56.0/24 para identificar la IP asignada a Metasploitable 2.",
+              "Lanza nmap -sV -sC -p 21,22,80 -oA enum-lab <IP-objetivo> sustituyendo <IP-objetivo> por la dirección encontrada.",
+              "Conéctate con nc -nv <IP-objetivo> 21 para leer el banner del servicio FTP y cierra la sesión escribiendo QUIT.",
+              "Abre el archivo enum-lab.nmap y registra cada puerto abierto y versión detectada en tus notas."
+            ],
+            "comprobacion": "El archivo enum-lab.nmap lista los puertos abiertos con sus versiones y has capturado el banner FTP de forma manual sin errores de conexión."
+          },
+          "recursos": [
+            "nmap-libro",
+            "metasploitable",
+            "kali-tools"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Antes de empezar una prueba de penetración para una empresa, ¿qué define qué direcciones IP están autorizadas, qué técnicas se prohíben y en qué horario se puede trabajar?",
+          "o": [
+            "El informe técnico final con evidencias y capturas de pantalla",
+            "El alcance y las reglas de enfrentamiento (RoE)",
+            "El registro histórico de alertas en el centro de operaciones",
+            "El manual interno de instalación de servidores"
+          ],
+          "c": 1,
+          "e": "El alcance delimita los activos incluidos y excluidos, mientras que las reglas de enfrentamiento (RoE) fijan horarios, métodos permitidos y criterios de parada."
+        },
+        {
+          "p": "En una prueba de caja gris (grey box), ¿de qué información parte la persona auditora?",
+          "o": [
+            "Únicamente del nombre público de la empresa sin ningún acceso ni detalle técnico",
+            "Del código fuente íntegro de todas las aplicaciones y claves de administrador",
+            "De datos parciales acordados, como cuentas básicas",
+            "De copias físicas de los discos duros de respaldo"
+          ],
+          "c": 2,
+          "e": "Una prueba de caja gris combina perspectiva externa con información parcial pactada, como cuentas estándar o documentación básica, para optimizar el tiempo."
+        },
+        {
+          "p": "¿Por qué el reconocimiento pasivo mediante registros públicos de transparencia de certificados (CT) no genera alertas en el firewall del objetivo?",
+          "o": [
+            "Porque el tráfico cifrado TLS impide por diseño cualquier registro en el servidor",
+            "Porque los firewalls ignoran de forma automática las peticiones desde redes públicas",
+            "Porque se envía una única petición ICMP sin abrir sesión TCP previa",
+            "Porque las consultas se hacen a repositorios externos sin tocar al objetivo"
+          ],
+          "c": 3,
+          "e": "Al consultar listados públicos de terceros, ningún paquete llega a la infraestructura del objetivo, por lo que sus firewalls y registros no observan actividad."
+        },
+        {
+          "p": "¿Qué medida defensiva reduce la exposición descubierta mediante reconocimiento pasivo?",
+          "o": [
+            "Limpiar metadatos de documentos y depurar registros DNS",
+            "Cambiar el mensaje de bienvenida del servicio SSH en el servidor interno",
+            "Bloquear paquetes ICMP entrantes en el cortafuegos perimetral de la oficina",
+            "Deshabilitar la resolución ARP dentro de la red local de servidores"
+          ],
+          "c": 0,
+          "e": "Limpiar metadatos antes de publicar documentos y retirar registros DNS obsoletos evita que fuentes externas expongan usuarios internos o servidores antiguos."
+        },
+        {
+          "p": "En el laboratorio, ejecutas nmap -sV -sC -oA enum-lab 192.168.56.102. ¿Qué función cumple el parámetro -sV?",
+          "o": [
+            "Omite el análisis de puertos y únicamente verifica si el equipo está encendido",
+            "Consulta los puertos abiertos para deducir el servicio y su versión",
+            "Almacena los resultados del análisis en tres archivos con distinto formato",
+            "Impide que el sistema de detección de intrusiones registre tus conexiones"
+          ],
+          "c": 1,
+          "e": "La opción -sV envía sondas a los puertos abiertos para identificar qué programa escucha en ellos y su versión; -sn descubre hosts y -oA guarda los archivos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Alcance (Scope)",
+          "r": "Lista explícita de direcciones IP, dominios y sistemas autorizados y excluidos en una prueba de penetración."
+        },
+        {
+          "f": "RoE (Reglas de Enfrentamiento)",
+          "r": "Acuerdo operativo que fija horarios, técnicas permitidas o prohibidas, contactos de emergencia y criterios de parada."
+        },
+        {
+          "f": "OSINT (Inteligencia de Fuentes Abiertas)",
+          "r": "Recopilación y análisis de información accesible públicamente sin interactuar directamente con los sistemas del objetivo."
+        },
+        {
+          "f": "Registros CT (Transparencia de Certificados)",
+          "r": "Bases de datos públicas donde quedan anotados los certificados TLS emitidos, útiles para localizar subdominios de forma pasiva."
+        },
+        {
+          "f": "Banner grabbing",
+          "r": "Técnica activa que consiste en conectarse a un puerto abierto para leer el mensaje inicial del servicio e identificar su programa o versión."
+        },
+        {
+          "f": "Parámetro -oA en Nmap",
+          "r": "Opción que guarda la salida de un escaneo en los tres formatos principales (.nmap, .gnmap y .xml) para documentar y procesar resultados."
+        }
+      ]
+    },
+    {
+      "id": "f08-m2",
+      "titulo": "Explotación en laboratorio",
+      "lecciones": [
+        {
+          "id": "f08-m2-l1",
+          "titulo": "Buscar y valorar vulnerabilidades (CVE, CVSS)",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás buscar vulnerabilidades conocidas por su identificador CVE y priorizar qué corregir primero usando su puntuación CVSS y el contexto de tu laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando enumeras un sistema en tu laboratorio y descubres un servicio con su versión exacta (por ejemplo, el servidor **FTP**, protocolo de transferencia de archivos, `vsftpd 2.3.4`), el siguiente paso no es lanzar herramientas al azar, sino investigar si esa versión tiene fallos públicos documentados."
+            },
+            {
+              "t": "h",
+              "x": "Qué es un identificador CVE"
+            },
+            {
+              "t": "p",
+              "x": "**CVE** (Common Vulnerabilities and Exposures) es un catálogo estándar que asigna un código único a cada vulnerabilidad pública, con el formato `CVE-AÑO-NÚMERO` (por ejemplo, `CVE-2011-2523`). Gracias a ese código, administradores, auditores y escáneres hablan exactamente del mismo fallo sin confusiones."
+            },
+            {
+              "t": "p",
+              "x": "Puedes consultar esos códigos en la **NVD** (National Vulnerability Database) o desde la terminal de tu máquina `kali` con `searchsploit`, que busca en una base local de pruebas públicas. Sin embargo, hallar un fallo no basta: necesitas saber qué peligro supone."
+            },
+            {
+              "t": "h",
+              "x": "Cómo interpretar la puntuación CVSS"
+            },
+            {
+              "t": "p",
+              "x": "**CVSS** (Common Vulnerability Scoring System) valora la gravedad técnica de un fallo entre 0.0 y 10.0. Tiene en cuenta si puede explotarse por red sin autenticación y cuánto compromete la confidencialidad, integridad y disponibilidad del sistema."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Puntuación CVSS",
+                "Gravedad",
+                "Prioridad orientativa"
+              ],
+              "filas": [
+                [
+                  "0.1 - 3.9",
+                  "Baja",
+                  "Corregir en mantenimiento habitual"
+                ],
+                [
+                  "4.0 - 6.9",
+                  "Media",
+                  "Planificar parche a corto plazo"
+                ],
+                [
+                  "7.0 - 8.9",
+                  "Alta",
+                  "Priorizar mitigación o actualización"
+                ],
+                [
+                  "9.0 - 10.0",
+                  "Crítica",
+                  "Actuar de inmediato si está expuesta"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Un CVSS alto no implica siempre la misma urgencia. Un fallo crítico en un puerto bloqueado por el firewall tiene menor riesgo inmediato que un fallo alto expuesto directamente al tráfico externo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Buscar referencias locales sobre servicios detectados en Metasploitable 2\nsearchsploit vsftpd 2.3.4\nsearchsploit samba 3.0.20"
+            },
+            {
+              "t": "h",
+              "x": "Detección y corrección"
+            },
+            {
+              "t": "p",
+              "x": "Los equipos defensivos detectan estos riesgos mediante escaneos periódicos de vulnerabilidades y cruzando el inventario de software instalado contra avisos CVE. La corrección consiste en aplicar parches oficiales, actualizar a versiones mantenidas o desactivar servicios innecesarios."
+            },
+            {
+              "t": "aviso",
+              "x": "Descargar exploits de fuentes desconocidas sin leer su código es arriesgado incluso en laboratorio, pues podrían atacar tu propia máquina. Utiliza solo repositorios contrastados y trabaja exclusivamente dentro de la red aislada `192.168.56.0/24`."
+            }
+          ],
+          "practica": {
+            "titulo": "Inventariar y priorizar fallos de Metasploitable 2",
+            "pasos": [
+              "Arranca `kali` y Metasploitable 2 en tu red solo anfitrión `192.168.56.0/24` y anota la IP del objetivo.",
+              "Ejecuta en `kali` un escaneo de servicios y versiones con `nmap -sV <IP_METASPLOITABLE>`.",
+              "Elige tres servicios detectados (por ejemplo, FTP, Samba e IRC) y búscalos con `searchsploit <servicio>`.",
+              "Consulta sus códigos CVE en la NVD para anotar la puntuación CVSS y el impacto principal de cada uno.",
+              "Ordena los tres hallazgos de mayor a menor prioridad e indica qué parche o cierre de puerto aplicaría un administrador."
+            ],
+            "comprobacion": "Dispones de una tabla en tus notas con al menos tres servicios de Metasploitable 2, su código CVE, su gravedad CVSS y una medida concreta de mitigación."
+          },
+          "recursos": [
+            "nvd",
+            "cvss",
+            "metasploitable"
+          ]
+        },
+        {
+          "id": "f08-m2-l2",
+          "titulo": "Metasploit contra Metasploitable 2",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás usar la consola de Metasploit para validar una vulnerabilidad en Metasploitable 2, identificar las huellas que deja en los registros y explicar cómo corregirla.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**Metasploit Framework** es una plataforma modular de código abierto usada en auditorías autorizadas para comprobar si un fallo teórico es realmente explotable. En lugar de ejecutar comandos sueltos, combina módulos especializados según el objetivo de la prueba."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Exploit**: módulo que aprovecha una debilidad concreta (como una puerta trasera o un error de configuración) para obtener ejecución.",
+                "**Payload**: acción que se ejecuta tras el fallo, como abrir una sesión de comandos en la máquina objetivo.",
+                "**Auxiliary**: módulos de apoyo para comprobar versiones o enumerar servicios sin intentar obtener acceso."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Flujo de trabajo en msfconsole"
+            },
+            {
+              "t": "p",
+              "x": "Para validar la puerta trasera de `vsftpd 2.3.4` en tu laboratorio, abres `msfconsole`, buscas el módulo con `search`, lo seleccionas con `use`, indicas la dirección objetivo en `RHOSTS` (Remote Hosts, máquinas remotas) y ejecutas la prueba. En Metasploitable 2, esta versión alterada abre una consola en el puerto **TCP** (Transmission Control Protocol) 6200 al recibir un usuario acabado en `:)`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "msfconsole -q\nsearch vsftpd 2.3.4\nuse exploit/unix/ftp/vsftpd_234_backdoor\nshow options\nset RHOSTS 192.168.56.102\nrun"
+            },
+            {
+              "t": "p",
+              "x": "Si la prueba tiene éxito, obtendrás una sesión interactiva donde ejecutar `id` o `hostname` confirma el acceso alcanzado. En una auditoría real autorizada, capturar esa evidencia basta para demostrar el riesgo sin modificar archivos ni servicios del cliente."
+            },
+            {
+              "t": "h",
+              "x": "Cómo se detecta y cómo se corrige"
+            },
+            {
+              "t": "p",
+              "x": "Desde la defensa, esta prueba deja rastros claros en el servidor y en la red:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Registros del servicio FTP con intentos de acceso anómalos que incluyen los caracteres `:)` en el nombre de usuario.",
+                "Una conexión inesperada hacia el puerto TCP 6200 y un proceso `/bin/sh` iniciado directamente por `vsftpd`.",
+                "Alertas en un **IDS** (sistema de detección de intrusiones) o en el **SIEM** (gestor centralizado de registros) por tráfico en puertos inusuales."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La corrección definitiva consiste en actualizar `vsftpd` desde repositorios oficiales verificando la integridad del paquete, sustituir FTP por **SFTP** (protocolo de transferencia cifrado sobre **SSH**, Secure Shell) y cerrar puertos innecesarios en el firewall."
+            },
+            {
+              "t": "aviso",
+              "x": "Usa Metasploit únicamente contra Metasploitable 2 u objetivos autorizados de tu red aislada `192.168.56.0/24` o plataformas legales como TryHackMe. Lanzar exploits contra sistemas ajenos sin permiso escrito es ilegal y puede provocar caídas de servicio."
+            }
+          ],
+          "practica": {
+            "titulo": "Validar un fallo de FTP en tu laboratorio aislado",
+            "pasos": [
+              "Comprueba que `kali` y Metasploitable 2 comparten la red solo anfitrión `192.168.56.0/24` con `ping -c 2 <IP_METASPLOITABLE>`.",
+              "Inicia Metasploit en `kali` ejecutando `msfconsole -q` y localiza el módulo con `search vsftpd 2.3.4`.",
+              "Carga el módulo con `use exploit/unix/ftp/vsftpd_234_backdoor` y revisa sus parámetros con `show options`.",
+              "Configura la IP objetivo con `set RHOSTS <IP_METASPLOITABLE>` y lanza la comprobación con `run`.",
+              "Ejecuta `id` y `hostname` dentro de la sesión para verificar el resultado, cierra con `exit` y revisa si quedaron rastros en `/var/log/` de Metasploitable 2."
+            ],
+            "comprobacion": "Metasploit muestra una sesión abierta y el comando `id` devuelve `uid=0(root)`, confirmando el fallo dentro de tu laboratorio aislado."
+          },
+          "recursos": [
+            "metasploit-docs",
+            "metasploitable",
+            "nist-800-115"
+          ]
+        },
+        {
+          "id": "f08-m2-l3",
+          "titulo": "Contraseñas: auditoría de hashes propios",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás auditar la robustez de hashes de prueba propios con John the Ripper y explicar qué algoritmos, políticas y alertas protegen las credenciales.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los sistemas seguros no almacenan contraseñas en texto claro, sino su **hash** criptográfico con sal. En una auditoría autorizada, comprobar la fortaleza de estos resúmenes permite detectar claves débiles o predecibles antes de que alguien las aproveche."
+            },
+            {
+              "t": "h",
+              "x": "Cómo funciona la auditoría offline de hashes"
+            },
+            {
+              "t": "p",
+              "x": "Herramientas como **John the Ripper** o **Hashcat** no descifran un hash (porque es una función unidireccional), sino que calculan el hash de miles de candidatas y comparan el resultado hasta hallar coincidencia. Suelen usarse tres métodos:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Ataque de diccionario**: prueba palabras comunes y contraseñas filtradas guardadas en un archivo de texto.",
+                "**Reglas de mutación**: transforma cada palabra del diccionario añadiendo mayúsculas, números o símbolos (por ejemplo, `verano` a `Verano2026!`).",
+                "**Fuerza bruta o máscara**: prueba combinaciones de caracteres según un patrón cuando la longitud es corta."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La velocidad de prueba depende del algoritmo. Funciones rápidas y sin sal como **MD5** (Message Digest 5) permiten millones de intentos por segundo, mientras que algoritmos lentos con sal como **bcrypt**, **Argon2** o **SHA-512** (Secure Hash Algorithm de 512 bits) multiplican el esfuerzo necesario."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Crear un hash de prueba propio en Kali (SHA-512 crypt)\necho \"auditoria:$(openssl passwd -6 clave123)\" > hashes_prueba.txt\necho \"admin\" > diccionario_lab.txt\necho \"clave123\" >> diccionario_lab.txt\necho \"Segura#2026\" >> diccionario_lab.txt\njohn --wordlist=diccionario_lab.txt hashes_prueba.txt\njohn --show hashes_prueba.txt"
+            },
+            {
+              "t": "nota",
+              "x": "Para auditar cuentas de prueba locales en Linux combinando `/etc/passwd` y `/etc/shadow`, primero se unen ambos archivos con la utilidad `unshadow` antes de ejecutar `john`."
+            },
+            {
+              "t": "h",
+              "x": "Detección y defensa de credenciales"
+            },
+            {
+              "t": "p",
+              "x": "El robo de hashes suele producirse tras acceder sin permiso a archivos sensibles o bases de datos de usuarios. Los defensores lo detectan vigilando lecturas anómalas de `/etc/shadow` o de la base de cuentas en Windows, junto a picos de fallos de inicio de sesión."
+            },
+            {
+              "t": "p",
+              "x": "Para proteger las cuentas, impón frases de contraseña largas y únicas guardadas en un gestor, activa **MFA** (autenticación multifactor), limita los reintentos de acceso y configura algoritmos lentos con sal como Argon2id o bcrypt."
+            },
+            {
+              "t": "aviso",
+              "x": "Audita exclusivamente hashes generados por ti en el laboratorio o pertenecientes a un encargo con alcance y permiso escrito. Extraer o probar contraseñas reales de terceros sin autorización es ilegal."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar tus propios hashes de prueba con John the Ripper",
+            "pasos": [
+              "Crea una carpeta temporal en `kali` ejecutando `mkdir -p ~/lab_hashes && cd ~/lab_hashes`.",
+              "Genera dos hashes propios con `openssl passwd -6`: uno con una clave simple (`clave123`) y otro con una frase larga y única, guardándolos en `hashes_prueba.txt`.",
+              "Crea `diccionario_lab.txt` con cinco palabras habituales incluyendo `clave123`.",
+              "Ejecuta `john --wordlist=diccionario_lab.txt hashes_prueba.txt` y comprueba cuál se recupera al instante y cuál resiste.",
+              "Visualiza el resumen con `john --show hashes_prueba.txt` y borra la carpeta de prueba cuando termines."
+            ],
+            "comprobacion": "La salida de `john --show` muestra únicamente la contraseña débil del diccionario y deja sin resolver la frase larga."
+          },
+          "recursos": [
+            "kali-tools",
+            "owasp-cheatsheets",
+            "tryhackme"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al revisar dos vulnerabilidades en tu laboratorio, la primera tiene CVSS 9.1 en un servicio bloqueado por el firewall y la segunda tiene CVSS 7.8 en un puerto expuesto. ¿Qué debes considerar al priorizar?",
+          "o": [
+            "Que la puntuación CVSS siempre obliga a corregir primero el número más alto sin excepciones",
+            "Que los fallos con puntuación CVSS inferior a 8.0 nunca pueden ser explotados de forma remota",
+            "Que el riesgo real combina la gravedad CVSS con la exposición del servicio",
+            "Que el código CVE indica directamente cuántos minutos requiere la instalación del parche"
+          ],
+          "c": 2,
+          "e": "La puntuación CVSS refleja la gravedad técnica base, pero para priorizar correctamente hay que valorar el contexto, como la exposición del puerto o los controles del firewall."
+        },
+        {
+          "p": "En Metasploit Framework, ¿qué diferencia principal hay entre un módulo exploit y un payload?",
+          "o": [
+            "El exploit aprovecha el fallo técnico y el payload define la acción tras lograrlo",
+            "El exploit abre la interfaz gráfica de Kali y el payload actualiza la base de datos local",
+            "El exploit sirve solo para escanear puertos abiertos y el payload cifra los registros",
+            "No hay diferencia funcional, ambos términos nombran el mismo archivo de configuración"
+          ],
+          "c": 0,
+          "e": "El exploit aprovecha la vulnerabilidad concreta de un servicio, mientras que el payload determina qué se ejecuta una vez explotado el fallo, como abrir una sesión."
+        },
+        {
+          "p": "Tras validar el fallo de vsftpd 2.3.4 en Metasploitable 2, ¿qué evidencia ayuda a un equipo defensivo a detectar la intrusión?",
+          "o": [
+            "El borrado automático de todos los usuarios en el archivo /etc/passwd del servidor",
+            "Un reinicio programado de VirtualBox cada vez que entra tráfico por la red solo anfitrión",
+            "La creación automática de una regla de firewall que bloquea las consultas DNS",
+            "Intentos FTP con ':)' y una conexión inesperada en el puerto TCP 6200"
+          ],
+          "c": 3,
+          "e": "La puerta trasera de vsftpd 2.3.4 se activa al enviar un usuario terminado en ':)' y abre una consola en el puerto TCP 6200, dejando rastro en registros, procesos y tráfico."
+        },
+        {
+          "p": "¿Por qué auditar un hash generado con Argon2 o bcrypt cuesta mucho más tiempo que auditar un hash MD5 sin sal?",
+          "o": [
+            "Porque Argon2 y bcrypt cifran primero la red local antes de validar la clave",
+            "Porque son funciones lentas con sal que frenan los intentos masivos por segundo",
+            "Porque MD5 solo funciona en equipos Windows antiguos sin caracteres especiales",
+            "Porque John the Ripper bloquea por diseño las pruebas sobre claves con más de ocho letras"
+          ],
+          "c": 1,
+          "e": "Los algoritmos lentos con sal aumentan el coste computacional de cada comprobación e impiden usar listas precalculadas, reduciendo drásticamente los intentos por segundo."
+        },
+        {
+          "p": "Si una auditoría propia demuestra que varias cuentas usan claves como 'Empresa2026!' basadas en palabras comunes, ¿qué combinación de medidas es más eficaz?",
+          "o": [
+            "Exigir frases largas únicas con gestor de contraseñas y activar MFA",
+            "Cambiar el color del terminal y ocultar la versión del servidor web en las cabeceras",
+            "Sustituir las contraseñas por hashes MD5 sin sal para acelerar el inicio de sesión",
+            "Permitir intentos ilimitados de acceso para evitar bloqueos a los usuarios"
+          ],
+          "c": 0,
+          "e": "Las frases largas y únicas resisten mucho mejor los diccionarios con reglas de mutación, y la autenticación multifactor (MFA) protege la cuenta incluso si la clave se filtra."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "CVE (Common Vulnerabilities and Exposures)",
+          "r": "Identificador estándar con formato CVE-AÑO-NÚMERO que asigna un nombre único a cada vulnerabilidad pública para consultarla sin ambigüedades."
+        },
+        {
+          "f": "CVSS (Common Vulnerability Scoring System)",
+          "r": "Sistema que puntúa de 0.0 a 10.0 la gravedad técnica de una vulnerabilidad según su exposición, requisitos e impacto para ayudar a priorizar parches."
+        },
+        {
+          "f": "Diferencia entre exploit y payload en Metasploit",
+          "r": "El exploit aprovecha el fallo técnico para lograr ejecución, mientras que el payload es la acción que corre tras el éxito, como abrir una consola."
+        },
+        {
+          "f": "Parámetro RHOSTS en msfconsole",
+          "r": "Opción que especifica la dirección IP o rango de máquinas objetivo remotas sobre las que se ejecutará el módulo en el laboratorio."
+        },
+        {
+          "f": "Ataque de diccionario con reglas",
+          "r": "Método de auditoría offline que toma palabras de una lista y les aplica mutaciones frecuentes como mayúsculas, años o símbolos."
+        },
+        {
+          "f": "¿Por qué elegir bcrypt o Argon2 frente a MD5 para contraseñas?",
+          "r": "Porque añaden sal y están diseñados para ser computacionalmente lentos, frenando de forma drástica los intentos masivos sobre hashes."
+        }
+      ]
+    },
+    {
+      "id": "f08-m3",
+      "titulo": "Después del acceso",
+      "lecciones": [
+        {
+          "id": "f08-m3-l1",
+          "titulo": "Escalada de privilegios en Linux",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás auditar permisos de sudo, archivos con bit SUID y tareas programadas en un entorno Linux de laboratorio para identificar y corregir vías de escalada de privilegios.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Al obtener acceso inicial en un sistema Linux durante una prueba autorizada, normalmente entras con una cuenta sin privilegios, como un usuario de servicio web. La **escalada de privilegios** consiste en identificar fallos de configuración que permiten pasar a una cuenta con mayor autoridad, como `root`. Entender estas rutas sirve tanto para evaluar el impacto real como para corregir el sistema."
+            },
+            {
+              "t": "h",
+              "x": "Causas frecuentes de escalada"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Reglas de `sudo` demasiado amplias: permiten ejecutar comandos administrativos o editores sin contraseña o con permisos totales.",
+                "Binarios con bit **SUID** (Set User ID, identificador de usuario al ejecutar): ejecutan el programa con los permisos del propietario, normalmente `root`.",
+                "Tareas programadas (`cron`) inseguras: scripts periódicos con permisos de escritura para usuarios estándar."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Inspección defensiva en el laboratorio"
+            },
+            {
+              "t": "p",
+              "x": "Antes de proponer mejoras, realiza una auditoría de solo lectura en tu máquina `ubuntu` dentro de la red aislada `192.168.56.0/24`. Los siguientes comandos listan tu identidad actual, los permisos asignados en `sudo`, los binarios con bit SUID y las tareas del sistema."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "id\nsudo -l\nfind / -perm -4000 2>/dev/null\nls -la /etc/crontab"
+            },
+            {
+              "t": "p",
+              "x": "Por ejemplo, si `sudo -l` muestra que un usuario puede abrir un editor de texto como `root`, ese usuario podría lanzar una consola interna desde el propio editor. En entornos defensivos, conviene comparar los binarios SUID encontrados con una línea base limpia del servidor."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Vector",
+                "Riesgo",
+                "Corrección"
+              ],
+              "filas": [
+                [
+                  "Regla sudo amplia",
+                  "Ejecución de comandos como root",
+                  "Restringir rutas exactas en sudoers"
+                ],
+                [
+                  "Bit SUID innecesario",
+                  "Hereda privilegios del propietario",
+                  "Retirar el permiso con chmod"
+                ],
+                [
+                  "Script cron editable",
+                  "Modificación de tareas periódicas",
+                  "Limitar escritura solo a root"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Desde el punto de vista de detección, los registros de autenticación del sistema guardan cada uso de `sudo` y las fallas de autorización. Revisar periódicamente estos eventos ayuda a descubrir intentos anómalos de elevación."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica estas comprobaciones únicamente en tus máquinas virtuales propias dentro del laboratorio aislado o en plataformas autorizadas como TryHackMe y Hack The Box. Nunca audites sistemas ajenos sin permiso escrito."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar permisos locales en tu máquina Ubuntu",
+            "pasos": [
+              "Inicia sesión con tu usuario estándar en la máquina virtual `ubuntu` dentro de la red solo anfitrión `192.168.56.0/24`.",
+              "Ejecuta `id` y `sudo -l` para comprobar a qué grupos perteneces y qué comandos administrativos tienes permitidos.",
+              "Lista los binarios con bit SUID mediante `find / -perm -4000 2>/dev/null` y anota cuáles pertenecen al sistema base.",
+              "Revisa los permisos de `/etc/crontab` y de los scripts asociados con `ls -la` para confirmar que ningún usuario sin privilegios pueda modificarlos."
+            ],
+            "comprobacion": "Obtienes el listado de binarios con bit SUID, confirmas qué comandos permite `sudo -l` y verificas que ningún script de `cron` tenga permisos de escritura para tu usuario estándar."
+          },
+          "recursos": [
+            "gtfobins",
+            "tryhackme",
+            "ubuntu-server"
+          ]
+        },
+        {
+          "id": "f08-m3-l2",
+          "titulo": "Escalada de privilegios en Windows",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás revisar privilegios de usuario, permisos de servicios y rutas sin comillas en Windows para detectar configuraciones débiles y proponer su corrección.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En Windows, obtener una sesión como usuario estándar limita lo que puedes leer o modificar. La **escalada de privilegios** busca rutas mal configuradas para alcanzar el nivel de administrador local o de la cuenta `SYSTEM`, que controla el núcleo y los servicios del equipo."
+            },
+            {
+              "t": "h",
+              "x": "Errores habituales de configuración"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Rutas de servicio sin comillas: cuando un servicio apunta a una ruta con espacios sin entrecomillar y un usuario puede escribir en carpetas previas.",
+                "Permisos débiles en **NTFS** (Sistema de Archivos de Nueva Tecnología): carpetas de programas o ejecutables de servicios que permiten modificación por usuarios comunes.",
+                "Privilegios excesivos en el token de sesión: permisos especiales asignados a cuentas de servicio que permiten suplantar identidades locales."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Comprobación en PowerShell"
+            },
+            {
+              "t": "p",
+              "x": "En tu entorno Windows de laboratorio, abre PowerShell con una cuenta estándar para revisar qué privilegios tiene tu sesión, consultar la configuración de un servicio concreto y comprobar los permisos de su carpeta."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "whoami /priv\nsc.exe qc NombreServicio\nicacls \"C:\\Program Files\\Ejemplo\""
+            },
+            {
+              "t": "p",
+              "x": "Si un servicio apunta a una ruta con espacios sin comillas, Windows prueba varias ubicaciones en orden hasta encontrar el ejecutable. Al revisar `icacls`, asegúrate de que solo `SYSTEM` y los administradores tengan permiso de escritura sobre la carpeta y el archivo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Fallo habitual",
+                "Mitigación"
+              ],
+              "filas": [
+                [
+                  "Servicio de Windows",
+                  "Ruta con espacios sin comillas",
+                  "Añadir comillas en el registro"
+                ],
+                [
+                  "Carpeta de aplicación",
+                  "Escritura para usuarios estándar",
+                  "Aplicar mínimo privilegio en NTFS"
+                ],
+                [
+                  "Cuenta de usuario",
+                  "Privilegios de token innecesarios",
+                  "Mantener activo el UAC"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Además de corregir permisos, mantener activo el **UAC** (Control de Cuentas de Usuario) añade una barrera ante cambios administrativos no consentidos. La detección defensiva vigila la creación de servicios nuevos y la modificación de binarios en el visor de eventos."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza estas revisiones solo en tu equipo anfitrión de pruebas o en máquinas virtuales autorizadas del laboratorio. Modificar permisos del sistema sin respaldo previo puede impedir que Windows arranque."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar privilegios y servicios en Windows",
+            "pasos": [
+              "Abre una terminal de PowerShell sin elevar privilegios en tu entorno Windows de laboratorio.",
+              "Ejecuta `whoami /priv` y observa qué privilegios aparecen habilitados o deshabilitados en tu sesión actual.",
+              "Consulta la configuración de un servicio existente usando `sc.exe qc` y comprueba si la ruta de su binario contiene espacios y comillas.",
+              "Verifica los permisos NTFS de la carpeta del servicio con `icacls` para confirmar que los usuarios estándar no tienen acceso de escritura."
+            ],
+            "comprobacion": "Identificas los privilegios activos de tu sesión, compruebas si la ruta del servicio está entrecomillada y confirmas que solo administradores tienen permiso de escritura."
+          },
+          "recursos": [
+            "ms-learn",
+            "powershell-docs",
+            "hackthebox"
+          ]
+        },
+        {
+          "id": "f08-m3-l3",
+          "titulo": "Limpieza, evidencias y detección",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás documentar evidencias de postexplotación, retirar artefactos de prueba en el laboratorio y explicar cómo detecta el equipo defensivo estas acciones.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Tras comprobar hasta dónde llega el acceso en una prueba autorizada, el trabajo no termina con una captura de pantalla. Debes reunir **evidencias** claras, retirar los archivos de prueba creados y explicar cómo detectaría el **SOC** (Centro de Operaciones de Seguridad) esa actividad."
+            },
+            {
+              "t": "h",
+              "x": "Qué es limpiar y qué no debes tocar"
+            },
+            {
+              "t": "p",
+              "x": "En una prueba profesional, limpiar significa eliminar archivos temporales, cuentas de prueba o tareas creadas durante la evaluación para dejar el sistema estable. Nunca borres ni alteres los registros de auditoría del sistema: los registros intactos permiten al equipo defensor reconstruir la cronología."
+            },
+            {
+              "t": "h",
+              "x": "Recoger evidencias reproducibles"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Guarda la salida textual completa de los comandos junto con la fecha, la hora y la dirección IP del laboratorio, como `192.168.56.x`.",
+                "Registra la ruta exacta de cada archivo temporal creado para confirmar después su borrado completo.",
+                "Evita copiar datos sensibles innecesarios; basta con demostrar el acceso de forma mínima y verificable."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "date -u\nls -la /tmp/prueba_lab.txt\nrm /tmp/prueba_lab.txt\njournalctl -n 10 --no-pager"
+            },
+            {
+              "t": "p",
+              "x": "Estas acciones dejan huella en los sistemas de monitoreo. En un **SIEM** (Gestión de Eventos e Información de Seguridad) como Wazuh, las reglas de detección buscan comportamientos agrupados bajo tácticas de **MITRE ATT&CK** como la escalada de privilegios y la ejecución anómala."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Actividad en laboratorio",
+                "Evidencia útil",
+                "Señal para el SOC"
+              ],
+              "filas": [
+                [
+                  "Prueba de sudo",
+                  "Salida de id y hora exacta",
+                  "Alerta por uso atípico de privilegios"
+                ],
+                [
+                  "Archivo temporal en /tmp",
+                  "Ruta, resumen y confirmación de borrado",
+                  "Registro de creación y eliminación"
+                ],
+                [
+                  "Consulta de servicios",
+                  "Nombre del servicio y permisos",
+                  "Eventos de proceso poco habituales"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La correlación entre las marcas de tiempo de tu informe y los eventos del SIEM demuestra qué alertas funcionaron y qué brechas de visibilidad debe corregir la organización."
+            },
+            {
+              "t": "aviso",
+              "x": "Aplica estos procedimientos exclusivamente en tu laboratorio aislado o en entornos con autorización escrita. En plataformas como TryHackMe o Hack The Box, documenta tus pasos sin incluir contraseñas reales ni datos privados."
+            }
+          ],
+          "practica": {
+            "titulo": "Registrar evidencias y verificar limpieza en el laboratorio",
+            "pasos": [
+              "En tu máquina virtual `ubuntu`, crea un archivo inofensivo de prueba en `/tmp/prueba_lab.txt` y registra la hora exacta con `date -u`.",
+              "Guarda en tus notas la ruta del archivo, el resultado de `id` y la dirección IP de la máquina como evidencia reproducible.",
+              "Elimina el archivo temporal con `rm /tmp/prueba_lab.txt` y comprueba con `ls` que ya no existe en el directorio.",
+              "Consulta los últimos eventos del sistema con `journalctl -n 10 --no-pager` para observar cómo queda registrada la actividad sin alterar los logs."
+            ],
+            "comprobacion": "Tienes la nota con marca de tiempo y ruta de la evidencia, el archivo temporal ya no existe en `/tmp` y observas el registro intacto en el historial del sistema."
+          },
+          "recursos": [
+            "nist-800-115",
+            "attack",
+            "wazuh"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al revisar una máquina Ubuntu en el laboratorio con `sudo -l`, ¿qué situación representa un riesgo de escalada de privilegios?",
+          "o": [
+            "El usuario no pertenece al grupo sudo y recibe un aviso de permiso denegado",
+            "La regla exige contraseña para consultar la versión del núcleo",
+            "El usuario puede ejecutar un editor de texto o intérprete como root",
+            "El servicio SSH acepta únicamente claves públicas"
+          ],
+          "c": 2,
+          "e": "Si un usuario puede abrir como root herramientas que permiten lanzar comandos internos, como ciertos editores, puede obtener una sesión con máximos privilegios."
+        },
+        {
+          "p": "¿Qué condición adicional necesita una ruta de servicio sin comillas con espacios en Windows para convertirse en un problema real de seguridad?",
+          "o": [
+            "Que el usuario estándar tenga permiso de escritura en una carpeta previa de la ruta",
+            "Que el servicio esté configurado para iniciarse únicamente de forma manual por un administrador",
+            "Que el sistema operativo tenga habilitado el Control de Cuentas de Usuario por defecto",
+            "Que el ejecutable del servicio esté almacenado dentro de una unidad cifrada con BitLocker"
+          ],
+          "c": 0,
+          "e": "Sin permisos de escritura en alguna de las rutas intermedias que Windows evalúa, un usuario estándar no puede colocar ningún binario alternativo."
+        },
+        {
+          "p": "Durante la fase de limpieza tras finalizar una prueba de penetración autorizada, ¿qué acción es incorrecta?",
+          "o": [
+            "Eliminar los archivos temporales creados durante la prueba",
+            "Documentar la hora exacta en que se retiraron las cuentas de prueba",
+            "Verificar que los servicios sigan operando con normalidad",
+            "Borrar los registros de auditoría para no dejar rastro alguno"
+          ],
+          "c": 3,
+          "e": "Los registros de auditoría pertenecen al cliente y nunca deben borrarse, ya que sirven para validar qué detectó el equipo defensivo."
+        },
+        {
+          "p": "¿Cómo actúa el bit SUID cuando está activado en un archivo ejecutable de Linux?",
+          "o": [
+            "Impide que cualquier usuario distinto de root pueda leer el archivo",
+            "Ejecuta el programa con los permisos del propietario del archivo",
+            "Programa el archivo para que se ejecute automáticamente cada minuto en cron",
+            "Cifra el contenido del binario antes de cargarlo en la memoria principal"
+          ],
+          "c": 1,
+          "e": "Un binario con bit SUID asume la identidad efectiva de su propietario al ejecutarse; si pertenece a root y está mal restringido, facilita la escalada."
+        },
+        {
+          "p": "¿Por qué es importante incluir la marca de tiempo exacta en las evidencias de postexplotación?",
+          "o": [
+            "Para sustituir por completo la necesidad de redactar recomendaciones de corrección",
+            "Para evitar que el administrador de red necesite revisar los permisos NTFS",
+            "Para correlacionar tus acciones con las alertas registradas en el SIEM",
+            "Para reducir automáticamente la puntuación de gravedad en el informe final"
+          ],
+          "c": 2,
+          "e": "Las marcas de tiempo permiten al SOC comparar exactamente qué eventos generó cada prueba y verificar si las reglas de detección funcionaron."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Bit SUID en Linux",
+          "r": "Permiso especial que hace que un archivo se ejecute con los privilegios de su propietario, en lugar de los del usuario que lo inicia."
+        },
+        {
+          "f": "Ruta de servicio sin comillas",
+          "r": "Configuración débil en Windows donde la ruta de un ejecutable con espacios carece de comillas, generando riesgo si existen carpetas intermedias escribibles."
+        },
+        {
+          "f": "Escalada de privilegios",
+          "r": "Fase posterior al acceso inicial en la que se aprovechan fallos de configuración o permisos para pasar a una cuenta con mayor autoridad."
+        },
+        {
+          "f": "Mínimo privilegio",
+          "r": "Principio de seguridad que consiste en otorgar a cada usuario o servicio únicamente los permisos estrictamente necesarios para su tarea."
+        },
+        {
+          "f": "Limpieza en pentesting",
+          "r": "Retirada ordenada de archivos y cuentas temporales de prueba al concluir una auditoría, manteniendo siempre intactos los registros del sistema."
+        },
+        {
+          "f": "Evidencia reproducible",
+          "r": "Registro claro de salidas de comandos, rutas y marcas de tiempo que demuestra un hallazgo y permite al SOC correlacionarlo en el SIEM."
+        }
+      ]
+    },
+    {
+      "id": "f08-m4",
+      "titulo": "Comunicar",
+      "lecciones": [
+        {
+          "id": "f08-m4-l1",
+          "titulo": "Redactar el informe",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás redactar un informe de prueba de penetración con resumen ejecutivo y detalle técnico reproducible para distintos públicos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un hallazgo técnico solo aporta valor cuando quien puede corregirlo entiende qué falla, por qué importa y cómo solucionarlo. Por eso el informe final es el entregable principal de una prueba de penetración. A diferencia de tus notas personales de laboratorio, el documento formal debe servir a dos públicos distintos: la dirección, que toma decisiones de presupuesto y riesgo, y el equipo técnico, que aplicará los cambios."
+            },
+            {
+              "t": "h",
+              "x": "Estructura de un informe profesional"
+            },
+            {
+              "t": "p",
+              "x": "Guías reconocidas como **NIST SP 800-115** (publicación del Instituto Nacional de Estándares y Tecnología sobre pruebas técnicas) y la metodología **OWASP WSTG** (guía de pruebas de seguridad web) coinciden en separar el contexto de negocio de la evidencia técnica."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sección",
+                "Destinatario",
+                "Qué incluye"
+              ],
+              "filas": [
+                [
+                  "Resumen ejecutivo",
+                  "Dirección y negocio",
+                  "Objetivo, riesgo global y prioridades sin jerga técnica"
+                ],
+                [
+                  "Alcance y metodología",
+                  "Gestión y equipo técnico",
+                  "Rangos autorizados, fechas, exclusiones y enfoque aplicado"
+                ],
+                [
+                  "Hallazgos técnicos",
+                  "Sistemas y desarrollo",
+                  "Descripción, gravedad CVSS, evidencia y prueba de concepto"
+                ],
+                [
+                  "Plan de remediación",
+                  "Equipos responsables",
+                  "Acciones ordenadas por impacto y esfuerzo"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo documentar cada hallazgo"
+            },
+            {
+              "t": "p",
+              "x": "Cada fallo debe ser autónomo y reproducible. Incluye el activo afectado, la puntuación **CVSS** (sistema común de puntuación de vulnerabilidades), una **PoC** (prueba de concepto que demuestra el fallo sin causar daños) y la recomendación. Por ejemplo, al auditar tu VM Metasploitable 2 en la red `192.168.56.0/24`, no basta con escribir que FTP es inseguro; debes indicar la IP, el puerto y el comando exacto."
+            },
+            {
+              "t": "code",
+              "lang": "markdown",
+              "x": "## [ALTO] Acceso anónimo habilitado en FTP\n- Activo: 192.168.56.102 (puerto 21/tcp)\n- CVSS base: 7.5 (Alto)\n- Evidencia: conexión con usuario anonymous desde Kali (ftp 192.168.56.102) permitió listar archivos.\n- Impacto: exposición de ficheros internos sin autenticación.\n- Recomendación: desactivar anonymous_enable en /etc/vsftpd.conf."
+            },
+            {
+              "t": "p",
+              "x": "Observa que la evidencia muestra el mínimo necesario para confirmar el problema. Además, anotar la hora exacta de cada prueba ayuda al equipo de defensa a comprobar si sus registros detectaron el acceso."
+            },
+            {
+              "t": "nota",
+              "x": "Anota las horas en **UTC** (tiempo universal coordinado) o indica la zona horaria. En entornos reales, censura contraseñas o datos personales en las capturas antes de guardar el informe."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca entregues la salida sin filtrar de un escáner como informe final ni almacenes evidencias fuera de los canales cifrados autorizados por el contrato."
+            }
+          ],
+          "practica": {
+            "titulo": "Redacta un hallazgo reproducible de tu laboratorio",
+            "pasos": [
+              "Enciende tu VM Kali y tu VM Metasploitable 2 en la red solo anfitrión 192.168.56.0/24.",
+              "Desde Kali, ejecuta un escaneo dirigido con Nmap sobre un puerto concreto de Metasploitable 2 (por ejemplo, el puerto 21 o el 23) y guarda la salida con fecha y hora.",
+              "Crea un archivo Markdown llamado informe-lab.md en tu carpeta de trabajo con las secciones: Resumen ejecutivo, Alcance y Hallazgo 01.",
+              "Redacta el Hallazgo 01 incluyendo activo afectado (IP y puerto), gravedad estimada, pasos exactos para reproducirlo desde Kali, evidencia recortada sin ruido y recomendación de cierre.",
+              "Revisa que el resumen ejecutivo ocupe un máximo de cinco líneas sin términos técnicos complejos."
+            ],
+            "comprobacion": "Otra persona del equipo puede leer informe-lab.md, entender el riesgo en el resumen ejecutivo y repetir tu comando desde Kali obteniendo el mismo resultado."
+          },
+          "recursos": [
+            "nist-800-115",
+            "owasp-wstg",
+            "incibe"
+          ]
+        },
+        {
+          "id": "f08-m4-l2",
+          "titulo": "Priorizar y proponer correcciones",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás priorizar vulnerabilidades combinando CVSS con contexto real y redactar recomendaciones técnicas accionables.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Después de listar los fallos, el equipo técnico preguntará qué arreglar primero. Ordenar solo por la puntuación **CVSS** suele fallar porque esa nota base mide la gravedad técnica genérica, pero no conoce la arquitectura real de la empresa. Un fallo medio en un servidor expuesto puede ser más urgente que uno alto en una red interna aislada."
+            },
+            {
+              "t": "h",
+              "x": "Criterios reales para priorizar"
+            },
+            {
+              "t": "p",
+              "x": "Para fijar prioridades realistas combina la gravedad técnica con cuatro factores del entorno: exposición del servicio, valor de los datos en juego, existencia de un **exploit** público (código o método conocido que aprovecha el fallo) y controles compensatorios previos, como un firewall o **MFA** (autenticación multifactor)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Factor",
+                "Sube la prioridad",
+                "Reduce la urgencia"
+              ],
+              "filas": [
+                [
+                  "Exposición",
+                  "Servicio accesible desde internet",
+                  "Puerto limitado a red de gestión"
+                ],
+                [
+                  "Datos afectados",
+                  "Credenciales o registros de clientes",
+                  "Servidor de pruebas sin datos reales"
+                ],
+                [
+                  "Controles previos",
+                  "Sin firewall ni alertas activas",
+                  "Bloqueado por regla de red y monitorizado"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Recomendaciones claras y en dos tiempos"
+            },
+            {
+              "t": "p",
+              "x": "Evita consejos vagos como mejorar la seguridad del acceso. Una buena recomendación indica exactamente qué archivo, servicio o regla cambiar y qué resultado esperar. Además, conviene dividir cada propuesta en **contención a corto plazo** (frenar el riesgo hoy) y **corrección definitiva** (resolver la causa raíz)."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Contención inmediata: bloquear el puerto `23/tcp` (Telnet, protocolo de acceso remoto sin cifrar) en el firewall de `ubuntu`.",
+                "Corrección definitiva: desinstalar Telnet y mantener solo `SSH` (protocolo seguro de administración remota) con acceso mediante clave pública.",
+                "Detección asociada: crear una alerta en el **SIEM** (sistema de gestión de eventos de seguridad) si reaparece tráfico al puerto 23."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En la práctica, por ejemplo al revisar el archivo `/etc/ssh/sshd_config` en un servidor Linux, especificar `PermitRootLogin no` y `PasswordAuthentication no` ahorra horas de dudas al administrador."
+            },
+            {
+              "t": "nota",
+              "x": "Muchas organizaciones vinculan la prioridad a un **SLA** (acuerdo de nivel de servicio) que define plazos máximos de cierre, como pocos días para críticos y varias semanas para medios."
+            },
+            {
+              "t": "aviso",
+              "x": "Advierte siempre que los cambios deben probarse primero en un entorno de pruebas: aplicar un parche o regla de firewall sin validar puede interrumpir un servicio necesario."
+            }
+          ],
+          "practica": {
+            "titulo": "Prioriza tres hallazgos y define su plan de cierre",
+            "pasos": [
+              "Toma tres hallazgos de tus prácticas anteriores en Metasploitable 2 o Ubuntu Server (por ejemplo: Telnet abierto, contraseña débil en SSH y cabecera de seguridad ausente).",
+              "Crea una tabla de priorización con las columnas: Hallazgo, CVSS base, Exposición, Activo afectado y Prioridad final.",
+              "Justifica en dos frases por qué el primer puesto debe corregirse antes que los demás.",
+              "Escribe para cada hallazgo una acción inmediata (corto plazo), una solución definitiva (largo plazo) y una regla o evento que permita detectar futuros fallos similares."
+            ],
+            "comprobacion": "Tu tabla ordena los tres hallazgos con un criterio coherente más allá del número CVSS y cada recomendación indica archivo, servicio o regla concreta que modificar."
+          },
+          "recursos": [
+            "cvss",
+            "cis",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f08-m4-l3",
+          "titulo": "Presentar resultados y volver a probar",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás presentar hallazgos de forma constructiva ante equipos técnicos y ejecutar una reprueba verificable tras las correcciones.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Entregar el documento por correo rara vez basta. La reunión de cierre sirve para alinear a dirección y equipos técnicos, resolver dudas y acordar fechas reales de corrección. El tono debe ser constructivo: estás evaluando sistemas y configuraciones para mejorar la defensa, nunca juzgando el trabajo de quienes administran la infraestructura."
+            },
+            {
+              "t": "h",
+              "x": "Cómo conducir la presentación de resultados"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Destaca primero lo que funciona bien, como una segmentación de red efectiva o alertas que detectaron tus pruebas.",
+                "Adapta el mensaje a la audiencia: impacto y prioridades para negocio; comandos y configuraciones para sistemas.",
+                "Ten las evidencias preparadas para mostrarlas si alguien duda de un hallazgo, pero sin alargar la reunión.",
+                "Escucha las limitaciones operativas; si un software antiguo no admite parches hoy, acuerda una mitigación en red."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Verificar correcciones con una reprueba"
+            },
+            {
+              "t": "p",
+              "x": "Cuando el equipo responsable comunica que aplicó los cambios, llega el **retest** (reprueba para confirmar el cierre). En lugar de repetir toda la auditoría desde cero, ejecutas únicamente la prueba exacta de cada hallazgo corregido dentro del nuevo alcance acordado."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "nmap -Pn -p 22,23 192.168.56.101"
+            },
+            {
+              "t": "p",
+              "x": "Si antes el puerto 23 aparecía abierto en tu VM `ubuntu` y tras la corrección el comando devuelve `23/tcp closed` o `filtered` mientras `22/tcp` sigue `open`, puedes marcar el hallazgo como **Corregido**. Si la vulnerabilidad sigue activa o solo cambió de puerto, márcala como **Abierto** o **Parcialmente corregido**."
+            },
+            {
+              "t": "p",
+              "x": "Una reprueba completa también valida que el servicio legítimo siga operando con normalidad y que los registros del sistema reflejen los intentos de verificación."
+            },
+            {
+              "t": "nota",
+              "x": "Si una corrección es inviable a corto plazo, la dirección puede firmar una **aceptación de riesgo** formal junto con controles compensatorios y una fecha de revisión."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca ejecutes una reprueba fuera de las fechas autorizadas ni asumas que un fallo desapareció solo porque el equipo dijo haberlo cerrado. En tu laboratorio, comprueba qué instantánea tienes cargada en VirtualBox antes de verificar."
+            }
+          ],
+          "practica": {
+            "titulo": "Aplica una corrección en Ubuntu Server y ejecuta la reprueba",
+            "pasos": [
+              "Crea una instantánea de seguridad de tu VM ubuntu en VirtualBox antes de modificar nada.",
+              "En tu VM ubuntu, inicia un servicio temporal de prueba ejecutando python3 -m http.server 8080 y confirma desde kali con nmap sobre el puerto 8080 (usa la IP de tu VM ubuntu en 192.168.56.0/24) que el puerto aparece abierto.",
+              "Detén el servicio temporal en ubuntu con Ctrl+C y asegúrate de que el puerto no quede escuchando.",
+              "Desde kali, ejecuta la reprueba dirigida únicamente al puerto 8080 con nmap -Pn -p 8080 seguido de la IP de ubuntu y guarda la salida con fecha y hora.",
+              "Documenta en un breve registro de reprueba el estado inicial (Abierto), el cambio aplicado y el estado final (Corregido) tras verificar que el puerto responde como closed."
+            ],
+            "comprobacion": "La salida final de Nmap desde Kali muestra 8080/tcp closed y tu registro de reprueba incluye tanto la evidencia inicial como la de verificación posterior."
+          },
+          "recursos": [
+            "nist-800-115",
+            "nmap-libro",
+            "metasploitable"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál es el propósito principal del resumen ejecutivo en un informe de pruebas de penetración?",
+          "o": [
+            "Listar todos los comandos de Nmap y Metasploit ejecutados durante la auditoría para que el cliente los revise.",
+            "Explicar el alcance, el riesgo global y las prioridades al equipo directivo sin jerga técnica.",
+            "Sustituir el contrato de confidencialidad cuando no hay tiempo para redactar un apartado de metodología.",
+            "Mostrar únicamente las contraseñas descifradas en el laboratorio para demostrar el impacto del ataque."
+          ],
+          "c": 1,
+          "e": "El resumen ejecutivo traduce los hallazgos técnicos a impacto de negocio y prioridades claras para quienes toman decisiones."
+        },
+        {
+          "p": "Un servidor interno de pruebas aislado presenta un fallo con CVSS 8.5, mientras que un portal expuesto a internet con datos de clientes tiene un fallo con CVSS 6.8. ¿Cuál conviene priorizar?",
+          "o": [
+            "El servidor interno de pruebas porque cualquier puntuación CVSS superior a 8 obliga por norma a actuar primero.",
+            "Ninguno de los dos hasta esperar a que aparezca una nueva versión del estándar CVSS que recalcule ambos valores.",
+            "El servidor interno de pruebas porque las redes aisladas son más difíciles de monitorizar desde un SIEM.",
+            "El portal expuesto a internet por su exposición directa y el valor de los datos que almacena."
+          ],
+          "c": 3,
+          "e": "La prioridad real combina la puntuación CVSS con la exposición del activo y la criticidad de los datos expuestos."
+        },
+        {
+          "p": "¿Qué caracteriza a una recomendación técnica útil frente a un consejo genérico?",
+          "o": [
+            "Indica el archivo o regla concreta que cambiar y separa contención rápida de solución definitiva.",
+            "Recomienda reiniciar el servidor semanalmente y actualizar todos los programas sin revisar compatibilidad.",
+            "Incluye el código completo de un exploit externo para que el desarrollador aprenda a reproducir ataques complejos.",
+            "Se limita a pedir que se instale un antivirus nuevo en todos los equipos de la red solo anfitrión."
+          ],
+          "c": 0,
+          "e": "Las recomendaciones accionables señalan el cambio específico necesario y distinguen entre mitigar de inmediato y corregir la causa raíz."
+        },
+        {
+          "p": "Durante la reunión de cierre de una auditoría, ¿qué actitud resulta más efectiva al exponer los hallazgos?",
+          "o": [
+            "Señalar con nombre propio al administrador que configuró mal el servicio para evitar errores futuros.",
+            "Leer en voz alta la salida completa de los escaneos sin adaptarla al perfil de los asistentes.",
+            "Mantener un enfoque constructivo sobre riesgos y sistemas, reconociendo también controles que funcionaron bien.",
+            "Omitir los fallos medios y bajos para que la presentación dure menos de diez minutos."
+          ],
+          "c": 2,
+          "e": "El objetivo de la reunión es impulsar mejoras técnicas y de negocio con colaboración, no buscar culpables ni ocultar riesgos."
+        },
+        {
+          "p": "Tras anunciar el equipo técnico que cerró un puerto vulnerable, ¿cómo debes ejecutar la reprueba (retest)?",
+          "o": [
+            "Marcar el hallazgo como corregido basándote únicamente en el correo de confirmación del administrador.",
+            "Repetir de forma dirigida solo la prueba de ese hallazgo dentro de la ventana autorizada.",
+            "Lanzar un escaneo agresivo completo contra toda la red de producción sin avisar para detectar posibles fallos nuevos.",
+            "Esperar seis meses hasta la siguiente auditoría anual antes de volver a consultar el puerto afectado."
+          ],
+          "c": 1,
+          "e": "La reprueba verifica de forma acotada y autorizada que el fallo concreto quedó cerrado y genera evidencia objetiva del antes y después."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Resumen ejecutivo",
+          "r": "Apartado inicial del informe dirigido a dirección que explica el alcance, el nivel de riesgo global y las prioridades sin jerga técnica."
+        },
+        {
+          "f": "Prueba de concepto (PoC)",
+          "r": "Evidencia mínima e inofensiva que demuestra que una vulnerabilidad es real y reproducible sin dañar el sistema evaluado."
+        },
+        {
+          "f": "Contención a corto plazo",
+          "r": "Medida rápida, como bloquear un puerto en el firewall, que reduce el riesgo de inmediato mientras se prepara la solución definitiva."
+        },
+        {
+          "f": "Acuerdo de nivel de servicio (SLA)",
+          "r": "Compromiso que fija el plazo máximo para corregir cada vulnerabilidad según su prioridad y nivel de riesgo."
+        },
+        {
+          "f": "Reprueba (retest)",
+          "r": "Verificación dirigida y autorizada que repite la prueba de un hallazgo ya corregido para confirmar su cierre con evidencia."
+        },
+        {
+          "f": "Aceptación de riesgo",
+          "r": "Decisión formal de dirección de asumir un riesgo residual cuando no es viable corregirlo de inmediato, acompañada de controles compensatorios."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Prueba de penetración completa e informe profesional en laboratorio",
+    "descripcion": "Realiza un ejercicio integral de prueba de penetración autorizado únicamente en tu laboratorio aislado (desde la máquina Kali hacia Metasploitable 2 en la red solo anfitrión 192.168.56.0/24) y elabora un informe técnico y ejecutivo apto para tu portafolio. El entregable debe cubrir el acuerdo previo de alcance, la enumeración de servicios, la explotación controlada, la escalada de privilegios, la auditoría de contraseñas propias recuperadas, el análisis de rastros para su detección y la verificación posterior tras aplicar al menos una corrección.",
+    "criterios": [
+      "Incluye un documento de alcance y reglas de actuación que delimita las direcciones IP (Internet Protocol, protocolo de red) autorizadas en 192.168.56.0/24, las máquinas incluidas y las acciones excluidas antes de lanzar cualquier herramienta.",
+      "Documenta la enumeración activa realizada con Nmap (puertos abiertos, servicios y versiones) y justifica qué vectores se seleccionan para la fase de explotación.",
+      "Aporta evidencias reproducibles de al menos dos explotaciones controladas en Metasploitable 2 (una mediante Metasploit), una escalada de privilegios exitosa y la auditoría de hashes de contraseñas propios obtenidos en el laboratorio.",
+      "Describe qué registros o alertas genera cada técnica aplicada para facilitar su detección defensiva y demuestra que restauraste el entorno a un estado limpio mediante instantáneas de VirtualBox.",
+      "Clasifica los hallazgos con identificadores CVE (Common Vulnerabilities and Exposures, catálogo público de vulnerabilidades) y puntuación CVSS (Common Vulnerability Scoring System, sistema estándar de puntuación de gravedad), separando un resumen ejecutivo de los pasos técnicos de reproducción.",
+      "Presenta un plan de corrección priorizado por riesgo, aplica al menos una mitigación en la máquina objetivo (como cerrar un servicio innecesario o corregir credenciales débiles) y adjunta la evidencia de la nueva prueba que confirma que el fallo ya no es explotable."
+    ]
+  }
+}

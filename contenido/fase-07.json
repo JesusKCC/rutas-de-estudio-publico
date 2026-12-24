@@ -1,0 +1,1798 @@
+{
+  "id": "f07",
+  "numero": 7,
+  "titulo": "Defensa y operaciones (SOC)",
+  "resumen": "Al terminar esta fase sabrás centralizar registros en un Centro de Operaciones de Seguridad (SOC), crear reglas de detección y responder ante incidentes paso a paso. También aprenderás a preservar evidencias básicas, construir una línea temporal y documentar hallazgos para un equipo defensivo. Además, sabrás inventariar activos, recuperar datos desde copias y gestionar cambios sin romper servicios.",
+  "modulos": [
+    {
+      "id": "f07-m1",
+      "titulo": "Registros y SIEM",
+      "lecciones": [
+        {
+          "id": "f07-m1-l1",
+          "titulo": "Qué registrar y por qué",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás identificar qué eventos de seguridad conviene registrar en un sistema y verificar registros básicos de autenticación en Linux.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En un **SOC** (Security Operations Center, Centro de Operaciones de Seguridad), los analistas vigilan sistemas y responden ante incidentes. Para conseguirlo dependen de los **registros** (logs): líneas de texto o datos estructurados donde un sistema operativo, una aplicación o un cortafuegos anota qué ocurrió y en qué instante exacto."
+            },
+            {
+              "t": "p",
+              "x": "Sin registros, defender una red es trabajar a ciegas. Imagina que alguien adivina la contraseña de tu máquina virtual (**VM**) `ubuntu` por **SSH** (Secure Shell) desde Kali. Sin historial, días después solo verías archivos alterados, sin saber cuándo entraron, desde qué dirección **IP** (Internet Protocol) ni con qué cuenta."
+            },
+            {
+              "t": "h",
+              "x": "Qué conviene registrar primero"
+            },
+            {
+              "t": "p",
+              "x": "Guardar absolutamente todo llena el disco y entierra los avisos reales bajo millones de líneas sin valor. Por eso se priorizan cuatro áreas clave:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Autenticación y accesos**: inicios de sesión correctos y fallidos, bloqueos y elevaciones con `sudo`.",
+                "**Cambios de cuentas y privilegios**: alta de usuarios o inclusión en grupos de administración.",
+                "**Procesos y servicios**: programas ejecutados, argumentos de línea de comandos y servicios nuevos.",
+                "**Tráfico de red**: conexiones permitidas o bloqueadas por el cortafuegos y consultas **DNS** (Domain Name System)."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sistema en el laboratorio",
+                "Ubicación o fuente",
+                "Qué aporta"
+              ],
+              "filas": [
+                [
+                  "Linux (`ubuntu`)",
+                  "`/var/log/auth.log`",
+                  "Accesos SSH, errores de contraseña y uso de `sudo`"
+                ],
+                [
+                  "Windows (anfitrión)",
+                  "Visor de eventos (`Security` y `System`)",
+                  "Inicios de sesión, cambios de cuenta y servicios"
+                ],
+                [
+                  "Cortafuegos (`ufw`)",
+                  "`/var/log/ufw.log`",
+                  "Paquetes bloqueados o permitidos por puerto e IP"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo práctico en Ubuntu"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo tail -n 5 /var/log/auth.log"
+            },
+            {
+              "t": "p",
+              "x": "En la salida aparece una línea parecida a `Failed password for invalid user admin from 192.168.56.101 port 49152 ssh2`. Ese único registro confirma la hora, el servicio (`sshd`), el usuario probado (`admin`) y la IP de origen dentro de tu red de laboratorio."
+            },
+            {
+              "t": "nota",
+              "x": "Sincroniza siempre los relojes mediante **NTP** (Network Time Protocol) y guarda las marcas de tiempo en **UTC** (Coordinated Universal Time, tiempo universal coordinado). Si cada equipo marca otra hora, reconstruir un ataque entre varias máquinas se vuelve casi imposible."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca registres contraseñas en texto claro, claves privadas ni tókenes de sesión. Guardar secretos en un archivo de diagnóstico convierte una herramienta defensiva en un riesgo grave."
+            }
+          ],
+          "practica": {
+            "titulo": "Observar intentos de acceso SSH en tiempo real",
+            "pasos": [
+              "En tu VM `ubuntu`, ejecuta `timedatectl` para verificar la hora y la zona horaria del sistema.",
+              "En la misma terminal de `ubuntu`, abre el seguimiento en vivo de autenticación con `sudo tail -f /var/log/auth.log` (si tu versión no usa archivo plano, ejecuta `sudo journalctl -u ssh -f`).",
+              "Desde tu VM `kali`, intenta conectarte por SSH a `ubuntu` dentro de la red aislada `192.168.56.0/24` con un usuario inexistente, por ejemplo `ssh prueba@IP_DE_UBUNTU`, y cancela tras el primer fallo.",
+              "Vuelve a `ubuntu`, localiza la línea generada y anota la fecha, el proceso `sshd`, el usuario probado y la IP de origen de `kali`.",
+              "Inicia sesión desde `kali` con tu usuario real de `ubuntu` y compara el mensaje `Accepted` frente al error previo."
+            ],
+            "comprobacion": "Ves aparecer dos sucesos nuevos en `ubuntu` con la IP de `kali`: primero el rechazo (`Invalid user` o `Failed password`) y después el acceso válido (`Accepted`), ambos con marcas horarias coherentes."
+          },
+          "recursos": [
+            "ubuntu-server",
+            "cis",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f07-m1-l2",
+          "titulo": "Eventos de Windows y Sysmon",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás interpretar los identificadores de evento clave de Windows, explicar qué añade Sysmon y consultar eventos concretos con PowerShell.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Windows organiza su actividad en canales estructurados dentro del Visor de eventos. Para el análisis defensivo destacan **Security** (autenticaciones y cuentas), **System** (controladores y servicios) y **Application** (fallos de programas), junto con los canales operacionales de PowerShell."
+            },
+            {
+              "t": "p",
+              "x": "Cada registro incluye un **Event ID** (identificador de evento), un número que clasifica qué sucedió. Conocer los códigos habituales permite detectar intrusiones rápido sin perderse entre miles de avisos rutinarios."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Canal",
+                "Event ID",
+                "Significado",
+                "Por qué importa en seguridad"
+              ],
+              "filas": [
+                [
+                  "Security",
+                  "`4624`",
+                  "Inicio de sesión correcto",
+                  "`LogonType` distingue consola (`2`), red (`3`) o escritorio remoto **RDP** (Remote Desktop Protocol, `10`)"
+                ],
+                [
+                  "Security",
+                  "`4625`",
+                  "Inicio de sesión fallido",
+                  "Detecta fuerza bruta o pruebas de contraseñas"
+                ],
+                [
+                  "Security",
+                  "`4688`",
+                  "Proceso creado",
+                  "Indica el programa lanzado y su línea de comandos"
+                ],
+                [
+                  "Security",
+                  "`4720`",
+                  "Usuario creado",
+                  "Alerta de cuentas nuevas no autorizadas"
+                ],
+                [
+                  "System",
+                  "`7045`",
+                  "Servicio instalado",
+                  "Señal frecuente de persistencia en el equipo"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Por qué se añade Sysmon"
+            },
+            {
+              "t": "p",
+              "x": "Los registros predeterminados de Windows tienen puntos ciegos: por defecto no calculan el resumen criptográfico de cada ejecutable ni vinculan una consulta DNS o una conexión **TCP** (Transmission Control Protocol) saliente con el programa exacto que la inició."
+            },
+            {
+              "t": "p",
+              "x": "**Sysmon** (System Monitor), herramienta gratuita de Microsoft Sysinternals, se instala como servicio y controlador para cubrir ese hueco. Escribe telemetría enriquecida en el canal `Microsoft-Windows-Sysmon/Operational`."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Sysmon ID 1 (Creación de proceso)**: registra ruta, argumentos, **PID** (Process Identifier, identificador de proceso), **PPID** (Parent Process Identifier, proceso padre) y huella **SHA-256** (Secure Hash Algorithm 256-bit).",
+                "**Sysmon ID 3 (Conexión de red)**: asocia una IP y un puerto de destino al ejecutable que abrió el tráfico.",
+                "**Sysmon ID 11 y 13**: anotan creación de archivos (`11`) y cambios en valores del Registro (`13`).",
+                "**Sysmon ID 22 (Consulta DNS)**: muestra qué proceso consultó cada dominio."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo concreto: si `winword.exe` figura como proceso padre (`ParentImage`) lanzando `powershell.exe` con comandos codificados, Sysmon ID 1 lo delata al instante, aunque el usuario tuviera permiso para usar PowerShell."
+            },
+            {
+              "t": "h",
+              "x": "Consultar eventos desde PowerShell"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5 | Format-List TimeCreated, Id, Message"
+            },
+            {
+              "t": "p",
+              "x": "El parámetro `-FilterHashtable` filtra en el propio registro antes de devolver objetos, por eso resulta mucho más rápido que cargar todo el canal y filtrar después con `Where-Object`."
+            },
+            {
+              "t": "nota",
+              "x": "Para consultar el canal `Security` necesitas ejecutar PowerShell como administrador."
+            }
+          ],
+          "practica": {
+            "titulo": "Consultar eventos de Windows con PowerShell",
+            "pasos": [
+              "En tu anfitrión Windows, abre PowerShell como administrador.",
+              "Consulta los cinco inicios de sesión exitosos más recientes ejecutando `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5 | Format-List TimeCreated, Message`.",
+              "Localiza el campo `Tipo de inicio de sesión` (`Logon Type`) en la salida e identifica qué número corresponde a tu sesión local.",
+              "Revisa los servicios instalados recientemente en el canal `System` con `Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045} -MaxEvents 5`.",
+              "Comprueba si hay intentos fallidos recientes cambiando `Id=4624` por `Id=4625` en la consulta sobre el canal `Security`."
+            ],
+            "comprobacion": "Obtienes los eventos ordenados con su fecha y hora, identificas el `Logon Type` en `4624` y visualizas el historial del evento `7045` sin errores de acceso."
+          },
+          "recursos": [
+            "sysmon",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f07-m1-l3",
+          "titulo": "Qué hace un SIEM y consultas básicas",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás explicar cómo recolecta, normaliza y correlaciona eventos un SIEM y escribir consultas básicas de filtrado y agrupación.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Entrar máquina por máquina para leer archivos sirve en un laboratorio pequeño, pero no escala en una organización real. Además, si un atacante consigue privilegios de administrador en un servidor, puede borrar los registros locales para ocultar su paso."
+            },
+            {
+              "t": "p",
+              "x": "Un **SIEM** (Security Information and Event Management, Gestión de Información y Eventos de Seguridad) centraliza la visibilidad en cuatro etapas:"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Recolección**: agentes ligeros (como el de Wazuh) o el protocolo **Syslog** envían copias de los eventos en tiempo real al servidor central.",
+                "**Normalización**: traduce formatos distintos —texto plano de Linux, **XML** (Extensible Markup Language) de Windows o **JSON** (JavaScript Object Notation)— a campos comunes como `source.ip` y `user.name`.",
+                "**Almacenamiento e indexación**: guarda los eventos indexados para buscar entre millones de líneas en segundos.",
+                "**Correlación y alertas**: cruza señales de varias fuentes para avisar ante patrones sospechosos."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Por qué la correlación supera a las reglas simples"
+            },
+            {
+              "t": "p",
+              "x": "Un fallo de contraseña aislado es cotidiano: cualquiera se equivoca al escribir. En cambio, diez fallos seguidos desde la misma IP contra `ubuntu` y un inicio exitoso dos segundos después apuntan a una intrusión. El SIEM detecta esa secuencia completa."
+            },
+            {
+              "t": "h",
+              "x": "Consultas básicas en un SIEM"
+            },
+            {
+              "t": "p",
+              "x": "Cada plataforma usa su propia sintaxis —por ejemplo **SPL** (Search Processing Language) en Splunk o sintaxis de búsqueda en Wazuh—, pero todas comparten la misma lógica: rango temporal, filtros por campo y agrupación estadística."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "rule.groups:authentication_failed AND data.srcip:192.168.56.*\nindex=linux action=failed | stats count by src_ip, user | where count > 5"
+            },
+            {
+              "t": "p",
+              "x": "La primera línea busca en Wazuh fallos de autenticación originados en la red del laboratorio. La segunda, en estilo SPL, agrupa los fallos por IP de origen y usuario y devuelve solo quienes superan cinco intentos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Operación",
+                "Ejemplo en consulta",
+                "Para qué sirve en el SOC"
+              ],
+              "filas": [
+                [
+                  "Filtro exacto",
+                  "`event.code:4625`",
+                  "Aislar un tipo concreto de evento"
+                ],
+                [
+                  "Operador lógico",
+                  "`user:admin AND NOT src_ip:192.168.56.1`",
+                  "Excluir tráfico esperado del administrador"
+                ],
+                [
+                  "Agregación",
+                  "`stats count by src_ip`",
+                  "Detectar qué IP genera más fallos"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Un SIEM sin ajuste continuo genera cientos de falsos positivos diarios hasta que el equipo ignora las alertas. Vigila también el estado de los agentes: un agente caído te deja ciego sin avisar."
+            }
+          ],
+          "practica": {
+            "titulo": "Simular filtrado y correlación de registros en el laboratorio",
+            "pasos": [
+              "Desde `kali`, realiza cuatro intentos fallidos de conexión SSH contra `ubuntu` y, acto seguido, inicia sesión correctamente con tu usuario válido.",
+              "En `ubuntu`, filtra solo los eventos de autenticación relevantes como haría un SIEM ejecutando `sudo grep -E 'Failed password|Accepted' /var/log/auth.log | tail -n 10`.",
+              "Agrupa y cuenta cuántas veces aparece cada dirección IP en los fallos con `sudo grep 'Failed password' /var/log/auth.log | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr`.",
+              "Comprueba en la salida cronológica del segundo paso si la IP con mayor número de fallos consiguió después un registro `Accepted`.",
+              "Redacta en tus notas una regla de correlación en una frase indicando condición, umbral de intentos, ventana de tiempo y severidad."
+            ],
+            "comprobacion": "Ves en el conteo agrupado al menos 4 fallos asociados a la IP de `kali` y verificas en la secuencia temporal que el evento `Accepted` aparece inmediatamente después."
+          },
+          "recursos": [
+            "wazuh",
+            "splunk-training",
+            "tryhackme"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué es imprescindible usar sincronización horaria (NTP) y formato UTC al recoger registros de varios equipos?",
+          "o": [
+            "Para comprimir el tamaño de los archivos en disco.",
+            "Para reconstruir el orden exacto de un ataque entre máquinas.",
+            "Para evitar que los atacantes conozcan la zona geográfica real del servidor.",
+            "Porque Linux rechaza conexiones SSH si el reloj local difiere de Windows."
+          ],
+          "c": 1,
+          "e": "Sin una referencia horaria común en UTC, los eventos de Windows, Linux y el cortafuegos quedan desordenados al cruzarlos durante una investigación."
+        },
+        {
+          "p": "En los registros nativos de Windows, ¿qué Event ID del canal System indica que se instaló un servicio nuevo en el equipo?",
+          "o": [
+            "7045",
+            "4624",
+            "4625",
+            "4720"
+          ],
+          "c": 0,
+          "e": "El Event ID 7045 en el canal System registra la instalación de nuevos servicios, una técnica frecuente de persistencia; 4624, 4625 y 4720 pertenecen al canal Security."
+        },
+        {
+          "p": "¿Qué ventaja clave aporta instalar Sysmon frente a depender únicamente de los registros predeterminados de Windows?",
+          "o": [
+            "Cifra automáticamente todos los discos del equipo ante un ataque.",
+            "Bloquea por defecto cualquier ejecución de PowerShell en el sistema.",
+            "Aporta telemetría detallada como proceso padre, huella SHA-256 y red por proceso.",
+            "Sustituye por completo al cortafuegos del sistema operativo y borra de forma automática cualquier archivo malicioso detectado."
+          ],
+          "c": 2,
+          "e": "Sysmon no bloquea ni cifra datos: genera telemetría enriquecida sobre procesos padres, hashes SHA-256, conexiones de red y consultas DNS en su propio canal."
+        },
+        {
+          "p": "En un SIEM, ¿qué función cumple exactamente la fase de normalización?",
+          "o": [
+            "Eliminar los registros más antiguos del almacenamiento central cuando el disco alcanza su capacidad máxima.",
+            "Bloquear direcciones IP en el cortafuegos mediante reglas automáticas.",
+            "Restaurar la configuración de fábrica de los servidores comprometidos tras un incidente.",
+            "Traducir formatos distintos a un esquema común de campos."
+          ],
+          "c": 3,
+          "e": "La normalización convierte registros dispares (texto plano de Linux, XML de Windows, JSON) en nombres de campo homogéneos para consultarlos y correlacionarlos juntos."
+        },
+        {
+          "p": "¿Por qué es importante correlacionar eventos y afinar las reglas de un SIEM?",
+          "o": [
+            "Para detectar secuencias sospechosas reales y reducir el ruido de alertas falsas.",
+            "Porque los agentes dejan de enviar registros si no existe al menos una regla activa por servidor.",
+            "Para evitar tener que instalar actualizaciones de seguridad en los servidores Linux y Windows de producción.",
+            "Porque los archivos XML solo pueden abrirse desde un navegador web tras agruparlos estadísticamente."
+          ],
+          "c": 0,
+          "e": "Un evento suelto suele ser ruido, mientras que la correlación detecta cadenas como varios fallos seguidos de un acceso válido; afinar las reglas evita la fatiga por falsos positivos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué es un SIEM?",
+          "r": "Un sistema que recolecta, normaliza, almacena y correlaciona registros de múltiples fuentes para detectar incidentes desde un punto central."
+        },
+        {
+          "f": "¿Qué archivo guarda los intentos de acceso SSH y uso de sudo en Ubuntu?",
+          "r": "El archivo `/var/log/auth.log`, además del registro del servicio consultable con `journalctl -u ssh`."
+        },
+        {
+          "f": "¿Qué diferencia hay entre los Event ID 4624 y 4625 de Windows?",
+          "r": "El `4624` registra un inicio de sesión correcto (con su `LogonType`) y el `4625` registra un inicio de sesión fallido."
+        },
+        {
+          "f": "¿Qué indica el Event ID 7045 en el canal System de Windows?",
+          "r": "Que se instaló un servicio nuevo en el equipo, un suceso vigilado porque suele usarse para mantener persistencia."
+        },
+        {
+          "f": "¿Qué aporta Sysmon frente al registro estándar de Windows?",
+          "r": "Añade telemetría detallada como proceso padre (PPID), huella SHA-256 del ejecutable, conexiones de red y consultas DNS por proceso."
+        },
+        {
+          "f": "¿Por qué se usa NTP y UTC en los registros de seguridad?",
+          "r": "Para que todos los equipos compartan la misma referencia horaria y se pueda reconstruir la cronología exacta de un incidente."
+        }
+      ]
+    },
+    {
+      "id": "f07-m2",
+      "titulo": "Detección",
+      "lecciones": [
+        {
+          "id": "f07-m2-l1",
+          "titulo": "MITRE ATT&CK",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás clasificar eventos observados en tu laboratorio dentro de las tácticas principales de MITRE ATT&CK para evaluar la cobertura de un Centro de Operaciones de Seguridad (SOC).",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**MITRE ATT&CK** (Adversarial Tactics, Techniques, and Common Knowledge) es una base de conocimiento abierta que clasifica los comportamientos reales de los atacantes. Su objetivo en defensa es ofrecer un lenguaje común para que un equipo de análisis describa qué ocurrió en un sistema y compruebe si su herramienta de **Gestión de Información y Eventos de Seguridad (SIEM)** es capaz de detectarlo."
+            },
+            {
+              "t": "h",
+              "x": "Tácticas frente a técnicas"
+            },
+            {
+              "t": "p",
+              "x": "Para manejar la matriz sin abrumarte, conviene distinguir dos niveles. Una **táctica** representa el objetivo que busca el intruso en una etapa concreta, es decir, el *por qué* de su acción. Una **técnica** describe el *cómo* intenta lograr ese objetivo mediante una acción concreta sobre el sistema o la red."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Táctica",
+                "Objetivo principal",
+                "Ejemplo en laboratorio"
+              ],
+              "filas": [
+                [
+                  "Acceso inicial",
+                  "Entrar por primera vez en un equipo o red",
+                  "Conexión remota mediante credenciales válidas"
+                ],
+                [
+                  "Ejecución",
+                  "Correr código o comandos bajo control externo",
+                  "Lanzar un intérprete de comandos en el servidor"
+                ],
+                [
+                  "Persistencia",
+                  "Conservar el acceso tras reiniciar el sistema",
+                  "Añadir una tarea programada nueva en Ubuntu"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo usar la matriz al defender"
+            },
+            {
+              "t": "p",
+              "x": "En el día a día de un SOC no necesitas memorizar cada entrada de la matriz; la utilizas como mapa de visibilidad. Por ejemplo, si tu máquina `ubuntu` registra los inicios de sesión por **SSH** (Shell Seguro), pero no registra qué procesos se ejecutan después, tendrás cobertura en acceso inicial pero un punto ciego claro en ejecución."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Traducir un evento técnico aislado a una fase comprensible del incidente.",
+                "Detectar qué fuentes de registros faltan en tu laboratorio antes de sufrir un fallo.",
+                "Relacionar alertas distintas que pertenecen a una misma cadena de comportamiento."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Prioriza las tácticas que afectan a tus activos más valiosos del laboratorio, como el servidor `ubuntu` o el equipo Windows anfitrión, antes de intentar cubrir toda la matriz."
+            },
+            {
+              "t": "aviso",
+              "x": "Cualquier prueba para validar si una táctica genera registros debe realizarse exclusivamente dentro de tu red solo anfitrión (`192.168.56.0/24`) sobre máquinas propias."
+            }
+          ],
+          "practica": {
+            "titulo": "Mapear actividad de laboratorio a tácticas de ATT&CK",
+            "pasos": [
+              "Arranca tus máquinas virtuales `kali` y `ubuntu` en VirtualBox dentro de la red solo anfitrión.",
+              "Desde `kali`, abre una sesión SSH válida hacia `ubuntu` y ejecuta un comando inofensivo de comprobación como `whoami`.",
+              "Localiza en `ubuntu` o en tu SIEM el registro del inicio de sesión y el registro del comando ejecutado.",
+              "Anota en tu cuaderno qué táctica de la tabla anterior corresponde a cada registro y qué fuente de datos lo generó."
+            ],
+            "comprobacion": "Tienes una ficha breve con ambos eventos de registro vinculados a su táctica correspondiente y la fuente que aporta esa visibilidad."
+          },
+          "recursos": [
+            "attack",
+            "wazuh"
+          ]
+        },
+        {
+          "id": "f07-m2-l2",
+          "titulo": "Reglas de detección con Sigma",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás leer y redactar reglas básicas en formato Sigma para describir comportamientos sospechosos sin depender de un único SIEM.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cada plataforma SIEM utiliza su propio lenguaje de consulta, lo que dificulta compartir detecciones entre equipos. **Sigma** resuelve este obstáculo con un formato abierto y estándar escrito en **YAML** (un formato de texto estructurado legible mediante sangrías). Así puedes redactar una lógica de detección una sola vez y traducirla después a la herramienta que uses en tu laboratorio."
+            },
+            {
+              "t": "h",
+              "x": "Estructura mínima de una regla"
+            },
+            {
+              "t": "p",
+              "x": "Una regla Sigma combina cuatro partes esenciales: metadatos descriptivos (`title`, `status` y `level`), el origen de datos que vigila (`logsource`), los criterios de coincidencia (`detection`) y la expresión lógica que decide cuándo alertar (`condition`). Dentro de `detection`, el bloque `selection` agrupa los valores buscados en los registros."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "title: Interprete lanzado por servidor web\nstatus: experimental\nlogsource:\n  product: linux\n  service: auditd\ndetection:\n  selection:\n    exe|endswith: '/bash'\n    parent_exe|endswith: '/apache2'\n  condition: selection\nlevel: high"
+            },
+            {
+              "t": "p",
+              "x": "Esta regla vigila si el servicio web en Linux ejecuta un intérprete de comandos, un comportamiento anómalo que suele aparecer tras explotar un fallo en una aplicación web. El modificador `endswith` comprueba únicamente el final de la ruta del binario, evitando que la regla falle si cambia el directorio base."
+            },
+            {
+              "t": "h",
+              "x": "Modificadores y filtros habituales"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`contains`: busca una palabra o fragmento en cualquier posición del campo analizado.",
+                "`startswith` y `endswith`: verifican el principio o el final exacto de una cadena.",
+                "`condition`: combina bloques mediante operadores lógicos como `and`, `or` y `not`."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Cuando una herramienta legítima dispare tu regla, añade un bloque llamado `filter` y usa `condition: selection and not filter` para excluir solo ese caso conocido."
+            },
+            {
+              "t": "aviso",
+              "x": "Prueba siempre cada regla nueva con datos reales de tu laboratorio antes de activarla; una condición demasiado amplia saturará la consola de alertas."
+            }
+          ],
+          "practica": {
+            "titulo": "Redactar y validar una regla Sigma en el laboratorio",
+            "pasos": [
+              "Crea un archivo llamado `deteccion_acceso.yml` en tu entorno de trabajo dentro de `kali` o del anfitrión.",
+              "Redacta una regla Sigma con `logsource` para Linux que busque intentos repetidos de inicio de sesión o acceso con una cuenta privilegiada.",
+              "Revisa que la sangría con espacios en YAML sea uniforme y que el nombre en `condition` coincida con el bloque dentro de `detection`.",
+              "Aplica manualmente la misma lógica como búsqueda en tu SIEM o visor de registros y verifica que encuentra únicamente el evento esperado."
+            ],
+            "comprobacion": "Tu archivo YAML mantiene una estructura válida de Sigma y su lógica devuelve en el laboratorio solo los eventos de prueba deseados."
+          },
+          "recursos": [
+            "sigma",
+            "wazuh",
+            "sysmon"
+          ]
+        },
+        {
+          "id": "f07-m2-l3",
+          "titulo": "Triaje de alertas y falsos positivos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás ejecutar un flujo ordenado de triaje sobre alertas del SIEM para distinguir incidentes reales de falsos positivos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando una regla de detección encuentra una coincidencia en los registros, genera una **alerta**. El **triaje** es la revisión rápida y metódica de esa alerta para decidir si se trata de actividad normal, si requiere investigación profunda o si exige contención inmediata. Sin un criterio claro, el exceso de avisos provoca fatiga y oculta amenazas reales."
+            },
+            {
+              "t": "h",
+              "x": "Clasificación de resultados"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Resultado",
+                "Significado",
+                "Ejemplo en laboratorio"
+              ],
+              "filas": [
+                [
+                  "Verdadero positivo",
+                  "La alerta detecta una acción maliciosa o no autorizada",
+                  "Escaneo de puertos hacia `ubuntu` fuera de mantenimiento"
+                ],
+                [
+                  "Falso positivo",
+                  "La alerta salta ante una tarea legítima",
+                  "Copia de seguridad nocturna lanzada por el administrador"
+                ],
+                [
+                  "Falso negativo",
+                  "Existe actividad maliciosa pero ninguna regla alerta",
+                  "Uso de un binario administrativo no vigilado por el SIEM"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Flujo práctico de investigación"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Revisa el contexto básico: qué usuario, qué equipo y a qué hora ocurrió el evento.",
+                "Comprueba si esa actividad coincide con tareas programadas o mantenimientos autorizados.",
+                "Inspecciona los registros inmediatamente anteriores y posteriores para entender la secuencia completa.",
+                "Documenta tu conclusión con las evidencias encontradas antes de cerrar o escalar la alerta."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Si verificas que la alerta proviene de una tarea legítima en `ubuntu`, nunca apagues la regla completa. En su lugar, afina la detección añadiendo una excepción estrecha para esa cuenta concreta, ese comando exacto o la máquina autorizada, conservando así la vigilancia sobre el resto del entorno."
+            },
+            {
+              "t": "nota",
+              "x": "Deja siempre por escrito la razón del cierre de un falso positivo; así evitas que otro miembro del equipo pierda tiempo investigando el mismo patrón."
+            },
+            {
+              "t": "aviso",
+              "x": "No descartes una alerta solo porque el proceso tenga un nombre habitual del sistema; comprueba siempre qué proceso padre lo inició y desde qué dirección origen."
+            }
+          ],
+          "practica": {
+            "titulo": "Practicar el triaje con dos eventos contrastados",
+            "pasos": [
+              "Genera en tu laboratorio dos eventos seguidos: un acceso SSH legítimo a `ubuntu` con tu usuario habitual y un intento fallido con un usuario inexistente desde `kali`.",
+              "Localiza ambos registros en el SIEM o en los registros del servidor.",
+              "Aplica los cuatro pasos del flujo de triaje anotando usuario, origen IP, hora y eventos cercanos.",
+              "Redacta una breve ficha clasificando cada caso y definiendo qué excepción segura aplicarías si la tarea legítima generara ruido."
+            ],
+            "comprobacion": "Cuentas con dos fichas de triaje completas, su clasificación justificada con contexto y una propuesta concreta para reducir falsos positivos sin perder cobertura."
+          },
+          "recursos": [
+            "splunk-training",
+            "cyberdefenders",
+            "wazuh"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué diferencia principal existe entre una táctica y una técnica en MITRE ATT&CK?",
+          "o": [
+            "La táctica indica el objetivo del atacante y la técnica describe el método usado",
+            "La táctica solo aplica a servidores Linux y la técnica a equipos Windows",
+            "La táctica mide la gravedad numérica de un fallo y la técnica su solución",
+            "La táctica se emplea únicamente en auditorías de aplicaciones web"
+          ],
+          "c": 0,
+          "e": "Las tácticas agrupan el propósito de cada etapa del ataque, mientras que las técnicas detallan las acciones concretas empleadas para lograrlo."
+        },
+        {
+          "p": "Un analista comprueba que su SIEM registra inicios de sesión por SSH, pero no guarda qué comandos se ejecutan después. ¿Para qué le sirve consultar MITRE ATT&CK?",
+          "o": [
+            "Para sustituir el firewall de la red aislada",
+            "Para cifrar las contraseñas almacenadas en el servidor",
+            "Para identificar brechas de detección por táctica",
+            "Para generar certificados digitales en el navegador"
+          ],
+          "c": 2,
+          "e": "Contrastar las fuentes de registro disponibles frente a las tácticas de la matriz ayuda a localizar en qué fases faltan datos para alertar."
+        },
+        {
+          "p": "¿Por qué los equipos de detección redactan reglas en formato Sigma en lugar de limitarse al lenguaje de un solo SIEM?",
+          "o": [
+            "Porque Sigma bloquea tráfico malicioso en tiempo real sin configurar servidores",
+            "Porque permite compartir y traducir una misma lógica de detección entre distintas plataformas",
+            "Porque Sigma cifra los registros locales para impedir que cualquier usuario los lea",
+            "Porque elimina por completo la necesidad de recolectar eventos en los equipos"
+          ],
+          "c": 1,
+          "e": "Sigma ofrece un formato abierto independiente del fabricante que facilita reutilizar una misma detección en distintos SIEM."
+        },
+        {
+          "p": "En una regla Sigma, ¿qué efecto tiene escribir `condition: selection and not filter`?",
+          "o": [
+            "Desactiva la regla cuando supera cien coincidencias por minuto",
+            "Une dos fuentes de registro diferentes en un único archivo YAML",
+            "Aplica la detección principal excluyendo las excepciones definidas",
+            "Convierte la regla en un script de Bash listo para ejecutarse"
+          ],
+          "c": 2,
+          "e": "El operador `not` descarta los casos legítimos declarados en el bloque `filter` para reducir falsos positivos sin desactivar la regla."
+        },
+        {
+          "p": "Durante el triaje encuentras una alerta causada cada noche por una copia de seguridad programada y legítima. ¿Qué medida es más adecuada?",
+          "o": [
+            "Borrar todos los registros del servidor para limpiar la consola",
+            "Eliminar de forma permanente la regla de detección del SIEM",
+            "Ignorar futuras alertas de cualquier cuenta con privilegios",
+            "Afinar la regla excluyendo únicamente esa tarea autorizada"
+          ],
+          "c": 3,
+          "e": "Excluir solo el proceso o cuenta verificada reduce el ruido y mantiene activa la detección frente a otros usos sospechosos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Táctica en MITRE ATT&CK",
+          "r": "Objetivo que persigue un atacante en una fase concreta, como lograr acceso inicial o persistencia."
+        },
+        {
+          "f": "Técnica en MITRE ATT&CK",
+          "r": "Método concreto que utiliza un intruso para cumplir una táctica determinada dentro del sistema o la red."
+        },
+        {
+          "f": "Sigma",
+          "r": "Formato abierto basado en YAML para describir reglas de detección portables entre distintos SIEM."
+        },
+        {
+          "f": "Bloque filter en Sigma",
+          "r": "Sección de la regla que define excepciones legítimas para evitar alertas repetitivas innecesarias."
+        },
+        {
+          "f": "Triaje de alertas",
+          "r": "Revisión inicial y ordenada de una alerta para contextualizarla, clasificarla y decidir el siguiente paso."
+        },
+        {
+          "f": "Falso positivo frente a falso negativo",
+          "r": "El falso positivo alerta ante actividad legítima; el falso negativo ocurre cuando una acción maliciosa real no genera alerta."
+        }
+      ]
+    },
+    {
+      "id": "f07-m3",
+      "titulo": "Respuesta a incidentes",
+      "lecciones": [
+        {
+          "id": "f07-m3-l1",
+          "titulo": "Fases de la respuesta a incidentes",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás distinguir un evento de un incidente y clasificar una intrusión simulada según las fases estándar de respuesta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "No todo aviso en un registro es un desastre. Un **evento** es cualquier suceso observable, como un intento de acceso bloqueado por el firewall. Un **incidente de seguridad** ocurre cuando se compromete la confidencialidad, integridad o disponibilidad de un sistema, por ejemplo mediante un acceso no autorizado real."
+            },
+            {
+              "t": "p",
+              "x": "Contar con un procedimiento previo evita improvisar bajo presión. Cuando reaccionas sin orden, es fácil apagar una máquina de golpe y perder pistas valiosas, o cerrar un servicio crítico sin necesidad."
+            },
+            {
+              "t": "h",
+              "x": "El ciclo de respuesta paso a paso"
+            },
+            {
+              "t": "p",
+              "x": "El modelo del Instituto Nacional de Estándares y Tecnología (NIST, por sus siglas en inglés) organiza la respuesta en cuatro grandes fases continuas. La tercera agrupa tres tareas operativas que se encadenan hasta devolver la normalidad."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fase",
+                "Objetivo principal",
+                "Ejemplo en el laboratorio"
+              ],
+              "filas": [
+                [
+                  "1. Preparación",
+                  "Tener registros, copias, herramientas y contactos listos antes del fallo",
+                  "Activar registro SSH y guardar una instantánea limpia de ubuntu"
+                ],
+                [
+                  "2. Detección y análisis",
+                  "Confirmar si la alerta es real, su alcance y cómo entró",
+                  "Ver en auth.log varios fallos seguidos de un acceso válido"
+                ],
+                [
+                  "3. Contención, erradicación y recuperación",
+                  "Frenar el daño, quitar la causa y volver a operar con seguridad",
+                  "Bloquear la IP en ufw, borrar la clave añadida y validar servicios"
+                ],
+                [
+                  "4. Actividad posterior al incidente",
+                  "Documentar lecciones aprendidas para que no se repita",
+                  "Ajustar reglas de alerta y exigir acceso SSH solo con clave"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo práctico: de alerta a incidente"
+            },
+            {
+              "t": "p",
+              "x": "Imagina que tu sistema de gestión de eventos e información de seguridad (SIEM) muestra una alerta de fuerza bruta contra `ubuntu`. Al revisar el registro de autenticación compruebas que a las 10:14 UTC (Tiempo Universal Coordinado) hubo un inicio de sesión exitoso con el usuario `soporte` desde `kali` (`192.168.56.101`)."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Si todos los intentos hubieran fallado en la puerta, sería un evento bloqueado que solo requiere seguimiento.",
+                "Al existir un acceso inesperado y la creación de un archivo en /tmp, confirmas que se trata de un incidente."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Anota la hora exacta en que inicias el análisis y cada comando que ejecutas; cuando intervienes varios equipos, la memoria falla."
+            },
+            {
+              "t": "aviso",
+              "x": "Evita reiniciar o apagar un equipo comprometido nada más ver la alerta: al hacerlo pierdes procesos en memoria y conexiones abiertas que explican el ataque."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasificar alertas y preparar tu guía de respuesta",
+            "pasos": [
+              "Enciende tu máquina virtual ubuntu en la red solo anfitrión 192.168.56.0/24 y comprueba en VirtualBox que tienes una instantánea limpia previa.",
+              "Crea un archivo llamado plan_respuesta.md en tu carpeta de notas con las cuatro fases del ciclo de respuesta.",
+              "Evalúa tres situaciones en ese archivo: un escaneo de puertos bloqueado por ufw, un acceso SSH exitoso fuera de horario y la caída de un servicio web por disco lleno.",
+              "Escribe para cada caso si es evento o incidente, qué propiedad (confidencialidad, integridad o disponibilidad) se ve afectada y en qué fase actuarías primero."
+            ],
+            "comprobacion": "Tu archivo plan_respuesta.md clasifica los tres casos con argumentos claros y distingue los intentos bloqueados de los compromisos reales."
+          },
+          "recursos": [
+            "incibe",
+            "nist-csf",
+            "wazuh"
+          ]
+        },
+        {
+          "id": "f07-m3-l2",
+          "titulo": "Contener y recuperar",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás aislar un equipo comprometido en el laboratorio, eliminar accesos no autorizados y validar su recuperación segura.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una vez confirmado el incidente, tu prioridad es la **contención**: frenar al atacante para que no escale privilegios ni se mueva hacia otros equipos, sin destruir evidencias ni tumbar servicios críticos innecesariamente."
+            },
+            {
+              "t": "h",
+              "x": "Contención rápida sin perder visibilidad"
+            },
+            {
+              "t": "p",
+              "x": "Arrancar el cable de red no siempre es la mejor primera medida. En muchos casos conviene aislar el equipo con reglas locales de firewall o desde VirtualBox, manteniendo acceso de consola para inspeccionar qué procesos y cuentas están activos."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo ss -tulpn\nsudo ufw deny from 192.168.56.101 to any\nsudo usermod -L soporte"
+            },
+            {
+              "t": "p",
+              "x": "En este ejemplo sobre `ubuntu`, primero observas puertos y conexiones activas con `ss -tulpn`, luego bloqueas la dirección IP sospechosa en `ufw` y por último bloqueas la cuenta comprometida con `usermod -L` sin borrar todavía sus archivos ni su historial."
+            },
+            {
+              "t": "h",
+              "x": "Erradicación y recuperación verificada"
+            },
+            {
+              "t": "p",
+              "x": "Cuando el acceso está contenido, pasas a la **erradicación**: eliminar la causa raíz y cualquier puerta trasera que garantice persistencia. De nada sirve cambiar una contraseña si el atacante dejó una tarea programada o una clave pública propia."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Revisa tareas programadas en cron, servicios inusuales en systemd y miembros del grupo sudo.",
+                "Cambia contraseñas expuestas, revoca claves SSH desconocidas y aplica el parche que cerró la brecha.",
+                "Si dudas de la integridad del sistema, restaura una instantánea o copia limpia conocida y actualiza antes de volver a exponer el servicio."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Durante la **recuperación** devuelves el servicio a la red de forma gradual y observas las alertas de cerca. Comprueba durante las horas siguientes que el tráfico y los registros se mantienen dentro de lo esperado."
+            },
+            {
+              "t": "nota",
+              "x": "Antes de borrar archivos o modificar configuraciones durante la erradicación en tu laboratorio, guarda una instantánea en VirtualBox por si necesitas repetir el análisis."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca reconectes un equipo recuperado sin haber corregido el fallo inicial: volverá a quedar comprometido en cuestión de minutos."
+            }
+          ],
+          "practica": {
+            "titulo": "Simular contención, erradicación y recuperación en ubuntu",
+            "pasos": [
+              "En ubuntu (red 192.168.56.0/24), crea un usuario temporal llamado prueba_ir y añade una tarea cron inofensiva que escriba la fecha cada minuto en /tmp/marca.txt.",
+              "Desde kali, inicia una sesión SSH con prueba_ir hacia ubuntu para simular un acceso no autorizado en tu laboratorio.",
+              "En ubuntu, aplica contención: identifica la sesión activa con who o ss -tp, bloquea la IP de kali con sudo ufw deny from y bloquea la cuenta con sudo usermod -L prueba_ir.",
+              "Aplica erradicación eliminando la tarea cron creada, revisando el archivo authorized_keys de prueba_ir y borrando la cuenta temporal tras anotar las pruebas.",
+              "Retira la regla temporal de prueba en ufw si ya no la necesitas y verifica con systemctl status ssh que el servicio funciona con normalidad."
+            ],
+            "comprobacion": "La sesión desde kali queda bloqueada, /tmp/marca.txt deja de recibir líneas nuevas y systemctl status ssh muestra el servicio activo sin errores."
+          },
+          "recursos": [
+            "ubuntu-server",
+            "incibe",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f07-m3-l3",
+          "titulo": "Línea temporal e informe",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás construir una línea temporal normalizada en UTC y redactar un informe claro de incidente.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando controlas el incidente, necesitas reconstruir con precisión qué ocurrió, en qué orden y qué piezas fallaron. Para lograrlo elaboras una **línea temporal**: una tabla ordenada que reúne pistas de distintas fuentes bajo un mismo reloj."
+            },
+            {
+              "t": "h",
+              "x": "Normalizar todas las horas en UTC"
+            },
+            {
+              "t": "p",
+              "x": "Un servidor puede registrar en hora local de Madrid y otro en la de Bogotá, mientras un router escribe en UTC. Si mezclas zonas horarias sin convertirlas, parecerá que un archivo se modificó antes de la entrada inicial. Usa siempre formato UTC estándar, como `2026-05-12T10:14:05Z`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Marca temporal (UTC)",
+                "Fuente",
+                "Evento observado",
+                "Interpretación"
+              ],
+              "filas": [
+                [
+                  "2026-05-12T10:12:00Z",
+                  "ufw.log",
+                  "Escaneo a puertos 22 y 80 desde 192.168.56.101",
+                  "Reconocimiento inicial"
+                ],
+                [
+                  "2026-05-12T10:14:05Z",
+                  "auth.log",
+                  "Acceso SSH válido como soporte desde 192.168.56.101",
+                  "Entrada con credenciales"
+                ],
+                [
+                  "2026-05-12T10:16:30Z",
+                  "crontab",
+                  "Alta de tarea cada minuto en /etc/crontab",
+                  "Mecanismo de persistencia"
+                ],
+                [
+                  "2026-05-12T10:25:00Z",
+                  "ufw",
+                  "Bloqueo de IP origen y cierre de cuenta soporte",
+                  "Contención aplicada"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Estructura del informe del incidente"
+            },
+            {
+              "t": "p",
+              "x": "Un buen informe habla tanto a dirección, que necesita conocer el impacto y el estado del servicio, como al equipo técnico, que debe cerrar la brecha. Separa siempre los **hechos comprobados** en registros de tus **hipótesis**."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Resumen ejecutivo: qué ocurrió, sistemas afectados, impacto y estado actual en pocas líneas.",
+                "Línea temporal e Indicadores de Compromiso (IoC): direcciones IP, usuarios, rutas de archivos o hashes observados.",
+                "Causa raíz y acciones tomadas: qué permitió la entrada y qué cambios aplicaste para contener y erradicar.",
+                "Lecciones aprendidas: mejoras concretas y verificables, como exigir acceso SSH por clave o ajustar alertas."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "TZ=UTC journalctl -u ssh -n 30 --no-pager"
+            },
+            {
+              "t": "nota",
+              "x": "Anteponer TZ=UTC a journalctl te muestra las marcas de tiempo en horario universal sin cambiar la configuración permanente del servidor."
+            },
+            {
+              "t": "aviso",
+              "x": "No copies contraseñas reales ni datos personales en el informe final; sustitúyelos por referencias o resúmenes seguros."
+            }
+          ],
+          "practica": {
+            "titulo": "Construir una línea temporal e informe de tu simulación",
+            "pasos": [
+              "En ubuntu, consulta los registros de tu práctica anterior con TZ=UTC journalctl -u ssh -n 30 --no-pager y revisa /var/log/auth.log.",
+              "Extrae al menos cuatro marcas temporales en UTC que cubran la conexión desde kali, el bloqueo en ufw, el bloqueo de la cuenta y la limpieza de cron.",
+              "Redacta el archivo informe_incidente.md con cinco apartados: Resumen ejecutivo, Línea temporal, Indicadores de Compromiso, Acciones tomadas y Lecciones aprendidas.",
+              "Añade al final dos mejoras preventivas concretas para ubuntu, indicando cómo comprobarías que quedaron aplicadas."
+            ],
+            "comprobacion": "El archivo informe_incidente.md presenta todas las horas en UTC en orden cronológico, distingue hechos de hipótesis y propone mejoras verificables."
+          },
+          "recursos": [
+            "incibe",
+            "cyberdefenders",
+            "tryhackme"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Durante un incidente activo en un servidor Linux, ¿por qué conviene evitar apagarlo o reiniciarlo de inmediato antes de contenerlo?",
+          "o": [
+            "Porque se pierden procesos activos y conexiones en memoria",
+            "Porque el sistema operativo borra automáticamente el archivo auth.log al reiniciar",
+            "Porque el firewall ufw elimina todas sus reglas guardadas al apagar el equipo",
+            "Porque VirtualBox impide volver a encender máquinas virtuales que hayan recibido una alerta"
+          ],
+          "c": 0,
+          "e": "Al apagar o reiniciar se pierde la memoria volátil, donde viven los procesos en ejecución y las conexiones de red abiertas que ayudan a entender el ataque."
+        },
+        {
+          "p": "En el ciclo de respuesta a incidentes, ¿qué acción corresponde específicamente a la fase de erradicación?",
+          "o": [
+            "Aislar temporalmente el servidor de la red para frenar la fuga de datos",
+            "Redactar el resumen ejecutivo para dirección",
+            "Eliminar una tarea cron maliciosa y revocar claves SSH añadidas sin permiso",
+            "Crear una instantánea base antes de poner en marcha el servidor en producción"
+          ],
+          "c": 2,
+          "e": "Erradicar consiste en quitar de raíz los mecanismos de acceso y persistencia del atacante, como tareas programadas o claves no autorizadas, antes de restaurar el servicio."
+        },
+        {
+          "p": "Al construir la línea temporal de un incidente con registros de varios equipos, ¿qué referencia horaria debes usar?",
+          "o": [
+            "La hora local del equipo desde el que analiza el técnico",
+            "Tiempo Universal Coordinado (UTC)",
+            "La zona horaria del servidor web aunque la base de datos use otra",
+            "Solo minutos relativos desde que saltó la primera alerta en el SIEM"
+          ],
+          "c": 1,
+          "e": "Normalizar todas las marcas temporales a Tiempo Universal Coordinado (UTC) evita desajustes entre máquinas configuradas en distintas zonas horarias o con cambios de hora."
+        },
+        {
+          "p": "Detectas diez intentos SSH fallidos bloqueados por el firewall y ningún inicio de sesión exitoso ni cambio en el sistema. ¿Cómo se clasifica esta situación?",
+          "o": [
+            "Un incidente crítico que exige restaurar de inmediato la instantánea del servidor",
+            "Una recuperación parcial porque el servicio SSH siguió funcionando durante el escaneo",
+            "Una brecha de integridad que requiere notificar de inmediato una fuga de datos",
+            "Un evento de seguridad sin compromiso confirmado"
+          ],
+          "c": 3,
+          "e": "Los intentos fallidos y bloqueados son eventos habituales en red; solo pasan a ser un incidente cuando comprometen la confidencialidad, integridad o disponibilidad."
+        },
+        {
+          "p": "¿Qué distinción es imprescindible mantener con claridad dentro de un informe técnico de incidente?",
+          "o": [
+            "El historial completo de navegación del analista",
+            "Las opiniones personales sobre el atacante y las contraseñas en texto claro encontradas",
+            "Los hechos verificados en registros frente a las hipótesis aún sin confirmar",
+            "La lista completa de paquetes instalados aunque no guarden relación con el fallo"
+          ],
+          "c": 2,
+          "e": "Separar lo que está demostrado por evidencias de lo que es una suposición evita tomar decisiones equivocadas durante la investigación o la recuperación."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Evento vs. incidente de seguridad",
+          "r": "Un evento es cualquier suceso observable en el sistema; un incidente compromete la confidencialidad, integridad o disponibilidad."
+        },
+        {
+          "f": "Fases del ciclo de respuesta a incidentes",
+          "r": "Preparación; detección y análisis; contención, erradicación y recuperación; y actividad posterior al incidente."
+        },
+        {
+          "f": "Contención en respuesta a incidentes",
+          "r": "Medidas rápidas para aislar el daño y frenar al atacante sin destruir evidencias ni servicios críticos sin necesidad."
+        },
+        {
+          "f": "Erradicación frente a recuperación",
+          "r": "Erradicar elimina la causa raíz y la persistencia; recuperar devuelve el servicio seguro a producción bajo vigilancia."
+        },
+        {
+          "f": "Por qué normalizar en UTC una línea temporal",
+          "r": "El Tiempo Universal Coordinado (UTC) unifica registros de máquinas en distintas zonas horarias para ordenar los hechos sin errores."
+        },
+        {
+          "f": "Indicador de Compromiso (IoC)",
+          "r": "Dato observable que señala una posible intrusión, como una dirección IP, un hash de archivo o una tarea programada sospechosa."
+        }
+      ]
+    },
+    {
+      "id": "f07-m4",
+      "titulo": "Forense e inteligencia",
+      "lecciones": [
+        {
+          "id": "f07-m4-l1",
+          "titulo": "Preservar evidencia y cadena de custodia",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás recolectar evidencia volátil en una máquina del laboratorio, verificar su integridad con hashes criptográficos y documentar su cadena de custodia.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando sospechas que un equipo ha sufrido una intrusión, el primer impulso suele ser entrar y revisar archivos o reiniciar la máquina. Ese error destruye pruebas: cada comando que ejecutas actualiza marcas de tiempo en el disco, sobrescribe espacio libre y puede borrar procesos ocultos en la memoria de acceso aleatorio (**RAM**)."
+            },
+            {
+              "t": "h",
+              "x": "El orden de volatilidad"
+            },
+            {
+              "t": "p",
+              "x": "La evidencia digital se recoge siguiendo el **orden de volatilidad**: primero lo que desaparece más rápido si el equipo pierde energía o se apaga. Si desconectas el cable de corriente antes de capturar la memoria, pierdes las conexiones activas y los programas que solo vivían allí."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Prioridad",
+                "Tipo de dato",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "1.ª (más volátil)",
+                  "Memoria RAM y estado activo",
+                  "Procesos en ejecución y sockets de red"
+                ],
+                [
+                  "2.ª",
+                  "Almacenamiento local",
+                  "Registros del sistema y espacio libre"
+                ],
+                [
+                  "3.ª",
+                  "Registros remotos",
+                  "Eventos reenviados al SIEM"
+                ],
+                [
+                  "4.ª (menos volátil)",
+                  "Respaldos fuera de línea",
+                  "Copias de seguridad periódicas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Copia fiel e integridad"
+            },
+            {
+              "t": "p",
+              "x": "Nunca analices el disco original. Se obtiene una **imagen forense** (copia bit a bit que conserva incluso datos borrados) usando un **bloqueador de escritura** o montando en solo lectura. En máquinas virtuales (**VM**) del laboratorio puedes pausar la ejecución y guardar una instantánea antes de extraer archivos."
+            },
+            {
+              "t": "p",
+              "x": "Justo al obtener cada archivo o imagen debes calcular su resumen criptográfico con `SHA-256`. Como viste en criptografía, cambiar un solo bit altera por completo la huella resultante, lo que demuestra ante cualquier auditoría que la copia analizada es idéntica a la original."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "mkdir -p ~/evidencia_lab\ndate -u +\"%Y-%m-%dT%H:%M:%SZ\" > ~/evidencia_lab/hora_utc.txt\nps aux > ~/evidencia_lab/procesos.txt\nss -tunap > ~/evidencia_lab/conexiones.txt\nsha256sum ~/evidencia_lab/*.txt > ~/evidencia_lab/manifiesto.sha256\nsha256sum -c ~/evidencia_lab/manifiesto.sha256"
+            },
+            {
+              "t": "h",
+              "x": "Cadena de custodia"
+            },
+            {
+              "t": "p",
+              "x": "La **cadena de custodia** es el documento que registra qué evidencia se recogió, su hash `SHA-256`, quién la obtuvo, dónde estaba, la fecha en Tiempo Universal Coordinado (**UTC**) y cada traslado posterior hasta cerrar el caso."
+            },
+            {
+              "t": "nota",
+              "x": "Usar `UTC` evita desfases horarios al cruzar pruebas con un sistema de gestión de eventos e información de seguridad (**SIEM**)."
+            },
+            {
+              "t": "aviso",
+              "x": "No reinicies ni limpies un equipo sospechoso antes de recoger los datos volátiles. Aplica estas técnicas solo en tu laboratorio o bajo autorización escrita."
+            }
+          ],
+          "practica": {
+            "titulo": "Recolección volátil y cadena de custodia en Ubuntu",
+            "pasos": [
+              "Inicia tu máquina virtual ubuntu en VirtualBox y crea una instantánea limpia llamada antes-forense para poder revertir si hace falta.",
+              "Dentro de ubuntu, crea el directorio ~/evidencia_lab y guarda la hora actual en UTC con date -u +\"%Y-%m-%dT%H:%M:%SZ\" > ~/evidencia_lab/hora_utc.txt.",
+              "Captura el estado volátil actual ejecutando ps aux > ~/evidencia_lab/procesos.txt y ss -tunap > ~/evidencia_lab/conexiones.txt.",
+              "Genera los hashes SHA-256 de todos los archivos recogidos con sha256sum ~/evidencia_lab/*.txt > ~/evidencia_lab/manifiesto.sha256.",
+              "Crea el archivo ~/evidencia_lab/custodia.txt anotando qué recogiste, tu nombre como responsable, la hora UTC y el contenido completo de manifiesto.sha256."
+            ],
+            "comprobacion": "Ejecuta sha256sum -c ~/evidencia_lab/manifiesto.sha256; cada archivo debe mostrar OK. Comprueba además que custodia.txt registra fecha UTC, origen y hashes."
+          },
+          "recursos": [
+            "cyberdefenders",
+            "incibe"
+          ]
+        },
+        {
+          "id": "f07-m4-l2",
+          "titulo": "Análisis de disco y memoria a nivel introductorio",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás localizar artefactos básicos de ejecución y persistencia en imágenes de disco y volcados de memoria RAM dentro del laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Con las copias verificadas mediante `SHA-256`, pasas al análisis sin tocar el equipo original. El **análisis de disco** busca qué archivos existieron, cuándo se modificaron y qué persistencia dejó un atacante; el **análisis de memoria** revela lo que estaba ocurriendo en ese instante exacto."
+            },
+            {
+              "t": "h",
+              "x": "Artefactos en el disco"
+            },
+            {
+              "t": "p",
+              "x": "Cuando borras un archivo, el sistema no suele borrar sus datos de inmediato: solo marca esos bloques como disponibles. En sistemas Windows con formato `NTFS`, la Tabla Maestra de Archivos (**MFT**) guarda nombres, tamaños y marcas de tiempo de creación, modificación, cambio de metadatos y último acceso."
+            },
+            {
+              "t": "p",
+              "x": "En Linux los metadatos residen en inodos y los rastros clave suelen estar en `/var/log/auth.log`, `~/.bash_history` o tareas `cron`. Herramientas gráficas como **Autopsy** abren imágenes completas en solo lectura para recuperar archivos borrados, buscar cadenas de texto y construir una línea temporal."
+            },
+            {
+              "t": "h",
+              "x": "Qué revela la memoria RAM"
+            },
+            {
+              "t": "p",
+              "x": "Algunas amenazas operan solo en `RAM` sin guardar ejecutables en disco, o dejan allí contraseñas y comandos ya descifrados. Con **Volatility 3** puedes inspeccionar un volcado de memoria mediante complementos especializados sin ejecutar nada del sistema analizado."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Complemento Volatility 3",
+                "Qué muestra",
+                "Uso típico en un caso"
+              ],
+              "filas": [
+                [
+                  "windows.pstree",
+                  "Árbol de procesos padre e hijo",
+                  "Detectar si un documento lanzó una consola"
+                ],
+                [
+                  "windows.cmdline",
+                  "Argumentos de lanzamiento",
+                  "Ver scripts o rutas pasadas al proceso"
+                ],
+                [
+                  "windows.netscan",
+                  "Conexiones y puertos abiertos",
+                  "Asociar un identificador de proceso (PID) a una IP"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "python3 vol.py -f captura_ram.raw windows.pstree\npython3 vol.py -f captura_ram.raw windows.cmdline\npython3 vol.py -f captura_ram.raw windows.netscan"
+            },
+            {
+              "t": "p",
+              "x": "Por ejemplo, si `windows.pstree` muestra un editor de texto con identificador de proceso (**PID**) 2140 lanzando `powershell.exe` con `PID` 3892, y `windows.netscan` vincula ese `PID` 3892 con `192.168.56.102`, reconstruyes el inicio del incidente en dos pasos."
+            },
+            {
+              "t": "nota",
+              "x": "Algunos atacantes manipulan las fechas de archivos en disco para camuflarse; cruzar el disco con la memoria y los registros externos ayuda a detectar la incoherencia."
+            },
+            {
+              "t": "aviso",
+              "x": "Los volcados de `RAM` contienen contraseñas en claro y datos sensibles: guárdalos cifrados, con permisos restringidos y nunca en repositorios públicos."
+            }
+          ],
+          "practica": {
+            "titulo": "Rastrear un archivo borrado en una imagen de disco de laboratorio",
+            "pasos": [
+              "En ubuntu, crea una imagen de disco de prueba de 10 MB con dd if=/dev/zero of=/tmp/disco_lab.img bs=1M count=10 y formatéala con mkfs.ext4 /tmp/disco_lab.img.",
+              "Crea la carpeta con sudo mkdir -p /mnt/forense y monta la imagen con sudo mount -o loop /tmp/disco_lab.img /mnt/forense.",
+              "Crea un archivo de prueba con echo \"MARCA_FORENSE_LAB\" | sudo tee /mnt/forense/nota.txt y observa sus marcas de tiempo con stat /mnt/forense/nota.txt.",
+              "Borra el archivo con sudo rm /mnt/forense/nota.txt, desmonta con sudo umount /mnt/forense y calcula sha256sum /tmp/disco_lab.img.",
+              "Inspecciona la imagen desmontada ejecutando strings /tmp/disco_lab.img | grep MARCA_FORENSE_LAB.",
+              "Vuelve a ejecutar sha256sum /tmp/disco_lab.img para confirmar que el análisis en lectura no alteró la imagen y elimina /tmp/disco_lab.img al terminar."
+            ],
+            "comprobacion": "El comando grep encuentra la cadena MARCA_FORENSE_LAB aunque nota.txt fue borrado, y los dos hashes SHA-256 de disco_lab.img coinciden exactamente."
+          },
+          "recursos": [
+            "autopsy",
+            "volatility",
+            "cyberdefenders"
+          ]
+        },
+        {
+          "id": "f07-m4-l3",
+          "titulo": "Indicadores e inteligencia de amenazas",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás clasificar indicadores de compromiso en la pirámide del dolor y priorizar detecciones útiles a partir de inteligencia de amenazas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una lista aislada de direcciones `IP` sospechosas caduca en horas. La **inteligencia de ciberamenazas** (**CTI**) transforma datos dispersos sobre ataques reales en información con contexto para anticipar riesgos, priorizar alertas del `SIEM` y mejorar tus reglas de detección."
+            },
+            {
+              "t": "h",
+              "x": "Indicadores y la pirámide del dolor"
+            },
+            {
+              "t": "p",
+              "x": "Un **Indicador de Compromiso** (**IoC**) es un rastro técnico que sugiere una intrusión pasada o presente, como un hash `SHA-256`, una `IP` o un dominio. En cambio, un **Indicador de Ataque** (**IoA**) observa el comportamiento malicioso mientras ocurre, sin depender de valores fijos."
+            },
+            {
+              "t": "p",
+              "x": "La **pirámide del dolor** ordena los indicadores según cuánto cuesta a un atacante cambiarlos cuando tú los bloqueas o detectas:"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Valores hash: trivial de cambiar, basta modificar un byte del archivo.",
+                "Direcciones IP: fácil de rotar cambiando de servidor o proxy.",
+                "Nombres de dominio: sencillo de sustituir registrando otro.",
+                "Artefactos de red o equipo: molesto de ajustar en rutas o cabeceras.",
+                "Herramientas: difícil de reemplazar si se detectan sus rasgos.",
+                "Tácticas, Técnicas y Procedimientos (**TTP**): muy costoso, obliga al atacante a cambiar su forma de operar."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Si solo bloqueas el hash de un script malicioso que viste en `ubuntu`, añadir un espacio lo esquiva. Si detectas la técnica en **MITRE ATT&CK** (por ejemplo, persistencia mediante tareas `cron` sospechosas), frenas variantes futuras."
+            },
+            {
+              "t": "h",
+              "x": "Compartir y aplicar inteligencia"
+            },
+            {
+              "t": "p",
+              "x": "Los equipos defensivos intercambian `IoC` y `TTP` usando estándares como **STIX** (Expresión Estructurada de Información sobre Amenazas) y el protocolo **TAXII** (Intercambio Automatizado Confiable de Información de Inteligencia), además de boletines como los de `INCIBE`."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "# Ejemplo de clasificación tras un incidente en laboratorio\nHash SHA-256 del script -> Nivel trivial (IoC)\nIP origen 192.168.56.102 -> Nivel fácil (IoC)\nIntentos SSH repetidos -> Nivel TTP (comportamiento)"
+            },
+            {
+              "t": "nota",
+              "x": "No bloquees automáticamente cualquier `IP` externa sacada de listas públicas sin contexto: muchas pertenecen a servicios legítimos compartidos y pueden cortar tráfico válido."
+            },
+            {
+              "t": "aviso",
+              "x": "En el laboratorio usa únicamente direcciones privadas de tu red aislada (`192.168.56.0/24`) o muestras inofensivas creadas por ti para practicar la extracción de indicadores."
+            }
+          ],
+          "practica": {
+            "titulo": "Extraer indicadores de un incidente simulado en el laboratorio",
+            "pasos": [
+              "Desde kali (en la red solo anfitrión 192.168.56.0/24), realiza tres intentos de acceso SSH con un usuario inexistente como prueba_cti hacia tu máquina ubuntu para generar tráfico controlado.",
+              "En ubuntu, filtra los registros de autenticación con sudo grep \"Invalid user\" /var/log/auth.log | tail -n 5.",
+              "Anota la IP de origen observada (de tu VM kali), el usuario probado y la marca de tiempo del evento.",
+              "Clasifica los elementos obtenidos en ~/informe_cti.txt indicando qué es un IoC (la IP de kali) y qué es un TTP (técnica de acceso con cuentas inválidas en MITRE ATT&CK).",
+              "Redacta en ~/informe_cti.txt una regla de acción defensiva, explicando por qué detectar el patrón repetido de fallos protege mejor que bloquear una sola IP."
+            ],
+            "comprobacion": "El archivo ~/informe_cti.txt contiene la IP exacta de kali extraída de auth.log, distingue correctamente IoC frente a TTP y justifica una medida basada en comportamiento."
+          },
+          "recursos": [
+            "attack",
+            "wazuh",
+            "incibe"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al investigar un servidor sospechoso de intrusión que sigue encendido, ¿qué debes recoger en primer lugar según el orden de volatilidad?",
+          "o": [
+            "Las copias de seguridad almacenadas fuera de línea en otro disco.",
+            "La memoria RAM y los procesos activos.",
+            "Los registros históricos ya archivados en el SIEM central.",
+            "Los archivos de usuario guardados de forma permanente en disco."
+          ],
+          "c": 1,
+          "e": "Los datos de la memoria RAM y los procesos activos desaparecen al instante si el equipo se apaga o reinicia, mientras que los archivos en disco, copias y registros remotos persisten."
+        },
+        {
+          "p": "¿Para qué se calcula el hash SHA-256 de una imagen de disco justo después de adquirirla?",
+          "o": [
+            "Para cifrar la imagen en disco.",
+            "Para comprimir el volcado de datos.",
+            "Para demostrar que la copia analizada no ha sido modificada.",
+            "Para reparar sectores físicos dañados."
+          ],
+          "c": 2,
+          "e": "Un hash SHA-256 genera una huella única de los bits originales: si la copia cambia en un solo bit durante el análisis o el traslado, el nuevo hash no coincidirá."
+        },
+        {
+          "p": "¿Qué ventaja aporta analizar un volcado de memoria RAM con Volatility 3 frente a revisar únicamente el disco duro?",
+          "o": [
+            "Permite ver procesos activos y malware que solo residen en memoria.",
+            "Recupera archivos borrados hace meses aunque el disco se haya sobrescrito por completo.",
+            "Elimina la necesidad de documentar la cadena de custodia.",
+            "Corrige las fechas manipuladas de la Tabla Maestra de Archivos."
+          ],
+          "c": 0,
+          "e": "La memoria RAM conserva procesos activos, líneas de comando, conexiones abiertas y amenazas sin archivo en disco que no aparecen en un análisis estático del almacenamiento."
+        },
+        {
+          "p": "Según la pirámide del dolor, ¿qué indicador resulta más difícil y costoso de cambiar para un atacante cuando lo detectas?",
+          "o": [
+            "El hash SHA-256 de su archivo ejecutable.",
+            "La dirección IP desde la que lanza la conexión.",
+            "El nombre de dominio de su servidor de control.",
+            "Sus Tácticas, Técnicas y Procedimientos (TTP)."
+          ],
+          "c": 3,
+          "e": "Cambiar un hash, una IP o un dominio requiere segundos o pocos pasos; en cambio, abandonar sus TTP obliga al atacante a rediseñar cómo opera."
+        },
+        {
+          "p": "Recibes una lista pública con cientos de direcciones IP supuestamente maliciosas. ¿Cuál es la práctica recomendada antes de bloquearlas todas en el firewall?",
+          "o": [
+            "Bloquearlas al instante sin revisar nada.",
+            "Validar su contexto y antigüedad para evitar cortar servicios legítimos.",
+            "Compartir la lista sin filtrar con todas las empresas del sector como medida preventiva.",
+            "Desactivar las alertas del SIEM para reducir eventos."
+          ],
+          "c": 1,
+          "e": "Las direcciones IP cambian de dueño o pertenecen a proveedores compartidos con el tiempo; revisar su contexto y fecha evita bloquear tráfico válido."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué establece el orden de volatilidad?",
+          "r": "Indica que debes recoger primero los datos que se pierden antes (como memoria RAM y conexiones activas) y después los más persistentes (como discos y respaldos)."
+        },
+        {
+          "f": "¿Qué es la cadena de custodia?",
+          "r": "Es el registro cronológico que documenta qué evidencia se recogió, su hash SHA-256, quién la obtuvo, la hora en UTC y cada traslado posterior."
+        },
+        {
+          "f": "¿Para qué sirve un bloqueador de escritura?",
+          "r": "Impide cualquier escritura accidental sobre el soporte original mientras se realiza una imagen forense, preservando la integridad de los datos."
+        },
+        {
+          "f": "¿Qué es la MFT en sistemas Windows NTFS?",
+          "r": "Es la Tabla Maestra de Archivos que almacena metadatos clave de cada archivo y carpeta, incluidos su nombre, tamaño y marcas de tiempo."
+        },
+        {
+          "f": "¿Qué diferencia hay entre IoC e IoA?",
+          "r": "Un IoC (Indicador de Compromiso) es un rastro estático de una intrusión ya ocurrida, mientras que un IoA (Indicador de Ataque) detecta el comportamiento malicioso en curso."
+        },
+        {
+          "f": "¿Por qué los TTP están en la cima de la pirámide del dolor?",
+          "r": "Porque cambiar sus Tácticas, Técnicas y Procedimientos obliga al atacante a modificar su forma de trabajar, a diferencia de cambiar un hash o una IP."
+        }
+      ]
+    },
+    {
+      "id": "f07-m5",
+      "titulo": "Activos, resiliencia y cambios",
+      "lecciones": [
+        {
+          "id": "f07-m5-l1",
+          "titulo": "Inventario y ciclo de vida de los activos",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás levantar un inventario de equipos, programas y datos, y explicar qué hacer en cada etapa de su vida.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "No puedes proteger lo que no sabes que existe. Un equipo olvidado sin actualizar, una cuenta de prueba o una copia de datos en una carpeta compartida son puertas de entrada habituales. La **gestión de activos** mantiene una lista viva de equipos, programas, servicios y datos, con un responsable para cada uno."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Campo",
+                "Para qué se usa"
+              ],
+              "filas": [
+                [
+                  "Nombre y tipo",
+                  "Identificar el activo sin dudas"
+                ],
+                [
+                  "Dueño",
+                  "Saber quién decide y quién actúa"
+                ],
+                [
+                  "Criticidad",
+                  "Ordenar prioridades de parches y copias"
+                ],
+                [
+                  "Sistema y versión",
+                  "Detectar software sin soporte"
+                ],
+                [
+                  "Ubicación y datos que guarda",
+                  "Valorar el impacto de una pérdida"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "El ciclo de vida"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Adquisición**: comprar o desplegar con proveedores conocidos.",
+                "**Alta**: registrar, asignar dueño y aplicar la configuración segura.",
+                "**Uso y vigilancia**: actualizar, revisar y corregir el inventario.",
+                "**Retirada**: revocar accesos, borrar datos de forma segura y darlo de baja."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La retirada es la etapa que más se olvida. Un disco vendido sin borrar o un servidor apagado «por un tiempo» cuya cuenta sigue activa causan problemas meses después. Los equipos no autorizados que aparecen en la red, o los servicios que alguien usa sin avisar (**TI en la sombra**), son justo lo que el inventario debe descubrir."
+            },
+            {
+              "t": "h",
+              "x": "Sacar datos de un equipo Linux"
+            },
+            {
+              "t": "p",
+              "x": "Puedes obtener casi todo con comandos que ya conoces. Guardarlo en un archivo con fecha permite comparar dos momentos y ver qué cambió."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "hostnamectl\ndpkg-query -W -f='${Package} ${Version}\\n' > paquetes-$(date +%F).txt\nss -tulpn\ngetent passwd | awk -F: '$3 >= 1000 {print $1}'"
+            },
+            {
+              "t": "aviso",
+              "x": "Para descubrir equipos en una red se usan herramientas como Nmap, y solo puedes hacerlo en redes propias o con autorización. En este curso, la red 192.168.56.0/24 de tu laboratorio."
+            },
+            {
+              "t": "nota",
+              "x": "Un inventario incompleto pero actualizado sirve más que uno perfecto de hace dos años."
+            }
+          ],
+          "practica": {
+            "titulo": "Inventario de tu laboratorio",
+            "pasos": [
+              "Desde `kali`, descubre los equipos con `nmap -sn 192.168.56.0/24`.",
+              "En `ubuntu`, guarda la lista de paquetes, puertos abiertos y cuentas.",
+              "Crea la tabla con los campos de la lección para cada máquina.",
+              "Marca Metasploitable 2 como sistema sin soporte y anota por qué solo vive en la red aislada.",
+              "Escribe qué harías para retirar de forma segura una de las máquinas."
+            ],
+            "comprobacion": "Tu tabla incluye todas las máquinas que responden en la red del laboratorio, con dueño, criticidad y sistema, y al menos un hallazgo."
+          },
+          "recursos": [
+            "cis",
+            "nmap-libro"
+          ]
+        },
+        {
+          "id": "f07-m5-l2",
+          "titulo": "Copias de seguridad y continuidad",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás fijar objetivos de recuperación, hacer una copia verificable y demostrar que se puede restaurar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Tarde o temprano algo se rompe: un disco, un borrado por error o un programa que cifra los archivos y pide rescate. La pregunta útil no es si hay copia, sino **cuánto se puede perder** y **cuánto se puede tardar** en volver."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sigla",
+                "Significado",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "RPO",
+                  "Punto de recuperación objetivo: cuánta información se admite perder",
+                  "Un RPO de 24 horas exige al menos una copia diaria"
+                ],
+                [
+                  "RTO",
+                  "Tiempo de recuperación objetivo: cuánto puede estar parado",
+                  "Un RTO de 4 horas obliga a tener la restauración ensayada"
+                ],
+                [
+                  "MTTR",
+                  "Tiempo medio de reparación",
+                  "Lo que se tarda de media en arreglar"
+                ],
+                [
+                  "MTBF",
+                  "Tiempo medio entre fallos",
+                  "Cada cuánto suele fallar un componente"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La regla 3-2-1"
+            },
+            {
+              "t": "p",
+              "x": "Una pauta muy usada: **tres** copias de los datos, en **dos** tipos de soporte y **una** fuera del lugar. Al menos una debería estar desconectada o ser **inmutable** (no se puede modificar durante un plazo), para que quien cifre tu servidor no cifre también la copia. Sincronizar una carpeta no es una copia: el borrado se sincroniza igual."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "mkdir -p ~/datos ~/copias ~/restaurado\necho \"informe trimestral\" > ~/datos/informe.txt\ntar -czf ~/copias/datos-$(date +%F).tar.gz -C ~ datos\nsha256sum ~/copias/*.tar.gz > ~/copias/sumas.txt\ntar -xzf ~/copias/datos-$(date +%F).tar.gz -C ~/restaurado\ndiff -r ~/datos ~/restaurado/datos && echo \"Restauración correcta\""
+            },
+            {
+              "t": "h",
+              "x": "Más allá de la copia"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Redundancia** (equipos, discos o fuentes duplicados, y sistemas de alimentación ininterrumpida o SAI) evita que un fallo detenga el servicio.",
+                "**Recuperación ante desastres** es el plan técnico para levantar los sistemas.",
+                "**Continuidad del negocio** decide cómo seguir trabajando mientras tanto.",
+                "Un **análisis de impacto** determina qué procesos van primero.",
+                "Un sitio alternativo puede estar **caliente** (listo ya), **tibio** (parcial) o **frío** (solo el espacio)."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "La redundancia no sustituye a las copias: dos discos en espejo borran el mismo archivo a la vez. Una copia que nunca se ha restaurado es solo una esperanza."
+            }
+          ],
+          "practica": {
+            "titulo": "Copia y restauración medida",
+            "pasos": [
+              "En `ubuntu`, ejecuta los comandos de la lección con tres archivos propios.",
+              "Copia el archivo comprimido a `kali` con `scp`, como copia en otra máquina.",
+              "Borra la carpeta `~/datos` de la práctica y restáurala desde la copia.",
+              "Comprueba las sumas y anota cuánto tardaste.",
+              "Escribe el RPO y RTO que puedes cumplir de verdad y qué cambiarías para mejorarlos."
+            ],
+            "comprobacion": "La comparación no muestra diferencias, has cronometrado la restauración y has escrito tu RPO y RTO."
+          },
+          "recursos": [
+            "nist-800-34",
+            "ubuntu-server"
+          ]
+        },
+        {
+          "id": "f07-m5-l3",
+          "titulo": "Gestión de cambios",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás preparar una solicitud de cambio con análisis de impacto, pruebas y plan de vuelta atrás.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Muchas caídas y agujeros de seguridad no los causa un atacante, sino un cambio hecho con prisa: una regla de cortafuegos que abre de más, una actualización que rompe una aplicación antigua o un permiso temporal que nadie retiró. La **gestión de cambios** obliga a pensar antes de tocar."
+            },
+            {
+              "t": "h",
+              "x": "Qué contiene una solicitud"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Apartado",
+                "Pregunta que responde"
+              ],
+              "filas": [
+                [
+                  "Descripción y motivo",
+                  "¿Qué se cambia y por qué?"
+                ],
+                [
+                  "Dueño y afectados",
+                  "¿Quién responde y a quién avisar?"
+                ],
+                [
+                  "Análisis de impacto",
+                  "¿Qué puede fallar y qué depende de esto?"
+                ],
+                [
+                  "Pruebas",
+                  "¿Qué se probó y con qué resultado?"
+                ],
+                [
+                  "Ventana de mantenimiento",
+                  "¿Cuándo se hace y cuánto dura?"
+                ],
+                [
+                  "Plan de vuelta atrás",
+                  "¿Cómo se deshace si sale mal?"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En organizaciones grandes, un comité de cambios (**CAB**) revisa y aprueba los de más riesgo. Los rutinarios pueden estar preaprobados, y las urgencias se ejecutan antes pero se documentan y revisan después. A veces no se puede volver atrás y hay que corregir hacia delante, algo que se debe decidir antes de empezar."
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo: cerrar un acceso en tu servidor"
+            },
+            {
+              "t": "p",
+              "x": "Vas a desactivar el acceso SSH por contraseña. Impacto: quien no tenga clave quedará fuera. Prueba: entrar con la clave desde `kali`. Vuelta atrás: restaurar la copia del archivo de configuración desde la consola de VirtualBox."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.antes\nsudo sshd -t && echo \"Sintaxis correcta\"\nsudo systemctl reload ssh"
+            },
+            {
+              "t": "aviso",
+              "x": "No cierres tu sesión actual hasta comprobar en otra que puedes volver a entrar. Los archivos dentro de `/etc/ssh/sshd_config.d/` también pueden cambiar el resultado."
+            },
+            {
+              "t": "nota",
+              "x": "Al terminar se actualizan los diagramas, el inventario y los procedimientos. Guardar la configuración en un sistema de control de versiones como Git deja constancia de quién cambió qué."
+            }
+          ],
+          "practica": {
+            "titulo": "Hacer un cambio con red de seguridad",
+            "pasos": [
+              "Toma una instantánea de la VM `ubuntu` en VirtualBox.",
+              "Redacta la solicitud para un cambio pequeño, como añadir una regla de ufw.",
+              "Guarda el estado anterior con `sudo ufw status numbered`.",
+              "Aplica el cambio y prueba desde `kali` lo que debe funcionar y lo que debe fallar.",
+              "Deshaz el cambio siguiendo tu plan y comprueba que vuelves al estado inicial."
+            ],
+            "comprobacion": "Tienes la solicitud completa, el resultado de las pruebas y has ensayado la vuelta atrás."
+          },
+          "recursos": [
+            "cis",
+            "ubuntu-server"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Puedes permitirte perder como máximo una hora de datos. ¿Qué has definido?",
+          "o": [
+            "El RTO",
+            "El RPO",
+            "El MTBF",
+            "El MTTR"
+          ],
+          "c": 1,
+          "e": "El punto de recuperación objetivo mide cuánta información se admite perder."
+        },
+        {
+          "p": "¿Qué copia resiste mejor a un programa que cifra los archivos y pide rescate?",
+          "o": [
+            "Una copia desconectada o inmutable",
+            "Una carpeta sincronizada continuamente",
+            "Un segundo disco en espejo en el mismo equipo",
+            "Una copia en otra carpeta del mismo servidor"
+          ],
+          "c": 0,
+          "e": "Si el atacante no puede escribir en la copia, no puede cifrarla."
+        },
+        {
+          "p": "¿Cómo compruebas que una copia de seguridad sirve?",
+          "o": [
+            "Mirando que el archivo no esté vacío",
+            "Confirmando que la tarea terminó sin avisos",
+            "Comprobando que la fecha es reciente",
+            "Restaurándola y comparando el resultado"
+          ],
+          "c": 3,
+          "e": "Solo una restauración demuestra que los datos se pueden recuperar."
+        },
+        {
+          "p": "¿Qué riesgo deja una retirada mal hecha de un servidor?",
+          "o": [
+            "Que el inventario quede demasiado corto",
+            "Que las copias ocupen menos espacio",
+            "Accesos y datos que siguen disponibles sin vigilancia",
+            "Que el resto de equipos deje de actualizarse"
+          ],
+          "c": 2,
+          "e": "Lo olvidado no se parchea ni se vigila, pero puede seguir siendo accesible."
+        },
+        {
+          "p": "¿Qué debe existir antes de aplicar un cambio arriesgado?",
+          "o": [
+            "Un informe del incidente que causará",
+            "Un plan probado para deshacerlo",
+            "Una auditoría externa de la empresa",
+            "Un equipo nuevo donde repetirlo"
+          ],
+          "c": 1,
+          "e": "El plan de vuelta atrás limita el daño si algo sale mal."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Inventario de activos",
+          "r": "Lista viva de equipos, programas y datos con dueño y criticidad."
+        },
+        {
+          "f": "RPO",
+          "r": "Cuánta información se admite perder, medida en tiempo."
+        },
+        {
+          "f": "RTO",
+          "r": "Cuánto tiempo puede estar parado un servicio antes de recuperarlo."
+        },
+        {
+          "f": "Regla 3-2-1",
+          "r": "Tres copias, dos tipos de soporte y una fuera del lugar."
+        },
+        {
+          "f": "Copia inmutable",
+          "r": "Copia que no puede modificarse ni borrarse durante un plazo."
+        },
+        {
+          "f": "Plan de vuelta atrás",
+          "r": "Pasos definidos para deshacer un cambio que sale mal."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Simulacro de detección y respuesta a incidentes en el laboratorio",
+    "descripcion": "Informe completo de respuesta a incidentes y paquete de detección reproducible a partir de actividad sospechosa simulada desde Kali hacia el servidor Ubuntu y el anfitrión Windows dentro de la red aislada 192.168.56.0/24, pensado para demostrar criterio de analista defensivo en tu portafolio.",
+    "criterios": [
+      "Activas el registro avanzado con System Monitor (Sysmon) en el anfitrión Windows y envías sus eventos junto con los registros del servidor Ubuntu a un sistema de Gestión de Eventos e Información de Seguridad (SIEM) instalado en el laboratorio.",
+      "Generas en la red solo anfitrión actividad controlada desde Kali (un escaneo de puertos e intentos fallidos de acceso por Secure Shell, SSH, o peticiones anómalas a una aplicación web del laboratorio) mezclada con actividad normal para simular tráfico real.",
+      "Escribes al menos dos reglas de detección en formato Sigma vinculadas a técnicas de la matriz MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) y realizas el triaje de alertas separando los incidentes reales de los falsos positivos.",
+      "Ejecutas una contención reversible en el servidor Ubuntu bloqueando la dirección de origen con el cortafuegos Uncomplicated Firewall (UFW) o deshabilitando temporalmente la cuenta afectada, y compruebas que los servicios legítimos siguen disponibles.",
+      "Preservas una copia de los registros y de la captura de tráfico calculando su resumen criptográfico (hash) para mantener la cadena de custodia, y listas los indicadores de compromiso (IoC) identificados.",
+      "Documentas el caso en un informe con la línea temporal cronológica, las evidencias conservadas, las reglas Sigma y los pasos de recuperación, listo para publicar en tu portafolio sin exponer contraseñas ni datos personales."
+    ]
+  }
+}

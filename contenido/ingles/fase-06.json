@@ -1,0 +1,1672 @@
+{
+  "id": "f06",
+  "numero": 6,
+  "titulo": "Comparar y medir",
+  "resumen": "Aprenderás a comparar personas y cosas con comparativos y superlativos, a distinguir contables de incontables con much, many y a little o a few, y a hablar de cantidades y de la compra de comida.",
+  "modulos": [
+    {
+      "id": "f06-m1",
+      "titulo": "Comparativos",
+      "lecciones": [
+        {
+          "id": "f06-m1-l1",
+          "titulo": "Comparativos cortos: -er than",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás comparar dos cosas con adjetivos cortos usando la forma -er y than, como en bigger than o cheaper than.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para decir que algo es **más** (grande, rápido, barato) que otra cosa, en inglés usas el **comparativo**. Con los adjetivos **cortos** (una sílaba, y algunos de dos) la forma se consigue añadiendo **-er** al adjetivo, y la comparación se completa con **than** (que), que equivale al «que» del español. Así que «más grande que» se dice **bigger than**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Adjetivo",
+                "Comparativo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "tall (alto)",
+                  "taller",
+                  "She is taller than me.",
+                  "Ella es más alta que yo."
+                ],
+                [
+                  "fast (rápido)",
+                  "faster",
+                  "A bus is faster than a bike.",
+                  "Un autobús es más rápido que una bici."
+                ],
+                [
+                  "cheap (barato)",
+                  "cheaper",
+                  "This shop is cheaper than that one.",
+                  "Esta tienda es más barata que aquella."
+                ],
+                [
+                  "nice (agradable)",
+                  "nicer",
+                  "Your house is nicer than mine.",
+                  "Tu casa es más bonita que la mía."
+                ],
+                [
+                  "big (grande)",
+                  "bigger",
+                  "My dog is bigger than yours.",
+                  "Mi perro es más grande que el tuyo."
+                ],
+                [
+                  "happy (feliz)",
+                  "happier",
+                  "I'm happier now.",
+                  "Estoy más feliz ahora."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se escribe"
+            },
+            {
+              "t": "p",
+              "x": "Hay tres reglas de ortografía. Si el adjetivo acaba en **-e**, solo añades **-r**: nice → nicer. Si acaba en **consonante + y**, cambias la y por **-ier**: happy → happier. Si acaba en **vocal + consonante** con una sola sílaba, doblas la consonante: big → bigger, hot → hotter. Y en el resto de casos, añades **-er**: tall → taller."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This phone is cheaper than my old one.",
+                  "es": "Este teléfono es más barato que mi antiguo."
+                },
+                {
+                  "en": "My brother is older than me.",
+                  "es": "Mi hermano es mayor que yo."
+                },
+                {
+                  "en": "London is bigger than Lisbon.",
+                  "es": "Londres es más grande que Lisboa."
+                },
+                {
+                  "en": "This soup is hotter than the coffee.",
+                  "es": "Esta sopa está más caliente que el café."
+                },
+                {
+                  "en": "The train is faster than the bus.",
+                  "es": "El tren es más rápido que el autobús."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: escribir «more» delante de un comparativo corto. «More bigger» ✗ → «bigger» ✓. Y no uses «that» en vez de «than»: «bigger that» ✗ → «bigger than» ✓. Than es la palabra que introduce el segundo término de la comparación."
+            },
+            {
+              "t": "nota",
+              "x": "Para decir «más… que» con adjetivos de dos sílabas acabados en -y (easy, busy, funny), también se usa -er: easier, busier, funnier. Con el resto de adjetivos largos, verás la forma more en la siguiente lección."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe comparativos cortos",
+            "pasos": [
+              "Escribe el comparativo de: 1) tall 2) cheap 3) nice 4) big 5) happy 6) fast.",
+              "Escribe 4 frases comparando dos cosas de tu casa o de tu vida (por ejemplo: «My bed is bigger than my sofa»).",
+              "Di en voz alta cada frase y tradúcela al español. Después, di tres comparaciones más sobre tu ciudad."
+            ],
+            "comprobacion": "Respuestas: 1) taller, 2) cheaper, 3) nicer, 4) bigger, 5) happier, 6) faster. En tus frases debe aparecer than detrás del segundo término y ningún comparativo debe llevar more. Revisa la ortografía: nicer (no «nicer» sin r), bigger (con doble g), happier (con i)."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f06-m1-l2",
+          "titulo": "Comparativos largos: more … than",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás comparar adjetivos largos con more … than y less … than, como more expensive than o less interesting than.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los adjetivos **largos** (de tres sílabas o más) no admiten el sufijo **-er**. Para compararlos se pone **more** delante del adjetivo, sin cambiarlo, y se completa con **than**. Por ejemplo, «más caro» se dice **more expensive than** y «más interesante» **more interesting than**. Para decir lo contrario (menos), usa **less** igual que **more**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Adjetivo largo",
+                "Comparativo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "expensive (caro)",
+                  "more expensive",
+                  "Taxis are more expensive than buses.",
+                  "Los taxis son más caros que los autobuses."
+                ],
+                [
+                  "interesting (interesante)",
+                  "more interesting",
+                  "This book is more interesting than that one.",
+                  "Este libro es más interesante que aquel."
+                ],
+                [
+                  "beautiful (bonito)",
+                  "more beautiful",
+                  "Paris is more beautiful than I thought.",
+                  "París es más bonito de lo que pensaba."
+                ],
+                [
+                  "important (importante)",
+                  "more important",
+                  "Health is more important than money.",
+                  "La salud es más importante que el dinero."
+                ],
+                [
+                  "expensive (caro)",
+                  "less expensive",
+                  "This hotel is less expensive than the other one.",
+                  "Este hotel es menos caro que el otro."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Un detalle importante"
+            },
+            {
+              "t": "p",
+              "x": "El adjetivo **no cambia** cuando usas more o less: nunca digas «more expensiver» ni «more cheaper». Además, algunos adjetivos de dos sílabas también usan more, como **famous** (famoso): more famous than. La regla práctica es: si el adjetivo tiene tres sílabas o más, usa more; si tiene dos, prueba primero con -er y, si suena raro, usa more."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This test is more difficult than the last one.",
+                  "es": "Este examen es más difícil que el anterior."
+                },
+                {
+                  "en": "Italian food is more delicious than I expected.",
+                  "es": "La comida italiana es más deliciosa de lo que esperaba."
+                },
+                {
+                  "en": "Cycling is less dangerous than driving.",
+                  "es": "Ir en bici es menos peligroso que conducir."
+                },
+                {
+                  "en": "My new job is more relaxing than my old one.",
+                  "es": "Mi nuevo trabajo es más relajante que el anterior."
+                },
+                {
+                  "en": "She is more famous than her brother.",
+                  "es": "Ella es más famosa que su hermano."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: mezclar las dos formas. «More cheaper» ✗ → «cheaper» ✓ (adjetivo corto); «more expensive» ✓ (largo). Y no uses «more» y «-er» juntos, que suena muy mal. Cuidado también con less frente a fewer: less va con incontables y adjetivos (less money), mientras que fewer va con contables (fewer people)."
+            },
+            {
+              "t": "nota",
+              "x": "Para decir «menos… que» con los adjetivos cortos también usas less, no una forma especial: «It's less cheap» no es natural, mejor usa «It's more expensive». La comparación de menos con adjetivos cortos casi siempre se evita."
+            }
+          ],
+          "practica": {
+            "titulo": "Compara con more y less",
+            "pasos": [
+              "Escribe el comparativo con more o less de: 1) expensive 2) interesting 3) important 4) beautiful 5) difficult.",
+              "Escribe 3 frases comparando dos actividades de tu semana (por ejemplo: «Cooking is more relaxing than cleaning»).",
+              "Escribe una frase con less y otra con more, y di ambas en voz alta."
+            ],
+            "comprobacion": "Respuestas: 1) more expensive, 2) more interesting, 3) more important, 4) more beautiful, 5) more difficult. En tus frases, cada adjetivo largo debe ir precedido de more o less, sin terminación -er. Revisa que no aparezca «more» junto a un adjetivo corto."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f06-m1-l3",
+          "titulo": "as … as y comparativos irregulares",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir que dos cosas son iguales con as … as, negar esa igualdad y usar better y worse.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando quieres decir que dos cosas son **igual de** (tan… como), no usas el comparativo: usas **as … as** con el adjetivo en su **forma base**, sin -er ni more. Para negarlo (no tan… como), usas **not as … as**. Y hay dos adjetivos muy frecuentes que tienen comparativos irregulares: **good** (bueno) → **better** y **bad** (malo) → **worse**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estructura",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "as + adjetivo + as",
+                  "tan… como",
+                  "She is as tall as her father.",
+                  "Ella es tan alta como su padre."
+                ],
+                [
+                  "not as + adjetivo + as",
+                  "no tan… como",
+                  "This bag is not as heavy as that one.",
+                  "Esta bolsa no es tan pesada como aquella."
+                ],
+                [
+                  "good → better",
+                  "mejor (comparativo)",
+                  "This café is better than the other one.",
+                  "Esta cafetería es mejor que la otra."
+                ],
+                [
+                  "bad → worse",
+                  "peor (comparativo)",
+                  "The weather is worse today.",
+                  "Hoy el tiempo está peor."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se usa"
+            },
+            {
+              "t": "p",
+              "x": "El **as … as** es muy útil para decir «igual de». Recuerda que el adjetivo se queda en su forma normal, aunque sea largo: «as expensive as» (tan caro como). Y **better** y **worse** sustituyen a gooder y badder, que no existen. En inglés hablado también se usa **as good as** (tan bueno como) con naturalidad."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "My sister is as clever as my brother.",
+                  "es": "Mi hermana es tan lista como mi hermano."
+                },
+                {
+                  "en": "This jacket is not as warm as the other one.",
+                  "es": "Esta chaqueta no es tan calentita como la otra."
+                },
+                {
+                  "en": "Your English is getting better every day.",
+                  "es": "Tu inglés mejora cada día."
+                },
+                {
+                  "en": "The food was worse than last time.",
+                  "es": "La comida estaba peor que la última vez."
+                },
+                {
+                  "en": "Public transport is as expensive as a taxi here.",
+                  "es": "El transporte público es tan caro como un taxi aquí."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar gooder o badder ✗ → better y worse ✓. Y en el as … as no se usa el comparativo: «as bigger as» ✗ → «as big as» ✓. Otro error frecuente es olvidar el segundo as: «as tall my father» ✗ → «as tall as my father» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "En la comparación, después de than o as se usa el pronombre de objeto en el habla: «taller than me» es lo más natural. En un nivel formal también se oye «taller than I am»."
+            }
+          ],
+          "practica": {
+            "titulo": "Iguales, mejores y peores",
+            "pasos": [
+              "Escribe 3 frases con as … as sobre personas o cosas que conoces (por ejemplo: «My car is as old as yours»).",
+              "Escribe 2 frases con not as … as que sean verdad para ti.",
+              "Escribe 2 frases con better y worse sobre comida, tiempo o transporte, y tradúcelas."
+            ],
+            "comprobacion": "Revisa que en as … as el adjetivo esté en forma base (as tall as, no as taller as) y que better y worse sustituyan a good y bad en la comparación. Las frases con not as … as deben ser negativas y tener el segundo as al final."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil-grammar"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "My house is ___ than yours.",
+          "o": [
+            "big",
+            "more big",
+            "bigger",
+            "biggest"
+          ],
+          "c": 2,
+          "e": "Big es un adjetivo corto y la comparación se hace con -er: bigger (se dobla la g). «More big» y «biggest» no sirven para comparar dos cosas."
+        },
+        {
+          "p": "This book is ___ interesting than the other one.",
+          "o": [
+            "more",
+            "most",
+            "bigger",
+            "as"
+          ],
+          "c": 0,
+          "e": "Interesting tiene tres sílabas, así que es un adjetivo largo y se compara con more: more interesting than. Bigger solo va con adjetivos cortos."
+        },
+        {
+          "p": "¿Cuál es el comparativo de «happy»?",
+          "o": [
+            "happyer",
+            "more happy",
+            "happier",
+            "happiest"
+          ],
+          "c": 2,
+          "e": "Happy acaba en consonante + y, así que la y cambia a -ier: happier. Happyer y more happy son incorrectos."
+        },
+        {
+          "p": "She is ___ tall ___ her mother.",
+          "o": [
+            "so … as",
+            "as … as",
+            "more … than",
+            "as … than"
+          ],
+          "c": 1,
+          "e": "Para decir que dos cosas son iguales se usa as … as: as tall as her mother (tan alta como su madre)."
+        },
+        {
+          "p": "My car is ___ than yours. (good)",
+          "o": [
+            "gooder",
+            "more good",
+            "good than",
+            "better"
+          ],
+          "c": 3,
+          "e": "El comparativo irregular de good es better. Gooder no existe y more good y good than no son correctos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "más grande (big)",
+          "r": "bigger"
+        },
+        {
+          "f": "más feliz (happy)",
+          "r": "happier"
+        },
+        {
+          "f": "más caro (expensive)",
+          "r": "more expensive"
+        },
+        {
+          "f": "más barato (cheap)",
+          "r": "cheaper"
+        },
+        {
+          "f": "tan rápido como",
+          "r": "as fast as"
+        },
+        {
+          "f": "mejor (comparativo de good)",
+          "r": "better"
+        },
+        {
+          "f": "peor (comparativo de bad)",
+          "r": "worse"
+        }
+      ]
+    },
+    {
+      "id": "f06-m2",
+      "titulo": "Superlativos",
+      "lecciones": [
+        {
+          "id": "f06-m2-l1",
+          "titulo": "Superlativos cortos: the -est",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir que algo es «el más» de un grupo con adjetivos cortos, usando the + -est, como the tallest o the cheapest.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **superlativo** sirve para decir que algo es **el más** de todos: el más alto, el más barato, el mejor. Con los adjetivos **cortos** se forma añadiendo **-est** al adjetivo y poniendo **the** delante: **the tallest** (el más alto). Igual que en español, el superlativo casi siempre lleva un artículo y un grupo al que se compara."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Adjetivo",
+                "Superlativo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "tall (alto)",
+                  "the tallest",
+                  "Everest is the tallest mountain.",
+                  "El Everest es la montaña más alta."
+                ],
+                [
+                  "cheap (barato)",
+                  "the cheapest",
+                  "This is the cheapest hotel in town.",
+                  "Este es el hotel más barato de la ciudad."
+                ],
+                [
+                  "nice (agradable)",
+                  "the nicest",
+                  "She is the nicest person I know.",
+                  "Es la persona más agradable que conozco."
+                ],
+                [
+                  "big (grande)",
+                  "the biggest",
+                  "Madrid is the biggest city here.",
+                  "Madrid es la ciudad más grande de aquí."
+                ],
+                [
+                  "happy (feliz)",
+                  "the happiest",
+                  "He is the happiest man today.",
+                  "Es el hombre más feliz hoy."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se escribe"
+            },
+            {
+              "t": "p",
+              "x": "Las mismas reglas de ortografía que en el comparativo. Si acaba en **-e**, solo añades **-st**: nice → the nicest. Si acaba en **consonante + y**, cambias la y por **-iest**: happy → the happiest. Si es vocal + consonante en una sílaba, doblas la consonante: big → the biggest. En el resto, añades **-est**: tall → the tallest."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This is the oldest building in the city.",
+                  "es": "Este es el edificio más antiguo de la ciudad."
+                },
+                {
+                  "en": "Tom is the fastest runner in our team.",
+                  "es": "Tom es el corredor más rápido de nuestro equipo."
+                },
+                {
+                  "en": "It was the coldest day of the year.",
+                  "es": "Fue el día más frío del año."
+                },
+                {
+                  "en": "Mario is the funniest of my friends.",
+                  "es": "Mario es el más gracioso de mis amigos."
+                },
+                {
+                  "en": "This is the easiest exercise in the book.",
+                  "es": "Este es el ejercicio más fácil del libro."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: olvidar el artículo the. «Everest is tallest mountain» ✗ → «Everest is the tallest mountain» ✓. Y no uses -est y most juntos: «the most tallest» ✗. Con adjetivos cortos, el superlativo se forma solo con -est."
+            },
+            {
+              "t": "nota",
+              "x": "Para indicar el grupo, usa in con lugares y grupos (the best in the class, the biggest in the world) y of con un grupo de cosas o personas (the tallest of the three brothers)."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe el más de cada grupo",
+            "pasos": [
+              "Escribe el superlativo con the de: 1) small 2) cheap 3) nice 4) big 5) happy 6) old.",
+              "Escribe 3 frases con superlativos sobre tu ciudad, tu casa o tu familia (por ejemplo: «My mother is the best cook in the family»).",
+              "Di en voz alta cada frase y añade in o of para indicar el grupo."
+            ],
+            "comprobacion": "Respuestas: 1) the smallest, 2) the cheapest, 3) the nicest, 4) the biggest, 5) the happiest, 6) the oldest. En tus frases, cada superlativo corto debe llevar the delante y terminar en -est, y el grupo debe ir con in o of."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f06-m2-l2",
+          "titulo": "Superlativos largos: the most",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás formar superlativos largos con the most y the least, como the most interesting o the least expensive.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Con los adjetivos **largos** (tres sílabas o más) no se usa -est. El superlativo se forma con **the most** (el más) delante del adjetivo sin cambiarlo. Para decir lo contrario (el menos), se usa **the least**. Es igual que el comparativo con more, pero con el artículo the."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Adjetivo largo",
+                "Superlativo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "expensive (caro)",
+                  "the most expensive",
+                  "This is the most expensive watch in the shop.",
+                  "Es el reloj más caro de la tienda."
+                ],
+                [
+                  "interesting (interesante)",
+                  "the most interesting",
+                  "It's the most interesting book I've read.",
+                  "Es el libro más interesante que he leído."
+                ],
+                [
+                  "beautiful (bonito)",
+                  "the most beautiful",
+                  "Venice is one of the most beautiful cities.",
+                  "Venecia es una de las ciudades más bonitas."
+                ],
+                [
+                  "important (importante)",
+                  "the most important",
+                  "Sleep is the most important thing.",
+                  "Dormir es lo más importante."
+                ],
+                [
+                  "expensive (caro)",
+                  "the least expensive",
+                  "This is the least expensive option.",
+                  "Esta es la opción menos cara."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Un detalle sobre los adjetivos de dos sílabas"
+            },
+            {
+              "t": "p",
+              "x": "Algunos adjetivos de dos sílabas usan **the most**, como **famous** (famoso): the most famous. Con los acabados en -y, como **easy** o **busy**, se usa la forma corta: the easiest, the busiest. Cuando dudes, la regla práctica es: tres sílabas o más, the most; dos sílabas acabadas en -y, the -iest; el resto, prueba con -est y, si suena raro, usa the most."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This is the most difficult question of the test.",
+                  "es": "Es la pregunta más difícil del examen."
+                },
+                {
+                  "en": "Japanese food is one of the most delicious in the world.",
+                  "es": "La comida japonesa es una de las más deliciosas del mundo."
+                },
+                {
+                  "en": "He is the most famous actor in the country.",
+                  "es": "Es el actor más famoso del país."
+                },
+                {
+                  "en": "Which is the least expensive flight?",
+                  "es": "¿Cuál es el vuelo menos caro?"
+                },
+                {
+                  "en": "She chose the least dangerous route.",
+                  "es": "Eligió la ruta menos peligrosa."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: mezclar -est con most. «The most cheapest» ✗ → «the cheapest» ✓ (adjetivo corto). Y «the most expensivest» ✗ → «the most expensive» ✓. Si el adjetivo es largo, solo the most; si es corto, solo -est."
+            },
+            {
+              "t": "nota",
+              "x": "En inglés hablado es muy natural decir «It's the best» o «It's the most amazing» para exagerar algo positivo. Es una forma muy útil de dar tu opinión con fuerza."
+            }
+          ],
+          "practica": {
+            "titulo": "Superlativos con most y least",
+            "pasos": [
+              "Escribe el superlativo con the most o the least de: 1) dangerous 2) popular 3) important 4) difficult 5) beautiful.",
+              "Escribe 3 frases sobre tus películas, comidas o lugares favoritos con the most o the least.",
+              "Di en voz alta la frase «It's the most interesting thing I did this year» con tu propia actividad."
+            ],
+            "comprobacion": "Respuestas: 1) the most dangerous (o the least dangerous), 2) the most popular, 3) the most important, 4) the most difficult, 5) the most beautiful. En tus frases, los adjetivos largos deben ir precedidos de the most o the least y no llevar -est."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f06-m2-l3",
+          "titulo": "Superlativos irregulares: the best y the worst",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar los superlativos irregulares the best y the worst y expresiones con ellos para dar opiniones.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Como en el comparativo, **good** y **bad** tienen superlativos irregulares: **the best** (el mejor) y **the worst** (el peor). No se dice «the goodest» ni «the badest». Son muy frecuentes en la conversación, sobre todo para dar opiniones: «It's the best day of my life» (es el mejor día de mi vida)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Adjetivo",
+                "Comparativo",
+                "Superlativo",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "good (bueno)",
+                  "better (mejor)",
+                  "the best (el mejor)",
+                  "He is the best player in the team."
+                ],
+                [
+                  "bad (malo)",
+                  "worse (peor)",
+                  "the worst (el peor)",
+                  "It was the worst day of my life."
+                ],
+                [
+                  "much / many (mucho)",
+                  "more (más)",
+                  "the most (el más)",
+                  "She has the most books."
+                ],
+                [
+                  "little (poco)",
+                  "less (menos)",
+                  "the least (el menos)",
+                  "This is the least important detail."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Expresiones útiles"
+            },
+            {
+              "t": "p",
+              "x": "Con **the best** y **the worst** se forman muchas expresiones muy naturales para hablar de tu vida y tus gustos. Por ejemplo, **the best part** (la mejor parte), **the worst thing** (lo peor), **the best way to** (la mejor forma de), y **at best / at worst** (en el mejor / en el peor de los casos)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "This is the best pizza I've ever eaten.",
+                  "es": "Es la mejor pizza que he comido nunca."
+                },
+                {
+                  "en": "Sleeping late was the worst decision.",
+                  "es": "Dormir hasta tarde fue la peor decisión."
+                },
+                {
+                  "en": "The best part of the trip was the food.",
+                  "es": "Lo mejor del viaje fue la comida."
+                },
+                {
+                  "en": "It's the best way to learn English: practise every day.",
+                  "es": "Es la mejor forma de aprender inglés: practicar cada día."
+                },
+                {
+                  "en": "The weather was bad, but at worst it would rain.",
+                  "es": "El tiempo era malo, pero en el peor de los casos llovería."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «the goodest» ✗, «the badest» ✗, «the most good» ✗ → «the best» ✓ y «the worst» ✓. Y no confundas worst (el peor) con worse (peor, comparativo): «It's worse than yesterday» es comparar; «It's the worst» es decir que es el peor de todos."
+            },
+            {
+              "t": "nota",
+              "x": "Para expresar que algo es mucho mejor de todo, puedes decir «by far the best» (con diferencia, el mejor). Es una expresión muy natural y muy usada."
+            }
+          ],
+          "practica": {
+            "titulo": "Opina con the best y the worst",
+            "pasos": [
+              "Escribe 3 frases con the best sobre tus cosas favoritas (comida, lugar, película).",
+              "Escribe 2 frases con the worst sobre algo que no te guste.",
+              "Escribe una frase con better y otra con the best sobre el mismo tema (por ejemplo: «This café is better than the other one. It's the best café in town»)."
+            ],
+            "comprobacion": "Revisa que el superlativo sea the best o the worst (nunca the goodest o the badest). En la frase comparativa con better, debe haber than; en la frase de superlativo no debe aparecer than. Asegúrate de que la frase con the best o the worst tenga un grupo o lugar claro al final, si quieres indicarlo."
+          },
+          "recursos": [
+            "englishclub",
+            "bbc-learning"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Everest is ___ mountain in the world. (high)",
+          "o": [
+            "the highest",
+            "the most high",
+            "highest",
+            "the higher"
+          ],
+          "c": 0,
+          "e": "High es un adjetivo corto, así que el superlativo es the highest. The most high no se usa con adjetivos cortos, y the higher es un comparativo."
+        },
+        {
+          "p": "This is ___ restaurant in town. (expensive)",
+          "o": [
+            "the more expensive",
+            "the most expensive",
+            "the expensivest",
+            "the most expensivest"
+          ],
+          "c": 1,
+          "e": "Expensive tiene tres sílabas, así que es un adjetivo largo y el superlativo es the most expensive. Expensivest no existe."
+        },
+        {
+          "p": "She is ___ student in our class. (good)",
+          "o": [
+            "the good",
+            "the gooder",
+            "the better",
+            "the best"
+          ],
+          "c": 3,
+          "e": "Good tiene un superlativo irregular: the best (el mejor). The better es un comparativo y los demás no existen."
+        },
+        {
+          "p": "¿Cómo se dice «el más fácil»?",
+          "o": [
+            "the easyest",
+            "the most easy",
+            "the easiest",
+            "the more easy"
+          ],
+          "c": 2,
+          "e": "Easy acaba en -y, así que se cambia la y por -iest: the easiest. The most easy y the easyest son incorrectos."
+        },
+        {
+          "p": "It was ___ day of my life. (bad)",
+          "o": [
+            "the baddest",
+            "the worst",
+            "the worse",
+            "the most bad"
+          ],
+          "c": 1,
+          "e": "Bad tiene un superlativo irregular: the worst (el peor). Worse es comparativo (peor, entre dos) y el resto no es correcto."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "el más alto (tall)",
+          "r": "the tallest"
+        },
+        {
+          "f": "el más caro (expensive)",
+          "r": "the most expensive"
+        },
+        {
+          "f": "el mejor",
+          "r": "the best"
+        },
+        {
+          "f": "el peor",
+          "r": "the worst"
+        },
+        {
+          "f": "el menos caro",
+          "r": "the least expensive"
+        },
+        {
+          "f": "el más barato (cheap)",
+          "r": "the cheapest"
+        },
+        {
+          "f": "el más bonito (beautiful)",
+          "r": "the most beautiful"
+        }
+      ]
+    },
+    {
+      "id": "f06-m3",
+      "titulo": "Contables e incontables",
+      "lecciones": [
+        {
+          "id": "f06-m3-l1",
+          "titulo": "Contables e incontables",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás distinguir sustantivos contables de incontables y usar correctamente su forma en singular y en plural.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En inglés, los sustantivos se dividen en **contables** y **incontables**. Un sustantivo **contable** se puede contar en unidades (one apple, two apples). Un sustantivo **incontable** es una masa o una idea que no se separa en unidades (water, rice, information): no tiene plural y se usa con verbo en singular. En español ocurre algo parecido con «agua» o «arroz», pero en inglés hay que tenerlo muy presente porque cambia la forma."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Contables (se pueden contar)",
+                "Incontables (no se cuentan)",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "an apple / two apples",
+                  "water, rice",
+                  "una manzana / agua, arroz"
+                ],
+                [
+                  "a chair / three chairs",
+                  "furniture",
+                  "una silla / muebles"
+                ],
+                [
+                  "a book / five books",
+                  "information",
+                  "un libro / información"
+                ],
+                [
+                  "a friend / many friends",
+                  "advice",
+                  "un amigo / consejo"
+                ],
+                [
+                  "a job / two jobs",
+                  "money",
+                  "un trabajo / dinero"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se usan"
+            },
+            {
+              "t": "p",
+              "x": "Con los contables, puedes usar **a / an** en singular y el plural (-s). Con los incontables, **no** usas a/an ni plural: decimos **some water**, **some advice** o **a glass of water**, **a piece of advice**. Y el verbo va en singular: «The water is cold» (el agua está fría), «The information is correct» (la información es correcta)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I need some information about the bus times.",
+                  "es": "Necesito información sobre los horarios del autobús."
+                },
+                {
+                  "en": "She gave me a useful piece of advice.",
+                  "es": "Me dio un consejo muy útil."
+                },
+                {
+                  "en": "The furniture in this flat is very old.",
+                  "es": "Los muebles de este piso son muy viejos."
+                },
+                {
+                  "en": "I have two jobs and I don't have much free time.",
+                  "es": "Tengo dos trabajos y no tengo mucho tiempo libre."
+                },
+                {
+                  "en": "There are many books on the shelf.",
+                  "es": "Hay muchos libros en la estantería."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Errores típicos con incontables: «informations» ✗ → «information» ✓; «advices» ✗ → «advice» ✓; «furnitures» ✗ → «furniture» ✓; «a bread» ✗ → «a loaf of bread» o «some bread» ✓. Y «a work» ✗ → «a job» ✓ (trabajo como empleo) o «some work» (trabajo como tarea)."
+            },
+            {
+              "t": "nota",
+              "x": "Para contar un incontable, usa una unidad: a bottle of water (una botella de agua), a piece of cake (un trozo de tarta), two pieces of advice (dos consejos). Lo verás más en detalle en la lección sobre envases y cantidades."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasifica y corrige",
+            "pasos": [
+              "Clasifica estas palabras en contables o incontables: bread, chair, money, friend, music, time, apple, advice.",
+              "Corrige estas frases: 1) I need an information. 2) She gave me two advices. 3) The furnitures are new. 4) I have a bread.",
+              "Escribe 3 frases con sustantivos incontables de tu vida (por ejemplo: «I drink a lot of water»)."
+            ],
+            "comprobacion": "Clasificación: contables → chair, friend, apple. Incontables → bread, money, music, time, advice. Corrección: 1) I need some information. 2) She gave me some advice. 3) The furniture is new. 4) I have some bread (o a loaf of bread). En tus frases, los incontables no deben llevar -s ni a/an."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f06-m3-l2",
+          "titulo": "much, many y a lot of",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás expresar cantidades grandes con many, much y a lot of, y elegir la forma correcta según sea contable o incontable.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para decir «mucho» o «muchos», en inglés la palabra cambia según el sustantivo: **many** va con contables en plural (many friends), y **much** con incontables (much time). En frases afirmativas, la forma más natural es **a lot of**, que sirve para los dos tipos de sustantivo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Va con",
+                "Uso frecuente",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "many",
+                  "contables en plural",
+                  "preguntas y negativas",
+                  "Do you have many friends?",
+                  "¿Tienes muchos amigos?"
+                ],
+                [
+                  "much",
+                  "incontables",
+                  "preguntas y negativas",
+                  "There isn't much water.",
+                  "No hay mucha agua."
+                ],
+                [
+                  "a lot of",
+                  "contables e incontables",
+                  "afirmativas",
+                  "I drink a lot of water.",
+                  "Bebo mucha agua."
+                ],
+                [
+                  "lots of",
+                  "contables e incontables",
+                  "afirmativas, más informal",
+                  "She has lots of ideas.",
+                  "Tiene muchas ideas."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cuándo usar cada una"
+            },
+            {
+              "t": "p",
+              "x": "En una frase afirmativa es más natural decir **a lot of** o **lots of**: «We have a lot of work» (tenemos mucho trabajo). **Many** y **much** suenan más en preguntas y negativas: «How many people came?» (¿cuánta gente vino?), «I don't have much time» (no tengo mucho tiempo). Pero **much** también se puede usar en una afirmación en un estilo formal: «We spent much money» (gastamos mucho dinero)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "We have a lot of homework this week.",
+                  "es": "Tenemos muchos deberes esta semana."
+                },
+                {
+                  "en": "Did you take many photos on holiday?",
+                  "es": "¿Hiciste muchas fotos en vacaciones?"
+                },
+                {
+                  "en": "I don't have much energy today.",
+                  "es": "Hoy no tengo mucha energía."
+                },
+                {
+                  "en": "There were lots of people at the market.",
+                  "es": "Había muchísima gente en el mercado."
+                },
+                {
+                  "en": "She doesn't eat much meat.",
+                  "es": "No come mucha carne."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «much people» ✗ → «many people» ✓ (people es plural). Y «many water» ✗ → «much water» ✓ (water es incontable). Y en afirmativa, evita «I have much friends» ✗: mejor «I have a lot of friends» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "En la conversación, a lot of y lots of se usan casi siempre. Si te cuesta decidir, usa a lot of en afirmativas y many o much en preguntas y negativas: esa regla te funcionará casi siempre."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige many, much o a lot of",
+            "pasos": [
+              "Completa con many, much o a lot of: 1) I don't have ___ money. 2) How ___ cars are in the car park? 3) We have ___ rain this month. 4) She has ___ good friends.",
+              "Escribe 2 preguntas con How many y How much sobre tu semana.",
+              "Responde a esas preguntas con una frase afirmativa con a lot of."
+            ],
+            "comprobacion": "Respuestas: 1) much (incontable, negativa), 2) many (contable plural, pregunta), 3) a lot of (afirmativa con incontable), 4) a lot of o many (afirmativa con contable plural; mejor a lot of en habla). En las preguntas, How many va con contables y How much con incontables."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishclub"
+          ]
+        },
+        {
+          "id": "f06-m3-l3",
+          "titulo": "a little, a few y how much / how many",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir «un poco» o «unos pocos» con a little y a few, y preguntar cantidades con how much y how many.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para decir «un poco de» o «unos pocos», usa **a little** con incontables y **a few** con contables en plural. Tienen un matiz positivo: «a few» y «a little» dicen que hay algo, aunque poco. Si quitas el **a**, cambia el sentido a algo negativo: **few** y **little** significan «casi ninguno» o «casi nada»."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Expresión",
+                "Va con",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "a little",
+                  "incontables",
+                  "un poco de",
+                  "I need a little help.",
+                  "Necesito un poco de ayuda."
+                ],
+                [
+                  "a few",
+                  "contables en plural",
+                  "unos pocos",
+                  "I have a few friends here.",
+                  "Tengo unos pocos amigos aquí."
+                ],
+                [
+                  "little",
+                  "incontables",
+                  "casi nada de (negativo)",
+                  "We have little time.",
+                  "Tenemos muy poco tiempo."
+                ],
+                [
+                  "few",
+                  "contables en plural",
+                  "casi ningún (negativo)",
+                  "Few people came.",
+                  "Vino muy poca gente."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Preguntar cantidades"
+            },
+            {
+              "t": "p",
+              "x": "Para preguntar cuánto hay, usa **How much** con incontables («How much money do you have?» ¿cuánto dinero tienes?) y **How many** con contables en plural («How many children do you have?» ¿cuántos hijos tienes?). Para el precio, la pregunta más natural es **How much is it?** (¿cuánto cuesta?)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Can I have a little more coffee?",
+                  "es": "¿Puedo tomar un poco más de café?"
+                },
+                {
+                  "en": "She speaks a few words of Italian.",
+                  "es": "Habla unas pocas palabras de italiano."
+                },
+                {
+                  "en": "How much milk do you want in your tea?",
+                  "es": "¿Cuánta leche quieres en el té?"
+                },
+                {
+                  "en": "How many students are in your class?",
+                  "es": "¿Cuántos alumnos hay en tu clase?"
+                },
+                {
+                  "en": "How much is this bag?",
+                  "es": "¿Cuánto cuesta esta bolsa?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: «a few water» ✗ → «a little water» ✓ (water es incontable). Y «a little friends» ✗ → «a few friends» ✓. Otro error frecuente: decir «How much students?» ✗ → «How many students?» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Atención al matiz: «I have a few friends» suena positivo (tengo algunos amigos), mientras que «I have few friends» suena triste (tengo pocos amigos). Elige según lo que quieras expresar."
+            }
+          ],
+          "practica": {
+            "titulo": "Cuánto y cuántos",
+            "pasos": [
+              "Escribe la forma correcta: 1) ___ water do you drink? (cuánta) 2) ___ cousins do you have? (cuántos) 3) I need ___ sugar. (un poco de) 4) We have ___ friends here. (unos pocos).",
+              "Escribe 3 frases sobre tu día con a little o a few.",
+              "Pregunta en voz alta a un familiar o a ti mismo: «How many hours did you sleep?» y responde."
+            ],
+            "comprobacion": "Respuestas: 1) How much water do you drink? 2) How many cousins do you have? 3) I need a little sugar. 4) We have a few friends here. Revisa que a little vaya con incontables (a little sugar) y a few con contables en plural (a few friends)."
+          },
+          "recursos": [
+            "englishpage",
+            "perfect-english"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál de estas palabras es incontable?",
+          "o": [
+            "apple",
+            "chair",
+            "information",
+            "book"
+          ],
+          "c": 2,
+          "e": "Information es incontable: no tiene plural y se dice some information. Apple, chair y book son contables y se pueden contar."
+        },
+        {
+          "p": "I don't have ___ money.",
+          "o": [
+            "much",
+            "many",
+            "a few",
+            "fewer"
+          ],
+          "c": 0,
+          "e": "Money es incontable, así que en negativa se usa much (mucho). Many va con contables en plural y fewer es el comparativo de pocos."
+        },
+        {
+          "p": "How ___ people came to the party?",
+          "o": [
+            "much",
+            "many",
+            "a lot",
+            "few"
+          ],
+          "c": 1,
+          "e": "People es un plural y se pregunta con How many. How much va con incontables como money o time."
+        },
+        {
+          "p": "I need ___ advice.",
+          "o": [
+            "an advice",
+            "advices",
+            "some advice",
+            "some advices"
+          ],
+          "c": 2,
+          "e": "Advice es incontable: no tiene plural ni se usa con a/an. Por eso se dice some advice (algo de consejo)."
+        },
+        {
+          "p": "Ana has ___ friends in Madrid, only three.",
+          "o": [
+            "a little",
+            "a few",
+            "much",
+            "more"
+          ],
+          "c": 1,
+          "e": "Friends es contable en plural, así que se usa a few (unos pocos). A little va con incontables como water o time."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "consejo (incontable)",
+          "r": "advice"
+        },
+        {
+          "f": "información (incontable)",
+          "r": "information"
+        },
+        {
+          "f": "muebles (incontable)",
+          "r": "furniture"
+        },
+        {
+          "f": "un poco de agua",
+          "r": "a little water"
+        },
+        {
+          "f": "unos pocos amigos",
+          "r": "a few friends"
+        },
+        {
+          "f": "No tengo mucho tiempo",
+          "r": "I don't have much time."
+        },
+        {
+          "f": "Muchos libros",
+          "r": "many books"
+        }
+      ]
+    },
+    {
+      "id": "f06-m4",
+      "titulo": "Cantidades y comida",
+      "lecciones": [
+        {
+          "id": "f06-m4-l1",
+          "titulo": "some, any, no y sus compuestos",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar de cantidades indefinidas con some, any y no, y con los compuestos something, anything, nothing, somebody y nobody.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para hablar de cantidades que no son exactas (algo de, nada de, ningún), en inglés usas **some**, **any** y **no**. La regla es sencilla: **some** va en frases **afirmativas** y en ofertas o peticiones, **any** va en **negativas** y **preguntas**, y **no** sustituye a not any en frases afirmativas con sentido negativo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Uso",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "some",
+                  "afirmativas",
+                  "I have some money.",
+                  "Tengo algo de dinero."
+                ],
+                [
+                  "some",
+                  "ofertas y peticiones",
+                  "Would you like some tea?",
+                  "¿Quieres un poco de té?"
+                ],
+                [
+                  "any",
+                  "negativas",
+                  "I don't have any money.",
+                  "No tengo nada de dinero."
+                ],
+                [
+                  "any",
+                  "preguntas",
+                  "Do you have any milk?",
+                  "¿Tienes algo de leche?"
+                ],
+                [
+                  "no",
+                  "sentido negativo",
+                  "There is no milk.",
+                  "No hay leche."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Los compuestos: something, anything, nothing"
+            },
+            {
+              "t": "p",
+              "x": "Las mismas reglas valen para **some-** y **any-** con personas, cosas y lugares: **something** / **anything** / **nothing** (algo / nada), **somebody** / **anybody** / **nobody** (alguien / nadie), **somewhere** / **anywhere** / **nowhere** (algún lugar / ningún lugar). Con **nothing** o **nobody**, la frase es negativa, así que el verbo va en afirmativo."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I want something sweet.",
+                  "es": "Quiero algo dulce."
+                },
+                {
+                  "en": "Is there anything I can do?",
+                  "es": "¿Hay algo que pueda hacer?"
+                },
+                {
+                  "en": "There is nothing in the fridge.",
+                  "es": "No hay nada en la nevera."
+                },
+                {
+                  "en": "Nobody came to the party.",
+                  "es": "Nadie vino a la fiesta."
+                },
+                {
+                  "en": "Let's go somewhere warm this summer.",
+                  "es": "Vamos a algún lugar cálido este verano."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: la doble negación. «I don't have nothing» ✗ → «I have nothing» ✓ o «I don't have anything» ✓. En inglés estándar solo se niega una vez. Y «Nobody didn't come» ✗ → «Nobody came» ✓: nobody ya es negativo."
+            },
+            {
+              "t": "nota",
+              "x": "En preguntas y ofertas, some puede aparecer igualmente: «Could I have some water?» es una petición amable y muy natural. No es una pregunta con any."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige some, any o no",
+            "pasos": [
+              "Completa con some, any o no: 1) I have ___ time today. 2) Do you have ___ bread? 3) There is ___ sugar in the cupboard. 4) Would you like ___ coffee?",
+              "Escribe 3 frases con something, nothing o nobody sobre tu semana.",
+              "Pregunta a alguien en voz alta: «Did you see anything interesting today?» y responde con una frase."
+            ],
+            "comprobacion": "Respuestas: 1) some (afirmativa) o no (sentido negativo: I have no time), 2) any (pregunta), 3) no (There is no sugar; también vale There isn't any sugar), 4) some (oferta). En tus frases, nothing, nobody y similares no deben ir acompañados de not."
+          },
+          "recursos": [
+            "englishpage",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f06-m4-l2",
+          "titulo": "Envases y cantidades: a bottle of",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pedir y describir cantidades de comida y bebida usando envases y unidades como a bottle of, a slice of o a kilo of.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los incontables (agua, pan, leche, arroz) no se cuentan directamente: se miden con una **unidad**. En inglés esa unidad va seguida de **of** y del producto. Así se dice «una botella de agua» como **a bottle of water**. Es una estructura fija que necesitarás en el supermercado y en el restaurante."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Unidad",
+                "Se usa con",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "a bottle of",
+                  "agua, zumo, vino",
+                  "a bottle of water",
+                  "una botella de agua"
+                ],
+                [
+                  "a glass of",
+                  "agua, zumo, leche",
+                  "a glass of orange juice",
+                  "un vaso de zumo de naranja"
+                ],
+                [
+                  "a cup of",
+                  "café, té",
+                  "a cup of tea",
+                  "una taza de té"
+                ],
+                [
+                  "a loaf of",
+                  "pan",
+                  "a loaf of bread",
+                  "una barra de pan"
+                ],
+                [
+                  "a carton of",
+                  "leche, zumo (envase de cartón)",
+                  "a carton of milk",
+                  "un brik de leche"
+                ],
+                [
+                  "a slice of",
+                  "pizza, pan de molde, pastel",
+                  "a slice of pizza",
+                  "una porción de pizza"
+                ],
+                [
+                  "a kilo of",
+                  "fruta, carne, verdura",
+                  "two kilos of apples",
+                  "dos kilos de manzanas"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo se forma el plural"
+            },
+            {
+              "t": "p",
+              "x": "La unidad es la que se pone en plural, no el producto. Por eso decimos **two bottles of water** (dos botellas de agua) y no «two waters». Y **a bag of rice** (una bolsa de arroz) se hace plural como **three bags of rice**. En la práctica, cuando hay un número, ese número cambia la unidad."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Could I have a cup of coffee, please?",
+                  "es": "¿Me pone una taza de café, por favor?"
+                },
+                {
+                  "en": "We bought two bottles of water and a loaf of bread.",
+                  "es": "Compramos dos botellas de agua y una barra de pan."
+                },
+                {
+                  "en": "I'd like a slice of chocolate cake.",
+                  "es": "Me gustaría un trozo de tarta de chocolate."
+                },
+                {
+                  "en": "Can you buy a carton of milk?",
+                  "es": "¿Puedes comprar un brik de leche?"
+                },
+                {
+                  "en": "Add two kilos of potatoes to the list.",
+                  "es": "Añade dos kilos de patatas a la lista."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: decir «a bread» o «a milk» ✗ → «a loaf of bread» ✓ y «a carton of milk» ✓. Y «two waters» ✗ para pedir agua en botellas: se dice two bottles of water ✓. En inglés británico, en el supermercado también se usa «a packet of crisps» (bolsa de patatas fritas)."
+            },
+            {
+              "t": "nota",
+              "x": "Para pedir sin especificar mucho, puedes decir «some bread» o «some milk» (algo de pan o de leche). El envase es opcional en la conversación cotidiana, pero es muy útil cuando quieres precisar la cantidad."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe tu lista de la compra",
+            "pasos": [
+              "Escribe una lista de 5 productos en inglés con su unidad: por ejemplo, «a bottle of water», «a loaf of bread», «two kilos of apples».",
+              "Escribe 2 frases pidiendo algo en un café con a cup of o a slice of.",
+              "Di en voz alta la lista completa, con la cantidad en número, como si hablaras con el dependiente."
+            ],
+            "comprobacion": "Revisa que la unidad vaya seguida de of (a bottle of water, no «a bottle water»), que las unidades estén en plural cuando hay número (two bottles of water) y que no uses a bread o a milk. Ejemplo de lista correcta: a bottle of water, a loaf of bread, two kilos of apples, a carton of milk, a slice of cheese."
+          },
+          "recursos": [
+            "englishpage",
+            "wordreference"
+          ]
+        },
+        {
+          "id": "f06-m4-l3",
+          "titulo": "En el supermercado y pedir en un café",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás preguntar por productos en el supermercado y pedir algo en una cafetería con frases educadas como I'd like o Could I have.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ahora vas a usar todo lo aprendido en dos situaciones muy comunes: **el supermercado** y **la cafetería**. Para pedir con educación se usan las formas **I'd like** (me gustaría) y **Could I have…?** (¿podría tener…?). Son más amables que decir solo I want, que puede sonar brusco."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Situación",
+                "Frase en inglés",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Preguntar dónde está algo",
+                  "Excuse me, where can I find the rice?",
+                  "Perdone, ¿dónde puedo encontrar el arroz?"
+                ],
+                [
+                  "Preguntar si hay algo",
+                  "Do you have any fresh bread?",
+                  "¿Tienen pan fresco?"
+                ],
+                [
+                  "Pedir algo en la cafetería",
+                  "I'd like a cappuccino, please.",
+                  "Me gustaría un capuchino, por favor."
+                ],
+                [
+                  "Pedir algo con cantidad",
+                  "Could I have a large coffee, please?",
+                  "¿Me pone un café grande, por favor?"
+                ],
+                [
+                  "Preguntar el precio",
+                  "How much is it?",
+                  "¿Cuánto cuesta?"
+                ],
+                [
+                  "Para llevar o tomar aquí",
+                  "To go, please. / For here, please.",
+                  "Para llevar, por favor. / Para tomar aquí, por favor."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo suele ser la conversación"
+            },
+            {
+              "t": "p",
+              "x": "En la cafetería, normalmente te preguntan: **Anything else?** (¿algo más?) o **Would you like anything else?** Puedes responder: **No, that's all, thanks** (no, eso es todo, gracias). Al pagar, la pregunta es **How much is that?** y el dependiente te puede decir **That's four pounds fifty** (son cuatro libras cincuenta). En el supermercado, si no encuentras algo, puedes preguntar a un empleado: **Excuse me, do you have any…?**"
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Hi, I'd like a large latte, please.",
+                  "es": "Hola, me gustaría un café con leche grande, por favor."
+                },
+                {
+                  "en": "Anything else?",
+                  "es": "¿Algo más?"
+                },
+                {
+                  "en": "No, that's all, thanks.",
+                  "es": "No, eso es todo, gracias."
+                },
+                {
+                  "en": "Excuse me, do you have any oat milk?",
+                  "es": "Perdone, ¿tienen leche de avena?"
+                },
+                {
+                  "en": "How much is a bottle of water?",
+                  "es": "¿Cuánto cuesta una botella de agua?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Un error frecuente es decir «I want a coffee» en una cafetería: es gramaticalmente correcto, pero suena brusco; lo habitual es «I'd like a coffee». Y «a cafe» es el local, no la bebida: si quieres un café, di «a coffee»."
+            },
+            {
+              "t": "nota",
+              "x": "En el Reino Unido, la factura se llama bill y en Estados Unidos, check. En el supermercado es habitual decir «Do you need a bag?» para ofrecerte una bolsa. Puedes responder «Yes, please» o «No, thanks»."
+            }
+          ],
+          "practica": {
+            "titulo": "Simula la compra y el café",
+            "pasos": [
+              "Escribe un diálogo de 6 frases en una cafetería: saludo, pedido con I'd like, Anything else?, No, that's all, How much is it? y Thanks.",
+              "Escribe 3 frases para preguntar en un supermercado (dónde está algo, si tienen algún producto, cuánto cuesta).",
+              "Lee el diálogo en voz alta dos veces, cambiando el pedido por algo que te guste."
+            ],
+            "comprobacion": "Revisa que el pedido empiece con I'd like o Could I have, que la pregunta de precio sea How much is it? y que la despedida sea Thanks o Thank you. Ejemplo de diálogo válido: «Hi, I'd like a cappuccino, please.» «Anything else?» «No, that's all, thanks.» «That's three pounds, please.»."
+          },
+          "recursos": [
+            "spanishdict",
+            "englishclub"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Would you like ___ tea?",
+          "o": [
+            "any",
+            "some",
+            "no",
+            "a"
+          ],
+          "c": 1,
+          "e": "En ofertas y peticiones se usa some: Would you like some tea? «Any» se usa en negativas y preguntas normales. «A tea» no es correcto con un incontable."
+        },
+        {
+          "p": "Do you have ___ milk?",
+          "o": [
+            "some",
+            "no",
+            "any",
+            "a milk"
+          ],
+          "c": 2,
+          "e": "En preguntas se usa any: Do you have any milk? «A milk» es incorrecto porque milk es incontable."
+        },
+        {
+          "p": "I have ___ to say.",
+          "o": [
+            "nothing",
+            "anything",
+            "something",
+            "nobody"
+          ],
+          "c": 0,
+          "e": "Nothing significa «nada» y es negativo. Con nothing el verbo va en afirmativo: I have nothing to say (no tengo nada que decir)."
+        },
+        {
+          "p": "A ___ of orange juice, please.",
+          "o": [
+            "bottle",
+            "bag",
+            "glass",
+            "slice"
+          ],
+          "c": 2,
+          "e": "Para bebidas en vaso se usa a glass of: a glass of orange juice. Slice es para porciones sólidas como la pizza."
+        },
+        {
+          "p": "¿Cómo se dice «una barra de pan»?",
+          "o": [
+            "a bread",
+            "a bar of bread",
+            "a piece of breads",
+            "a loaf of bread"
+          ],
+          "c": 3,
+          "e": "La unidad para el pan es a loaf of bread (una barra de pan). A bread y a bar of bread no son expresiones naturales."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Quieres algo de té?",
+          "r": "Would you like some tea?"
+        },
+        {
+          "f": "¿Tienes leche? (pregunta)",
+          "r": "Do you have any milk?"
+        },
+        {
+          "f": "No tengo nada",
+          "r": "I have nothing. / I don't have anything."
+        },
+        {
+          "f": "Nadie vino",
+          "r": "Nobody came."
+        },
+        {
+          "f": "una botella de agua",
+          "r": "a bottle of water"
+        },
+        {
+          "f": "una porción de pizza",
+          "r": "a slice of pizza"
+        },
+        {
+          "f": "Me gustaría un café, por favor",
+          "r": "I'd like a coffee, please."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Comparaciones",
+    "descripcion": "Escribe 10 a 12 frases en inglés comparando dos ciudades, dos teléfonos y dos personas (con su traducción al español). Usa comparativos con -er y more…than, al menos un superlativo, as…as, y expresiones de cantidad con contables e incontables.",
+    "criterios": [
+      "Usa comparativos cortos con -er y largos con more… than, sin mezclarlos (no «more bigger»).",
+      "Incluye al menos un superlativo corto (the -est) y uno largo (the most…), y un superlativo irregular (the best o the worst).",
+      "Usa as…as o not as…as al menos una vez, con el adjetivo en la forma base.",
+      "Distingue contables e incontables con many/much o a lot of, y con a few/a little en al menos dos frases.",
+      "Cada frase en inglés tiene su traducción al español natural, no literal."
+    ]
+  }
+}

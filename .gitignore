@@ -1,0 +1,13 @@
+# Perfil del navegador del acceso de escritorio (datos locales del usuario, no versionar)
+perfil-estudio/
+
+# Dependencias (el proyecto no usa ninguna, pero por si acaso)
+node_modules/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Archivos del sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,10 @@
+{
+  "name": "ciberruta",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validar": "node scripts/validar.mjs",
+    "construir": "node scripts/construir.mjs",
+    "test": "node --test"
+  }
+}

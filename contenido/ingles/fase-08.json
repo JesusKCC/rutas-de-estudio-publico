@@ -1,0 +1,1539 @@
+{
+  "id": "f08",
+  "numero": 8,
+  "titulo": "Posibilidades y consejos: modales y condicionales",
+  "resumen": "Aprenderás a hablar del futuro con will y going to, a expresar obligación, prohibición y consejo con los modales, y a construir frases condicionales para hablar de posibilidades reales e hipotéticas.",
+  "modulos": [
+    {
+      "id": "f08-m1",
+      "titulo": "El futuro",
+      "lecciones": [
+        {
+          "id": "f08-m1-l1",
+          "titulo": "will: predicciones, decisiones, promesas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar del futuro con will para hacer predicciones, tomar decisiones en el momento, ofrecer ayuda y hacer promesas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para hablar del futuro en inglés hay varias formas. La más sencilla es **will**, que se usa igual para todas las personas: **subject + will + verbo en forma base**. No lleva to después de will ni cambia en tercera persona. En la conversación casi siempre se contrae: **I'll**, **you'll**, **she'll**, **we'll**, **they'll**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Forma",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Afirmativa",
+                  "I will call you tomorrow.",
+                  "Te llamaré mañana."
+                ],
+                [
+                  "Contracción",
+                  "I'll call you tomorrow.",
+                  "Te llamaré mañana."
+                ],
+                [
+                  "Tercera persona (sin -s)",
+                  "She will be here at six.",
+                  "Ella estará aquí a las seis."
+                ],
+                [
+                  "Negativa",
+                  "We won't be late.",
+                  "No llegaremos tarde."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Para qué se usa will"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Predicción (sin evidencia clara o como opinión): It will be sunny tomorrow. (Mañana hará sol.)",
+                "Decisión tomada en el momento de hablar: I'll have the soup, please. (Tomaré la sopa, por favor.)",
+                "Oferta de ayuda: I'll help you with the bags. (Te ayudo con las bolsas.)",
+                "Promesa: I'll be back soon. (Volveré pronto.)"
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I think you'll love this book.",
+                  "es": "Creo que te va a encantar este libro."
+                },
+                {
+                  "en": "Don't worry, I'll pay for lunch.",
+                  "es": "No te preocupes, yo pago la comida."
+                },
+                {
+                  "en": "Wait a moment. I'll get my keys.",
+                  "es": "Espera un momento. Cojo mis llaves."
+                },
+                {
+                  "en": "I promise I'll call you tonight.",
+                  "es": "Te prometo que te llamo esta noche."
+                },
+                {
+                  "en": "They will probably win the match.",
+                  "es": "Probablemente ganarán el partido."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: añadir to después de will o usar -s en tercera persona. «I will to go» ✗ → «I will go» ✓. «He will goes» ✗ → «He will go» ✓. Will es igual para todos los sujetos."
+            },
+            {
+              "t": "nota",
+              "x": "Con I y we, en inglés formal se dice shall (Shall I open the window?), pero en el inglés del día a día casi todo el mundo usa will. Puedes olvidarte de shall por ahora."
+            }
+          ],
+          "practica": {
+            "titulo": "Predice y decide con will",
+            "pasos": [
+              "Escribe 3 predicciones sobre tu vida o el mundo dentro de diez años, usando will.",
+              "Imagina que un amigo tiene las manos llenas. Escribe 2 ofertas de ayuda con I'll.",
+              "Traduce: «Creo que mañana llamaré a mi madre. Te prometo que volveré pronto.»"
+            ],
+            "comprobacion": "Traducción de referencia: «I think I'll call my mother tomorrow. I promise I'll be back soon.» Revisa que tras will vaya siempre el verbo en forma base, sin to y sin -s, y que las decisiones del momento usen I'll."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "perfect-english"
+          ]
+        },
+        {
+          "id": "f08-m1-l2",
+          "titulo": "going to: planes e intenciones",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hablar de planes e intenciones decididos de antemano con be going to y de predicciones basadas en lo que ves ahora.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La estructura **be going to + verbo en forma base** también habla del futuro. Se usa cuando ya **has decidido** hacer algo antes de hablar, o cuando hay **pruebas en el presente** de que algo va a pasar. La forma del verbo be cambia según el sujeto: **I'm going to**, **you're going to**, **he's going to**, **we're going to**, **they're going to**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Uso",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Plan o intención (ya decidido)",
+                  "I'm going to study tonight.",
+                  "Voy a estudiar esta noche."
+                ],
+                [
+                  "Predicción con pruebas actuales",
+                  "Look at those clouds. It's going to rain.",
+                  "Mira esas nubes. Va a llover."
+                ],
+                [
+                  "Pregunta",
+                  "Are you going to come with us?",
+                  "¿Vas a venir con nosotros?"
+                ],
+                [
+                  "Negativa",
+                  "She isn't going to sell her car.",
+                  "No va a vender su coche."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "going to frente a will para planes"
+            },
+            {
+              "t": "p",
+              "x": "Si ya tenías la idea antes de hablar, usa **going to**: «I'm going to visit my aunt this weekend» (voy a visitar a mi tía este fin de semana). Si la decisión nace ahora mismo, usa **will**: «I'll visit her too!» (¡yo también la visitaré!). Ya lo verás mejor en la lección 3."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "We're going to move to a bigger flat next year.",
+                  "es": "Vamos a mudarnos a un piso más grande el año que viene."
+                },
+                {
+                  "en": "Oh no! The glass is going to fall!",
+                  "es": "¡Oh, no! ¡El vaso va a caerse!"
+                },
+                {
+                  "en": "What are you going to do this afternoon?",
+                  "es": "¿Qué vas a hacer esta tarde?"
+                },
+                {
+                  "en": "He's going to be a doctor.",
+                  "es": "Va a ser médico."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: olvidar el verbo be. «I going to travel» ✗ → «I'm going to travel» ✓. Y no uses will para un plan que ya tienes decidido y organizado si te preguntan por él: «I'm going to…» suena más natural."
+            },
+            {
+              "t": "nota",
+              "x": "En la conversación rápida, going to suena como «gonna» (/ˈɡʌnə/). Es muy frecuente en inglés hablado, pero en escritura formal escribe siempre going to."
+            }
+          ],
+          "practica": {
+            "titulo": "Habla de tus planes",
+            "pasos": [
+              "Escribe 4 planes para esta semana con I'm going to + verbo.",
+              "Escribe 2 predicciones con going to basadas en algo que ves ahora (el cielo, la comida, el tráfico).",
+              "Traduce: «Vamos a cenar fuera esta noche. Va a llover, ¿verdad?»"
+            ],
+            "comprobacion": "Traducción de referencia: «We're going to have dinner out tonight. It's going to rain, isn't it?». Revisa que haya siempre be (am, is, are) antes de going to, y que las predicciones con going to tengan una prueba visible."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f08-m1-l3",
+          "titulo": "will vs going to; won't",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás elegir entre will y going to según si la decisión es previa o nueva, y usar won't para negarte o para rechazar algo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Will y going to se traducen casi igual en español («hará», «va a hacer»), por eso es fácil confundirlos. La diferencia está en el **momento de la decisión**. Si decides **en el momento de hablar**, usa **will**. Si ya lo habías decidido o tienes una **prueba visible**, usa **going to**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Situación",
+                "Forma",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Decisión tomada ahora",
+                  "will",
+                  "OK, I'll take the blue one.",
+                  "Vale, me llevo el azul."
+                ],
+                [
+                  "Plan decidido antes",
+                  "going to",
+                  "I'm going to take the blue one.",
+                  "Me voy a llevar el azul (ya lo tenía pensado)."
+                ],
+                [
+                  "Predicción con prueba visible",
+                  "going to",
+                  "Careful! You're going to drop it.",
+                  "¡Cuidado! Lo vas a tirar."
+                ],
+                [
+                  "Predicción de opinión",
+                  "will",
+                  "I think it will be a good film.",
+                  "Creo que será una buena película."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Won't: la negativa de will"
+            },
+            {
+              "t": "p",
+              "x": "**Won't** (will not) tiene dos usos. El primero es negar algo en el futuro: «I won't be late» (no llegaré tarde). El segundo es **rechazar** o **negarse**, con cosas o máquinas: «The car won't start» significa «el coche no arranca», y «She won't listen» significa «ella no quiere escuchar»."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I won't tell anyone your secret.",
+                  "es": "No le contaré tu secreto a nadie."
+                },
+                {
+                  "en": "The door won't open.",
+                  "es": "La puerta no se abre."
+                },
+                {
+                  "en": "He won't come to the party, he's too tired.",
+                  "es": "No va a venir a la fiesta, está demasiado cansado."
+                },
+                {
+                  "en": "Don't worry. It won't hurt.",
+                  "es": "No te preocupes. No dolerá."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar going to para una decisión instantánea. Si estás en un restaurante y dices «I'm going to have the fish», suena a que ya lo habías decidido antes; lo natural es «I'll have the fish». Y no confundas won't (negativa de will) con don't (que es presente): «I don't go» ✗ en el futuro, «I won't go» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Con will y going to, el significado es casi siempre el mismo. Cuando dudes, will es la forma más segura para las promesas y las decisiones de último momento, y going to para los planes ya pensados."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige will o going to",
+            "pasos": [
+              "Completa con will o going to (o won't): 1) A: The phone is ringing. B: I ___ answer it. 2) We ___ (visit) Granada in May, we already booked the hotel. 3) The printer ___ work today.",
+              "Escribe 3 frases: una decisión en el momento, un plan decidido y una negativa con won't.",
+              "Traduce: «Lo haré ahora mismo. Ya tengo las entradas para el sábado.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) will 2) are going to visit 3) won't. Traducción de referencia del paso 3: «I'll do it right now. I've already got the tickets for Saturday.» Revisa que la decisión en el momento use will y que el plan ya organizado (con entradas compradas) use going to o el present perfect."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "test-english"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: The phone is ringing. I ___ answer it.",
+          "o": [
+            "will",
+            "am going to",
+            "going to",
+            "is going"
+          ],
+          "c": 0,
+          "e": "Es una decisión tomada en el momento de hablar, así que va will: I'll answer it. Going to se usa para planes ya decididos antes."
+        },
+        {
+          "p": "¿Cuál es la forma correcta?",
+          "o": [
+            "She will to come tomorrow.",
+            "She will come tomorrow.",
+            "She will comes tomorrow.",
+            "She comes will tomorrow."
+          ],
+          "c": 1,
+          "e": "Will va seguido del verbo en forma base, sin to y sin -s: She will come tomorrow."
+        },
+        {
+          "p": "Traduce: «Mira esas nubes. Va a llover».",
+          "o": [
+            "Look at those clouds. It will rain.",
+            "Look at those clouds. It rains.",
+            "Look at those clouds. It's going to rain.",
+            "Look at those clouds. It's rain."
+          ],
+          "c": 2,
+          "e": "Con una predicción apoyada en una prueba visible (las nubes) se usa going to: It's going to rain."
+        },
+        {
+          "p": "¿Qué significa «The car won't start»?",
+          "o": [
+            "El coche arrancará mañana.",
+            "El coche no quiere parar.",
+            "El coche no es rápido.",
+            "El coche no va a arrancar (no arranca)."
+          ],
+          "c": 3,
+          "e": "Won't también expresa rechazo o fallo de una máquina: The car won't start significa que el coche no arranca."
+        },
+        {
+          "p": "Completa: We ___ (visit) our grandparents on Sunday. We already bought the tickets.",
+          "o": [
+            "are going to visit",
+            "will visit",
+            "visit",
+            "will to visit"
+          ],
+          "c": 0,
+          "e": "Hay un plan decidido antes de hablar (ya compraron los billetes), así que va are going to visit."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Te llamaré mañana.",
+          "r": "I'll call you tomorrow."
+        },
+        {
+          "f": "Voy a estudiar esta noche.",
+          "r": "I'm going to study tonight."
+        },
+        {
+          "f": "Mira esas nubes. Va a llover.",
+          "r": "Look at those clouds. It's going to rain."
+        },
+        {
+          "f": "No llegaré tarde.",
+          "r": "I won't be late."
+        },
+        {
+          "f": "La puerta no se abre.",
+          "r": "The door won't open."
+        },
+        {
+          "f": "Vale, me llevo el azul (decisión ahora).",
+          "r": "OK, I'll take the blue one."
+        },
+        {
+          "f": "Volveré pronto (promesa).",
+          "r": "I'll be back soon."
+        }
+      ]
+    },
+    {
+      "id": "f08-m2",
+      "titulo": "Modales de obligación y consejo",
+      "lecciones": [
+        {
+          "id": "f08-m2-l1",
+          "titulo": "must y have to; mustn't vs don't have to",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás expresar obligación con must y have to, prohibición con mustn't y ausencia de obligación con don't have to.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para hablar de **obligaciones** en inglés usas **must** o **have to**. Los dos significan «tener que», pero no se usan igual: **must** suele venir de la opinión del que habla, mientras que **have to** suele venir de una norma externa, un horario o una situación. En la práctica los dos se usan mucho, y **have to** es el más habitual en la vida diaria."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Forma",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "must + verbo",
+                  "obligación fuerte (opinión propia)",
+                  "I must call my mum.",
+                  "Tengo que llamar a mi madre."
+                ],
+                [
+                  "have to + verbo",
+                  "obligación externa (norma, horario)",
+                  "I have to work on Saturdays.",
+                  "Tengo que trabajar los sábados."
+                ],
+                [
+                  "mustn't + verbo",
+                  "prohibición",
+                  "You mustn't park here.",
+                  "No puedes aparcar aquí."
+                ],
+                [
+                  "don't have to + verbo",
+                  "no hace falta (es opcional)",
+                  "You don't have to come.",
+                  "No tienes que venir."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Prohibir frente a no hacer falta"
+            },
+            {
+              "t": "p",
+              "x": "Aquí está la trampa típica. **Mustn't** significa que algo **está prohibido**: «You mustn't smoke here» (no puedes fumar aquí). **Don't have to** significa que algo **no es necesario**, pero puedes hacerlo si quieres: «You don't have to pay now» (no tienes que pagar ahora). En español los dos suenan parecido, pero son opuestos."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I must finish this report by Friday.",
+                  "es": "Tengo que terminar este informe antes del viernes."
+                },
+                {
+                  "en": "Do I have to wear a tie?",
+                  "es": "¿Tengo que llevar corbata?"
+                },
+                {
+                  "en": "You mustn't use your phone in class.",
+                  "es": "No puedes usar el móvil en clase."
+                },
+                {
+                  "en": "You don't have to bring anything. It's free.",
+                  "es": "No tienes que traer nada. Es gratis."
+                },
+                {
+                  "en": "She had to leave early yesterday.",
+                  "es": "Ayer tuvo que irse temprano."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: confundir mustn't con don't have to. «You mustn't come» significa que tienes prohibido venir; «You don't have to come» significa que puedes venir si quieres, pero no hace falta. Y en preguntas con have to usa do o does: «Do I have to…?», no «Have I to…?»."
+            },
+            {
+              "t": "nota",
+              "x": "Must no tiene pasado ni futuro propios: para el pasado usa had to, y para el futuro will have to («I will have to work tomorrow», tendré que trabajar mañana)."
+            }
+          ],
+          "practica": {
+            "titulo": "Obligación, prohibición o no hace falta",
+            "pasos": [
+              "Completa con must, have to, mustn't o don't have to: 1) You ___ smoke in this building. 2) I ___ get up at six every day. 3) You ___ bring a present, but it's nice. 4) We ___ pay before we enter.",
+              "Escribe 3 frases sobre normas de tu trabajo, tu casa o tu clase con have to o mustn't.",
+              "Traduce: «Tengo que estudiar, pero no tienes que venir si estás cansado.»"
+            ],
+            "comprobacion": "Respuestas: 1) mustn't 2) have to 3) don't have to 4) have to. Traducción de referencia: «I have to study, but you don't have to come if you're tired.». Revisa que mustn't indique prohibición y don't have to indique que es opcional."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f08-m2-l2",
+          "titulo": "should y shouldn't",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás dar consejos y opiniones con should y shouldn't, y pedir consejo con Should I…?.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para dar un **consejo** en inglés usas **should** (deberías) o **shouldn't** (no deberías). Es una forma más suave que must: no es una orden, es una recomendación. Igual que will, **should** es un modal: va seguido del verbo en forma base, sin to y sin -s."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Uso",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Consejo positivo",
+                  "You should see a doctor.",
+                  "Deberías ir al médico."
+                ],
+                [
+                  "Consejo negativo",
+                  "You shouldn't eat so much sugar.",
+                  "No deberías comer tanto azúcar."
+                ],
+                [
+                  "Pedir consejo",
+                  "Should I buy a new phone?",
+                  "¿Debería comprar un teléfono nuevo?"
+                ],
+                [
+                  "Opinión suave",
+                  "It should be ready by Friday.",
+                  "Debería estar listo para el viernes."
+                ]
+              ]
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "You should drink more water.",
+                  "es": "Deberías beber más agua."
+                },
+                {
+                  "en": "I shouldn't stay up so late.",
+                  "es": "No debería quedarme despierto tan tarde."
+                },
+                {
+                  "en": "Should we take a taxi or the metro?",
+                  "es": "¿Deberíamos coger un taxi o el metro?"
+                },
+                {
+                  "en": "He should study more for the exam.",
+                  "es": "Debería estudiar más para el examen."
+                },
+                {
+                  "en": "What do you think I should do?",
+                  "es": "¿Qué crees que debería hacer?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner to después de should. «You should to rest» ✗ → «You should rest» ✓. Y no pongas -s en tercera persona: «She should rests» ✗ → «She should rest» ✓. Tampoco uses do para negar: «You shouldn't go» ✓, «You don't should go» ✗."
+            },
+            {
+              "t": "nota",
+              "x": "Usa should cuando das una recomendación que crees que es buena para la persona, pero sin imponerla. Si lo que dices es una regla o una obligación, es mejor must o have to. Así, «You should study» es un consejo amable, mientras que «You must study» suena a orden."
+            },
+            {
+              "t": "nota",
+              "x": "Ought to también significa «deberías» («You ought to call her», deberías llamarla), pero es menos frecuente y en negativa se usa poco. Con should tienes casi siempre la forma más natural."
+            }
+          ],
+          "practica": {
+            "titulo": "Da y pide consejo",
+            "pasos": [
+              "Escribe 3 consejos para un amigo que quiere aprender inglés, con should o shouldn't.",
+              "Escribe 2 preguntas pidiendo consejo con Should I…? sobre una decisión real.",
+              "Di en voz alta «You should rest» y «She shouldn't stay up», marcando que no hay -s."
+            ],
+            "comprobacion": "Ejemplos correctos: «You should practise every day.», «You shouldn't speak too fast.», «Should I learn grammar first?». Revisa que tras should no haya to y que el verbo vaya en forma base."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f08-m2-l3",
+          "titulo": "can, could, may",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar can, could y may para pedir permiso de forma adecuada al contexto y para expresar posibilidad.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los modales **can**, **could** y **may** tienen varios usos que se solapan. Para el **permiso**, **can** es informal, **could** es más educado y **may** es formal. Para la **posibilidad**, **could** y **may** expresan que algo puede pasar, y **can** se usa sobre todo en negativa o preguntas."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Modal",
+                "Uso",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "can",
+                  "permiso informal",
+                  "Can I borrow your pen?",
+                  "¿Puedo coger tu bolígrafo?"
+                ],
+                [
+                  "could",
+                  "permiso o petición más educados",
+                  "Could I sit here, please?",
+                  "¿Podría sentarme aquí, por favor?"
+                ],
+                [
+                  "may",
+                  "permiso formal",
+                  "May I come in?",
+                  "¿Puedo pasar?"
+                ],
+                [
+                  "could / may",
+                  "posibilidad",
+                  "It could rain later.",
+                  "Podría llover más tarde."
+                ],
+                [
+                  "can't",
+                  "imposibilidad, algo que no puede ser",
+                  "That can't be right.",
+                  "Eso no puede ser cierto."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Could y may para posibilidad"
+            },
+            {
+              "t": "p",
+              "x": "Cuando algo es **posible pero no seguro**, usa **could** o **may**: «It could be a problem» (podría ser un problema). Son casi iguales, aunque may suena más formal. Para decir que algo es imposible, usa **can't** («It can't be true», no puede ser verdad)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "May I ask you a question?",
+                  "es": "¿Puedo hacerle una pregunta?"
+                },
+                {
+                  "en": "Could you help me with this, please?",
+                  "es": "¿Podrías ayudarme con esto, por favor?"
+                },
+                {
+                  "en": "You can use my car if you want.",
+                  "es": "Puedes usar mi coche si quieres."
+                },
+                {
+                  "en": "The train may be late because of the snow.",
+                  "es": "El tren podría llegar tarde por la nieve."
+                },
+                {
+                  "en": "He could be at home now.",
+                  "es": "Podría estar en casa ahora."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar can para una posibilidad afirmativa. «It can rain» suena a habilidad o permiso, no a posibilidad; para decir «podría llover» usa could o may: «It could rain». Y no digas «can you» en una petición muy formal: en una entrevista o una carta, prefiere Could you…?."
+            },
+            {
+              "t": "nota",
+              "x": "Para pedir un favor con mucha educación, Could I…? y May I…? son las opciones más seguras. Con alguien que conoces bien, Can I…? es perfecto."
+            }
+          ],
+          "practica": {
+            "titulo": "Pide permiso y expresa posibilidad",
+            "pasos": [
+              "Escribe 3 peticiones de permiso con can, could y may, cada una para una situación distinta (en casa, en el trabajo y en una tienda).",
+              "Escribe 2 frases de posibilidad con could o may sobre el tiempo de mañana.",
+              "Traduce: «¿Podría hablar con el director? Eso no puede ser verdad.»"
+            ],
+            "comprobacion": "Traducción de referencia: «Could I speak to the manager, please?» / «That can't be true.» (también vale «That can't be right»). Revisa que la petición educada use could o may, y que la posibilidad afirmativa use could o may, no can."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "wordreference"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: You ___ smoke here. It's forbidden.",
+          "o": [
+            "don't have to",
+            "mustn't",
+            "shouldn't",
+            "can't be"
+          ],
+          "c": 1,
+          "e": "Mustn't significa que está prohibido: You mustn't smoke here. Don't have to indica que no hace falta, y shouldn't es un consejo."
+        },
+        {
+          "p": "¿Cuál es la forma correcta de dar un consejo?",
+          "o": [
+            "You should to rest.",
+            "You should rests.",
+            "You should rest.",
+            "You shoulds rest."
+          ],
+          "c": 2,
+          "e": "Después de should va el verbo en forma base, sin to y sin -s: You should rest."
+        },
+        {
+          "p": "Traduce: «¿Puedo pasar?» (formal)",
+          "o": [
+            "Can I come in?",
+            "Do I may come in?",
+            "I may to come in?",
+            "May I come in?"
+          ],
+          "c": 3,
+          "e": "May es el modal más formal para pedir permiso: May I come in? Can también vale, pero es más informal."
+        },
+        {
+          "p": "¿Qué significa «You don't have to come»?",
+          "o": [
+            "No hace falta que vengas.",
+            "Tienes prohibido venir.",
+            "Tienes que venir sin falta.",
+            "Deberías venir."
+          ],
+          "c": 0,
+          "e": "Don't have to indica que no es necesario: No hace falta que vengas. La prohibición sería mustn't."
+        },
+        {
+          "p": "Completa: It ___ be true. I don't believe it.",
+          "o": [
+            "could",
+            "can't",
+            "may",
+            "should"
+          ],
+          "c": 1,
+          "e": "Para decir que algo es imposible se usa can't: That can't be true. Could y may indican posibilidad, no imposibilidad."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "No puedes aparcar aquí.",
+          "r": "You mustn't park here."
+        },
+        {
+          "f": "Tengo que trabajar los sábados.",
+          "r": "I have to work on Saturdays."
+        },
+        {
+          "f": "No tienes que venir.",
+          "r": "You don't have to come."
+        },
+        {
+          "f": "Deberías ver a un médico.",
+          "r": "You should see a doctor."
+        },
+        {
+          "f": "¿Debería comprar uno nuevo?",
+          "r": "Should I buy a new one?"
+        },
+        {
+          "f": "¿Podría sentarme aquí, por favor?",
+          "r": "Could I sit here, please?"
+        },
+        {
+          "f": "Podría llover mañana.",
+          "r": "It could rain tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "f08-m3",
+      "titulo": "Primer condicional",
+      "lecciones": [
+        {
+          "id": "f08-m3-l1",
+          "titulo": "if + presente, will",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás construir frases condicionales reales sobre el futuro con if + presente simple y will en la otra parte de la frase.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Las frases condicionales hablan de **qué pasará si** ocurre algo. El **primer condicional** habla de situaciones **reales y posibles** en el futuro. Se construye así: **if + presente simple**, y en la otra parte de la frase **will + verbo en forma base**. En español diríamos «si llueve, me quedaré en casa»: el «si» trae el presente y la consecuencia va en futuro."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "if (condición)",
+                "Consecuencia",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "If it rains,",
+                  "I'll stay at home.",
+                  "Si llueve, me quedaré en casa."
+                ],
+                [
+                  "If you study,",
+                  "you'll pass the exam.",
+                  "Si estudias, aprobarás el examen."
+                ],
+                [
+                  "If she calls,",
+                  "I'll answer the phone.",
+                  "Si ella llama, contestaré al teléfono."
+                ],
+                [
+                  "If we leave now,",
+                  "we'll arrive on time.",
+                  "Si salimos ahora, llegaremos a tiempo."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "El orden de las partes"
+            },
+            {
+              "t": "p",
+              "x": "La parte con **if** puede ir al principio o al final. Si va al principio, pones una coma: «If it rains, I'll stay at home». Si va al final, no hace falta coma: «I'll stay at home if it rains». El significado es el mismo."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "If I have time, I'll visit my friend.",
+                  "es": "Si tengo tiempo, visitaré a mi amigo."
+                },
+                {
+                  "en": "You'll feel better if you rest.",
+                  "es": "Te sentirás mejor si descansas."
+                },
+                {
+                  "en": "If he doesn't hurry, he'll miss the bus.",
+                  "es": "Si no se da prisa, perderá el autobús."
+                },
+                {
+                  "en": "We'll go to the beach if the weather is good.",
+                  "es": "Iremos a la playa si hace buen tiempo."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner will después de if. «If it will rain, I'll stay» ✗ → «If it rains, I'll stay» ✓. En la parte con if siempre va el presente, aunque la acción sea futura. Y no olvides will en la consecuencia: «If you study, you pass» ✗ → «If you study, you'll pass» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "La frase con if puede tener también can, may o going to en la consecuencia: «If it's sunny, we're going to go out» (si hace sol, vamos a salir). Will es el más habitual."
+            }
+          ],
+          "practica": {
+            "titulo": "Construye condicionales reales",
+            "pasos": [
+              "Completa con la forma correcta: 1) If it ___ (rain), I ___ (take) an umbrella. 2) If you ___ (study), you ___ (pass). 3) She ___ (be) happy if we ___ (come).",
+              "Escribe 3 frases condicionales reales sobre tu semana, con if + presente y will.",
+              "Cambia el orden de una frase: pasa la parte con if al final y añade o quita la coma."
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) rains / will take 2) study / will pass 3) will be / come. Revisa que la parte con if tenga presente simple (rains, study, come) y que la consecuencia tenga will + verbo base."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f08-m3-l2",
+          "titulo": "when, as soon as, unless",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar when, as soon as y unless con verbos en presente para hablar del futuro, y entender por qué no se usa will después de estas palabras.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Además de **if**, hay palabras que expresan **cuándo** ocurrirá algo: **when** (cuando), **as soon as** (en cuanto) y **until** (hasta que). Y **unless** significa «a menos que», es decir, **if not**. Todas ellas, en las frases de futuro, llevan el verbo en **presente simple**, no en will."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Palabra",
+                "Significado",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "when",
+                  "cuando",
+                  "I'll call you when I arrive.",
+                  "Te llamaré cuando llegue."
+                ],
+                [
+                  "as soon as",
+                  "en cuanto",
+                  "I'll tell him as soon as he comes.",
+                  "Se lo diré en cuanto llegue."
+                ],
+                [
+                  "until",
+                  "hasta que",
+                  "Wait here until she comes back.",
+                  "Espera aquí hasta que vuelva."
+                ],
+                [
+                  "unless",
+                  "a menos que (= if not)",
+                  "Unless you hurry, you'll be late.",
+                  "A menos que te des prisa, llegarás tarde."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La regla: presente, no will"
+            },
+            {
+              "t": "p",
+              "x": "Después de when, as soon as o until, aunque la acción sea futura, usa **presente simple**: «when I arrive» (cuando llegue), no «when I will arrive» ✗. Es el error más frecuente de esta lección."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "Let me know when you finish.",
+                  "es": "Avísame cuando termines."
+                },
+                {
+                  "en": "As soon as I get home, I'll call you.",
+                  "es": "En cuanto llegue a casa, te llamo."
+                },
+                {
+                  "en": "I won't leave until the rain stops.",
+                  "es": "No me iré hasta que pare la lluvia."
+                },
+                {
+                  "en": "Unless it snows, we'll go hiking.",
+                  "es": "A menos que nieve, iremos de excursión."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner will después de when. «I'll call you when I will arrive» ✗ → «I'll call you when I arrive» ✓. Y no uses not después de unless: unless ya es negativo. «Unless you don't study» ✗ → «Unless you study» ✓ (a menos que estudies)."
+            },
+            {
+              "t": "nota",
+              "x": "Si when no habla del futuro sino de una costumbre, puede llevar el presente sin ningún cambio: «When I'm tired, I go to bed early» (cuando estoy cansado, me acuesto pronto)."
+            }
+          ],
+          "practica": {
+            "titulo": "Usa when, as soon as y unless",
+            "pasos": [
+              "Completa con el verbo en presente: 1) I'll call you when I ___ (get) home. 2) As soon as the bus ___ (arrive), we'll leave. 3) Unless you ___ (hurry), we'll miss the film.",
+              "Escribe 2 frases con when y 2 con as soon as sobre tu día de mañana.",
+              "Traduce: «Te avisaré en cuanto sepa algo. No saldremos a menos que deje de llover.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) get 2) arrives 3) hurry. Traducción de referencia del paso 3: «I'll let you know as soon as I know something. We won't go out unless it stops raining.». Revisa que no aparezca will después de when, as soon as o unless."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "test-english"
+          ]
+        },
+        {
+          "id": "f08-m3-l3",
+          "titulo": "Para planes y advertencias",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás hacer advertencias y amenazas amables, y hablar de planes condicionados a algo, con el primer condicional.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El primer condicional es muy útil para **advertir** a alguien de lo que pasará si hace algo, y para hablar de **planes que dependen de algo**. En las advertencias, el tono suele ser de preocupación, no de amenaza: «Be careful, or you'll fall» (ten cuidado, o te caerás)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Advertencia",
+                  "If you don't wear a coat, you'll be cold.",
+                  "Si no te pones abrigo, tendrás frío."
+                ],
+                [
+                  "Advertencia con or",
+                  "Be careful, or you'll break it.",
+                  "Ten cuidado, o lo romperás."
+                ],
+                [
+                  "Plan que depende de algo",
+                  "If the weather is nice, we'll have a picnic.",
+                  "Si hace buen tiempo, haremos un picnic."
+                ],
+                [
+                  "Pregunta sobre un plan",
+                  "What will you do if it rains?",
+                  "¿Qué harás si llueve?"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Or: la advertencia rápida"
+            },
+            {
+              "t": "p",
+              "x": "Con **or** (o) puedes hacer una advertencia sin usar if: **Hurry up, or you'll miss the train** (date prisa, o perderás el tren). Equivale a «si no te das prisa, perderás el tren». Es muy natural en la conversación diaria."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "If you keep talking, you'll wake up the baby.",
+                  "es": "Si sigues hablando, despertarás al bebé."
+                },
+                {
+                  "en": "Take an umbrella, or you'll get wet.",
+                  "es": "Coge un paraguas, o te mojarás."
+                },
+                {
+                  "en": "What will you do if the shop is closed?",
+                  "es": "¿Qué harás si la tienda está cerrada?"
+                },
+                {
+                  "en": "If it's cheap, I'll buy two.",
+                  "es": "Si está barato, compraré dos."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar would en la consecuencia del primer condicional. «If it rains, I would stay home» ✗ → «If it rains, I'll stay home» ✓. Would se reserva para el segundo condicional, que verás en el módulo 4."
+            },
+            {
+              "t": "nota",
+              "x": "Si la condición es una verdad general (siempre pasa), el if lleva presente y la consecuencia también: «If you heat ice, it melts» (si calientas el hielo, se derrite). Es el condicional de hechos."
+            }
+          ],
+          "practica": {
+            "titulo": "Advierte y planifica",
+            "pasos": [
+              "Escribe 3 advertencias a un amigo con if o or: sobre el frío, el tráfico y el tiempo.",
+              "Escribe 2 planes condicionados: «If… , I'll…» sobre tu fin de semana.",
+              "Traduce: «Si llueve mañana, nos quedaremos en casa. Date prisa, o llegarás tarde.»"
+            ],
+            "comprobacion": "Traducción de referencia: «If it rains tomorrow, we'll stay at home. Hurry up, or you'll be late.». Revisa que las advertencias lleven presente en la parte con if o con or, y will en la consecuencia (no would)."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishclub"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: If it ___ tomorrow, we'll stay home.",
+          "o": [
+            "will rain",
+            "rained",
+            "rains",
+            "is raining will"
+          ],
+          "c": 2,
+          "e": "En la parte con if va presente simple: If it rains. Will se usa en la consecuencia (we'll stay home)."
+        },
+        {
+          "p": "¿Cuál es la frase correcta?",
+          "o": [
+            "I'll call you when I will arrive.",
+            "I'll call you when I'll arrive.",
+            "I'll call you when I arrived.",
+            "I'll call you when I arrive."
+          ],
+          "c": 3,
+          "e": "Después de when, cuando la acción es futura, va presente simple: when I arrive. Will y arrived no son correctos aquí."
+        },
+        {
+          "p": "Traduce: «A menos que estudies, no aprobarás».",
+          "o": [
+            "Unless you study, you won't pass.",
+            "Unless you don't study, you won't pass.",
+            "If you not study, you'll pass.",
+            "Unless you will study, you pass."
+          ],
+          "c": 0,
+          "e": "Unless ya es negativo (= if not), así que no se añade not: Unless you study, you won't pass."
+        },
+        {
+          "p": "¿Cuál es la advertencia correcta para «Ten cuidado, o te caerás»?",
+          "o": [
+            "Be careful, or you fall.",
+            "Be careful, or you'll fall.",
+            "Be careful, or you would fall.",
+            "Be careful, or you falls."
+          ],
+          "c": 1,
+          "e": "La consecuencia es futura, así que va will: Be careful, or you'll fall. Would es del segundo condicional y falls no existe con you."
+        },
+        {
+          "p": "Completa: As soon as she ___ (arrive), we'll start the meeting.",
+          "o": [
+            "will arrive",
+            "would arrive",
+            "arrives",
+            "arrived"
+          ],
+          "c": 2,
+          "e": "Con as soon as y acción futura se usa presente simple: as soon as she arrives. Will no va después de as soon as."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Si llueve, me quedaré en casa.",
+          "r": "If it rains, I'll stay at home."
+        },
+        {
+          "f": "Te llamaré cuando llegue.",
+          "r": "I'll call you when I arrive."
+        },
+        {
+          "f": "A menos que te des prisa, llegarás tarde.",
+          "r": "Unless you hurry, you'll be late."
+        },
+        {
+          "f": "Date prisa, o perderás el tren.",
+          "r": "Hurry up, or you'll miss the train."
+        },
+        {
+          "f": "en cuanto",
+          "r": "as soon as"
+        },
+        {
+          "f": "Si no te pones abrigo, tendrás frío.",
+          "r": "If you don't wear a coat, you'll be cold."
+        },
+        {
+          "f": "hasta que",
+          "r": "until"
+        }
+      ]
+    },
+    {
+      "id": "f08-m4",
+      "titulo": "Segundo condicional",
+      "lecciones": [
+        {
+          "id": "f08-m4-l1",
+          "titulo": "if + pasado, would",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás hablar de situaciones hipotéticas o poco probables del presente o del futuro usando if + pasado simple y would.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **segundo condicional** habla de situaciones **imaginarias o poco probables** en el presente o en el futuro. Compara: el primero era real («If it rains, I'll stay home»); el segundo es irreal o improbable («If I had a million euros, I would buy a house»). Se forma con **if + pasado simple** y **would + verbo en forma base** en la consecuencia."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "if (pasado simple)",
+                "would + verbo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "If I had more time,",
+                  "I would learn Chinese.",
+                  "Si tuviera más tiempo, aprendería chino."
+                ],
+                [
+                  "If she lived near the sea,",
+                  "she would swim every day.",
+                  "Si viviera cerca del mar, nadaría todos los días."
+                ],
+                [
+                  "If we won the lottery,",
+                  "we would travel around the world.",
+                  "Si ganáramos la lotería, viajaríamos por el mundo."
+                ],
+                [
+                  "If he were rich,",
+                  "he wouldn't work so hard.",
+                  "Si fuera rico, no trabajaría tanto."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Were para todas las personas"
+            },
+            {
+              "t": "p",
+              "x": "En el segundo condicional, el verbo **to be** tiene la forma **were** para todas las personas (I, you, he, she, it, we, they), sobre todo en el inglés formal: «If I were you…», «If she were here…». En el inglés hablado también se oye **was** («If I was rich»), pero en los ejercicios y en la escritura usa **were**."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "If I had wings, I would fly to you.",
+                  "es": "Si tuviera alas, volaría hasta ti."
+                },
+                {
+                  "en": "What would you do if you were a millionaire?",
+                  "es": "¿Qué harías si fueras millonario?"
+                },
+                {
+                  "en": "They wouldn't be happy if they lost their home.",
+                  "es": "No serían felices si perdieran su casa."
+                },
+                {
+                  "en": "If it were warmer, we would go to the beach.",
+                  "es": "Si hiciera más calor, iríamos a la playa."
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: poner would en la parte con if. «If I would have time, I would go» ✗ → «If I had time, I would go» ✓. En la parte con if va siempre el pasado simple, nunca would. Y no uses este condicional para hechos reales: «If I have time, I'll go» es el primero, cuando es posible."
+            },
+            {
+              "t": "nota",
+              "x": "Would puede contraerse: I'd, you'd, he'd, we'd, they'd. «I'd travel more» (viajaría más) es lo más natural en la conversación."
+            }
+          ],
+          "practica": {
+            "titulo": "Imagina situaciones",
+            "pasos": [
+              "Completa con el pasado simple o would: 1) If I ___ (have) a car, I ___ (drive) to work. 2) If she ___ (be) here, she ___ (help) us. 3) We ___ (travel) more if we ___ (have) more money.",
+              "Escribe 3 frases hipotéticas sobre tu vida: «If I had…, I would…».",
+              "Traduce: «Si fuera rico, compraría una casa cerca del mar.»"
+            ],
+            "comprobacion": "Respuestas del paso 1: 1) had / would drive 2) were / would help 3) would travel / had. Traducción de referencia del paso 3: «If I were rich, I would buy a house near the sea.». Revisa que la parte con if tenga pasado simple (had, were) y la consecuencia would + verbo base."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "englishpage"
+          ]
+        },
+        {
+          "id": "f08-m4-l2",
+          "titulo": "If I were you… (consejos)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás dar consejos con If I were you, I'd… y suavizar tus opiniones con I wouldn't.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una de las frases más útiles del segundo condicional es **If I were you, I would…** (si yo fuera tú, haría…). Sirve para dar un **consejo** de forma directa pero cercana. En la conversación, se contrae en **If I were you, I'd…**. Es una frase muy natural y la usarás mucho para opinar sobre problemas de otra persona."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Consejo",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "Positivo",
+                  "If I were you, I'd talk to him.",
+                  "Si fuera tú, hablaría con él."
+                ],
+                [
+                  "Negativo",
+                  "If I were you, I wouldn't buy it.",
+                  "Si fuera tú, no lo compraría."
+                ],
+                [
+                  "Pregunta",
+                  "What would you do if you were me?",
+                  "¿Qué harías tú si fueras yo?"
+                ],
+                [
+                  "Con should (más suave)",
+                  "If I were you, I'd ask a teacher.",
+                  "Si yo fuera tú, le preguntaría a un profesor."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo dar consejos con más naturalidad"
+            },
+            {
+              "t": "p",
+              "x": "Después de «If I were you» puedes añadir un consejo con would o con could: «I'd apologise» o «You could try again». Así el consejo suena amable y no como una orden. Recuerda que, aunque en el habla se oiga «If I was you», la forma estándar es **were**."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "If I were you, I'd take a break.",
+                  "es": "Si fuera tú, me tomaría un descanso."
+                },
+                {
+                  "en": "If I were you, I wouldn't worry so much.",
+                  "es": "Si fuera tú, no me preocuparía tanto."
+                },
+                {
+                  "en": "I'd apologise to her if I were you.",
+                  "es": "Yo le pediría perdón si fuera tú."
+                },
+                {
+                  "en": "What would you do if you were in my shoes?",
+                  "es": "¿Qué harías si estuvieras en mi lugar?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar would después de if I. «If I would be you» ✗ → «If I were you, I'd…» ✓. Y no uses «If I am you»: el verbo es siempre were en este caso. Como es un consejo directo, dilo con tono amable para que no suene a orden."
+            },
+            {
+              "t": "nota",
+              "x": "Si quieres ser más suave, puedes usar «Maybe you could…» (quizá podrías…). No suena tan directo como If I were you."
+            }
+          ],
+          "practica": {
+            "titulo": "Da consejos con If I were you",
+            "pasos": [
+              "Escribe 3 consejos con If I were you, I'd… para un amigo que está estresado, cansado o sin dinero.",
+              "Escribe 1 consejo con If I were you, I wouldn't…",
+              "Traduce: «Si fuera tú, no me quedaría despierto hasta tan tarde.»"
+            ],
+            "comprobacion": "Traducción de referencia: «If I were you, I wouldn't stay up so late.» (también vale «I wouldn't stay up that late if I were you»). Revisa que aparezca were (no was en la escritura) y que la consecuencia lleve would o I'd + verbo base."
+          },
+          "recursos": [
+            "englishclub",
+            "britishcouncil-grammar"
+          ]
+        },
+        {
+          "id": "f08-m4-l3",
+          "titulo": "I wish / would like: deseos (intro)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás expresar deseos sobre el presente con I wish + pasado, y hacer peticiones educadas con I'd like, sabiendo qué forma usar después.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando quieres expresar un **deseo** sobre una situación que no es como te gustaría, usas **I wish** seguido de **pasado simple**. Es el mismo tiempo que el segundo condicional, porque también habla de algo irreal o que no tienes. Por otro lado, **would like** («quisiera», «me gustaría») es la forma **más educada** de pedir o expresar un deseo sencillo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estructura",
+                "Ejemplo",
+                "Traducción"
+              ],
+              "filas": [
+                [
+                  "I wish + pasado simple",
+                  "I wish I had a bigger flat.",
+                  "Ojalá tuviera un piso más grande."
+                ],
+                [
+                  "I wish + were",
+                  "I wish I were taller.",
+                  "Ojalá fuera más alto."
+                ],
+                [
+                  "I'd like + sustantivo",
+                  "I'd like a coffee, please.",
+                  "Quisiera un café, por favor."
+                ],
+                [
+                  "I'd like + to + verbo",
+                  "I'd like to learn to dance.",
+                  "Me gustaría aprender a bailar."
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Wish no es igual que want"
+            },
+            {
+              "t": "p",
+              "x": "**I wish** expresa un deseo que sabes que es difícil o imposible: «I wish I could fly» (ojalá pudiera volar). **I'd like** expresa un deseo posible y educado: «I'd like to visit Japan» (me gustaría visitar Japón). Si tu deseo es algo real que vas a hacer, usa want («I want to visit Japan» es más directo)."
+            },
+            {
+              "t": "ejemplos",
+              "x": [
+                {
+                  "en": "I wish I knew the answer.",
+                  "es": "Ojalá supiera la respuesta."
+                },
+                {
+                  "en": "I wish it didn't rain so much.",
+                  "es": "Ojalá no lloviera tanto."
+                },
+                {
+                  "en": "I'd like to speak to the manager, please.",
+                  "es": "Quisiera hablar con el responsable, por favor."
+                },
+                {
+                  "en": "Would you like some tea?",
+                  "es": "¿Te apetece un té?"
+                }
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error típico: usar can o would después de wish. «I wish I can swim» ✗ → «I wish I could swim» ✓. Y con would like no dejes el to antes del verbo: «I'd like learn» ✗ → «I'd like to learn» ✓."
+            },
+            {
+              "t": "nota",
+              "x": "Would like es la forma educada de want. En una tienda o un restaurante, «I'd like…» suena mucho mejor que «I want…», que puede sonar brusco."
+            }
+          ],
+          "practica": {
+            "titulo": "Expresa deseos y pide con educación",
+            "pasos": [
+              "Escribe 2 frases con I wish sobre cosas que te gustaría cambiar (I wish I had…, I wish I could…).",
+              "Escribe 3 peticiones educadas con I'd like: en un restaurante, en una tienda y para aprender algo.",
+              "Traduce: «Ojalá supiera tocar el piano. Quisiera un café con leche, por favor.»"
+            ],
+            "comprobacion": "Traducción de referencia: «I wish I could play the piano. I'd like a coffee with milk, please.». Revisa que después de I wish vaya pasado (could, had, knew) y que después de I'd like vaya un sustantivo o to + verbo base."
+          },
+          "recursos": [
+            "britishcouncil-grammar",
+            "wordreference"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Completa: If I ___ more time, I would learn Chinese.",
+          "o": [
+            "would have",
+            "have",
+            "having",
+            "had"
+          ],
+          "c": 3,
+          "e": "En el segundo condicional la parte con if va en pasado simple: If I had more time. Would have no va en esa parte."
+        },
+        {
+          "p": "¿Qué frase es correcta para «Si fuera tú, hablaría con él»?",
+          "o": [
+            "If I were you, I'd talk to him.",
+            "If I would be you, I'd talk to him.",
+            "If I am you, I'd talk to him.",
+            "If I was you, I talk to him."
+          ],
+          "c": 0,
+          "e": "La forma estándar es If I were you, I'd talk to him. Would no va después de if I, y am no se usa en este tipo de frase."
+        },
+        {
+          "p": "Traduce: «Ojalá pudiera volar».",
+          "o": [
+            "I wish I could fly.",
+            "I wish I can fly.",
+            "I wish I would fly.",
+            "I wish I flied."
+          ],
+          "c": 0,
+          "e": "Después de I wish se usa pasado (could): I wish I could fly. Can y would no se usan así, y flied no existe."
+        },
+        {
+          "p": "¿Qué frase es la más educada para pedir un café?",
+          "o": [
+            "I want a coffee.",
+            "Give me a coffee.",
+            "I'd like a coffee, please.",
+            "I need coffee now."
+          ],
+          "c": 2,
+          "e": "I'd like a coffee, please es la forma educada de pedir algo. I want puede sonar brusco y give me, muy directo."
+        },
+        {
+          "p": "Completa el segundo condicional: If she ___ here, she would help us.",
+          "o": [
+            "is",
+            "was",
+            "would be",
+            "were"
+          ],
+          "c": 3,
+          "e": "Para todas las personas en el segundo condicional se usa were: If she were here. Would be no va en la parte con if."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Si tuviera más tiempo, aprendería chino.",
+          "r": "If I had more time, I would learn Chinese."
+        },
+        {
+          "f": "Si fuera tú, no lo compraría.",
+          "r": "If I were you, I wouldn't buy it."
+        },
+        {
+          "f": "Ojalá supiera la respuesta.",
+          "r": "I wish I knew the answer."
+        },
+        {
+          "f": "Quisiera un café, por favor.",
+          "r": "I'd like a coffee, please."
+        },
+        {
+          "f": "Me gustaría aprender a bailar.",
+          "r": "I'd like to learn to dance."
+        },
+        {
+          "f": "Ojalá pudiera volar.",
+          "r": "I wish I could fly."
+        },
+        {
+          "f": "¿Qué harías si fueras millonario?",
+          "r": "What would you do if you were a millionaire?"
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Planes y consejos",
+    "descripcion": "Escribe un texto de 10 a 12 frases en inglés sobre tus propósitos para el próximo año, algunos consejos para un amigo y una situación hipotética. Usa will y going to para tus planes, should y must para los consejos y obligaciones, if con presente y will para las condiciones reales, y if con pasado y would para lo hipotético. Incluye la traducción al español de cada frase, que debe ser natural y no literal.",
+    "criterios": [
+      "Usa will o going to correctamente para al menos tres propósitos o planes, distinguiendo entre decisión y plan ya pensado.",
+      "Incluye al menos dos consejos con should o shouldn't y una obligación con must o have to.",
+      "Escribe al menos dos frases condicionales del primer tipo (if + presente, will) con sentido real.",
+      "Escribe al menos una frase del segundo tipo (if + pasado, would) y una con If I were you o I wish.",
+      "Usa when, as soon as o unless al menos una vez, con presente simple detrás.",
+      "Cada frase en inglés tiene su traducción al español natural, no literal."
+    ]
+  }
+}

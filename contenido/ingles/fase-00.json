@@ -1,0 +1,416 @@
+{
+  "id": "f00",
+  "numero": 0,
+  "titulo": "Primeros pasos: el inglés y sus sonidos",
+  "resumen": "Conoces el alfabeto inglés, los sonidos que más cuestan a un hispanohablante, saludos básicos y el verbo to be para presentarte.",
+  "modulos": [
+    {
+      "id": "f00-m1",
+      "titulo": "El alfabeto y los sonidos del inglés",
+      "lecciones": [
+        {
+          "id": "f00-m1-l1",
+          "titulo": "El alfabeto y deletrear tu nombre",
+          "minutos": 30,
+          "objetivo": "Al terminar podrás decir el alfabeto inglés y deletrear tu nombre en voz alta, letra por letra.",
+          "contenido": [
+            {"t":"p","x":"El inglés se escribe con el **alfabeto latino**, igual que el español, pero tiene **26 letras**. La diferencia es que el español tiene la «ñ» y el inglés no. Además, muchas letras tienen un nombre en inglés que no coincide con su sonido en español. Por eso, cuando deletreas tu nombre por teléfono o das tu correo, conviene usar los nombres ingleses de las letras."},
+            {"t":"tabla","cab":["Letra","Nombre en inglés","Aproximación en español"],"filas":[["A","ay","«éi»"],["B","bee","«bi»"],["C","see","«si»"],["E","ee","«i»"],["G","jee","«yi»"],["I","eye","«ai»"],["J","jay","«yéi»"],["Y","why","«uai»"]]},
+            {"t":"h","x":"Deletrear tu nombre"},
+            {"t":"p","x":"Para deletrear, di cada letra con su nombre inglés, una tras otra, sin pausas largas. Por ejemplo, «Maria» se deletrea **M-A-R-I-A**. Si una letra aparece dos veces seguidas, puedes decir **double** antes de ella. La W se dice **double-you**, y es muy útil para dar tu correo electrónico."},
+            {"t":"ejemplos","x":[
+              {"en":"My name is Maria. M-A-R-I-A.","es":"Me llamo María. M-A-R-I-A."},
+              {"en":"How do you spell that?","es":"¿Cómo se escribe eso?"},
+              {"en":"It's J-O-S-E.","es":"Es J-O-S-E."},
+              {"en":"My email has a W.","es":"Mi correo tiene una W."},
+              {"en":"Can you spell your last name, please?","es":"¿Puedes deletrear tu apellido, por favor?"}
+            ]},
+            {"t":"aviso","x":"Error típico: pronunciar las letras como en español. La G no es «ge» sino «yi» (jee), y la Y no es «i griega» sino «why» (uai). Si dices «ge» o «i griega», te costará hacerte entender por teléfono."},
+            {"t":"nota","x":"Pronunciación aproximada: la A suena como «éi», como la palabra «hey» en español cuando la alargas. Repite el alfabeto en voz alta una vez al día; en pocos días lo dirás sin pensar."}
+          ],
+          "practica": {
+            "titulo": "Deletrea en voz alta",
+            "pasos": [
+              "Di el alfabeto inglés de la A a la Z en voz alta, tres veces seguidas.",
+              "Deletrea en inglés tu nombre y tu apellido, letra por letra, sin mirar la tabla.",
+              "Deletrea en voz alta el nombre de tu país en inglés: por ejemplo, S-P-A-I-N para Spain, y M-E-X-I-C-O para Mexico."
+            ],
+            "comprobacion": "Respuestas esperadas: Spain = S-P-A-I-N; Mexico = M-E-X-I-C-O. Criterio: dices las 26 letras sin saltarte ninguna, y deletreas tu nombre con su nombre inglés de cada letra. Si dudas con una letra, vuelve a la tabla y repítela cinco veces."
+          },
+          "recursos": ["forvo","britishcouncil"]
+        },
+        {
+          "id": "f00-m1-l2",
+          "titulo": "Sonidos del inglés que no existen en español",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás pronunciar los sonidos th, h, sh, r y v del inglés que no existen en español o que suenan distinto.",
+          "contenido": [
+            {"t":"p","x":"El inglés tiene sonidos que el español no tiene, o que el español no separa. No necesitas una pronunciación perfecta para entenderte, pero sí conviene evitar los cambios que confunden: decir «sheep» (oveja) en lugar de «ship» (barco) puede llevarte a un malentendido. Vamos uno por uno."},
+            {"t":"h","x":"El sonido TH"},
+            {"t":"p","x":"Hay dos sonidos «th»: el suave, como en **this** (este), y el fuerte, como en **think** (pensar). Para pronunciarlos, pon la punta de la lengua entre los dientes y sopla. En **this** la garganta vibra, como un zumbido. En **think** solo sale aire, sin vibración."},
+            {"t":"ejemplos","x":[
+              {"en":"This is my book.","es":"Este es mi libro."},
+              {"en":"Thank you very much.","es":"Muchas gracias."},
+              {"en":"I think so.","es":"Creo que sí."},
+              {"en":"Three things, please.","es":"Tres cosas, por favor."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «disis» o «tank yu». En inglés la lengua va entre los dientes, no detrás de ellos. «Tank» es «tanque» en inglés, así que la palabra cambia por completo."},
+            {"t":"h","x":"El sonido H"},
+            {"t":"p","x":"La **h** inglesa siempre se pronuncia, aunque en español esté muda. Es un soplo suave, como cuando empañas un cristal. Va al principio de la palabra: **hello**, **have**, **house**."},
+            {"t":"ejemplos","x":[
+              {"en":"Hello, how are you?","es":"Hola, ¿cómo estás?"},
+              {"en":"I have a house.","es":"Tengo una casa."},
+              {"en":"Hi, Helen.","es":"Hola, Helen."}
+            ]},
+            {"t":"h","x":"Los sonidos SH y R"},
+            {"t":"p","x":"El sonido **sh** es el «chss» que usamos para pedir silencio. Aparece en palabras como **she** (ella) o **shop** (tienda). La **r** inglesa se hace con la lengua sin tocar el paladar y los labios algo redondeados. No vibra como la «rr» española. Compara **red** (rojo) con el sonido de una «r» fuerte española: en inglés es mucho más suave."},
+            {"t":"ejemplos","x":[
+              {"en":"She is shy.","es":"Ella es tímida."},
+              {"en":"The red shop is open.","es":"La tienda roja está abierta."},
+              {"en":"Read the rules, please.","es":"Lee las reglas, por favor."}
+            ]},
+            {"t":"h","x":"La V y la B"},
+            {"t":"p","x":"En español la **b** y la **v** suenan igual. En inglés son distintas. La **v** se hace apoyando los dientes de arriba sobre el labio de abajo y vibrando. La **b** se hace juntando los labios y soltando el aire."},
+            {"t":"ejemplos","x":[
+              {"en":"The van is very big.","es":"La furgoneta es muy grande."},
+              {"en":"I bought a blue bag.","es":"Compré una bolsa azul."},
+              {"en":"Veronica lives in Boston.","es":"Verónica vive en Boston."}
+            ]},
+            {"t":"nota","x":"Si dudas con la v, piensa que es «la b con los dientes de arriba sobre el labio». Con eso ya te entenderán sin problema."}
+          ],
+          "practica": {
+            "titulo": "Practica los sonidos en voz alta",
+            "pasos": [
+              "Di en voz alta: think, this, thank, three. Pon la mano en la garganta y fíjate en cuál vibra.",
+              "Di estos pares de palabras y escucha la diferencia: ship / sheep, red / led, very / berry.",
+              "Lee en voz alta «This is the red van. Thank you, Helen.» y repítelo tres veces seguidas."
+            ],
+            "comprobacion": "Think y three no vibran: solo soplas. This sí vibra. En ship / sheep la diferencia es la longitud de la i; en red / led, la r suave frente a la l. La v de very vibra con los dientes sobre el labio; la b de berry no. Si grabas tu voz con el móvil y la comparas con un audio de Forvo, verás dónde ajustar."
+          },
+          "recursos": ["forvo","youglish"]
+        },
+        {
+          "id": "f00-m1-l3",
+          "titulo": "Vocales largas y cortas, y la vocal débil (schwa)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás distinguir vocales largas y cortas del inglés y reducir la vocal débil de las sílabas sin acento.",
+          "contenido": [
+            {"t":"p","x":"El inglés tiene muchas más vocales que el español, que solo tiene cinco. Muchas parejas de palabras se distinguen únicamente por la duración de la vocal. Además, la vocal más común del inglés no se parece a ninguna vocal española: es la **schwa**, un sonido muy suave y neutro."},
+            {"t":"h","x":"Vocales largas y cortas"},
+            {"t":"tabla","cab":["Palabra","Tipo de vocal","Cómo suena","Significado"],"filas":[["sheep","larga","«shiip», alargada","oveja"],["ship","corta","«ship», seca","barco"],["beat","larga","«biit», alargada","golpe, ritmo"],["bit","corta","«bit», breve","trocito"],["fool","larga","«fuul», alargada","tonto"],["full","corta","«ful», breve","lleno"]]},
+            {"t":"p","x":"Para la vocal larga, mantén la boca tensa y alarga el sonido. Para la corta, relaja la boca y di un sonido más breve y seco."},
+            {"t":"ejemplos","x":[
+              {"en":"I live here.","es":"Vivo aquí."},
+              {"en":"I leave now.","es":"Me voy ahora."},
+              {"en":"Sit in the seat.","es":"Siéntate en el asiento."},
+              {"en":"The food is good.","es":"La comida es buena."}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «liv» cuando quieres decir «leave» (salir). Pronunciar live (vivo) y leave (salir) igual lleva a confusiones. Piensa en la vocal larga de «leave»."},
+            {"t":"h","x":"La vocal débil: la schwa"},
+            {"t":"p","x":"La **schwa** (se escribe ə) es la vocal más frecuente del inglés. Suena como una «a» muy suave, o como la «e» que decimos cuando dudamos, «eh…». Aparece en sílabas sin acento. Por ejemplo, la primera vocal de **about** (sobre) es schwa, así que se dice algo como «ebáut», no «abáut» con fuerza."},
+            {"t":"ejemplos","x":[
+              {"en":"It's about ten.","es":"Son sobre las diez."},
+              {"en":"I'm a teacher.","es":"Soy profesor."},
+              {"en":"Tell me a story.","es":"Cuéntame una historia."},
+              {"en":"The banana is yellow.","es":"El plátano es amarillo."}
+            ]},
+            {"t":"nota","x":"En inglés la sílaba con acento se pronuncia más fuerte y más larga. En **banana** se dice «buh-NA-nuh»: la sílaba fuerte es la del medio y las otras dos son schwa."},
+            {"t":"aviso","x":"Error típico: pronunciar todas las vocales con la misma fuerza, como en español. Suena muy marcado y cuesta entender el ritmo. Reduce las sílabas sin acento a una schwa suave."}
+          ],
+          "practica": {
+            "titulo": "Escucha, repite y compara",
+            "pasos": [
+              "Di en voz alta sheep / ship, beat / bit, fool / full. Alarga la vocal de la primera palabra de cada par.",
+              "Di estas frases y marca cuál es la schwa: «I'm a teacher.», «It's about ten.», «The banana is yellow.»",
+              "Di tres veces seguidas «I live here. I leave now.» notando la diferencia de la vocal."
+            ],
+            "comprobacion": "Sheep, beat y fool tienen vocal larga, que se alarga; ship, bit y full tienen vocal corta. En las frases, la a de «a teacher» y la primera vocal de «about» son schwa, muy suaves. Criterio: si al alargar la vocal la palabra cambia por otra, vas bien. Compara tu voz con los audios de Forvo."
+          },
+          "recursos": ["forvo","britishcouncil"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cómo se pronuncia la «th» de «think»?","o":["Como la «z» española, con la lengua detrás de los dientes","Con la lengua entre los dientes y solo soplo, sin vibración","Como una «s» española","Como una «t» española"],"c":1,"e":"En think la lengua va entre los dientes y solo sale aire; la garganta no vibra. Es la th sin voz."},
+        {"p":"¿Cuál de estas palabras tiene la vocal larga?","o":["sheep","ship","bit","full"],"c":0,"e":"Sheep (oveja) tiene la vocal larga, alargada como una «ii». Ship, bit y full tienen vocal corta."},
+        {"p":"¿Qué sonido tiene la primera vocal de «about»?","o":["La «a» española","La «e» española muy marcada","La schwa, una vocal neutra y suave","La «u» española"],"c":2,"e":"La primera vocal de about es schwa, un sonido neutro y suave que aparece en sílabas sin acento."},
+        {"p":"¿Qué frase dice «Muchas gracias»?","o":["Sank you very much","Tank you very much","Tenk yu very much","Thank you very much"],"c":3,"e":"Thank you very much es la forma correcta. «Tank» es «tanque» y «sank» es «hundió»."},
+        {"p":"¿Cuál es el sonido correcto de la «v» inglesa?","o":["Juntar los labios, como la b española, y soltar aire","Apoyar los dientes sobre el labio de abajo y vibrar","Hacer un soplo, como la f española","No pronunciarla"],"c":1,"e":"La v se hace con los dientes de arriba sobre el labio de abajo y vibrando. La b junta los labios. La f no vibra."}
+      ],
+      "tarjetas": [
+        {"f":"¿Cómo se dice la letra «G» al deletrear en inglés?","r":"«jee» (suena como «yi»)"},
+        {"f":"¿Cómo se dice la letra «Y» en inglés?","r":"«why» (suena como «uai»)"},
+        {"f":"¿Cómo se dice la letra «I» en inglés?","r":"«eye» (suena como «ai»)"},
+        {"f":"Sonido de la th de «think»","r":"Lengua entre los dientes y solo soplo, sin vibración"},
+        {"f":"Sonido de la th de «this»","r":"Lengua entre los dientes, con la garganta vibrando"},
+        {"f":"¿Se pronuncia la h inicial en inglés?","r":"Sí, siempre: hello, house, have"},
+        {"f":"Diferencia entre la v y la b","r":"La v vibra con los dientes sobre el labio; la b junta los labios"}
+      ]
+    },
+    {
+      "id": "f00-m2",
+      "titulo": "Saludos y primeras frases",
+      "lecciones": [
+        {
+          "id": "f00-m2-l1",
+          "titulo": "Saludar y despedirse",
+          "minutos": 30,
+          "objetivo": "Al terminar podrás saludar y despedirte en inglés usando la expresión adecuada a la hora del día y a la situación.",
+          "contenido": [
+            {"t":"p","x":"En inglés los saludos cambian según la hora del día y según la confianza que tengas con la persona. Con amigos y compañeros, **Hi** o **Hey** son normales. En situaciones formales, **Hello** o **Good morning** son más adecuados. Para despedirte, **Bye** es informal y **Goodbye** es más formal."},
+            {"t":"h","x":"Saludos según la hora"},
+            {"t":"tabla","cab":["Expresión","Cuándo se usa","Traducción"],"filas":[["Good morning","Desde el amanecer hasta el mediodía","Buenos días"],["Good afternoon","Desde el mediodía hasta el atardecer","Buenas tardes"],["Good evening","Al anochecer, al saludar","Buenas noches (al saludar)"],["Good night","Solo al despedirse de noche","Buenas noches (al despedirse)"]]},
+            {"t":"ejemplos","x":[
+              {"en":"Good morning, Anna!","es":"¡Buenos días, Anna!"},
+              {"en":"Hi! How are you?","es":"¡Hola! ¿Cómo estás?"},
+              {"en":"Good afternoon, sir.","es":"Buenas tardes, señor."},
+              {"en":"See you later!","es":"¡Hasta luego!"},
+              {"en":"Bye, have a nice day.","es":"Adiós, que tengas un buen día."},
+              {"en":"Good night, sleep well.","es":"Buenas noches, que descanses."}
+            ]},
+            {"t":"nota","x":"La respuesta habitual a «How are you?» es «I'm fine, thanks. And you?» (Bien, gracias. ¿Y tú?). Es una pregunta de cortesía: no esperan una explicación larga sobre tu salud."},
+            {"t":"aviso","x":"Error típico: usar «Good night» para saludar al llegar. Solo sirve para despedirse. Para saludar de noche, usa «Good evening». Y «Good day» se entiende, pero hoy suena anticuado."},
+            {"t":"ejemplos","x":[
+              {"en":"Good morning, everyone.","es":"Buenos días a todos."},
+              {"en":"Good afternoon, Mr. Lopez.","es":"Buenas tardes, señor López."},
+              {"en":"Hello, nice to see you again!","es":"¡Hola, qué bueno verte otra vez!"}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Saludos según el momento",
+            "pasos": [
+              "Escribe qué saludo usarías a las 9 de la mañana, a las 3 de la tarde, a las 8 de la noche y al despedirte a las 11 de la noche.",
+              "Di en voz alta: «Hi! How are you? I'm fine, thanks. And you?» y responde con otra forma de saludo.",
+              "Escribe tres despedidas: una informal con un amigo, una formal con un profesor y una para la noche."
+            ],
+            "comprobacion": "Respuestas esperadas: 9 h, Good morning; 15 h, Good afternoon; 20 h, Good evening; 23 h al despedirte, Good night. Despedidas: informal «Bye» o «See you later»; formal «Goodbye» o «Have a good day»; de noche «Good night». Criterio: usas el saludo adecuado a la hora y a la situación."
+          },
+          "recursos": ["britishcouncil","englishclub"]
+        },
+        {
+          "id": "f00-m2-l2",
+          "titulo": "Presentarte: nombre y «nice to meet you»",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás presentarte, preguntar el nombre de otra persona y responder a un encantado de conocerte.",
+          "contenido": [
+            {"t":"p","x":"Para presentarte en inglés puedes usar **My name is…** (Me llamo…) o **I'm…** (Soy…). Las dos son correctas y muy habituales. Después de presentarte es natural decir **Nice to meet you** (Encantado de conocerte). La respuesta más común es **Nice to meet you too** (Igualmente). Se pronuncia algo como «náis tu míit iu»."},
+            {"t":"tabla","cab":["Forma","Uso","Ejemplo"],"filas":[["My name is + nombre","Presentación normal o formal","My name is Carlos."],["I'm + nombre","Presentación informal y rápida","I'm Carlos."],["What's your name?","Preguntar el nombre de otra persona","What's your name? → My name's Laura."],["Nice to meet you","Al conocer a alguien por primera vez","Nice to meet you, Laura."]]},
+            {"t":"ejemplos","x":[
+              {"en":"Hi, I'm Mark. What's your name?","es":"Hola, soy Mark. ¿Cómo te llamas?"},
+              {"en":"My name is Lucía. Nice to meet you.","es":"Me llamo Lucía. Encantada de conocerte."},
+              {"en":"Nice to meet you too, Lucía.","es":"Igualmente, Lucía."},
+              {"en":"Sorry, what's your name again?","es":"Perdona, ¿cómo te llamabas otra vez?"}
+            ]},
+            {"t":"aviso","x":"Error típico: decir «I call myself Anna» o «I am called Anna». Suena forzado y no es lo natural. Y no digas «Nice to know you» al conocer a alguien: se usa cuando ya conoces a la persona. Lo correcto es Nice to meet you."},
+            {"t":"nota","x":"En la vida real, la gente dice «Nice to meet you» mientras se da la mano. En contextos informales basta con «Nice to meet you!» con una sonrisa."},
+            {"t":"h","x":"Cómo responder"},
+            {"t":"p","x":"Si alguien te dice «Nice to meet you», no hace falta una respuesta complicada. Puedes contestar «Nice to meet you too» o, si quieres ser más cercano, añadir su nombre: «Nice to meet you too, Laura». Si no entiendes bien el nombre, pide que lo repitan con naturalidad: «Sorry, what was your name again?»."}
+          ],
+          "practica": {
+            "titulo": "Preséntate a tres personas imaginarias",
+            "pasos": [
+              "Escribe tres presentaciones completas con My name is… o I'm…, e incluye Nice to meet you.",
+              "Escribe la pregunta «What's your name?» y una respuesta corta para cada una de las tres personas.",
+              "Di en voz alta tus presentaciones mirando un espejo, sin leer el papel."
+            ],
+            "comprobacion": "Ejemplo correcto: «Hi, I'm Tom. Nice to meet you.» Respuesta: «Nice to meet you too, Tom.» Criterio: cada presentación tiene un saludo, un nombre con I'm o My name is, y un Nice to meet you. Si repites el nombre de tu interlocutor, suena más natural."
+          },
+          "recursos": ["britishcouncil","bbc-learning"]
+        },
+        {
+          "id": "f00-m2-l3",
+          "titulo": "Países, nacionalidades e idiomas",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás decir de dónde eres, tu nacionalidad y qué idiomas hablas.",
+          "contenido": [
+            {"t":"p","x":"Para decir de dónde eres usas **I'm from** seguido del país o la ciudad. Los nombres de países, nacionalidades e idiomas empiezan con **mayúscula** en inglés, incluso cuando son adjetivos. Muchas nacionalidades se parecen al nombre del país, pero no siempre: Spain es España y Spanish es español."},
+            {"t":"tabla","cab":["País","Nacionalidad","Idioma"],"filas":[["Spain","Spanish","Spanish"],["Mexico","Mexican","Spanish"],["Peru","Peruvian","Spanish"],["Colombia","Colombian","Spanish"],["France","French","French"],["Germany","German","German"],["Italy","Italian","Italian"],["England","English","English"]]},
+            {"t":"ejemplos","x":[
+              {"en":"I'm from Spain. I'm Spanish.","es":"Soy de España. Soy español."},
+              {"en":"Where are you from?","es":"¿De dónde eres?"},
+              {"en":"I'm from Mexico, and I speak Spanish.","es":"Soy de México y hablo español."},
+              {"en":"She's from Germany. She's German.","es":"Ella es de Alemania. Es alemana."},
+              {"en":"Do you speak English?","es":"¿Hablas inglés?"},
+              {"en":"A little.","es":"Un poco."}
+            ]},
+            {"t":"aviso","x":"Error frecuente: escribir las nacionalidades en minúscula: «I'm spanish» ✗, «I'm Spanish» ✓. Y no digas «I'm from Spanish»: después de from va el país (Spain), no el idioma."},
+            {"t":"nota","x":"Para tu ciudad también puedes decir «I'm from Madrid». Si preguntan «Where are you from?», responde con el país o la ciudad, no con el idioma."},
+            {"t":"h","x":"Más países y ciudades"},
+            {"t":"p","x":"Puedes combinar from con cualquier país o ciudad. Si la ciudad es muy conocida, no necesitas el país: «I'm from Madrid» es suficiente. Para los idiomas, usa el verbo speak: «I speak Spanish» significa «hablo español»."},
+            {"t":"ejemplos","x":[
+              {"en":"I'm from Lima, in Peru.","es":"Soy de Lima, en Perú."},
+              {"en":"Are you from London?","es":"¿Eres de Londres?"},
+              {"en":"No, I'm from Dublin.","es":"No, soy de Dublín."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Completa tu ficha",
+            "pasos": [
+              "Escribe en inglés tu país, tu nacionalidad y los idiomas que hablas. Por ejemplo: I'm from Spain. I'm Spanish. I speak Spanish and a little English.",
+              "Escribe el país y la nacionalidad de tres personas famosas o amigos, usando «She's from…» o «He's from…».",
+              "Di en voz alta «Where are you from?» y responde con una frase completa."
+            ],
+            "comprobacion": "Criterio: tu respuesta incluye I'm from + país, I'm + nacionalidad con mayúscula, e I speak + idioma. Ejemplo correcto: «I'm from Peru. I'm Peruvian. I speak Spanish.» Si escribes una nacionalidad en minúscula o pones un idioma después de from, repasa el aviso."
+          },
+          "recursos": ["spanishdict","britishcouncil"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cuál es el saludo más adecuado a las 9 de la mañana?","o":["Good night","Good evening","Good afternoon","Good morning"],"c":3,"e":"Good morning se usa desde el amanecer hasta el mediodía. Good night es para despedirse de noche."},
+        {"p":"Completa: «My name ___ Carlos.»","o":["am","be","is","are"],"c":2,"e":"Con name (singular) se usa is: My name is Carlos. Am solo va con I."},
+        {"p":"¿Qué significa «Nice to meet you»?","o":["Me gusta tu nombre","¿Dónde vives?","Encantado de conocerte","Hasta mañana"],"c":2,"e":"Se dice al conocer a alguien por primera vez y equivale a «encantado de conocerte»."},
+        {"p":"¿Cómo se escribe correctamente la nacionalidad española?","o":["Spanish","spanish","Spainish","Spanyol"],"c":0,"e":"Las nacionalidades e idiomas se escriben con mayúscula inicial: Spanish."},
+        {"p":"¿Cuál es la frase correcta para decir que eres de España?","o":["I'm from Spanish.","I'm Spain.","I from Spain.","I'm from Spain."],"c":3,"e":"Después de from va el país: I'm from Spain. Spanish es el idioma o la nacionalidad, no el lugar."}
+      ],
+      "tarjetas": [
+        {"f":"Buenos días (por la mañana)","r":"Good morning"},
+        {"f":"Buenas tardes","r":"Good afternoon"},
+        {"f":"Hasta luego","r":"See you later"},
+        {"f":"Encantado de conocerte","r":"Nice to meet you"},
+        {"f":"Igualmente (respuesta a Nice to meet you)","r":"Nice to meet you too"},
+        {"f":"¿De dónde eres?","r":"Where are you from?"},
+        {"f":"Nacionalidad española en inglés","r":"Spanish (con mayúscula)"}
+      ]
+    },
+    {
+      "id": "f00-m3",
+      "titulo": "Pronombres y el verbo to be",
+      "lecciones": [
+        {
+          "id": "f00-m3-l1",
+          "titulo": "Los pronombres personales (I, you, he, she, it, we, they)",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar los pronombres personales ingleses para hablar de ti y de otras personas o cosas.",
+          "contenido": [
+            {"t":"p","x":"Los **pronombres personales** sustituyen al nombre de una persona o cosa: en lugar de repetir «Ana», dices «she». En inglés son obligatorios casi siempre, porque el verbo no cambia tanto como en español y el sujeto tiene que estar claro. Por eso no puedes omitirlos como hace el español."},
+            {"t":"tabla","cab":["Pronombre","Significado","Ejemplo"],"filas":[["I","yo","I am happy."],["you","tú, usted, vosotros, ustedes","You are kind."],["he","él","He is my brother."],["she","ella","She is a doctor."],["it","ello, eso (cosas y animales)","It is cold today."],["we","nosotros, nosotras","We are friends."],["they","ellos, ellas","They are my parents."]]},
+            {"t":"ejemplos","x":[
+              {"en":"I like music.","es":"Me gusta la música."},
+              {"en":"You speak English well.","es":"Hablas inglés muy bien."},
+              {"en":"He lives in Madrid.","es":"Él vive en Madrid."},
+              {"en":"It is my dog. It is brown.","es":"Es mi perro. Es marrón."},
+              {"en":"We are from Chile.","es":"Somos de Chile."}
+            ]},
+            {"t":"aviso","x":"Error típico: omitir el pronombre como en español. «Is raining» ✗ → «It is raining» ✓ (Está lloviendo). Y no uses «he» para cosas ni animales: usa «it»."},
+            {"t":"nota","x":"«You» sirve para tú, usted, vosotros y ustedes. Inglés no tiene formas distintas, así que no te preocupes por el tratamiento: con you siempre vas bien."},
+            {"t":"h","x":"El pronombre siempre va"},
+            {"t":"p","x":"En español podemos decir «Es muy simpático» sin nombrar a nadie. En inglés siempre hay que decir el pronombre: «He is very nice». Lo mismo ocurre con el clima, la hora y los objetos: «It is hot» significa «hace calor» y «It is ten o'clock» significa «son las diez»."},
+            {"t":"ejemplos","x":[
+              {"en":"He is very nice.","es":"Es muy simpático."},
+              {"en":"It is hot today.","es":"Hoy hace calor."},
+              {"en":"It is ten o'clock.","es":"Son las diez."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Elige el pronombre",
+            "pasos": [
+              "Escribe el pronombre que corresponde en estas frases: 1) Mario is my friend. ___ is funny. 2) My sister and I are at home. ___ are at home. 3) The car is new. ___ is new. 4) My parents are tired. ___ are tired.",
+              "Escribe tres frases sobre ti con I, y tres sobre tu familia con we o they.",
+              "Di en voz alta las frases que has escrito."
+            ],
+            "comprobacion": "Respuestas: 1) He, 2) We, 3) It, 4) They. Criterio: cada frase tiene un pronombre claro. Para personas usa he, she, we, they; para cosas y animales usa it. Recuerda que I siempre va con mayúscula."
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        },
+        {
+          "id": "f00-m3-l2",
+          "titulo": "El verbo to be: am, is, are",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás usar am, is y are para decir quién eres, cómo estás y dónde estás.",
+          "contenido": [
+            {"t":"p","x":"El verbo **to be** significa a la vez **ser** y **estar**. Es el verbo más importante del inglés y cambia de forma según el pronombre. Con **to be** dices tu nombre, tu edad, tu nacionalidad, cómo estás y dónde estás. Fíjate en que a veces el español no usa ningún verbo donde el inglés sí lo necesita."},
+            {"t":"tabla","cab":["Pronombre","Forma de to be","Ejemplo"],"filas":[["I","am","I am tired (Estoy cansado)"],["you","are","You are right (Tienes razón)"],["he / she / it","is","She is here (Ella está aquí)"],["we","are","We are students (Somos estudiantes)"],["you (plural)","are","You are my friends (Sois mis amigos)"],["they","are","They are at home (Están en casa)"]]},
+            {"t":"h","x":"Para qué se usa"},
+            {"t":"ejemplos","x":[
+              {"en":"I am a student.","es":"Soy estudiante."},
+              {"en":"She is from Mexico.","es":"Ella es de México."},
+              {"en":"We are tired.","es":"Estamos cansados."},
+              {"en":"They are at home.","es":"Están en casa."},
+              {"en":"I am 20 years old.","es":"Tengo 20 años."}
+            ]},
+            {"t":"aviso","x":"Error típico: usar «have» para la edad. «I have 20 years» ✗ → «I am 20» ✓. En inglés la edad se expresa con to be, igual que en las frases de estado."},
+            {"t":"nota","x":"Para la edad también puedes decir «I'm 20 years old». Lo verás con más detalle en la fase 1, cuando trabajemos con los números."},
+            {"t":"p","x":"Para hacer preguntas con to be, el verbo se coloca delante del sujeto: «Are you tired?» (¿Estás cansado?). Lo trabajaremos en la fase 1. De momento, céntrate en las afirmaciones."},
+            {"t":"ejemplos","x":[
+              {"en":"They are very happy today.","es":"Hoy están muy contentos."},
+              {"en":"You are my best friend.","es":"Eres mi mejor amigo."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Completa con am, is o are",
+            "pasos": [
+              "Copia estas frases y rellena el hueco: 1) I ___ from Spain. 2) He ___ my brother. 3) You ___ right. 4) They ___ students.",
+              "Di cada frase completa en voz alta dos veces, sin mirar el papel.",
+              "Escribe tres frases nuevas sobre ti con to be: tu nombre, tu país y cómo estás hoy."
+            ],
+            "comprobacion": "Respuestas: 1) am, 2) is, 3) are, 4) are. Tus tres frases deben llevar un pronombre y am, is o are; por ejemplo: «I am Ana», «I am from Peru», «I am happy». Criterio: el verbo concuerda con el pronombre."
+          },
+          "recursos": ["britishcouncil-grammar","wordreference"]
+        },
+        {
+          "id": "f00-m3-l3",
+          "titulo": "Contracciones y frases con to be",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás usar las contracciones de to be (I'm, you're, he's) para hablar de forma natural.",
+          "contenido": [
+            {"t":"p","x":"En el inglés hablado y en los mensajes casi siempre se **contraen** el pronombre y el verbo to be: «I am» pasa a **I'm**. La contracción sustituye la vocal de am, is o are por un apóstrofo. Es lo más natural en la conversación diaria, así que conviene acostumbrarse desde el principio."},
+            {"t":"tabla","cab":["Forma completa","Contracción","Ejemplo"],"filas":[["I am","I'm","I'm Anna."],["you are","you're","You're welcome."],["he is","he's","He's tall."],["she is","she's","She's nice."],["it is","it's","It's cold."],["we are","we're","We're ready."],["they are","they're","They're late."]]},
+            {"t":"ejemplos","x":[
+              {"en":"I'm happy to see you.","es":"Me alegra verte."},
+              {"en":"You're very kind.","es":"Eres muy amable."},
+              {"en":"He's my teacher.","es":"Él es mi profesor."},
+              {"en":"It's a beautiful day.","es":"Es un día precioso."},
+              {"en":"They're at the station.","es":"Están en la estación."}
+            ]},
+            {"t":"aviso","x":"Error típico: confundir it's con its. It's es la contracción de «it is» (es/está). Its significa «su» y lo veremos más adelante. Escribe siempre el apóstrofo en it's."},
+            {"t":"nota","x":"En textos muy formales o en respuestas cortas, puedes usar la forma completa: «I am» en vez de «I'm». Pero en la conversación diaria, las contracciones son lo normal."},
+            {"t":"h","x":"En la vida diaria"},
+            {"t":"p","x":"Las contracciones aparecen en saludos, respuestas y frases de todos los días. Fíjate en que «you're» y «your» se parecen, pero no significan lo mismo: you're es «tú eres» o «usted está», y your es «tu» o «su». Escúchalas con atención antes de confundirlas."},
+            {"t":"ejemplos","x":[
+              {"en":"Hi, I'm Carlos. You're in my class.","es":"Hola, soy Carlos. Estás en mi clase."},
+              {"en":"We're late, let's go!","es":"¡Llegamos tarde, vamos!"},
+              {"en":"They're my cousins.","es":"Son mis primos."}
+            ]}
+          ],
+          "practica": {
+            "titulo": "Contrae y di",
+            "pasos": [
+              "Escribe la contracción de estas frases: I am, you are, she is, we are, they are, it is.",
+              "Escribe cuatro frases con contracciones que describan tu día: I'm tired, I'm hungry, it's late, we're at school.",
+              "Di en voz alta las cuatro frases, pronunciando la contracción sin separar las palabras."
+            ],
+            "comprobacion": "Respuestas: I'm, you're, she's, we're, they're, it's. Criterio: en tus frases aparecen apóstrofos correctos (I'm, it's, not Im o its). Pronuncia I'm como «áim» en una sola sílaba."
+          },
+          "recursos": ["britishcouncil-grammar","forvo"]
+        }
+      ],
+      "quiz": [
+        {"p":"¿Cuál es el pronombre para «ella»?","o":["He","It","She","They"],"c":2,"e":"She significa «ella». He es «él», it es para cosas y animales y they es «ellos» o «ellas»."},
+        {"p":"Completa: «___ am a student.»","o":["I","He","It","We"],"c":0,"e":"Solo I va con am. «I am a student» significa «soy estudiante»."},
+        {"p":"Completa: «They ___ my friends.»","o":["is","am","be","are"],"c":3,"e":"They es plural, así que se usa are: They are my friends."},
+        {"p":"¿Cuál es la contracción correcta de «she is»?","o":["sh'is","she's","shes","she'is"],"c":1,"e":"She's es la contracción de she is. El apóstrofo sustituye la i y el espacio."},
+        {"p":"¿Cuál de estas frases es correcta?","o":["I is tired.","We's happy.","You are tired.","He are sad."],"c":2,"e":"Con you se usa are: You are tired. Con I se usa am; con he, she o it se usa is."}
+      ],
+      "tarjetas": [
+        {"f":"Yo soy o estoy (forma completa)","r":"I am (contracción: I'm)"},
+        {"f":"Tú eres o estás (forma completa)","r":"You are (contracción: you're)"},
+        {"f":"Él es o está (contracción)","r":"He's (he is)"},
+        {"f":"¿Qué pronombre se usa para cosas y animales?","r":"It"},
+        {"f":"Nosotros somos o estamos","r":"We are (we're)"},
+        {"f":"Ellos son o están (contracción)","r":"They're (they are)"},
+        {"f":"Contracción de it is y diferencia con its","r":"It's (es/está); its significa «su»"}
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Preséntate en inglés",
+    "descripcion": "Escribe o di en voz alta entre 6 y 8 frases presentándote: saludo, nombre, país, nacionalidad e idiomas que hablas. Léelo en voz alta dos veces antes de darlo por bueno.",
+    "criterios": [
+      "Empiezas con un saludo adecuado (Hi, Hello o Good morning).",
+      "Dices tu nombre con My name is… o I'm…",
+      "Indicas de dónde eres con I'm from…",
+      "Escribes la nacionalidad con mayúscula inicial (Spanish, Mexican…).",
+      "Usas am, is o are correctamente y al menos una contracción (I'm, you're).",
+      "Terminas con Nice to meet you."
+    ]
+  }
+}

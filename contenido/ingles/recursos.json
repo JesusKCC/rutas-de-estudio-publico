@@ -1,0 +1,20 @@
+{
+  "wordreference": { "nombre": "WordReference (diccionario inglés-español)", "url": "https://www.wordreference.com/es/", "tipo": "diccionario", "idioma": "es", "nota": "Traduce palabras en ambos sentidos, con ejemplos y foros." },
+  "cambridge-dic": { "nombre": "Cambridge Dictionary inglés-español", "url": "https://dictionary.cambridge.org/dictionary/english-spanish/", "tipo": "diccionario", "idioma": "es", "nota": "Definiciones claras, audio de pronunciación y nivel de cada palabra." },
+  "oxford-learners": { "nombre": "Oxford Learner's Dictionaries", "url": "https://www.oxfordlearnersdictionaries.com/", "tipo": "diccionario", "idioma": "en", "nota": "Diccionario para estudiantes con audio británico y americano." },
+  "linguee": { "nombre": "Linguee (ejemplos bilingües)", "url": "https://www.linguee.es/espanol-ingles", "tipo": "diccionario", "idioma": "es", "nota": "Muestra la palabra usada en frases reales con su traducción." },
+  "forvo": { "nombre": "Forvo (pronunciación por nativos)", "url": "https://forvo.com/languages/en/", "tipo": "pronunciación", "idioma": "en", "nota": "Escucha cómo pronuncian una palabra hablantes nativos de inglés." },
+  "youglish": { "nombre": "YouGlish (palabras en vídeos reales)", "url": "https://youglish.com/", "tipo": "pronunciación", "idioma": "en", "nota": "Busca una palabra y la oyes dicha en cientos de vídeos reales." },
+  "bbc-learning": { "nombre": "BBC Learning English", "url": "https://www.bbc.co.uk/learningenglish", "tipo": "curso", "idioma": "en", "nota": "Lecciones en vídeo y audio con transcripción, por niveles." },
+  "britishcouncil": { "nombre": "British Council LearnEnglish", "url": "https://learnenglish.britishcouncil.org/", "tipo": "curso", "idioma": "en", "nota": "Actividades de gramática, vocabulario, escucha y lectura por nivel." },
+  "britishcouncil-grammar": { "nombre": "LearnEnglish: gramática", "url": "https://learnenglish.britishcouncil.org/grammar", "tipo": "gramática", "idioma": "en", "nota": "Explicaciones de gramática con ejercicios de práctica." },
+  "perfect-english": { "nombre": "Perfect English Grammar", "url": "https://www.perfect-english-grammar.com/", "tipo": "gramática", "idioma": "en", "nota": "Reglas explicadas sencillas y muchos ejercicios gratuitos en PDF." },
+  "englishpage": { "nombre": "EnglishPage (tiempos verbales)", "url": "https://www.englishpage.com/", "tipo": "gramática", "idioma": "en", "nota": "Tutoriales de tiempos verbales con ejercicios corregidos." },
+  "test-english": { "nombre": "Test-English (gramática y tests)", "url": "https://test-english.com/", "tipo": "práctica", "idioma": "en", "nota": "Explicaciones y tests ordenados por nivel (A1 a B2)." },
+  "engvid": { "nombre": "engVid (clases en vídeo)", "url": "https://www.engvid.com/", "tipo": "vídeo", "idioma": "en", "nota": "Clases en vídeo de profesores reales sobre temas concretos." },
+  "elllo": { "nombre": "ELLLO (escucha con transcripción)", "url": "https://www.elllo.org/", "tipo": "escucha", "idioma": "en", "nota": "Audios de conversaciones reales con transcripción y preguntas." },
+  "englishclub": { "nombre": "EnglishClub", "url": "https://www.englishclub.com/", "tipo": "curso", "idioma": "en", "nota": "Guías de gramática, vocabulario y pronunciación con ejemplos." },
+  "write-improve": { "nombre": "Write & Improve (Cambridge)", "url": "https://writeandimprove.com/", "tipo": "escritura", "idioma": "en", "nota": "Escribe textos y recibe comentarios automáticos gratis." },
+  "spanishdict": { "nombre": "SpanishDict (gramática y traductor)", "url": "https://www.spanishdict.com/", "tipo": "diccionario", "idioma": "es", "nota": "Traductor con ejemplos y guías de gramática pensadas para hispanohablantes." },
+  "ego4u": { "nombre": "ego4u (gramática y ejercicios)", "url": "https://www.ego4u.com/en/cram-up/grammar", "tipo": "gramática", "idioma": "en", "nota": "Gramática explicada con tablas y ejercicios por temas." }
+}

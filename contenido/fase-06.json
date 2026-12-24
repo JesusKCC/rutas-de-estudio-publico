@@ -1,0 +1,1450 @@
+{
+  "id": "f06",
+  "numero": 6,
+  "titulo": "Seguridad web",
+  "resumen": "Analizarás peticiones y respuestas HTTP (Protocolo de Transferencia de Hipertexto) con Burp Suite para identificar fallos habituales en aplicaciones web dentro de tu laboratorio aislado. Además, sabrás mitigar cada vulnerabilidad mediante validación de entradas, consultas preparadas, cabeceras de seguridad y un informe técnico claro.",
+  "modulos": [
+    {
+      "id": "f06-m1",
+      "titulo": "La web por dentro",
+      "lecciones": [
+        {
+          "id": "f06-m1-l1",
+          "titulo": "Peticiones, respuestas y cookies",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás interpretar una petición y una respuesta HTTP crudas e identificar qué protecciones tiene una cookie.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cada vez que abres una página web, tu navegador y el servidor intercambian mensajes de texto siguiendo **HTTP** (Protocolo de Transferencia de Hipertexto). Tu navegador envía una **petición** para solicitar o enviar un recurso, y el servidor devuelve una **respuesta** con el resultado."
+            },
+            {
+              "t": "h",
+              "x": "Anatomía de una petición HTTP"
+            },
+            {
+              "t": "p",
+              "x": "Una petición tiene cuatro partes: la línea inicial con el método (`GET` para leer, `POST` para enviar datos), la ruta y la versión; las cabeceras con metadatos como `Host` o `User-Agent`; una línea en blanco obligatoria; y un cuerpo opcional con los datos enviados."
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "POST /dvwa/login.php HTTP/1.1\nHost: 192.168.56.102\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 29\n\nusername=admin&password=admin"
+            },
+            {
+              "t": "h",
+              "x": "La respuesta del servidor y los códigos de estado"
+            },
+            {
+              "t": "p",
+              "x": "La respuesta sigue la misma estructura: una línea de estado con un código numérico que resume qué ocurrió, cabeceras como `Content-Type` o `Set-Cookie`, línea en blanco y el contenido, por ejemplo código **HTML** (Lenguaje de Marcado de Hipertexto)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Código",
+                "Significado",
+                "Ejemplo habitual"
+              ],
+              "filas": [
+                [
+                  "200 OK",
+                  "Petición completada",
+                  "Carga correcta de la página"
+                ],
+                [
+                  "302 Found",
+                  "Redirección temporal",
+                  "Enviar al panel tras iniciar sesión"
+                ],
+                [
+                  "403 Forbidden",
+                  "Acceso denegado",
+                  "Faltan permisos para esa ruta"
+                ],
+                [
+                  "404 Not Found",
+                  "No encontrado",
+                  "Ruta inexistente en el servidor"
+                ],
+                [
+                  "500 Internal Server Error",
+                  "Fallo del servidor",
+                  "Error inesperado al procesar datos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cookies y atributos de seguridad"
+            },
+            {
+              "t": "p",
+              "x": "HTTP no recuerda quién eres entre una petición y la siguiente. Para mantener el estado, el servidor envía una cabecera `Set-Cookie` al responder y tu navegador reenvía esa cookie dentro de la cabecera `Cookie` en cada nueva petición hacia ese mismo servidor."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**HttpOnly**: impide que JavaScript lea la cookie desde el navegador.",
+                "**Secure**: obliga a enviarla solo sobre **HTTPS** (HTTP Seguro), cifrado con **TLS** (Seguridad de la Capa de Transporte).",
+                "**SameSite**: controla si la cookie se envía cuando llegas desde otro sitio (`Strict` o `Lax`)."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En defensa, los registros del servidor web ayudan a detectar manipulaciones de cookies si aparecen múltiples errores `403` o cambios bruscos de dirección **IP** (Protocolo de Internet) asociados a una misma cuenta."
+            },
+            {
+              "t": "aviso",
+              "x": "Analiza cookies y respuestas solo en tu laboratorio aislado (`192.168.56.0/24`) o en plataformas autorizadas como PortSwigger o TryHackMe. Nunca pruebes sitios reales sin permiso por escrito."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar peticiones y cookies en DVWA",
+            "pasos": [
+              "Arranca VirtualBox, inicia tu máquina virtual `kali` y tu máquina Metasploitable 2 en la red solo anfitrión `192.168.56.0/24`, y anota la IP de Metasploitable 2 en su consola con `ip a`.",
+              "En `kali`, abre Firefox, pulsa `F12` para abrir las herramientas de desarrollador y selecciona la pestaña Red.",
+              "Visita la aplicación **DVWA** (Aplicación Web Vulnerable a Propósito) alojada en la IP de Metasploitable 2 e inicia sesión con las credenciales de laboratorio.",
+              "Haz clic en la petición `POST` de inicio de sesión dentro de la pestaña Red y revisa las cabeceras de petición y de respuesta.",
+              "Abre la pestaña Almacenamiento en las herramientas de desarrollador y comprueba los atributos de la cookie `PHPSESSID`."
+            ],
+            "comprobacion": "Ves el código de estado 302 o 200 en la petición de acceso, la cabecera Set-Cookie en la respuesta y los campos HttpOnly y Secure de PHPSESSID en tu navegador."
+          },
+          "recursos": [
+            "mdn",
+            "portswigger",
+            "dvwa"
+          ]
+        },
+        {
+          "id": "f06-m1-l2",
+          "titulo": "Sesiones y política del mismo origen",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar cómo mantiene la web una sesión con identificadores y cuándo dos recursos comparten el mismo origen.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando inicias sesión con usuario y contraseña, el servidor no guarda tu contraseña en una cookie. En su lugar crea un **identificador de sesión** largo y aleatorio (por ejemplo `PHPSESSID`) y anota en su memoria a qué usuario pertenece ese código."
+            },
+            {
+              "t": "h",
+              "x": "Proteger y vigilar las sesiones"
+            },
+            {
+              "t": "p",
+              "x": "Si alguien roba ese identificador, el servidor lo aceptará como si fueras tú. Por eso una aplicación segura aplica controles claros:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Generar identificadores largos e impredecibles para evitar que se adivinen.",
+                "Cambiar el identificador justo al iniciar sesión y al cambiar de privilegios.",
+                "Caducar la sesión tras un periodo de inactividad y destruirla al cerrar sesión.",
+                "Detectar anomalías en los registros cuando un mismo identificador aparece desde navegadores o redes distintas en segundos."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La política del mismo origen"
+            },
+            {
+              "t": "p",
+              "x": "Tu navegador ejecuta scripts de muchas páginas a la vez. La **política del mismo origen** (**SOP**, del inglés Same-Origin Policy) impide que una página abierta en una pestaña lea las respuestas o datos de sesión de otro sitio web distinto."
+            },
+            {
+              "t": "p",
+              "x": "Dos recursos comparten origen únicamente cuando coinciden exactamente en tres elementos: **esquema** (`http` o `https`), **anfitrión** (dominio o IP) y **puerto** (`80`, `443`, `8080`). Si cambia uno solo, el navegador bloquea la lectura directa."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Esquema",
+                "Anfitrión",
+                "Puerto",
+                "¿Mismo origen que https / portal.lab / 443?"
+              ],
+              "filas": [
+                [
+                  "https",
+                  "portal.lab",
+                  "443",
+                  "Sí, coinciden los tres elementos"
+                ],
+                [
+                  "http",
+                  "portal.lab",
+                  "443",
+                  "No, cambia el esquema"
+                ],
+                [
+                  "https",
+                  "api.portal.lab",
+                  "443",
+                  "No, cambia el anfitrión"
+                ],
+                [
+                  "https",
+                  "portal.lab",
+                  "8443",
+                  "No, cambia el puerto"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Excepciones controladas con CORS"
+            },
+            {
+              "t": "p",
+              "x": "A veces una aplicación legítima necesita leer datos de una **API** (Interfaz de Programación de Aplicaciones) alojada en otro subdominio. Para permitirlo de forma controlada existe **CORS** (Intercambio de Recursos de Origen Cruzado), donde el servidor destino decide quién puede leer sus respuestas mediante la cabecera `Access-Control-Allow-Origin`."
+            },
+            {
+              "t": "nota",
+              "x": "SOP no impide enviar peticiones ni cargar imágenes o estilos externos; lo que bloquea es que el código JavaScript de otro origen **lea** el contenido de la respuesta."
+            },
+            {
+              "t": "aviso",
+              "x": "Un error frecuente es configurar `Access-Control-Allow-Origin` con `*` o reflejar cualquier cabecera `Origin` recibida sin validarla contra una lista blanca. Si además se permiten credenciales, otro sitio podría leer datos privados de tus usuarios."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar el ciclo de vida de una sesión en el laboratorio",
+            "pasos": [
+              "En tu máquina `kali`, abre Firefox con las herramientas de desarrollador (`F12`) y entra en la pantalla de acceso de DVWA dentro de la red solo anfitrión `192.168.56.0/24`.",
+              "Anota el valor actual de la cookie `PHPSESSID` en la pestaña Almacenamiento antes de pulsar el botón de inicio de sesión.",
+              "Inicia sesión con las credenciales de laboratorio y comprueba si el valor de `PHPSESSID` cambió tras autenticarte.",
+              "Abre la pestaña Consola de Firefox, escribe `document.cookie` y verifica si JavaScript puede leer esa cookie.",
+              "Cierra sesión en DVWA y comprueba en la pestaña Red que al recargar una página interna el servidor te redirige al acceso."
+            ],
+            "comprobacion": "Confirmas si DVWA regenera el identificador al iniciar sesión, compruebas si la cookie carece de HttpOnly al mostrarse en document.cookie y ves que la sesión caduca al salir."
+          },
+          "recursos": [
+            "mdn",
+            "owasp-cheatsheets",
+            "portswigger"
+          ]
+        },
+        {
+          "id": "f06-m1-l3",
+          "titulo": "Interceptar tráfico con Burp Suite",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás configurar Burp Suite como proxy en Kali para capturar, inspeccionar y reenviar una petición HTTP hacia tu laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El navegador oculta muchos detalles de lo que envía y recibe. Un **proxy de intercepción** se coloca en medio: tu navegador le envía las peticiones a él, tú las inspeccionas o modificas, y después el proxy las reenvía al servidor de tu laboratorio."
+            },
+            {
+              "t": "h",
+              "x": "Burp Suite como intermediario en Kali"
+            },
+            {
+              "t": "p",
+              "x": "**Burp Suite** (edición gratuita Community, incluida en Kali) escucha por defecto en la dirección local `127.0.0.1` y el puerto `8080`. Cuando configuras tu navegador para usar ese proxy, todo el tráfico pasa primero por tres herramientas clave:"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Proxy > Intercept**: detiene cada petición en vivo para leerla, editarla y decidir si la envías (`Forward`) o la descartas (`Drop`).",
+                "**Proxy > HTTP history**: guarda un registro ordenado de todas las peticiones y respuestas sin pausar tu navegación.",
+                "**Repeater**: recibe una petición capturada (con `Ctrl+R`) para cambiar parámetros o cabeceras y reenviarla al servidor tantas veces como quieras."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Comprueba en Kali que Burp Suite escucha en el puerto 8080\nss -tlnp | grep 8080"
+            },
+            {
+              "t": "p",
+              "x": "Ese comando muestra los puertos **TCP** (Protocolo de Control de Transmisión) abiertos localmente (`-tln`) y el proceso dueño (`-p`), confirmando que el proxy está listo antes de abrir el navegador."
+            },
+            {
+              "t": "h",
+              "x": "Tráfico cifrado, detección y defensa"
+            },
+            {
+              "t": "p",
+              "x": "Cuando el laboratorio usa HTTPS, el cifrado TLS impide ver la petición en claro si un intermediario no es de confianza. Por eso Burp genera su propio certificado de **CA** (Autoridad de Certificación) local, que solo debes instalar en el navegador dedicado a pruebas."
+            },
+            {
+              "t": "p",
+              "x": "Al repetir peticiones con valores alterados, comprobarás si la aplicación valida en el servidor. Un error clásico es confiar en campos ocultos del formulario HTML; la corrección consiste en verificar siempre permisos, precios y formatos en el código del servidor."
+            },
+            {
+              "t": "nota",
+              "x": "En defensa, las ráfagas de peticiones modificadas desde **Repeater** dejan huella en los registros del servidor (códigos `400`, `403` o `500` repetidos) y suelen disparar alertas en un **WAF** (Cortafuegos de Aplicaciones Web)."
+            },
+            {
+              "t": "aviso",
+              "x": "Usa Burp Suite únicamente contra tu laboratorio aislado (`192.168.56.0/24`, como Metasploitable 2, DVWA o Juice Shop) o en plataformas autorizadas. Interceptar o alterar peticiones en aplicaciones ajenas sin permiso escrito es ilegal."
+            }
+          ],
+          "practica": {
+            "titulo": "Capturar y repetir una petición en tu laboratorio",
+            "pasos": [
+              "En tu máquina `kali`, abre Burp Suite desde el menú o la terminal y crea un proyecto temporal.",
+              "Ve a Proxy y abre la configuración de oyentes para verificar que está activo en `127.0.0.1` y puerto `8080`.",
+              "Abre el navegador integrado de Burp desde Proxy > Intercept o configura Firefox en `kali` para usar `127.0.0.1:8080` como proxy HTTP.",
+              "Activa la intercepción, visita la página de DVWA en Metasploitable 2 (`192.168.56.0/24`) y observa la petición detenida; pulsa Forward para dejarla pasar.",
+              "Desactiva la intercepción, entra en el historial HTTP, selecciona una petición `GET` a DVWA y envíala a Repeater con `Ctrl+R`.",
+              "En Repeater, cambia el valor de la cabecera `User-Agent` por `Prueba-Lab` y pulsa Send para observar la respuesta del servidor."
+            ],
+            "comprobacion": "Ves la petición capturada en el historial HTTP de Burp Suite y recibes una respuesta HTTP 200 o 302 en el panel derecho de Repeater tras modificar la cabecera."
+          },
+          "recursos": [
+            "portswigger",
+            "owasp-wstg",
+            "kali-tools"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué protege exactamente el atributo HttpOnly cuando el servidor lo incluye en una cookie?",
+          "o": [
+            "Cifra la cookie para que no pueda leerse en redes wifi públicas.",
+            "Impide que el código JavaScript del navegador lea la cookie.",
+            "Bloquea el envío de la cookie hacia cualquier subdominio diferente.",
+            "Obliga al navegador a borrar la cookie al cerrar la pestaña actual."
+          ],
+          "c": 1,
+          "e": "HttpOnly evita que scripts en la página accedan a la cookie mediante document.cookie. Para exigir cifrado en tránsito se usa Secure con HTTPS, y para controlar envíos entre sitios se usa SameSite."
+        },
+        {
+          "p": "Tras enviar el formulario de acceso correcto en DVWA, el servidor responde con un código 302. ¿Qué indica esa respuesta?",
+          "o": [
+            "Que la contraseña ingresada no coincide con la guardada en el servidor.",
+            "Que la petición contiene sintaxis HTTP incorrecta y fue rechazada al instante.",
+            "Que el servidor redirige el navegador hacia otra ruta.",
+            "Que ocurrió un fallo interno en la base de datos al validar la sesión."
+          ],
+          "c": 2,
+          "e": "Los códigos 3xx indican redirección; tras un inicio de sesión válido, es habitual devolver 302 Found con una cabecera Location hacia el panel principal."
+        },
+        {
+          "p": "Tu navegador tiene abierta una sesión en esquema https, anfitrión tienda.lab y puerto 443. Según la política del mismo origen, ¿qué recurso comparte el mismo origen?",
+          "o": [
+            "Esquema https, anfitrión tienda.lab, puerto 443 y ruta /perfil",
+            "Esquema http, anfitrión tienda.lab, puerto 443 y ruta /perfil",
+            "Esquema https, anfitrión pagos.tienda.lab, puerto 443 y ruta /caja",
+            "Esquema https, anfitrión tienda.lab, puerto 8443 y ruta /panel"
+          ],
+          "c": 0,
+          "e": "El mismo origen exige coincidencia exacta en esquema, anfitrión y puerto; la ruta dentro del servidor no cambia el origen."
+        },
+        {
+          "p": "¿Por qué debe el servidor generar un nuevo identificador de sesión justo después de que un usuario se autentique?",
+          "o": [
+            "Para que la cookie ocupe menos bytes en cada petición HTTP enviada.",
+            "Para evitar que el navegador aplique la política del mismo origen.",
+            "Para activar automáticamente el atributo Secure sin usar un certificado TLS.",
+            "Para impedir que siga valiendo un identificador previo conocido por un atacante."
+          ],
+          "c": 3,
+          "e": "Si el servidor reutiliza el identificador anterior al acceso, un atacante que lo hubiera fijado antes heredaría la sesión autenticada."
+        },
+        {
+          "p": "Ya capturaste una petición POST en Burp Suite y quieres probar cinco valores distintos cambiando un parámetro. ¿Qué herramienta es la más adecuada?",
+          "o": [
+            "La configuración de Proxy para cambiar el puerto de escucha local.",
+            "Repeater para editar la petición y reenviarla manualmente.",
+            "La consola JavaScript del navegador para ignorar las cabeceras HTTP.",
+            "Un certificado CA local para desactivar la validación en el servidor."
+          ],
+          "c": 1,
+          "e": "Repeater permite modificar cualquier parte de una petición capturada y enviarla repetidas veces observando cada respuesta al instante."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "HTTP sin estado",
+          "r": "Significa que el servidor trata cada petición de forma independiente y no recuerda peticiones previas sin usar cookies o identificadores de sesión."
+        },
+        {
+          "f": "Atributos HttpOnly y Secure",
+          "r": "HttpOnly impide que JavaScript lea una cookie y Secure exige que el navegador la envíe únicamente por conexiones cifradas HTTPS."
+        },
+        {
+          "f": "Política del mismo origen (SOP)",
+          "r": "Regla del navegador que bloquea la lectura de respuestas desde otro sitio si no coinciden exactamente esquema, anfitrión y puerto."
+        },
+        {
+          "f": "CORS",
+          "r": "Mecanismo basado en cabeceras HTTP con el que un servidor indica explícitamente qué orígenes externos tienen permiso para leer sus respuestas."
+        },
+        {
+          "f": "Proxy de intercepción",
+          "r": "Programa intermediario entre el navegador y el servidor, como Burp Suite, que permite inspeccionar, pausar y reenviar peticiones HTTP en el laboratorio."
+        },
+        {
+          "f": "Repeater en Burp Suite",
+          "r": "Herramienta para modificar una petición capturada y reenviarla al servidor tantas veces como haga falta para analizar su respuesta."
+        }
+      ]
+    },
+    {
+      "id": "f06-m2",
+      "titulo": "Fallos de inyección",
+      "lecciones": [
+        {
+          "id": "f06-m2-l1",
+          "titulo": "Inyección SQL",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar por qué ocurre una inyección SQL, cómo se detecta en registros del servidor y cómo corregirla con consultas preparadas.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué es la inyección SQL"
+            },
+            {
+              "t": "p",
+              "x": "La inyección **SQL** (*Structured Query Language*, lenguaje de consulta estructurado) ocurre cuando una aplicación mezcla datos enviados por el usuario directamente dentro de una sentencia dirigida a la base de datos. El motor interpreta esa entrada como parte de la instrucción y no como un simple valor literal."
+            },
+            {
+              "t": "p",
+              "x": "Este fallo aparece cuando el código concatena texto en lugar de separar la estructura de la consulta de los parámetros. Si un buscador o formulario de acceso construye la petición uniendo cadenas, una entrada con sintaxis especial altera la lógica prevista y puede exponer o modificar registros."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Vulnerable: concatenación directa\nconsulta = \"SELECT nombre FROM productos WHERE categoria = '\" + entrada + \"'\"\n\n# Seguro: consulta preparada (parametrizada)\ncursor.execute(\"SELECT nombre FROM productos WHERE categoria = %s\", (entrada,))"
+            },
+            {
+              "t": "p",
+              "x": "En el ejemplo seguro, el marcador `%s` indica al controlador de la base de datos que trate `entrada` únicamente como dato. Incluso si el texto incluye comillas o palabras clave, nunca modifica la estructura de la instrucción `SELECT`."
+            },
+            {
+              "t": "h",
+              "x": "Detección y mitigación"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Verifica que todas las consultas usen parámetros vinculados o un mapeador objeto-relacional seguro.",
+                "Revisa los registros de errores del servidor para detectar fallos de sintaxis provocados por entradas inesperadas.",
+                "Desactiva los mensajes de error detallados de la base de datos en entornos de producción."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Aspecto",
+                "Indicador o medida"
+              ],
+              "filas": [
+                [
+                  "Causa raíz",
+                  "Concatenación de cadenas en consultas dinámicas"
+                ],
+                [
+                  "Detección",
+                  "Errores de sintaxis SQL en registros web y consultas anómalas en el servidor"
+                ],
+                [
+                  "Corrección",
+                  "Consultas preparadas, validación de tipo y mínimo privilegio en la cuenta de base de datos"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Aplica también el principio de **mínimo privilegio**: el usuario de la base de datos que utiliza la aplicación web no debe tener permisos de administrador ni acceso a otros esquemas."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza las pruebas únicamente en tu laboratorio aislado (`192.168.56.0/24`) contra aplicaciones autorizadas como **DVWA** o **OWASP Juice Shop**. Probar fallos de inyección en sitios reales sin permiso escrito es ilegal."
+            }
+          ],
+          "practica": {
+            "titulo": "Analizar consultas seguras frente a concatenadas en DVWA",
+            "pasos": [
+              "Inicia tu máquina Kali y verifica en VirtualBox que estás en la red aislada `192.168.56.0/24` junto a DVWA.",
+              "Accede a DVWA desde el navegador configurado con Burp Suite dejando el historial de tráfico activo.",
+              "Abre el módulo de pruebas de consultas en nivel bajo, envía un identificador numérico válido y observa en Burp Suite cómo viaja el parámetro.",
+              "Abre la vista de código fuente de DVWA y compara la versión vulnerable que concatena cadenas con la versión segura que parametriza la consulta.",
+              "Cambia la seguridad de DVWA a nivel alto y repite la observación para comprobar cómo cambia la validación de entrada."
+            ],
+            "comprobacion": "Identificas en el código fuente de DVWA la diferencia exacta entre concatenar la entrada y utilizar consultas parametrizadas."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "portswigger",
+            "dvwa"
+          ]
+        },
+        {
+          "id": "f06-m2-l2",
+          "titulo": "Cross-site scripting (XSS)",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar cómo se produce un fallo XSS, diferenciar sus tipos principales y prevenirlo mediante codificación contextual.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Cómo funciona el XSS"
+            },
+            {
+              "t": "p",
+              "x": "El **XSS** (*Cross-Site Scripting*, ejecución de secuencias de comandos en sitios cruzados) aparece cuando una aplicación web incluye datos de un usuario dentro de una página **HTML** (*HyperText Markup Language*, lenguaje de marcado de hipertexto) sin neutralizarlos. El navegador de la víctima interpreta ese contenido como código ejecutable."
+            },
+            {
+              "t": "p",
+              "x": "A diferencia de la inyección SQL, este fallo no ataca al motor de datos, sino al navegador de quien visita la página. Un guion inyectado se ejecuta en el mismo origen que el sitio legítimo, lo que compromete sesiones o acciones del usuario."
+            },
+            {
+              "t": "h",
+              "x": "Tipos principales y defensa"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Dónde se origina",
+                "Ejemplo de contexto"
+              ],
+              "filas": [
+                [
+                  "Reflejado",
+                  "El servidor devuelve el parámetro en la respuesta inmediata",
+                  "Barra de búsqueda que repite el término"
+                ],
+                [
+                  "Almacenado",
+                  "El dato queda guardado en base de datos y se muestra luego",
+                  "Comentarios o perfiles de usuario"
+                ],
+                [
+                  "Basado en DOM",
+                  "El código cliente inserta la entrada en la página",
+                  "Lectura insegura del fragmento de ruta"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El **DOM** (*Document Object Model*, modelo de objetos del documento) representa la estructura viva de la página en el navegador. Si un script cliente asigna datos externos con propiedades peligrosas como `innerHTML`, el navegador interpreta etiquetas; usar `textContent` inserta solo texto plano."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "// Vulnerable: interpreta etiquetas HTML\nelemento.innerHTML = entradaUsuario;\n\n// Seguro: trata la entrada como texto literal\nelemento.textContent = entradaUsuario;"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Aplica codificación de salida adaptada al contexto: cuerpo HTML, atributo, estilo o script.",
+                "Configura una política de seguridad de contenido (**CSP**, *Content Security Policy*) para restringir qué scripts puede cargar el navegador.",
+                "Protege las cookies de sesión con la bandera `HttpOnly` para impedir que JavaScript las lea."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección en el servidor revisa parámetros anómalos en los registros de acceso, mientras que en las pruebas de laboratorio el inspector del navegador confirma si los caracteres especiales quedan escapados."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica únicamente en laboratorios autorizados como **PortSwigger** o **OWASP Juice Shop** en tu red aislada. Nunca pruebes etiquetas ni guiones en formularios públicos reales."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar la codificación de salida en el laboratorio",
+            "pasos": [
+              "Abre OWASP Juice Shop o DVWA dentro de tu red aislada `192.168.56.0/24`.",
+              "Introduce una cadena benigna con caracteres especiales como `<marcador_texto>` en un buscador o formulario de prueba.",
+              "Abre las herramientas de desarrollo del navegador en la pestaña de elementos e inspecciona el código HTML generado.",
+              "Comprueba si los signos menor y mayor aparecen escapados como entidades seguras o si el navegador intenta interpretarlos.",
+              "Revisa la petición y respuesta correspondiente en el historial de Burp Suite para confirmar la codificación aplicada."
+            ],
+            "comprobacion": "Observas en el inspector del navegador que la versión segura escapa los caracteres especiales y los muestra como texto literal."
+          },
+          "recursos": [
+            "portswigger",
+            "owasp-cheatsheets",
+            "juice-shop"
+          ]
+        },
+        {
+          "id": "f06-m2-l3",
+          "titulo": "Inyección de comandos",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás reconocer cuándo una aplicación delega entradas en el intérprete del sistema operativo y sustituir esa práctica por interfaces seguras.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Por qué ocurre la inyección de comandos"
+            },
+            {
+              "t": "p",
+              "x": "La inyección de comandos del sistema operativo (**OS**, *Operating System*) sucede cuando una aplicación web toma datos de un usuario y los pasa directamente a un intérprete de órdenes del servidor, como `bash` o `cmd`. Si el sistema evalúa la cadena completa, un separador de órdenes permite ejecutar acciones no previstas."
+            },
+            {
+              "t": "p",
+              "x": "Este error suele aparecer en herramientas de diagnóstico integradas en paneles web, como utilidades para comprobar conectividad, convertir archivos o leer registros locales. Llamar al intérprete del sistema es arriesgado porque mezcla argumentos legítimos con sintaxis de control de la terminal."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import subprocess\n\n# Vulnerable: invoca un intérprete con shell=True\nsubprocess.run(\"ping -c 1 \" + destino, shell=True)\n\n# Seguro: lista de argumentos sin intérprete y con validación previa\nsubprocess.run([\"ping\", \"-c\", \"1\", destino_validado], shell=False)"
+            },
+            {
+              "t": "p",
+              "x": "Al pasar una lista de argumentos con `shell=False`, el sistema operativo ejecuta el binario indicado de forma directa. Los caracteres de encadenamiento pierden su significado especial porque ningún intérprete analiza la línea."
+            },
+            {
+              "t": "h",
+              "x": "Prevención y detección en el servidor"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Sustituye las llamadas externas al sistema por librerías nativas del lenguaje siempre que exista una alternativa.",
+                "Si es imprescindible lanzar un proceso, desactiva el intérprete de shell y valida la entrada contra una lista blanca estricta (por ejemplo, solo formato de dirección IP válido).",
+                "Ejecuta el servicio web con un usuario sin privilegios para limitar el impacto ante cualquier fallo."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Capa",
+                "Señal de alerta en detección"
+              ],
+              "filas": [
+                [
+                  "Procesos",
+                  "El usuario del servidor web crea procesos hijos inesperados de terminal"
+                ],
+                [
+                  "Registros",
+                  "Parámetros HTTP con caracteres de separación o errores del intérprete"
+                ],
+                [
+                  "Red",
+                  "Conexiones salientes no habituales desde el servidor de aplicaciones"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Monitorizar la creación de procesos hijos del servidor web mediante reglas de auditoría del sistema operativo permite detectar intentos de ejecución en segundos."
+            },
+            {
+              "t": "aviso",
+              "x": "Experimenta solo contra tu entorno de laboratorio aislado (`192.168.56.0/24`) o plataformas autorizadas. Ejecutar órdenes en servidores ajenos constituye un delito."
+            }
+          ],
+          "practica": {
+            "titulo": "Inspeccionar funciones de diagnóstico y validación en DVWA",
+            "pasos": [
+              "Arranca DVWA en tu entorno de laboratorio aislado y selecciona el módulo de ejecución de comandos en nivel alto.",
+              "Revisa el código fuente desde la interfaz de DVWA para identificar cómo valida el formato de dirección IP mediante listas permitidas.",
+              "Envía una dirección válida de tu red de laboratorio (`192.168.56.1`) y después una cadena con caracteres no permitidos.",
+              "Observa en Burp Suite la respuesta del servidor y comprueba cómo rechaza el formato no válido antes de invocar al sistema."
+            ],
+            "comprobacion": "Verificas en el código fuente y en la respuesta HTTP que la validación estricta bloquea cualquier entrada fuera del patrón permitido."
+          },
+          "recursos": [
+            "owasp-top10",
+            "owasp-cheatsheets",
+            "dvwa"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué práctica corrige de raíz la vulnerabilidad de inyección SQL en el código del servidor?",
+          "o": [
+            "Ocultar los mensajes de error al usuario",
+            "Usar consultas preparadas con parámetros",
+            "Bloquear únicamente las comillas simples",
+            "Cambiar el puerto de la base de datos"
+          ],
+          "c": 1,
+          "e": "Las consultas preparadas separan la estructura de la sentencia de los datos enviados por el usuario."
+        },
+        {
+          "p": "¿Dónde se ejecuta el código cuando se explota un fallo XSS?",
+          "o": [
+            "En el motor de base de datos",
+            "En el servidor DNS interno",
+            "En el cortafuegos perimetral",
+            "En el navegador de la víctima"
+          ],
+          "c": 3,
+          "e": "XSS hace que el navegador del usuario interprete datos no neutralizados como código dentro del sitio."
+        },
+        {
+          "p": "¿Por qué `textContent` es más seguro que `innerHTML` al mostrar datos de usuario en JavaScript?",
+          "o": [
+            "Inserta el valor como texto literal sin interpretar HTML",
+            "Cifra automáticamente la cadena antes de enviarla al servidor web remoto",
+            "Bloquea las peticiones de red salientes desde el navegador del usuario",
+            "Comprime los archivos JavaScript para acelerar la carga de la página"
+          ],
+          "c": 0,
+          "e": "A diferencia de `innerHTML`, `textContent` no procesa etiquetas HTML ni ejecuta guiones."
+        },
+        {
+          "p": "¿Qué configuración de `subprocess.run` en Python ayuda a evitar la inyección de comandos?",
+          "o": [
+            "Pasar una cadena única con `shell=True`",
+            "Usar comentarios al final de la orden",
+            "Pasar argumentos en lista con `shell=False`",
+            "Ejecutar siempre el servidor como administrador"
+          ],
+          "c": 2,
+          "e": "Al usar una lista con `shell=False`, no se invoca un intérprete de terminal que evalúe separadores."
+        },
+        {
+          "p": "¿Qué señal del servidor indica un posible intento de inyección de comandos en una aplicación web?",
+          "o": [
+            "La caché del navegador expira antes de tiempo",
+            "El proceso del servidor web lanza intérpretes de terminal inesperados",
+            "El certificado TLS se renueva de forma automática",
+            "Aumenta el tamaño de las imágenes estáticas en disco"
+          ],
+          "c": 1,
+          "e": "Un servidor web normal no debería generar procesos hijos de consola como `bash` o `cmd`."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Inyección SQL",
+          "r": "Fallo que ocurre al concatenar entradas del usuario en consultas a la base de datos, permitiendo alterar la lógica de la sentencia."
+        },
+        {
+          "f": "Consulta preparada",
+          "r": "Técnica que separa la estructura de la consulta SQL de los parámetros enviados, evitando que los datos se interpreten como código."
+        },
+        {
+          "f": "Cross-Site Scripting (XSS)",
+          "r": "Vulnerabilidad que permite inyectar contenido ejecutable en una página web para que se procese en el navegador de otro usuario."
+        },
+        {
+          "f": "XSS almacenado vs. reflejado",
+          "r": "El almacenado persiste en el servidor y se muestra después; el reflejado se devuelve de inmediato en la respuesta de una petición."
+        },
+        {
+          "f": "Codificación contextual de salida",
+          "r": "Transformación de caracteres especiales según el lugar donde se insertan para que el navegador los muestre como texto seguro."
+        },
+        {
+          "f": "Inyección de comandos OS",
+          "r": "Fallo que permite ejecutar órdenes no autorizadas en el sistema operativo cuando la aplicación pasa datos sin validar a un intérprete de shell."
+        }
+      ]
+    },
+    {
+      "id": "f06-m3",
+      "titulo": "Acceso y configuración",
+      "lecciones": [
+        {
+          "id": "f06-m3-l1",
+          "titulo": "Control de acceso roto e IDOR",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar fallos de control de acceso e IDOR en aplicaciones de laboratorio, explicar cómo detectarlos en los registros y proponer su corrección en el servidor.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Iniciar sesión demuestra quién eres (autenticación), pero no qué puedes hacer (autorización). El **control de acceso roto** aparece cuando el servidor olvida comprobar tus permisos antes de entregar un dato o ejecutar una acción."
+            },
+            {
+              "t": "h",
+              "x": "Qué es una referencia directa insegura (IDOR)"
+            },
+            {
+              "t": "p",
+              "x": "Una **IDOR** (*Insecure Direct Object Reference*, referencia directa insegura a objeto) ocurre cuando una aplicación expone un identificador interno en un parámetro o en una **API** (*Application Programming Interface*, interfaz de programación de aplicaciones) sin validar si el usuario conectado es el dueño de ese recurso."
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "GET /api/facturas?id=1042 HTTP/1.1\nHost: tienda.lab\nCookie: sesion=abc123"
+            },
+            {
+              "t": "p",
+              "x": "En este ejemplo, si el usuario dueño de la factura `1042` cambia ese valor por `1041` y el servidor le devuelve la factura de otro cliente, existe una escalada horizontal. Si logra acceder a una ruta de administración reservada a otro rol, se trata de una escalada vertical."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo de fallo",
+                "Ejemplo conceptual",
+                "Control obligatorio"
+              ],
+              "filas": [
+                [
+                  "Escalada horizontal",
+                  "Un cliente consulta el pedido de otro cliente cambiando el ID",
+                  "Verificar en el servidor que el recurso pertenece al usuario de la sesión"
+                ],
+                [
+                  "Escalada vertical",
+                  "Una cuenta estándar invoca una función de administrador",
+                  "Comprobar el rol del usuario en cada ruta protegida del servidor"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Detección y corrección"
+            },
+            {
+              "t": "p",
+              "x": "En defensa, este patrón suele detectarse en los registros del servidor web al observar peticiones secuenciales a distintos identificadores desde una misma sesión. Para corregirlo, el servidor debe validar la propiedad del objeto usando la sesión activa; usar un **UUID** (*Universally Unique Identifier*, identificador único universal) dificulta adivinar valores, pero nunca sustituye la comprobación de permisos."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica estas comprobaciones únicamente en tu laboratorio aislado (Kali contra OWASP Juice Shop o DVWA) o en plataformas autorizadas como PortSwigger. Probar identificadores ajenos en sitios reales sin permiso por escrito es ilegal."
+            },
+            {
+              "t": "nota",
+              "x": "Ocultar botones en la interfaz no protege un recurso: cualquier persona puede enviar peticiones directas al servidor modificando los parámetros."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar el control de acceso en DVWA o Juice Shop",
+            "pasos": [
+              "Inicia tu máquina Kali y la aplicación vulnerable local (OWASP Juice Shop o DVWA) dentro de la red aislada 192.168.56.0/24.",
+              "Crea dos cuentas de prueba con privilegios normales e inicia sesión con la primera observando el tráfico en Burp Suite.",
+              "Localiza una petición que consulte un recurso propio mediante un identificador y comprueba en el servidor cómo responde al consultar el identificador de tu segunda cuenta de prueba.",
+              "Documenta qué validación faltó en el código del servidor para asociar el recurso con la sesión autenticada."
+            ],
+            "comprobacion": "Confirmas si el servidor entrega datos ajenos o bloquea la consulta con un código 403 Forbidden y dejas anotada la regla de autorización necesaria."
+          },
+          "recursos": [
+            "portswigger",
+            "owasp-top10",
+            "juice-shop"
+          ]
+        },
+        {
+          "id": "f06-m3-l2",
+          "titulo": "CSRF y SSRF",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diferenciar CSRF y SSRF, identificar qué requisito necesita cada fallo para producirse y aplicar sus defensas principales.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ambos fallos abusan de la confianza en una petición, pero actúan en lados opuestos: uno engaña al navegador de la víctima y el otro engaña al propio servidor de la aplicación."
+            },
+            {
+              "t": "h",
+              "x": "Falsificación de petición en sitios cruzados (CSRF)"
+            },
+            {
+              "t": "p",
+              "x": "Una **CSRF** (*Cross-Site Request Forgery*, falsificación de petición en sitios cruzados) ocurre cuando una página externa induce al navegador del usuario a enviar una petición no deseada (como cambiar su correo) hacia una aplicación donde ya tiene sesión iniciada. Como el navegador adjunta las cookies de forma automática, el servidor cree que la acción es legítima."
+            },
+            {
+              "t": "p",
+              "x": "Para frenar el CSRF, el servidor debe exigir un token secreto e impredecible en cada formulario o petición de cambio de estado, y configurar las cookies de sesión con el atributo `SameSite=Lax` o `SameSite=Strict` para limitar su envío desde otros sitios."
+            },
+            {
+              "t": "h",
+              "x": "Falsificación de petición del lado del servidor (SSRF)"
+            },
+            {
+              "t": "p",
+              "x": "Una **SSRF** (*Server-Side Request Forgery*, falsificación de petición del lado del servidor) aparece cuando la aplicación acepta una dirección suministrada por el usuario para descargar un recurso remoto sin validarla. Así, un atacante puede hacer que el servidor consulte servicios internos de la red local inaccesibles desde el exterior."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Aspecto",
+                "CSRF",
+                "SSRF"
+              ],
+              "filas": [
+                [
+                  "Quién realiza la petición",
+                  "El navegador de la víctima",
+                  "El servidor vulnerable"
+                ],
+                [
+                  "Elemento abusado",
+                  "Envío automático de cookies",
+                  "Acceso del servidor a la red interna"
+                ],
+                [
+                  "Defensa principal",
+                  "Token anti-CSRF y atributo SameSite",
+                  "Lista blanca de destinos y bloqueo de rangos privados"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Regla conceptual de validación en servidor:\n- Permitir solo dominios aprobados en lista blanca\n- Bloquear rangos privados: 127.0.0.0/8, 169.254.169.254, 192.168.0.0/16"
+            },
+            {
+              "t": "p",
+              "x": "Los equipos de defensa detectan indicios de CSRF observando cabeceras `Origin` o `Referer` procedentes de dominios ajenos, y detectan SSRF vigilando conexiones salientes anómalas del servidor web hacia direcciones internas o puertos locales."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza las prácticas de CSRF y SSRF únicamente en los laboratorios de PortSwigger o en tu entorno DVWA local. Nunca utilices funciones de importación de enlaces en servicios reales para sondear redes privadas."
+            }
+          ],
+          "practica": {
+            "titulo": "Analizar protecciones CSRF y validación de destinos en el laboratorio",
+            "pasos": [
+              "Abre DVWA en tu red aislada 192.168.56.0/24 con nivel de seguridad bajo y observa la petición de cambio de contraseña desde Burp Suite o las herramientas del navegador.",
+              "Cambia el nivel de seguridad de DVWA a alto, repite la observación del formulario y localiza el token oculto generado por el servidor.",
+              "Completa un laboratorio introductorio de SSRF en PortSwigger observando qué parámetro recibe la dirección y por qué el servidor accede a un recurso interno.",
+              "Redacta en tus notas las comprobaciones que añadirías en el servidor para bloquear peticiones externas no deseadas y direcciones privadas."
+            ],
+            "comprobacion": "Distingues cuándo una petición incluye protección anti-CSRF y enumeras los rangos de direcciones internas que un servidor debe bloquear al descargar recursos."
+          },
+          "recursos": [
+            "portswigger",
+            "dvwa",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f06-m3-l3",
+          "titulo": "Configuraciones inseguras y componentes vulnerables",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás detectar configuraciones inseguras frecuentes en servidores web y localizar componentes desactualizados con vulnerabilidades conocidas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Incluso un código bien programado queda expuesto si el servidor que lo ejecuta mantiene ajustes inseguros o librerías obsoletas. Estos fallos suelen descubrirse rápido con comprobaciones básicas y explican muchos incidentes evitables."
+            },
+            {
+              "t": "h",
+              "x": "Errores típicos de configuración"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Cuentas o contraseñas predeterminadas sin cambiar en paneles administrativos.",
+                "Mensajes de error detallados en producción que exponen rutas del sistema o trazas internas.",
+                "Listado automático de directorios activado o archivos de respaldo accesibles desde el navegador.",
+                "Reglas de **CORS** (*Cross-Origin Resource Sharing*, intercambio de recursos de origen cruzado) demasiado abiertas que permiten leer datos sensibles desde cualquier dominio."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Componentes vulnerables y desactualizados"
+            },
+            {
+              "t": "p",
+              "x": "Las aplicaciones modernas dependen de librerías, gestores y servidores creados por terceros. Cuando se publica un fallo en uno de estos componentes, recibe un código **CVE** (*Common Vulnerabilities and Exposures*, vulnerabilidades y exposiciones comunes). Si no actualizas tus dependencias, cualquiera puede aprovechar fallos ya documentados."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "npm audit --omit=dev\napt list --upgradable"
+            },
+            {
+              "t": "p",
+              "x": "El primer comando revisa las dependencias de un proyecto JavaScript en busca de avisos conocidos; el segundo muestra en Ubuntu los paquetes del sistema que tienen actualizaciones de seguridad pendientes."
+            },
+            {
+              "t": "p",
+              "x": "Para detectar estos problemas a tiempo, revisa las cabeceras de respuesta que revelan versiones exactas, vigila los registros ante sondeos de rutas administrativas y consulta bases públicas como la **NVD** (*National Vulnerability Database*, base nacional de vulnerabilidades) para priorizar parches."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Hallazgo",
+                "Riesgo",
+                "Corrección"
+              ],
+              "filas": [
+                [
+                  "Traza de error visible",
+                  "Revela estructura interna y versiones",
+                  "Desactivar el modo de depuración en producción"
+                ],
+                [
+                  "Listado de directorios activo",
+                  "Expone archivos olvidados o de respaldo",
+                  "Deshabilitar el índice automático en el servidor web"
+                ],
+                [
+                  "Librería con CVE grave",
+                  "Compromiso sin errores en tu código propio",
+                  "Actualizar el paquete y automatizar alertas de dependencias"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Mantener un inventario actualizado de librerías y versiones instaladas reduce mucho el tiempo de respuesta cuando aparece un nuevo aviso de seguridad."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza las inspecciones de cabeceras y versiones únicamente contra tus máquinas Metasploitable 2, DVWA o Ubuntu Server dentro de la red solo anfitrión."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar cabeceras y dependencias en el laboratorio",
+            "pasos": [
+              "Desde Kali, inspecciona las cabeceras de respuesta del servidor web de Metasploitable 2 o DVWA usando curl con la opción -I.",
+              "Anota qué datos de software y versión aparecen en cabeceras como Server o X-Powered-By.",
+              "Consulta esa versión en la base de datos NVD para verificar si existen entradas CVE registradas.",
+              "En tu máquina Ubuntu Server del laboratorio, ejecuta apt list --upgradable para identificar paquetes pendientes de actualización y anota qué ajuste ocultarías en las cabeceras del servidor."
+            ],
+            "comprobacion": "Has identificado al menos una cabecera que revela versión, comprobado su historial en NVD y listado los paquetes actualizables de tu servidor."
+          },
+          "recursos": [
+            "owasp-top10",
+            "nvd",
+            "owasp-wstg"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un usuario autenticado cambia el parámetro id=205 por id=204 en la petición de su factura y el servidor le muestra la factura de otro cliente. ¿Qué vulnerabilidad se produce?",
+          "o": [
+            "Cross-Site Request Forgery (CSRF), porque el navegador adjuntó la cookie de sesión automáticamente.",
+            "Insecure Direct Object Reference (IDOR), por falta de verificación de autorización en el servidor.",
+            "Server-Side Request Forgery (SSRF), ya que el servidor consultó un recurso interno.",
+            "Configuración insegura de CORS por permitir peticiones desde otro origen."
+          ],
+          "c": 1,
+          "e": "En un fallo IDOR, la aplicación acepta un identificador proporcionado por el cliente sin comprobar en el servidor si el usuario autenticado tiene permiso sobre ese objeto."
+        },
+        {
+          "p": "¿Cuál es la defensa principal en el servidor para evitar que un atacante ejecute acciones mediante CSRF usando el navegador de la víctima?",
+          "o": [
+            "Ocultar los enlaces del menú de administración en el código HTML.",
+            "Bloquear el acceso del servidor web hacia direcciones IP privadas.",
+            "Validar un token anti-CSRF impredecible y usar cookies con atributo SameSite.",
+            "Sustituir los identificadores numéricos secuenciales por números aleatorios en la URL."
+          ],
+          "c": 2,
+          "e": "Los tokens anti-CSRF verificados por el servidor y el atributo SameSite en las cookies impiden que un sitio externo envíe peticiones válidas aprovechando la sesión activa."
+        },
+        {
+          "p": "¿Qué riesgo principal introduce una vulnerabilidad SSRF en una aplicación web?",
+          "o": [
+            "Permite que el servidor realice peticiones hacia servicios internos inaccesibles desde el exterior.",
+            "Expone automáticamente todas las contraseñas guardadas en la base de datos mediante las cabeceras HTTP de respuesta.",
+            "Obliga al navegador del visitante a ejecutar código JavaScript en otro dominio.",
+            "Activa el listado automático de archivos dentro del directorio raíz del proyecto."
+          ],
+          "c": 0,
+          "e": "En una vulnerabilidad SSRF, el atacante manipula una dirección para que sea el propio servidor quien consulte recursos locales o redes internas."
+        },
+        {
+          "p": "¿Qué práctica ayuda directamente a mitigar el riesgo de usar componentes vulnerables en una aplicación web?",
+          "o": [
+            "Mostrar trazas completas de error para diagnosticar fallos rápido.",
+            "Desactivar todas las comprobaciones de sesión en las rutas internas.",
+            "Conservar las credenciales por defecto para simplificar el mantenimiento.",
+            "Auditar dependencias con frecuencia y aplicar parches según avisos CVE."
+          ],
+          "c": 3,
+          "e": "Revisar las librerías de terceros y actualizar las versiones con vulnerabilidades CVE conocidas evita que terceros exploten fallos públicos."
+        },
+        {
+          "p": "Al revisar la respuesta HTTP de un servidor en el laboratorio, observas que incluye el mensaje detallado de una excepción con rutas del sistema y la versión exacta del framework. ¿A qué categoría corresponde este hallazgo?",
+          "o": [
+            "Escalada horizontal de privilegios mediante modificación de cookies.",
+            "Configuración insegura por exposición de información técnica en producción.",
+            "Falsificación de petición en sitios cruzados desde un formulario externo.",
+            "Uso de un identificador UUID predecible en una consulta a la base de datos."
+          ],
+          "c": 1,
+          "e": "Dejar el modo de depuración o los errores detallados activos en producción es una configuración insegura que revela detalles útiles para preparar ataques."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Control de acceso roto",
+          "r": "Fallo que ocurre cuando la aplicación no verifica en el servidor qué recursos o acciones tiene permitidos el usuario autenticado."
+        },
+        {
+          "f": "IDOR (referencia directa insegura a objeto)",
+          "r": "Vulnerabilidad en la que un usuario accede a datos de otra persona cambiando un identificador en la petición porque el servidor no comprueba la propiedad."
+        },
+        {
+          "f": "CSRF (falsificación de petición en sitios cruzados)",
+          "r": "Ataque que induce al navegador de la víctima a enviar una petición no deseada a un sitio donde ya tiene sesión iniciada."
+        },
+        {
+          "f": "SSRF (falsificación de petición del lado del servidor)",
+          "r": "Fallo por el cual un servidor web realiza peticiones hacia direcciones manipuladas por el usuario, pudiendo alcanzar servicios internos."
+        },
+        {
+          "f": "Token anti-CSRF y atributo SameSite",
+          "r": "Controles que impiden el CSRF al exigir un valor secreto por petición y restringir el envío automático de cookies desde otros sitios."
+        },
+        {
+          "f": "CVE (Common Vulnerabilities and Exposures)",
+          "r": "Identificador estándar asignado a vulnerabilidades conocidas públicamente en software y librerías para facilitar su seguimiento y corrección."
+        }
+      ]
+    },
+    {
+      "id": "f06-m4",
+      "titulo": "Construir seguro",
+      "lecciones": [
+        {
+          "id": "f06-m4-l1",
+          "titulo": "Validación, codificación y consultas preparadas",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás elegir y aplicar validación de entrada, codificación de salida y consultas parametrizadas para bloquear inyecciones en código web.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Detectar un fallo en auditoría sirve de poco si no sabes evitarlo al programar. La regla básica de desarrollo seguro es sencilla: **nunca confíes en los datos que llegan del cliente**, aunque procedan de un desplegable, una cabecera o una cookie, porque cualquier petición puede modificarse antes de llegar al servidor."
+            },
+            {
+              "t": "h",
+              "x": "Validar la entrada con listas blancas"
+            },
+            {
+              "t": "p",
+              "x": "Existen dos formas de validar datos: la **lista negra**, que intenta bloquear cadenas conocidas como `<script>` o `OR 1=1`, y la **lista blanca**, que solo acepta exactamente el formato esperado. Las listas negras fallan porque siempre aparece una variante o codificación distinta. Si un campo espera un identificador numérico o un nombre de usuario alfanumérico, rechaza todo lo que no cumpla ese patrón."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import re\n\ndef usuario_valido(nombre):\n    return bool(re.fullmatch(r\"[a-zA-Z0-9_-]{3,20}\", nombre))"
+            },
+            {
+              "t": "h",
+              "x": "Consultas preparadas contra inyección SQL"
+            },
+            {
+              "t": "p",
+              "x": "Cuando concatenas texto del usuario dentro de una instrucción SQL, la base de datos no distingue entre la orden original y el dato recibido. Las **consultas preparadas** resuelven el problema de raíz: el motor compila primero la estructura de la consulta con marcadores de posición y después inserta el valor como texto o número literal, nunca como código ejecutable."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Inseguro: el texto puede alterar la consulta\ncursor.execute(f\"SELECT id FROM cuentas WHERE correo = '{correo}'\")\n\n# Seguro: el marcador ? separa la lógica SQL del dato\ncursor.execute(\"SELECT id FROM cuentas WHERE correo = ?\", (correo,))"
+            },
+            {
+              "t": "h",
+              "x": "Codificación de salida según el contexto"
+            },
+            {
+              "t": "p",
+              "x": "La validación no basta cuando un texto legítimo incluye símbolos como comillas o signos de menor que. Para frenar el XSS debes aplicar **codificación de salida** adaptada al lugar exacto donde se inserta el dato en la página."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Contexto de salida",
+                "Riesgo si se concatena",
+                "Transformación segura"
+              ],
+              "filas": [
+                [
+                  "Cuerpo HTML",
+                  "El navegador interpreta `<` como etiqueta nueva",
+                  "Convertir `<` a `&lt;`, `>` a `&gt;` y `&` a `&amp;`"
+                ],
+                [
+                  "Atributo HTML entre comillas",
+                  "Una comilla cierra el atributo e inyecta eventos",
+                  "Codificar comillas y usar escape automático de plantilla"
+                ],
+                [
+                  "Parámetro en ruta o enlace",
+                  "Caracteres reservados alteran la petición",
+                  "Aplicar codificación porcentual estándar"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Evita crear filtros manuales que borran palabras sueltas como `SELECT` o `<script>`. Usa siempre controladores con consultas parametrizadas y motores de plantillas con escape automático activado."
+            }
+          ],
+          "practica": {
+            "titulo": "Probar consultas preparadas y escape HTML en tu laboratorio",
+            "pasos": [
+              "En tu máquina virtual `ubuntu`, crea la carpeta `~/practica-segura` y dentro un archivo `prueba_segura.py` usando el módulo estándar `sqlite3` de Python.",
+              "Crea una tabla `cuentas` en memoria con dos filas de ejemplo y escribe primero una búsqueda con concatenación de cadenas para comprobar que la entrada `' OR '1'='1` devuelve todos los registros.",
+              "Cambia la consulta concatenada por una consulta preparada con marcador `?` pasando la entrada en una tupla `(entrada,)`.",
+              "Vuelve a ejecutar el script con `' OR '1'='1` y comprueba que ya no extrae los datos de otros usuarios.",
+              "Importa el módulo `html` de Python, ejecuta `html.escape(\"<img src=x onerror=alert(1)>\")` e imprime el resultado para ver los caracteres neutralizados."
+            ],
+            "comprobacion": "La consulta preparada devuelve una lista vacía ante la entrada de prueba y `html.escape` sustituye `<` y `>` por `&lt;` y `&gt;`, evitando que el navegador los interprete como etiquetas."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "owasp-top10"
+          ]
+        },
+        {
+          "id": "f06-m4-l2",
+          "titulo": "Cabeceras de seguridad y CSP",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás configurar e inspeccionar cabeceras de seguridad HTTP y una política CSP básica en un servidor web de laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Además de escribir buen código en el servidor, puedes darle instrucciones al navegador mediante **cabeceras de respuesta HTTP**. Estas cabeceras añaden una capa de defensa en profundidad: si algún error de programación se escapa, el navegador limita lo que un atacante puede hacer con la página."
+            },
+            {
+              "t": "h",
+              "x": "Política de Seguridad de Contenidos (CSP)"
+            },
+            {
+              "t": "p",
+              "x": "La cabecera **CSP** (Política de Seguridad de Contenidos, por sus siglas en inglés) indica al navegador desde qué orígenes está permitido cargar scripts, estilos, imágenes o marcos. Al prohibir scripts en línea dentro del HTML y restringir la carga al propio sitio con `'self'`, reduces de forma drástica el impacto de un posible XSS."
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'"
+            },
+            {
+              "t": "p",
+              "x": "En este ejemplo, `default-src 'self'` solo permite recursos del mismo origen; `script-src 'self'` bloquea tanto scripts externos no autorizados como código JavaScript incrustado en etiquetas HTML; `object-src 'none'` desactiva complementos antiguos; y `frame-ancestors 'none'` impide incrustar tu web dentro de marcos ajenos para evitar engaños visuales."
+            },
+            {
+              "t": "h",
+              "x": "Otras cabeceras esenciales"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Cabecera",
+                "Qué protege",
+                "Valor habitual"
+              ],
+              "filas": [
+                [
+                  "Strict-Transport-Security",
+                  "Fuerza HTTPS y evita volver a conexiones sin cifrar (HSTS)",
+                  "`max-age=31536000; includeSubDomains`"
+                ],
+                [
+                  "X-Content-Type-Options",
+                  "Impide que el navegador adivine un tipo MIME distinto al declarado",
+                  "`nosniff`"
+                ],
+                [
+                  "Referrer-Policy",
+                  "Controla qué dirección previa se envía al pulsar enlaces externos",
+                  "`strict-origin-when-cross-origin`"
+                ],
+                [
+                  "Permissions-Policy",
+                  "Desactiva interfaces de programación (API) como cámara o micrófono",
+                  "`camera=(), microphone=(), geolocation=()`"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El tipo **MIME** (Extensiones Multipropósito de Correo de Internet) indica si un archivo es texto plano, imagen o código. Si subes una imagen que oculta texto HTML, la cabecera `nosniff` evita que el navegador la ejecute como página web."
+            },
+            {
+              "t": "nota",
+              "x": "En sitios ya en marcha conviene empezar con `Content-Security-Policy-Report-Only`: el navegador registra qué recursos habría bloqueado sin romper la web antes de pasar al bloqueo real."
+            },
+            {
+              "t": "aviso",
+              "x": "Las cabeceras protegen al usuario en el navegador, pero nunca reemplazan la codificación de salida, las consultas preparadas ni el control de acceso en el servidor."
+            }
+          ],
+          "practica": {
+            "titulo": "Configurar y comprobar cabeceras seguras en Nginx",
+            "pasos": [
+              "En tu VM `ubuntu` dentro de la red aislada `192.168.56.0/24`, asegúrate de tener Nginx instalado y en ejecución.",
+              "Abre la configuración del sitio por defecto y añade dentro del bloque `server` las directivas `add_header X-Content-Type-Options \"nosniff\" always;` y `add_header Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none';\" always;`.",
+              "Comprueba que no haya errores de sintaxis con `sudo nginx -t` y aplica los cambios con `sudo systemctl reload nginx`.",
+              "Desde tu VM `kali`, lanza `curl -I` contra la IP de `ubuntu` en el laboratorio para ver las cabeceras de respuesta.",
+              "Añade temporalmente un `<script>alert(1)</script>` en una página de prueba de Nginx, ábrela desde el navegador de `kali` y observa el aviso de bloqueo en la consola de desarrollo."
+            ],
+            "comprobacion": "La salida de `curl -I` incluye `X-Content-Type-Options: nosniff` y la cabecera `Content-Security-Policy`, y la consola del navegador informa del bloqueo del script en línea."
+          },
+          "recursos": [
+            "mdn",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f06-m4-l3",
+          "titulo": "Escribir un informe de vulnerabilidad",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás redactar un hallazgo técnico claro, reproducible y accionable tras una auditoría en laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Encontrar un fallo durante una prueba autorizada es solo la mitad del trabajo. Si el equipo que mantiene la aplicación no logra reproducir el error ni entiende qué riesgo supone, el problema seguirá abierto. Un buen informe convierte pruebas técnicas en una guía directa para corregir."
+            },
+            {
+              "t": "h",
+              "x": "Apartados clave de un hallazgo"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Título concreto**: indica el tipo de vulnerabilidad y el punto exacto, por ejemplo \"XSS reflejado en el parámetro `q` del buscador\".",
+                "**Gravedad justificada**: asigna un nivel (crítico, alto, medio o bajo) explicando el impacto real y si exige estar autenticado.",
+                "**Descripción técnica**: resume qué ocurre en la aplicación y cuál es la causa raíz.",
+                "**Pasos para reproducir**: lista numerada con la petición exacta y la respuesta observada para repetir el fallo sin ambigüedades.",
+                "**Recomendación de corrección**: solución específica aplicada al código o a la configuración del servidor."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo de hallazgo reproducible"
+            },
+            {
+              "t": "p",
+              "x": "Evita frases vagas como \"el buscador tiene XSS\". Documenta la ruta, el parámetro, el dato de prueba inocuo usado en el laboratorio y qué devolvió el servidor."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Hallazgo: XSS reflejado en /buscar\nGravedad: Media (requiere que la víctima pulse un enlace manipulado)\nParámetro: q (método GET)\nPrueba en laboratorio: \"><svg onload=alert(1)>\nResultado: El servidor devuelve el texto sin codificar dentro del atributo value del campo.\nCorrección: Aplicar codificación de atributos HTML al renderizar q y añadir cabecera CSP."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Error frecuente al informar",
+                "Cómo corregirlo"
+              ],
+              "filas": [
+                [
+                  "Pegar capturas recortadas sin texto ni contexto",
+                  "Incluir la petición completa con cabeceras y el fragmento clave de respuesta"
+                ],
+                [
+                  "Dar consejos genéricos como \"validar mejor\"",
+                  "Indicar la técnica exacta, como consultas preparadas o escape automático"
+                ],
+                [
+                  "Inflar la gravedad de un fallo menor",
+                  "Valorar el impacto real, los permisos previos y los datos alcanzables"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Anota siempre en qué entorno de prácticas verificaste el fallo, por ejemplo OWASP Juice Shop o DVWA en tu red `192.168.56.0/24`, y nunca incluyas contraseñas ni datos personales reales en las evidencias."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica únicamente contra tus máquinas virtuales del laboratorio o plataformas autorizadas. Probar o enviar informes sobre webs ajenas sin permiso previo por escrito puede tener consecuencias legales."
+            }
+          ],
+          "practica": {
+            "titulo": "Redactar un informe reproducible de tu laboratorio",
+            "pasos": [
+              "Inicia OWASP Juice Shop o DVWA en tu entorno aislado y reproduce un fallo ya visto en esta fase, como una inyección SQL básica o un XSS reflejado.",
+              "Captura con Burp Suite o `curl -i` la petición enviada y el fragmento de respuesta donde se aprecia el fallo.",
+              "Crea un archivo `informe-hallazgo.md` en tu carpeta de trabajo con los cinco apartados: título, gravedad justificada, descripción, pasos para reproducir y recomendación.",
+              "Incluye en la recomendación un ejemplo concreto de código seguro o cabecera de refuerzo adaptado al fallo encontrado.",
+              "Lee el documento desde el principio simulando ser quien programa la web para comprobar que cada paso se entiende y se reproduce sin adivinar nada."
+            ],
+            "comprobacion": "El archivo `informe-hallazgo.md` permite reproducir el fallo paso a paso con la petición exacta y ofrece una corrección técnica verificable."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "portswigger",
+            "incibe"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál es la medida principal en el código del servidor para evitar la inyección SQL?",
+          "o": [
+            "Eliminar comillas y palabras como SELECT con una expresión regular antes de consultar",
+            "Usar consultas preparadas con marcadores de posición para separar código y datos",
+            "Codificar toda la base de datos en Base64 para ocultar las cadenas enviadas por el cliente",
+            "Limitar el formulario HTML mediante JavaScript para impedir caracteres especiales"
+          ],
+          "c": 1,
+          "e": "Las consultas preparadas separan la estructura de la instrucción SQL de los parámetros introducidos, por lo que el motor nunca interpreta los datos del usuario como comandos."
+        },
+        {
+          "p": "¿Qué función cumple la cabecera Content-Security-Policy (CSP)?",
+          "o": [
+            "Evita que el navegador guarde la contraseña en el historial local de autocompletado",
+            "Cifra de forma automática todas las consultas SQL que recibe el servidor web",
+            "Sustituye la validación en el servidor para cualquier campo de texto enviado",
+            "Restringe los orígenes desde los que el navegador puede cargar scripts y recursos"
+          ],
+          "c": 3,
+          "e": "Una CSP bien configurada indica al navegador qué fuentes de scripts, estilos o marcos son de confianza, reduciendo el impacto de posibles fallos XSS."
+        },
+        {
+          "p": "¿Para qué sirve la cabecera X-Content-Type-Options con el valor nosniff?",
+          "o": [
+            "Impedir que el navegador reinterprete un archivo con un tipo MIME distinto al declarado",
+            "Bloquear el acceso al sitio si el usuario navega desde una red wifi pública sin cifrar",
+            "Ocultar la versión exacta del servidor web Nginx o Apache en todas las respuestas",
+            "Forzar el cierre automático de las cookies de sesión al cerrar la pestaña actual"
+          ],
+          "c": 0,
+          "e": "Con `nosniff`, el navegador respeta el `Content-Type` enviado por el servidor y no intenta adivinar si una imagen o archivo de texto contiene HTML o scripts ejecutables."
+        },
+        {
+          "p": "¿Por qué suele preferirse la validación por lista blanca frente a la lista negra?",
+          "o": [
+            "Porque las listas blancas solo funcionan en aplicaciones escritas en Python o PHP",
+            "Porque los navegadores modernos ignoran cualquier validación realizada en el servidor",
+            "Porque un atacante puede usar codificaciones o variantes no previstas en la lista negra",
+            "Porque las listas negras consumen demasiada memoria en las tablas de la base de datos"
+          ],
+          "c": 2,
+          "e": "Una lista negra intenta enumerar todo lo prohibido y suele quedar incompleta, mientras que la lista blanca acepta únicamente el formato esperado."
+        },
+        {
+          "p": "¿Qué debe contener un informe de vulnerabilidad para resultar útil al equipo de desarrollo?",
+          "o": [
+            "Un resumen corto sin detalles técnicos para que el equipo investigue por su cuenta",
+            "Pasos exactos para reproducirlo, evidencia verificable y una corrección concreta",
+            "El código fuente completo de la herramienta de escaneo utilizada durante toda la sesión",
+            "Únicamente la puntuación numérica de gravedad sin explicar cómo afecta al negocio"
+          ],
+          "c": 1,
+          "e": "Para corregir un fallo hace falta poder repetirlo con precisión, comprobar la evidencia y saber qué cambio técnico aplicar."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Validación por lista blanca",
+          "r": "Regla que acepta únicamente datos que cumplen un formato exacto esperado y rechaza todo lo demás."
+        },
+        {
+          "f": "Consulta preparada",
+          "r": "Instrucción SQL compilada con marcadores de posición que trata la entrada del usuario siempre como dato literal y nunca como código."
+        },
+        {
+          "f": "Codificación de salida",
+          "r": "Conversión de caracteres especiales según el contexto HTML o de atributo donde se muestran para evitar que se ejecuten como código."
+        },
+        {
+          "f": "CSP (Política de Seguridad de Contenidos)",
+          "r": "Cabecera HTTP que limita los orígenes permitidos de scripts, estilos y marcos para reducir el impacto de ataques XSS."
+        },
+        {
+          "f": "X-Content-Type-Options: nosniff",
+          "r": "Cabecera HTTP que obliga al navegador a respetar el tipo MIME declarado por el servidor sin adivinar otro tipo de contenido."
+        },
+        {
+          "f": "Content-Security-Policy-Report-Only",
+          "r": "Modo de prueba de CSP que registra qué recursos serían bloqueados sin impedir todavía que la página funcione."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Auditoría web en laboratorio e informe de remediación",
+    "descripcion": "Auditarás la aplicación DVWA (Damn Vulnerable Web Application) desplegada en tu máquina Metasploitable 2 desde Kali con Burp Suite y Python, y entregarás un informe profesional para tu portafolio con evidencias reproducibles y correcciones concretas.",
+    "criterios": [
+      "Ejecutas todas las pruebas exclusivamente dentro de la red solo anfitrión 192.168.56.0/24 sobre DVWA en Metasploitable 2, sin interactuar con objetivos externos.",
+      "Interceptas e inspeccionas peticiones, respuestas, cabeceras y cookies de sesión con Burp Suite para mapear el comportamiento legítimo de la aplicación antes de buscar fallos.",
+      "Reproduces y documentas con evidencias verificables al menos tres vulnerabilidades distintas entre inyección SQL (Lenguaje de Consulta Estructurada), XSS (Cross-Site Scripting), inyección de comandos, IDOR (Referencia Directa Insegura a Objetos) o CSRF (Falsificación de Petición en Sitio Cruzado).",
+      "Escribes un script en Python que consulta la aplicación del laboratorio y verifica la ausencia o presencia de cabeceras de seguridad y atributos protectores en las cookies.",
+      "Redactas para cada hallazgo una propuesta de remediación técnica verificable, incluyendo consultas parametrizadas, codificación de salida y una política CSP (Política de Seguridad de Contenidos).",
+      "Entregas un informe de vulnerabilidades en Markdown gestionado con Git, libre de credenciales o datos sensibles reales, con alcance, pasos de reproducción, impacto y prioridades de corrección."
+    ]
+  }
+}

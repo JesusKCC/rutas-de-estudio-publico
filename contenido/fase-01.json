@@ -1,0 +1,1001 @@
+{
+  "id": "f01",
+  "numero": 1,
+  "titulo": "Fundamentos de informática",
+  "resumen": "Entenderás cómo funciona un ordenador por dentro, cómo se representan los datos y cómo un sistema Windows guarda archivos, usuarios y eventos.",
+  "modulos": [
+    {
+      "id": "f01-m1",
+      "titulo": "Cómo funciona un ordenador",
+      "lecciones": [
+        {
+          "id": "f01-m1-l1",
+          "titulo": "Componentes de un ordenador",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás nombrar los componentes principales de un ordenador y explicar qué papel cumple cada uno cuando abres un programa.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un ordenador es una máquina que recibe datos, los procesa siguiendo instrucciones y devuelve resultados. Todo lo que haces, desde escribir un documento hasta cargar una web, se reduce a mover datos entre unas pocas piezas. Conocerlas es la base para entender cualquier ataque o defensa."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Componente",
+                "Función",
+                "Ejemplo cotidiano"
+              ],
+              "filas": [
+                [
+                  "Procesador (CPU)",
+                  "Ejecuta las instrucciones de los programas",
+                  "Calcular el resultado de una hoja de cálculo"
+                ],
+                [
+                  "Memoria RAM",
+                  "Guarda temporalmente lo que se está usando",
+                  "Tener abiertas varias pestañas del navegador"
+                ],
+                [
+                  "Almacenamiento",
+                  "Guarda datos de forma permanente",
+                  "El disco SSD donde está tu sistema"
+                ],
+                [
+                  "Placa base",
+                  "Conecta todas las piezas entre sí",
+                  "El circuito que une el procesador con la memoria"
+                ],
+                [
+                  "Tarjeta de red",
+                  "Envía y recibe datos por la red",
+                  "La conexión wifi o cable"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Qué ocurre al abrir un programa"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "El sistema operativo localiza el programa en el almacenamiento.",
+                "Copia sus instrucciones a la memoria RAM, donde el procesador puede acceder rápido.",
+                "El procesador ejecuta las instrucciones una a una, a gran velocidad.",
+                "Si el programa necesita datos de la red, la tarjeta de red los solicita y los recibe."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La memoria RAM es volátil: al apagar el equipo, su contenido desaparece. El almacenamiento no lo es, por eso tus archivos siguen ahí al día siguiente. Por eso quien investiga un incidente captura la memoria antes de apagar."
+            },
+            {
+              "t": "nota",
+              "x": "El procesador trabaja con números. Todo lo que ves en pantalla, desde una letra hasta una imagen, se traduce a ceros y unos. La próxima lección lo practicará."
+            },
+            {
+              "t": "aviso",
+              "x": "Los componentes de un equipo ajeno no se manipulan sin permiso. Abrir un ordenador de otra persona para leer su disco es un acceso no autorizado, aunque sea físico."
+            }
+          ],
+          "practica": {
+            "titulo": "Identifica los componentes de tu equipo",
+            "pasos": [
+              "Abre PowerShell y ejecuta Get-CimInstance Win32_Processor para ver el modelo del procesador.",
+              "Anota el número de núcleos y el nombre que aparece.",
+              "Ejecuta Get-CimInstance Win32_PhysicalMemory y suma la capacidad de los módulos de memoria.",
+              "Abre el Administrador de tareas y localiza el apartado de disco con el tipo de unidad.",
+              "Escribe una frase para cada componente explicando su función."
+            ],
+            "comprobacion": "Tienes anotado el modelo de procesador, la memoria total y el tipo de disco, con una frase que explica cada uno. La memoria total debe coincidir con la que aparece en la configuración de Windows."
+          },
+          "recursos": [
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f01-m1-l2",
+          "titulo": "Binario, hexadecimal y unidades",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás convertir números entre decimal, binario y hexadecimal, y calcular cuántos bytes ocupa un dato.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El ordenador guarda todo en bits. Un **bit** vale 0 o 1. Un **byte** son 8 bits, y permite representar 256 valores distintos, de 0 a 255. Como escribir largas cadenas de unos y ceros es incómodo, se usa el sistema hexadecimal, que agrupa cada 4 bits en un dígito de 0 a F."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Decimal",
+                "Binario",
+                "Hexadecimal"
+              ],
+              "filas": [
+                [
+                  "0",
+                  "0000",
+                  "0"
+                ],
+                [
+                  "9",
+                  "1001",
+                  "9"
+                ],
+                [
+                  "10",
+                  "1010",
+                  "A"
+                ],
+                [
+                  "15",
+                  "1111",
+                  "F"
+                ],
+                [
+                  "165",
+                  "10100101",
+                  "A5"
+                ],
+                [
+                  "255",
+                  "11111111",
+                  "FF"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Cómo convertir a mano"
+            },
+            {
+              "t": "p",
+              "x": "Para pasar de binario a decimal se suman potencias de 2 donde hay un 1. El número 10100101 vale 128 + 32 + 4 + 1, es decir, 165. Para pasar a hexadecimal, separa los bits de 4 en 4: 1010 es A y 0101 es 5, así que 10100101 es A5. El prefijo 0x indica que un número está en hexadecimal, por ejemplo 0x1F, que es 31."
+            },
+            {
+              "t": "h",
+              "x": "Unidades de almacenamiento"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "1 KiB (kibibyte) = 1 024 bytes.",
+                "1 MiB = 1 024 KiB, y 1 GiB = 1 024 MiB.",
+                "Los fabricantes de discos suelen usar 1 GB = 1 000 000 000 bytes, por eso un disco de 500 GB muestra menos espacio en Windows."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Error frecuente: confundir KB (1 000 bytes) con KiB (1 024 bytes), o leer el `10` hexadecimal como diez cuando vale dieciséis. Antes de calcular, fíjate en la unidad y en la base."
+            },
+            {
+              "t": "nota",
+              "x": "La letra A en ASCII es el número 65, que en hexadecimal es 41. Por eso en un editor hexadecimal verás 41 al inicio de una A mayúscula."
+            }
+          ],
+          "practica": {
+            "titulo": "Convierte números con PowerShell",
+            "pasos": [
+              "Abre PowerShell y ejecuta [Convert]::ToString(165,2) para ver 165 en binario.",
+              "Ejecuta [Convert]::ToString(165,16) y confirma que devuelve a5.",
+              "Ejecuta [Convert]::ToInt32(\"1F\",16) y confirma que devuelve 31.",
+              "Haz a mano las tres conversiones anteriores en un papel y compara.",
+              "Calcula cuántos bytes ocupa un archivo de 2 KiB."
+            ],
+            "comprobacion": "Las tres conversiones de PowerShell coinciden con tus cálculos a mano: 10100101, a5 y 31. El archivo de 2 KiB ocupa 2 048 bytes."
+          },
+          "recursos": [
+            "powershell-docs",
+            "mdn"
+          ]
+        },
+        {
+          "id": "f01-m1-l3",
+          "titulo": "Procesos, memoria y almacenamiento",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás distinguir un programa de un proceso, localizar procesos en Windows y explicar qué ocurre en la memoria cuando se ejecutan.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **programa** es un archivo guardado en el disco. Un **proceso** es ese programa cuando está en ejecución: tiene memoria asignada, un identificador propio (PID) y uno o varios hilos que ejecutan instrucciones. Puedes tener varias copias de un mismo programa abiertas, y cada una será un proceso distinto."
+            },
+            {
+              "t": "h",
+              "x": "Qué mira un analista en los procesos"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Nombre del proceso y ruta del archivo que lo ejecuta.",
+                "Quién lo lanzó: el usuario, un servicio u otro proceso.",
+                "Cuánta memoria y procesador consume.",
+                "Si la ruta es la esperada: un proceso llamado como un programa del sistema, pero ejecutado desde una carpeta temporal, merece revisión."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name, Id, CPU"
+            },
+            {
+              "t": "p",
+              "x": "Este comando muestra los cinco procesos que más tiempo de procesador han usado. Cambia Sort-Object CPU por WorkingSet si quieres ordenar por memoria. Cada fila tiene un Id, que es el PID que usarías para investigar ese proceso."
+            },
+            {
+              "t": "h",
+              "x": "Almacenamiento permanente"
+            },
+            {
+              "t": "p",
+              "x": "Los discos SSD no tienen partes mecánicas y son más rápidos que los discos HDD. Ambos guardan datos en bloques, y el sistema de archivos (en Windows, NTFS) indica dónde está cada archivo. Borrar un archivo normalmente solo elimina la referencia; por eso existen herramientas de recuperación y, a la vez, técnicas de borrado seguro."
+            },
+            {
+              "t": "aviso",
+              "x": "Un proceso sospechoso no se mata ni se borra sin antes registrar qué es. Cerrarlo puede destruir la prueba que necesitabas para entender el incidente."
+            }
+          ],
+          "practica": {
+            "titulo": "Localiza un proceso y su ruta",
+            "pasos": [
+              "Abre PowerShell y ejecuta el comando de la lección para listar los cinco procesos con más CPU.",
+              "Elige uno cualquiera y anota su nombre y su Id.",
+              "Ejecuta Get-Process -Id con ese Id seguido de | Select-Object Path, para ver la ruta del archivo.",
+              "Comprueba si la ruta corresponde a un programa que reconoces.",
+              "Anota el resultado en tu cuaderno de notas."
+            ],
+            "comprobacion": "Tienes el nombre, el Id y la ruta de un proceso real, y una frase que dice si la ruta es la esperada. Si Path aparece vacío, es un proceso del sistema sin acceso desde tu usuario, y así debes anotarlo."
+          },
+          "recursos": [
+            "ms-learn"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué componente guarda temporalmente lo que se está usando y pierde su contenido al apagar el equipo?",
+          "o": [
+            "La memoria RAM",
+            "El disco SSD",
+            "La placa base",
+            "La tarjeta de red"
+          ],
+          "c": 0,
+          "e": "La RAM es volátil. El disco conserva los datos, y la placa base solo conecta los componentes."
+        },
+        {
+          "p": "¿Cuál es la representación binaria de 165?",
+          "o": [
+            "10011010",
+            "11000011",
+            "10100101",
+            "10101111"
+          ],
+          "c": 2,
+          "e": "165 = 128 + 32 + 4 + 1, que son los bits 1, 0, 1, 0, 0, 1, 0, 1. Los otros patrones no suman 165."
+        },
+        {
+          "p": "¿A qué valor hexadecimal corresponde el binario 11111111?",
+          "o": [
+            "FE",
+            "F0",
+            "11",
+            "FF"
+          ],
+          "c": 3,
+          "e": "Cada grupo de cuatro bits 1111 es F, así que 11111111 es FF, que vale 255 en decimal."
+        },
+        {
+          "p": "¿Qué es un proceso?",
+          "o": [
+            "Un archivo con instrucciones que está guardado en el disco y aún no se ha abierto",
+            "Un programa en ejecución con memoria y PID propios",
+            "La zona de la memoria RAM que queda reservada para el sistema",
+            "El número que identifica a un usuario conectado"
+          ],
+          "c": 1,
+          "e": "El programa es el archivo; el proceso es ese programa en ejecución, con su propio identificador."
+        },
+        {
+          "p": "¿Qué indica el prefijo 0x en un número?",
+          "o": [
+            "Que el número está en binario y se lee de 4 en 4 bits",
+            "Que el número está en decimal y empieza por cero",
+            "Que el número está en hexadecimal",
+            "Que el número está cifrado"
+          ],
+          "c": 2,
+          "e": "El prefijo 0x señala notación hexadecimal. Por ejemplo, 0x1F equivale a 31 en decimal."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Bit",
+          "r": "La unidad mínima de información; vale 0 o 1."
+        },
+        {
+          "f": "Byte",
+          "r": "Grupo de 8 bits; puede representar valores de 0 a 255."
+        },
+        {
+          "f": "Hexadecimal",
+          "r": "Sistema en base 16 que usa los dígitos 0-9 y A-F; cada dígito equivale a 4 bits."
+        },
+        {
+          "f": "RAM",
+          "r": "Memoria volátil donde se ejecutan los programas; se borra al apagar el equipo."
+        },
+        {
+          "f": "Proceso",
+          "r": "Programa en ejecución, con memoria asignada y un identificador PID."
+        },
+        {
+          "f": "PID",
+          "r": "Número que identifica un proceso concreto mientras se ejecuta."
+        }
+      ]
+    },
+    {
+      "id": "f01-m2",
+      "titulo": "Sistemas operativos y Windows",
+      "lecciones": [
+        {
+          "id": "f01-m2-l1",
+          "titulo": "Qué hace un sistema operativo",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás explicar las funciones principales de un sistema operativo y distinguir procesos de usuario y procesos del sistema.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **sistema operativo** es el programa que gestiona el hardware y ofrece servicios a las aplicaciones. Sin él, cada programa tendría que saber cómo hablar con el disco, la tarjeta de red y la memoria. Windows, Linux y macOS son sistemas operativos distintos que cumplen las mismas funciones básicas."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Función",
+                "Qué hace",
+                "Qué te afecta como estudiante"
+              ],
+              "filas": [
+                [
+                  "Gestión de procesos",
+                  "Reparte el procesador entre programas",
+                  "Un proceso puede bloquear el equipo"
+                ],
+                [
+                  "Gestión de memoria",
+                  "Asigna memoria a cada proceso y la separa",
+                  "Un programa no debería leer la memoria de otro"
+                ],
+                [
+                  "Sistema de archivos",
+                  "Organiza los datos en el disco",
+                  "Permisos y rutas que tendrás que revisar"
+                ],
+                [
+                  "Gestión de usuarios",
+                  "Controla quién puede hacer qué",
+                  "Cuentas con privilegios y cuentas normales"
+                ],
+                [
+                  "Servicios de red",
+                  "Gestiona las conexiones",
+                  "Puertos abiertos que pueden ser un riesgo"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Modo usuario y modo kernel"
+            },
+            {
+              "t": "p",
+              "x": "El núcleo del sistema, llamado kernel, se ejecuta con todos los privilegios. Las aplicaciones corren en modo usuario, con permisos limitados, y piden al kernel los servicios que necesitan. Esta separación es una de las barreras más importantes de la seguridad: si un programa normal se comporta mal, el daño queda contenido."
+            },
+            {
+              "t": "p",
+              "x": "En la práctica, un atacante que consigue ejecutar código como usuario normal busca después «escalar privilegios», es decir, romper esa barrera para actuar con más permisos. Por eso veremos los privilegios a fondo en la fase 08."
+            },
+            {
+              "t": "nota",
+              "x": "Un proceso del sistema (como los que gestionan la sesión o los servicios) suele tener una ruta fija en la carpeta de Windows. Conocer esas rutas te ayudará a detectar impostores."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Mantén el sistema actualizado: muchas vulnerabilidades se corrigen con parches del propio sistema.",
+                "No uses una cuenta de administrador para navegar o leer correo.",
+                "Revisa qué arranca con el sistema antes de instalar algo nuevo."
+              ]
+            }
+          ],
+          "practica": {
+            "titulo": "Identifica el estado de tu sistema",
+            "pasos": [
+              "Abre Configuración y ve a Windows Update para comprobar si hay actualizaciones pendientes.",
+              "Ejecuta winver en el cuadro Ejecutar para ver la versión exacta de Windows.",
+              "Abre el Administrador de tareas y busca el proceso explorer.exe (Explorador de Windows).",
+              "Anota su ruta con `Get-Process -Name explorer | Select-Object Path`.",
+              "Escribe qué función cumple, con tus palabras."
+            ],
+            "comprobacion": "Tienes la versión de Windows, el estado de las actualizaciones y la ruta de explorer.exe, con su función explicada en una frase."
+          },
+          "recursos": [
+            "ms-learn",
+            "powershell-docs"
+          ]
+        },
+        {
+          "id": "f01-m2-l2",
+          "titulo": "Archivos, permisos NTFS y usuarios",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás leer los permisos de un archivo con icacls, entender quién puede hacer qué y listar las cuentas locales.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En Windows, el sistema de archivos más habitual es **NTFS**. Cada archivo y carpeta tiene una lista de control de acceso (ACL) que dice qué cuenta puede leer, escribir, modificar o ejecutar. Los permisos NTFS se heredan de la carpeta superior, por eso un cambio en una carpeta puede afectar a todo lo que contiene."
+            },
+            {
+              "t": "h",
+              "x": "Leer permisos con icacls"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "icacls \"C:\\Users\\Public\"\nicacls \"C:\\Windows\\System32\\notepad.exe\""
+            },
+            {
+              "t": "p",
+              "x": "En la salida verás abreviaturas. La (I) indica un permiso heredado. Las letras más comunes son F (control total), M (modificar), RX (leer y ejecutar) y R (solo lectura). Cuando un usuario aparece con permisos de escritura en una carpeta de programas, es un fallo de configuración que un atacante puede aprovechar."
+            },
+            {
+              "t": "h",
+              "x": "Cuentas locales"
+            },
+            {
+              "t": "p",
+              "x": "Las cuentas de usuario con privilegios de administrador deberían usarse solo cuando hacen falta. Para listarlas, puedes usar Get-LocalUser en PowerShell, que muestra si la cuenta está habilitada. Una cuenta que nadie usa y sigue habilitada es una superficie de ataque innecesaria."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Permiso",
+                "Qué permite",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Lectura",
+                  "Ver el contenido",
+                  "Leer un informe"
+                ],
+                [
+                  "Escritura",
+                  "Crear o cambiar contenido",
+                  "Añadir una línea a un registro"
+                ],
+                [
+                  "Ejecución",
+                  "Lanzar un programa",
+                  "Abrir un instalador"
+                ],
+                [
+                  "Control total",
+                  "Todo lo anterior y cambiar permisos",
+                  "Propietario de la carpeta"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Cambiar permisos de archivos ajenos o de sistemas que no administras es una acción no autorizada. Usa estos comandos solo en tu propio equipo o en tu laboratorio."
+            },
+            {
+              "t": "nota",
+              "x": "En las rutas de Windows, la barra invertida es el separador. En una cadena de PowerShell entre comillas, puedes escribir la ruta tal cual."
+            }
+          ],
+          "practica": {
+            "titulo": "Lee los permisos de una carpeta propia",
+            "pasos": [
+              "Crea una carpeta llamada prueba-permisos en tu Documentos y un archivo de texto dentro.",
+              "Ejecuta icacls sobre la carpeta y anota qué cuentas aparecen.",
+              "Localiza en la salida tu usuario y anota las letras de permisos que tiene.",
+              "Ejecuta Get-LocalUser y anota cuántas cuentas aparecen habilitadas.",
+              "Escribe una frase explicando si algún permiso te parece excesivo."
+            ],
+            "comprobacion": "Tienes la lista de cuentas con permisos sobre la carpeta de prueba, tu usuario aparece con permisos de control total y el recuento de cuentas habilitadas coincide con la salida de Get-LocalUser."
+          },
+          "recursos": [
+            "ms-learn",
+            "powershell-docs"
+          ]
+        },
+        {
+          "id": "f01-m2-l3",
+          "titulo": "Servicios, registro y visor de eventos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás consultar servicios, leer una entrada de registro en modo solo lectura y revisar eventos de inicio de sesión en el visor.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **servicio** es un programa que se ejecuta en segundo plano, a menudo al arrancar el equipo, sin una ventana visible. Las actualizaciones, la impresión o el acceso remoto funcionan así. Cada servicio tiene un nombre interno, un tipo de inicio y una cuenta con la que se ejecuta."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 10 Name, DisplayName, StartType"
+            },
+            {
+              "t": "h",
+              "x": "El registro de Windows"
+            },
+            {
+              "t": "p",
+              "x": "El **registro** es una base de datos jerárquica donde Windows guarda configuración. Tiene claves y valores. Muchas técnicas de persistencia de malware intentan añadir un valor en una clave de inicio automático. Por eso sirve aprender a leer el registro, pero siempre en modo lectura al principio."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'"
+            },
+            {
+              "t": "h",
+              "x": "El visor de eventos"
+            },
+            {
+              "t": "p",
+              "x": "El visor de eventos (eventvwr.msc) guarda registros de inicio de sesión, errores y cambios. El registro Seguridad solo se abre si ejecutas el visor como administrador: búscalo en el menú Inicio, haz clic derecho y elige «Ejecutar como administrador». Los eventos de seguridad tienen un identificador numérico. El evento 4624 indica un inicio de sesión correcto y el 4625 un intento fallido. Son la materia prima de casi toda la detección que estudiarás en la fase 07."
+            },
+            {
+              "t": "p",
+              "x": "Para leer el visor con sentido, compara la hora de cada evento con lo que hiciste ese día. Si ves un inicio de sesión a las tres de la madrugada y no estabas usando el equipo, anótalo como algo que merece revisión, sin sacar conclusiones todavía. Muchas veces la explicación es una tarea programada o una actualización."
+            },
+            {
+              "t": "aviso",
+              "x": "No modifiques claves del registro ni detengas servicios del sistema por curiosidad. Un cambio en el registro puede dejar el equipo sin arrancar. Empieza siempre por la lectura."
+            }
+          ],
+          "practica": {
+            "titulo": "Lee servicios, una clave del registro y el visor",
+            "pasos": [
+              "Ejecuta el comando de la lección para listar diez servicios en ejecución.",
+              "Ejecuta el comando de la lección sobre la clave Run del registro y anota los valores que aparecen, si los hay.",
+              "Busca «Visor de eventos» en el menú Inicio, ábrelo con «Ejecutar como administrador» y ve a Registros de Windows, luego Seguridad.",
+              "Busca un evento 4624 reciente y anota la hora y el usuario.",
+              "Cierra el visor sin cambiar nada."
+            ],
+            "comprobacion": "Tienes diez servicios en ejecución anotados, la lista de valores de la clave Run (o la constancia de que está vacía) y un evento 4624 con su hora. Si no aparece ningún evento 4624, es posible que la auditoría esté desactivada en tu equipo."
+          },
+          "recursos": [
+            "ms-learn",
+            "sysmon"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué función cumple el kernel de un sistema operativo?",
+          "o": [
+            "Mostrar las ventanas y los menús con los que trabaja el usuario",
+            "Gestionar el hardware con privilegios completos",
+            "Ejecutar las aplicaciones del usuario con permisos limitados",
+            "Guardar una copia del sistema para recuperarlo si algo falla"
+          ],
+          "c": 1,
+          "e": "El kernel se ejecuta con todos los privilegios y gestiona procesos, memoria y dispositivos."
+        },
+        {
+          "p": "En la salida de icacls, ¿qué letra indica control total?",
+          "o": [
+            "R",
+            "RX",
+            "M",
+            "F"
+          ],
+          "c": 3,
+          "e": "F significa control total. R es solo lectura, RX lectura y ejecución, y M modificar."
+        },
+        {
+          "p": "¿Qué ocurre con los permisos NTFS de una carpeta heredados?",
+          "o": [
+            "Se aplican también a lo que contiene",
+            "Se ignoran al crear un archivo nuevo",
+            "Solo afectan a los administradores",
+            "Desaparecen al reiniciar"
+          ],
+          "c": 0,
+          "e": "Los permisos heredados se aplican a los elementos contenidos, por eso un cambio en la carpeta superior se extiende."
+        },
+        {
+          "p": "¿Qué evento de Windows indica un inicio de sesión correcto?",
+          "o": [
+            "4625",
+            "1000",
+            "4624",
+            "7036"
+          ],
+          "c": 2,
+          "e": "El 4624 indica inicio de sesión correcto. El 4625 indica un intento fallido, y los otros identificadores pertenecen a otros tipos de eventos."
+        },
+        {
+          "p": "¿Qué es un servicio de Windows?",
+          "o": [
+            "Un programa que se ejecuta en segundo plano, sin ventana visible",
+            "Un programa que abre el usuario y que se cierra al cerrar su ventana",
+            "Una clave del registro que guarda la configuración de un programa instalado",
+            "Una cuenta sin contraseña que Windows usa para que entren los invitados"
+          ],
+          "c": 0,
+          "e": "Los servicios se ejecutan en segundo plano y suelen arrancar con el sistema."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Sistema operativo",
+          "r": "Programa que gestiona el hardware y ofrece servicios a las aplicaciones."
+        },
+        {
+          "f": "Kernel",
+          "r": "Núcleo del sistema que se ejecuta con todos los privilegios."
+        },
+        {
+          "f": "NTFS",
+          "r": "Sistema de archivos de Windows que aplica listas de control de acceso."
+        },
+        {
+          "f": "icacls",
+          "r": "Comando de Windows para leer y cambiar permisos de archivos y carpetas."
+        },
+        {
+          "f": "Servicio",
+          "r": "Programa que se ejecuta en segundo plano, a menudo al arrancar el sistema."
+        },
+        {
+          "f": "Visor de eventos",
+          "r": "Herramienta de Windows que registra inicios de sesión, errores y cambios."
+        },
+        {
+          "f": "Evento 4624",
+          "r": "Registro de inicio de sesión correcto en el log de seguridad de Windows."
+        }
+      ]
+    },
+    {
+      "id": "f01-m3",
+      "titulo": "Datos y aplicaciones",
+      "lecciones": [
+        {
+          "id": "f01-m3-l1",
+          "titulo": "Archivos, extensiones y codificaciones",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás explicar que la extensión no garantiza el tipo real de un archivo, comprobar su firma y entender qué es una codificación de texto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un archivo es una secuencia de bytes. La **extensión**, como .pdf o .docx, es solo una pista para el sistema y para ti. El contenido real lo marcan los primeros bytes del archivo, llamados firma o número mágico. Por eso un archivo puede llamarse foto.jpg y ser en realidad un programa."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Tipo",
+                "Primeros bytes (hex)",
+                "Texto visible"
+              ],
+              "filas": [
+                [
+                  "PDF",
+                  "25 50 44 46",
+                  "%PDF"
+                ],
+                [
+                  "ZIP y DOCX",
+                  "50 4B 03 04",
+                  "PK"
+                ],
+                [
+                  "PNG",
+                  "89 50 4E 47",
+                  "un byte no imprimible seguido de PNG"
+                ],
+                [
+                  "JPEG",
+                  "FF D8 FF",
+                  "sin texto legible"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Format-Hex -Path \"ruta\\de\\archivo.pdf\" | Select-Object -First 1"
+            },
+            {
+              "t": "p",
+              "x": "Si el archivo se llama .pdf pero su primer byte es 4D 5A, que corresponde a «MZ», es un ejecutable de Windows con extensión falsa. Ese truco de la doble extensión, como informe.pdf.exe, es una de las técnicas de engaño más antiguas y todavía se usa."
+            },
+            {
+              "t": "h",
+              "x": "Codificación de texto"
+            },
+            {
+              "t": "p",
+              "x": "Para guardar texto, cada carácter se convierte en uno o varios bytes según una **codificación**. UTF-8 es la más usada hoy y codifica la letra A como 41 y la é como C3 A9. Si abres un archivo con la codificación equivocada, aparecen caracteres extraños donde debería haber letras con tilde o eñes."
+            },
+            {
+              "t": "aviso",
+              "x": "No abras un archivo desconocido solo porque su extensión parezca inofensiva. Compruébalo primero con `Format-Hex` y, si no sabes qué es, trátalo como sospechoso."
+            },
+            {
+              "t": "nota",
+              "x": "Un archivo de texto plano no tiene formato. Uno .docx es en realidad un ZIP con XML dentro, por eso empieza por PK."
+            }
+          ],
+          "practica": {
+            "titulo": "Descubre el tipo real de un archivo",
+            "pasos": [
+              "En el Explorador de archivos, pestaña Vista, activa «Extensiones de nombre de archivo».",
+              "Crea un archivo de texto con el contenido hola y guárdalo como prueba.txt.",
+              "Renómbralo a prueba.pdf sin modificar el contenido.",
+              "Abre PowerShell en esa carpeta, ejecuta `Format-Hex -Path \".\\prueba.pdf\" | Select-Object -First 1` y observa los primeros bytes.",
+              "Compara los bytes con la tabla de la lección y anota qué tipo real tiene.",
+              "Vuelve a renombrarlo a prueba.txt."
+            ],
+            "comprobacion": "Los primeros bytes del archivo son los de texto plano (68 6F 6C 61 corresponde a «hola») aunque tenga extensión .pdf. Si lo identificaste como PDF, repite el paso comparando la columna de bytes."
+          },
+          "recursos": [
+            "powershell-docs",
+            "mdn"
+          ]
+        },
+        {
+          "id": "f01-m3-l2",
+          "titulo": "Cómo funciona una web a grandes rasgos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás describir el ciclo de una petición web: navegador, servidor, respuesta, cookies y página, y señalar dónde están los datos sensibles.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando escribes una dirección en el navegador, este envía una **petición HTTP** a un servidor. La petición incluye un método, como GET para pedir una página o POST para enviar datos, una ruta y unas cabeceras. El servidor responde con un código de estado, por ejemplo 200 si todo fue bien o 404 si la página no existe, y con el contenido."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Código",
+                "Significado",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "200",
+                  "Correcto",
+                  "La página se cargó"
+                ],
+                [
+                  "301",
+                  "Redirección permanente",
+                  "La dirección cambió de sitio"
+                ],
+                [
+                  "403",
+                  "Prohibido",
+                  "No tienes permiso para ver el recurso"
+                ],
+                [
+                  "404",
+                  "No encontrado",
+                  "La ruta no existe"
+                ],
+                [
+                  "500",
+                  "Error interno del servidor",
+                  "Fallo en el código del servidor"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "La página está hecha de tres capas"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "HTML define la estructura: títulos, párrafos, formularios.",
+                "CSS define el aspecto: colores, tamaños, disposición.",
+                "JavaScript añade comportamiento: validar un formulario, actualizar datos sin recargar."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Las **cookies** son pequeños datos que el servidor pide al navegador que guarde, y que el navegador devuelve en cada petición posterior. Sirven para recordar que has iniciado sesión. Por eso una cookie robada puede permitir entrar en una cuenta sin conocer la contraseña, y su tratamiento es un tema central de la fase 06."
+            },
+            {
+              "t": "aviso",
+              "x": "Enviar contraseñas por HTTP en claro, sin cifrar, expone los datos a cualquiera que pueda observar el tráfico. Por eso la web usa HTTPS, que veremos en la fase 02."
+            },
+            {
+              "t": "nota",
+              "x": "Las herramientas para desarrolladores del navegador (F12) muestran las peticiones, las cabeceras y las cookies de la página que tienes abierta."
+            }
+          ],
+          "practica": {
+            "titulo": "Observa una petición en tu navegador",
+            "pasos": [
+              "Abre una web de documentación oficial en tu navegador, por ejemplo la de MDN.",
+              "Pulsa F12 y abre la pestaña Red o Network.",
+              "Recarga la página y localiza la primera petición de tipo document.",
+              "Anota el método, el código de estado y una cabecera que te llame la atención.",
+              "En la pestaña de almacenamiento, busca las cookies del sitio y anota cuántas hay."
+            ],
+            "comprobacion": "Tienes anotado el método GET, un código de estado de tres cifras, una cabecera con su nombre y el número de cookies del sitio. Si la página no muestra peticiones, recarga con la pestaña abierta."
+          },
+          "recursos": [
+            "mdn",
+            "cloudflare-learning"
+          ]
+        },
+        {
+          "id": "f01-m3-l3",
+          "titulo": "Bases de datos y SQL básico",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás leer y escribir consultas SQL básicas (SELECT, WHERE, INSERT) sobre una base de datos de práctica y explicar por qué las consultas se deben preparar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **base de datos** organiza datos en tablas, con filas que son registros y columnas que son campos. El lenguaje **SQL** permite consultarlas y modificarlas. Casi todas las aplicaciones web guardan usuarios, pedidos o mensajes en una base de datos, y casi todos los ataques contra esas aplicaciones acaban en una consulta SQL mal construida."
+            },
+            {
+              "t": "code",
+              "lang": "sql",
+              "x": "CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT, activo INTEGER);\nINSERT INTO usuarios (nombre, activo) VALUES ('ana', 1), ('luis', 0);\nSELECT nombre FROM usuarios WHERE activo = 1;"
+            },
+            {
+              "t": "p",
+              "x": "La última consulta devuelve solo los nombres de las filas donde activo vale 1, es decir, ana. SELECT indica las columnas que quieres, FROM la tabla y WHERE el filtro. Las cadenas de texto van entre comillas simples, y los números no."
+            },
+            {
+              "t": "h",
+              "x": "Por qué no unir texto y consultas"
+            },
+            {
+              "t": "p",
+              "x": "Imagina una aplicación que construye la consulta pegando lo que escribe el usuario: «SELECT ... WHERE nombre = '» seguido de la entrada. Si la entrada contiene una comilla y más SQL, la consulta cambia de significado. Esa es la base de la inyección SQL. La defensa es la consulta preparada, donde los datos se envían separados del código."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica SQL solo sobre bases de datos creadas por ti. Consultar o modificar datos de una aplicación ajena, aunque sea una web pública, no está autorizado."
+            },
+            {
+              "t": "nota",
+              "x": "SQLite no necesita servidor: la base de datos es un archivo. Por eso es ideal para practicar en tu equipo."
+            },
+            {
+              "t": "h",
+              "x": "El script completo para la práctica"
+            },
+            {
+              "t": "p",
+              "x": "Todavía no sabes programar en Python (lo verás en la fase 04), así que copia el script tal cual. `connect` abre o crea el archivo de la base de datos, cada `execute` envía una orden SQL, `commit` guarda los cambios, el bucle `for` muestra cada fila del resultado y `close` cierra el archivo. La línea `DROP TABLE IF EXISTS` borra la tabla anterior para que puedas repetir la ejecución."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\nconexion = sqlite3.connect(\"practica.db\")\ncursor = conexion.cursor()\n\ncursor.execute(\"DROP TABLE IF EXISTS usuarios\")\ncursor.execute(\"CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nombre TEXT, activo INTEGER)\")\ncursor.execute(\"INSERT INTO usuarios (nombre, activo) VALUES ('ana', 1), ('luis', 0)\")\nconexion.commit()\n\nfor fila in cursor.execute(\"SELECT nombre FROM usuarios WHERE activo = 1\"):\n    print(fila[0])\n\nconexion.close()"
+            }
+          ],
+          "practica": {
+            "titulo": "Crea y consulta una tabla de práctica",
+            "pasos": [
+              "Abre PowerShell en una carpeta de práctica y comprueba que tienes Python con `python --version`.",
+              "Crea con el Bloc de notas el archivo base.py, pega el script de la lección y guárdalo en esa carpeta.",
+              "Ejecútalo con `python base.py` y comprueba que muestra ana y que aparece el archivo practica.db.",
+              "En la consulta SELECT, cambia `activo = 1` por `activo = 0` y vuelve a ejecutarlo.",
+              "Anota qué cambió en el resultado y por qué."
+            ],
+            "comprobacion": "El resultado de la consulta modificada devuelve luis, y puedes explicar en una frase que WHERE filtra las filas. Si Python no está instalado, instálalo desde su web oficial y repite la práctica."
+          },
+          "recursos": [
+            "python-tutorial"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué indica realmente el contenido de un archivo, según esta fase?",
+          "o": [
+            "Su extensión en el nombre",
+            "Su tamaño total en bytes",
+            "Su firma: los primeros bytes",
+            "La fecha de última modificación"
+          ],
+          "c": 2,
+          "e": "La firma o número mágico, en los primeros bytes, indica el tipo real. La extensión es solo una pista y puede ser falsa."
+        },
+        {
+          "p": "¿Qué código HTTP indica que la página se cargó correctamente?",
+          "o": [
+            "404",
+            "200",
+            "500",
+            "403"
+          ],
+          "c": 1,
+          "e": "El 200 indica respuesta correcta. El 404 es no encontrado, el 500 error del servidor y el 403 acceso prohibido."
+        },
+        {
+          "p": "¿Para qué sirve una cláusula WHERE en SQL?",
+          "o": [
+            "Para elegir qué columnas de la tabla se muestran",
+            "Para indicar de qué tabla se leen los datos",
+            "Para ordenar las filas del resultado de menor a mayor",
+            "Para filtrar las filas que cumplen una condición"
+          ],
+          "c": 3,
+          "e": "WHERE filtra las filas. CREATE crea tablas, ORDER BY ordena y el cifrado no es función de SQL básico."
+        },
+        {
+          "p": "¿Qué evita una consulta preparada?",
+          "o": [
+            "Que los datos del usuario se mezclen como código SQL",
+            "Que la base de datos tarde demasiado en responder a las consultas",
+            "Que alguien lea el archivo de la base de datos si roba el disco",
+            "Que dos usuarios modifiquen la misma fila de la tabla a la vez"
+          ],
+          "c": 0,
+          "e": "Al separar datos y código, la entrada del usuario no puede cambiar la estructura de la consulta, lo que frena la inyección SQL."
+        },
+        {
+          "p": "Si un texto muestra caracteres extraños donde deberían ir las tildes, ¿qué suele estar pasando?",
+          "o": [
+            "El archivo está infectado y el programa dañino ha cambiado algunas letras",
+            "El programa no tiene instalada la tipografía que usa el documento original",
+            "La extensión del archivo no coincide con los primeros bytes del contenido",
+            "El texto se interpreta con una codificación distinta a la original"
+          ],
+          "c": 3,
+          "e": "Es un problema de codificación: los bytes de una letra con tilde se leen como si pertenecieran a otra codificación."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Firma de archivo",
+          "r": "Primeros bytes de un archivo que indican su tipo real, independientemente de la extensión."
+        },
+        {
+          "f": "Doble extensión",
+          "r": "Engaño que oculta un ejecutable tras una extensión inofensiva, como informe.pdf.exe."
+        },
+        {
+          "f": "UTF-8",
+          "r": "Codificación de texto más usada; la letra A se guarda como el byte 41."
+        },
+        {
+          "f": "Petición HTTP",
+          "r": "Mensaje que envía el navegador con un método, una ruta y cabeceras."
+        },
+        {
+          "f": "Cookie",
+          "r": "Dato que el servidor guarda en el navegador para recordar la sesión en peticiones posteriores."
+        },
+        {
+          "f": "Tabla SQL",
+          "r": "Estructura de una base de datos formada por filas (registros) y columnas (campos)."
+        },
+        {
+          "f": "Inyección SQL",
+          "r": "Fallo que ocurre cuando la entrada del usuario se mezcla con el código de una consulta."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Cuaderno de fundamentos y mini inventario",
+    "descripcion": "Entregable de la fase: un documento que recoge conversiones, un inventario comentado de tu equipo y la prueba de una consulta SQL, útil como primera pieza de tu portafolio.",
+    "criterios": [
+      "Incluye al menos cuatro conversiones entre decimal, binario y hexadecimal, comprobadas con PowerShell.",
+      "Describe el procesador, la memoria y el tipo de disco de tu equipo con su función.",
+      "Muestra la lectura de los permisos de una carpeta propia y explica un permiso con tus palabras.",
+      "Contiene una consulta SQL que devuelve resultados correctos sobre una tabla creada por ti.",
+      "Incluye un caso en el que la extensión de un archivo no coincide con su firma."
+    ]
+  }
+}

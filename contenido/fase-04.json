@@ -1,0 +1,1423 @@
+{
+  "id": "f04",
+  "numero": 4,
+  "titulo": "Programación y automatización",
+  "resumen": "Al terminar sabrás escribir scripts en Bash y programas sencillos en Python que automaticen revisiones y analicen datos, y usarás PowerShell y Git de forma segura.",
+  "modulos": [
+    {
+      "id": "f04-m1",
+      "titulo": "Bash",
+      "lecciones": [
+        {
+          "id": "f04-m1-l1",
+          "titulo": "Variables, argumentos y condicionales",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás escribir un script Bash que reciba argumentos, use variables y tome decisiones con if.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **script** es un archivo de texto con órdenes que el shell ejecuta en orden. Automatizar tareas repetidas evita errores manuales y deja constancia de lo que se hizo. Crea el archivo `revision.sh` con un editor de texto plano, como `nano`, nunca con un procesador de texto que añada formato."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "#!/bin/bash\n# Mi primer script\nnombre=\"alumno\"\necho \"Hola, $nombre\"\necho \"Hoy es $(date +%A)\""
+            },
+            {
+              "t": "p",
+              "x": "La primera línea, llamada *shebang*, indica qué intérprete debe usar el sistema. Las variables se asignan sin espacios alrededor del `=`: `nombre=\"alumno\"` funciona y `nombre = \"alumno\"` no. Para leer una variable se antepone `$`. Las comillas dobles permiten que la variable se sustituya por su valor; las simples la dejan como texto literal."
+            },
+            {
+              "t": "h",
+              "x": "Argumentos"
+            },
+            {
+              "t": "p",
+              "x": "Los argumentos llegan al script como `$1`, `$2` y así sucesivamente. `$0` es el nombre del script, `$#` cuenta cuántos argumentos hay y `$@` los contiene todos."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "#!/bin/bash\nif [ $# -lt 1 ]; then\n  echo \"Uso: $0 nombre_de_archivo\"\n  exit 1\nfi\necho \"Revisando: $1\""
+            },
+            {
+              "t": "h",
+              "x": "Condicionales"
+            },
+            {
+              "t": "p",
+              "x": "`if` evalúa una condición. Dentro de `[ ]` se usan operadores de prueba: `-f` (es un archivo normal), `-d` (es un directorio), `-z` (la cadena está vacía), `-eq` (números iguales) y `=` (textos iguales). Los espacios dentro de los corchetes son obligatorios."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "if [ -f /etc/hosts ]; then\n  echo \"El archivo existe\"\nelif [ -d /etc ]; then\n  echo \"Solo es un directorio\"\nelse\n  echo \"No existe\"\nfi"
+            },
+            {
+              "t": "aviso",
+              "x": "Sin comillas, una variable vacía o con espacios rompe la condición. Escribe siempre `\"$variable\"` dentro de los corchetes."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: un script que comprueba que su argumento es un archivo antes de procesarlo evita que un error aparezca a mitad de la tarea. Es el tipo de comprobación previa que hacen los buenos scripts de administración."
+            },
+            {
+              "t": "nota",
+              "x": "Ejecuta el script con `bash revision.sh` o dale permiso con `chmod +x revision.sh` y llámalo como `./revision.sh`."
+            },
+            {
+              "t": "p",
+              "x": "`exit 0` indica éxito y `exit 1` indica fallo. Quien llame a tu script puede leer ese valor con `$?`, así que es importante devolver el código correcto."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribir y ejecutar un primer script",
+            "pasos": [
+              "Crea `revision.sh` con el contenido del primer ejemplo.",
+              "Añade la comprobación de argumentos del segundo ejemplo.",
+              "Dale permiso de ejecución con `chmod +x revision.sh`.",
+              "Ejecútalo sin argumentos con `./revision.sh` y consulta el código con `echo $?`.",
+              "Ejecútalo con `./revision.sh /etc/hosts` y confirma que muestra el mensaje de revisión."
+            ],
+            "comprobacion": "Sin argumentos el script muestra el uso y `echo $?` devuelve 1. Con `/etc/hosts` muestra el mensaje de revisión y devuelve 0."
+          },
+          "recursos": [
+            "bash-manual",
+            "bandit"
+          ]
+        },
+        {
+          "id": "f04-m1-l2",
+          "titulo": "Bucles y funciones",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás repetir órdenes con for y while, y agrupar código reutilizable en funciones con parámetros.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un bucle repite un bloque de órdenes por cada elemento de una lista. Con `for` recorres una lista de valores; con `while` repites mientras una condición se cumpla."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "for puerto in 22 80 443; do\n  echo \"Revisando el puerto $puerto\"\ndone\n\ncontador=1\nwhile [ $contador -le 3 ]; do\n  echo \"Vuelta $contador\"\n  contador=$((contador + 1))\ndone"
+            },
+            {
+              "t": "p",
+              "x": "`$((expresión))` hace aritmética entera. Para comparar números en `[ ]` se usan `-eq`, `-ne`, `-lt`, `-le`, `-gt` y `-ge`, porque `<` y `>` comparan texto."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "for archivo in /etc/*.conf; do\n  [ -r \"$archivo\" ] && echo \"Legible: $archivo\"\ndone"
+            },
+            {
+              "t": "aviso",
+              "x": "Si un patrón como `/etc/*.conf` no coincide con nada, Bash lo deja tal cual y el bucle se ejecuta una vez con ese texto. Comprueba dentro del bucle que el archivo existe antes de usarlo."
+            },
+            {
+              "t": "h",
+              "x": "Funciones"
+            },
+            {
+              "t": "p",
+              "x": "Una función agrupa órdenes bajo un nombre. Recibe argumentos igual que un script, con `$1` y `$2`. Con `return` devuelve un código de salida, pero no texto: para obtener texto, la función lo imprime con `echo` y quien la llama lo captura con `$( )`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "comprobar() {\n  if [ -f \"$1\" ]; then\n    echo \"OK: $1\"\n    return 0\n  fi\n  echo \"Falta: $1\"\n  return 1\n}\n\ncomprobar /etc/hosts\ncomprobar /no-existe"
+            },
+            {
+              "t": "nota",
+              "x": "Declara con `local` las variables de una función. Sin ella, la variable es global y puede pisar una variable del script que llama."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "salida=$(comprobar /etc/passwd)\necho \"Resultado guardado: $salida\""
+            },
+            {
+              "t": "p",
+              "x": "Usa una función cuando una misma comprobación se repite. Así, si cambia la regla, la modificas en un solo sitio. Ejemplo: recorrer una lista de servicios, llamar a una función para cada uno y contar al final cuántos están activos."
+            },
+            {
+              "t": "p",
+              "x": "Con muchos archivos, un bucle de Bash puede ser lento. Para procesar texto grande, usa herramientas como `grep` o `awk`, que ya viste en la fase de Linux, y reserva el bucle para la lógica de decisión."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar archivos con una función",
+            "pasos": [
+              "Crea `comprueba.sh` con la función del ejemplo y la llamada a `/etc/hosts`.",
+              "Añade un bucle `for` que llame a la función con `/etc/hostname` y con `/no-existe`.",
+              "Ejecuta el script con `bash comprueba.sh` y lee cada línea de salida.",
+              "Declara una variable dentro de la función con `local` y comprueba que no existe fuera.",
+              "Captura una llamada con `salida=$(comprobar /etc/hosts)` y muéstrala con `echo`."
+            ],
+            "comprobacion": "Cada archivo aparece con OK o con Falta, y la variable capturada muestra el mensaje que imprimió la función."
+          },
+          "recursos": [
+            "bash-manual"
+          ]
+        },
+        {
+          "id": "f04-m1-l3",
+          "titulo": "Script de revisión del sistema",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás combinar variables, condicionales, bucles y funciones en un script de solo lectura que revise una VM y guarde un registro.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Ahora unimos lo aprendido en un script de revisión, útil para comprobar la VM Ubuntu del laboratorio. El script solo lee datos: no cambia nada del sistema, así que puedes ejecutarlo sin miedo a romper algo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "#!/bin/bash\nset -u\n\nregistro=\"$HOME/revision_$(date +%Y%m%d).log\"\n\nseccion() {\n  echo \"== $1 ==\" | tee -a \"$registro\"\n}\n\nseccion \"Sistema\"\nuname -a | tee -a \"$registro\"\nuptime | tee -a \"$registro\""
+            },
+            {
+              "t": "p",
+              "x": "`set -u` hace que Bash falle si usas una variable no definida, en lugar de continuar en silencio. `tee -a` muestra la salida en pantalla y la añade al registro. `date +%Y%m%d` produce la fecha en formato AAAAMMDD, que ordena bien los archivos."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "seccion \"Disco\"\ndf -h / | tee -a \"$registro\"\nseccion \"Servicios\"\nfor s in ssh ufw; do\n  if systemctl is-active --quiet \"$s\"; then\n    echo \"$s: activo\" | tee -a \"$registro\"\n  else\n    echo \"$s: inactivo o no instalado\" | tee -a \"$registro\"\n  fi\ndone"
+            },
+            {
+              "t": "p",
+              "x": "`systemctl is-active` devuelve 0 si el servicio está activo, y `--quiet` evita imprimir texto propio. El `if` decide qué mensaje mostrar. Es una comprobación de lectura: no arranca ni para ningún servicio."
+            },
+            {
+              "t": "h",
+              "x": "Interpretar el resultado"
+            },
+            {
+              "t": "p",
+              "x": "Para cada comprobación piensa qué significa un resultado negativo. Un servicio inactivo puede ser normal si no lo instalaste a propósito. Un script de revisión informa; decidir qué hacer al respecto es trabajo de la persona."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca pongas contraseñas ni claves dentro de un script de revisión. Los scripts se guardan, se copian y a veces acaban publicados."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "#!/bin/bash\n# Revisión de solo lectura\ncomprobar_archivo() {\n  [ -e \"$1\" ] && echo \"existe: $1\" || echo \"no existe: $1\"\n}\ncomprobar_archivo /etc/ssh/sshd_config"
+            },
+            {
+              "t": "p",
+              "x": "Puedes ejecutar el script cuando quieras o programarlo con `cron`, como viste en la fase de Linux. Antes de confiar en él, compruébalo: un script que nunca probaste no es fiable."
+            },
+            {
+              "t": "nota",
+              "x": "Si tienes `shellcheck` instalado, revisa tus scripts con él. Señala errores habituales, como variables sin comillas."
+            },
+            {
+              "t": "h",
+              "x": "Estructura recomendada"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Una cabecera que explica qué hace el script y cómo se usa.",
+                "Funciones pequeñas, una por comprobación.",
+                "Un registro con fecha y sin datos sensibles.",
+                "Un código de salida distinto de cero cuando algo falla."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Guarda el script en tu carpeta de prácticas y registra sus cambios con Git, tema de la última lección de esta fase."
+            }
+          ],
+          "practica": {
+            "titulo": "Ejecutar la revisión en tu VM",
+            "pasos": [
+              "Crea `revision.sh` con las dos primeras secciones y dale permiso con `chmod +x`.",
+              "Añade la sección de servicios con el bucle `for`.",
+              "Ejecuta `./revision.sh` y revisa la salida en pantalla.",
+              "Abre el registro con `less \"$HOME\"/revision_*.log` y localiza la sección de Servicios.",
+              "Cambia la lista de servicios para comprobar `nginx` además de `ssh` y explica en una frase por qué un resultado inactivo puede ser normal."
+            ],
+            "comprobacion": "El registro tiene una línea por comprobación, cada sección empieza con su encabezado y puedes explicar qué significa cada estado."
+          },
+          "recursos": [
+            "bash-manual",
+            "ubuntu-server"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué representa `$1` dentro de un script Bash?",
+          "o": [
+            "El nombre del propio script",
+            "El primer argumento recibido",
+            "El número de argumentos recibidos",
+            "El código de salida del último comando"
+          ],
+          "c": 1,
+          "e": "`$1` es el primer argumento. `$0` es el nombre del script, `$#` el número de argumentos y `$?` el código de salida."
+        },
+        {
+          "p": "¿Qué operador de Bash comprueba si un número es menor o igual que otro?",
+          "o": [
+            "==",
+            "-lt",
+            "-le",
+            "-ge"
+          ],
+          "c": 2,
+          "e": "`-le` significa menor o igual. `-lt` es menor estricto, `-ge` mayor o igual y `==` compara textos o cadenas."
+        },
+        {
+          "p": "¿Qué hace `set -u` al principio de un script?",
+          "o": [
+            "Hace que el script falle si usa una variable no definida",
+            "Hace que el script se detenga en cuanto cualquier orden devuelva un error",
+            "Muestra cada orden antes de ejecutarla",
+            "Permite usar variables sin definirlas, tratándolas como texto vacío"
+          ],
+          "c": 0,
+          "e": "Con `set -u`, Bash se detiene al encontrar una variable sin valor, lo que evita errores silenciosos."
+        },
+        {
+          "p": "¿Qué código de salida indica éxito en un script Bash?",
+          "o": [
+            "1",
+            "-1",
+            "0",
+            "255"
+          ],
+          "c": 2,
+          "e": "Por convención, 0 significa éxito y cualquier otro valor indica fallo."
+        },
+        {
+          "p": "¿Qué orden da permiso de ejecución a `revision.sh`?",
+          "o": [
+            "chmod +x revision.sh",
+            "chown +x revision.sh",
+            "bash -x revision.sh",
+            "touch revision.sh"
+          ],
+          "c": 0,
+          "e": "`chmod +x` añade el permiso de ejecución. `chown` cambia el propietario y `touch` crea o actualiza archivos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Shebang",
+          "r": "Primera línea de un script, como #!/bin/bash, que indica el intérprete que debe ejecutarlo."
+        },
+        {
+          "f": "$1, $#, $?",
+          "r": "Primer argumento, número de argumentos y código de salida del último comando."
+        },
+        {
+          "f": "[ -f archivo ]",
+          "r": "Condición verdadera si el archivo existe y es un archivo normal. Los espacios dentro de los corchetes son obligatorios."
+        },
+        {
+          "f": "exit 0 / exit 1",
+          "r": "Termina el script indicando éxito (0) o fallo (distinto de 0)."
+        },
+        {
+          "f": "set -u",
+          "r": "Hace que el script falle al usar una variable que no tiene valor."
+        },
+        {
+          "f": "tee -a",
+          "r": "Muestra la salida en pantalla y la añade al final de un archivo."
+        },
+        {
+          "f": "local",
+          "r": "Declara una variable que solo existe dentro de una función."
+        }
+      ]
+    },
+    {
+      "id": "f04-m2",
+      "titulo": "Python básico",
+      "lecciones": [
+        {
+          "id": "f04-m2-l1",
+          "titulo": "Tipos, condicionales y bucles",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás escribir programas Python sencillos con variables de distintos tipos, condicionales y bucles.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Python es un lenguaje legible y muy usado en seguridad para automatizar análisis y pruebas en el laboratorio. Se ejecuta con `python3 programa.py`. Usa siempre Python 3, la versión actual; la 2 ya no se mantiene."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "nombre = \"Ana\"\nedad = 17\nprecio = 9.5\nactivo = True\nprint(type(nombre), type(edad), type(precio), type(activo))"
+            },
+            {
+              "t": "p",
+              "x": "Los tipos básicos son `str` (texto), `int` (entero), `float` (decimal) y `bool` (`True` o `False`). No hay que declarar el tipo: Python lo deduce del valor. Por eso un error frecuente es mezclar texto y número: `\"3\" + 4` falla con un `TypeError`."
+            },
+            {
+              "t": "h",
+              "x": "Condicionales"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "puerto = 22\nif puerto == 22:\n    print(\"SSH\")\nelif puerto == 80:\n    print(\"HTTP\")\nelse:\n    print(\"Otro servicio\")"
+            },
+            {
+              "t": "p",
+              "x": "La indentación, con cuatro espacios, define los bloques. Python no usa llaves. Una indentación incorrecta produce un `IndentationError`. Los operadores de comparación son `==`, `!=`, `<`, `>=` y se combinan con `and`, `or` y `not`."
+            },
+            {
+              "t": "aviso",
+              "x": "`=` asigna un valor y `==` compara. Escribir `=` en la condición de un `if` es un error clásico: Python lo rechaza con un `SyntaxError` y el programa no llega a ejecutarse."
+            },
+            {
+              "t": "h",
+              "x": "Bucles"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "for puerto in [22, 80, 443]:\n    print(\"Comprobando\", puerto)\n\nintentos = 0\nwhile intentos < 3:\n    intentos += 1\n    print(\"Intento\", intentos)"
+            },
+            {
+              "t": "p",
+              "x": "`for` recorre cualquier secuencia. `range(1, 4)` genera 1, 2 y 3, porque el límite final no se incluye. `while` repite mientras la condición sea verdadera. Con `break` sales del bucle y con `continue` saltas a la siguiente vuelta."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "for n in range(1, 6):\n    if n % 2 == 0:\n        continue\n    print(n)"
+            },
+            {
+              "t": "nota",
+              "x": "El operador `%` devuelve el resto de una división. Si el resto de dividir entre 2 es cero, el número es par."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: contar cuántos puertos de una lista pertenecen a los servicios web es un bucle con un contador. Antes de escribir código, describe los pasos con papel y lápiz; ahorra mucho tiempo."
+            },
+            {
+              "t": "p",
+              "x": "Prueba cada fragmento en el intérprete interactivo, escribiendo `python3` en la terminal, antes de guardarlo en un archivo."
+            }
+          ],
+          "practica": {
+            "titulo": "Primeros programas en Python",
+            "pasos": [
+              "Abre `python3` y escribe `print(\"hola\")`.",
+              "Crea `tipos.py` con las variables del primer ejemplo y ejecútalo con `python3 tipos.py`.",
+              "Añade el bloque de condicionales y cambia el valor de `puerto` para ver las tres ramas.",
+              "Escribe un bucle `for` que imprima los números pares de 1 a 10 usando `range`.",
+              "Ejecuta `\"3\" + 4` en el intérprete y lee el mensaje de TypeError."
+            ],
+            "comprobacion": "Cada rama del condicional aparece al cambiar el valor de `puerto`, y el bucle imprime 2, 4, 6, 8 y 10."
+          },
+          "recursos": [
+            "python-tutorial"
+          ]
+        },
+        {
+          "id": "f04-m2-l2",
+          "titulo": "Funciones, listas y diccionarios",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás escribir funciones con parámetros y organizar datos en listas y diccionarios.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una función agrupa código con un nombre. Puede recibir datos y devolver un resultado con `return`. Igual que en Bash, sirve para escribir la lógica una sola vez y reutilizarla."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def es_puerto_valido(numero):\n    return 1 <= numero <= 65535\n\nprint(es_puerto_valido(22))\nprint(es_puerto_valido(70000))"
+            },
+            {
+              "t": "p",
+              "x": "`def` define la función. `return` devuelve el valor a quien la llamó. Si no hay `return`, la función devuelve `None`. Una comparación encadenada como `1 <= numero <= 65535` es válida en Python y se lee muy bien."
+            },
+            {
+              "t": "h",
+              "x": "Listas"
+            },
+            {
+              "t": "p",
+              "x": "Una **lista** guarda valores en orden, entre corchetes. Se accede por posición empezando en cero y se amplía con `append`. Una **tupla** es parecida, pero no se puede modificar."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "servicios = [\"ssh\", \"ufw\", \"cron\"]\nservicios.append(\"nginx\")\nprint(servicios[0])\nprint(len(servicios))\nfor s in servicios:\n    print(\"Revisar:\", s)"
+            },
+            {
+              "t": "aviso",
+              "x": "Pedir una posición que no existe, como `servicios[10]`, provoca un `IndexError`. Comprueba antes el tamaño con `len`."
+            },
+            {
+              "t": "h",
+              "x": "Diccionarios"
+            },
+            {
+              "t": "p",
+              "x": "Un **diccionario** asocia claves con valores, entre llaves. Es ideal para datos con nombre, como un puerto y su servicio. Se consulta con `diccionario[clave]` o, de forma más segura, con `.get(clave, valor_por_defecto)`."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "puertos = {22: \"SSH\", 80: \"HTTP\", 443: \"HTTPS\"}\nprint(puertos[22])\nprint(puertos.get(3389, \"desconocido\"))\nfor numero, nombre in puertos.items():\n    print(numero, nombre)"
+            },
+            {
+              "t": "p",
+              "x": "`.items()` devuelve pares de clave y valor. Un valor puede ser también una lista o otro diccionario, así que la estructura de datos crece según lo necesites."
+            },
+            {
+              "t": "nota",
+              "x": "Las claves de un diccionario deben ser inmutables, como números, textos o tuplas. Las listas no pueden ser claves."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "puertos = {22: \"SSH\", 80: \"HTTP\", 443: \"HTTPS\"}\nabiertos = [22, 80, 9999]\nfor p in abiertos:\n    print(p, puertos.get(p, \"sin identificar\"))"
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo práctico: con una lista de puertos abiertos encontrados en tu laboratorio y un diccionario con su servicio, imprimes un informe legible sin escribir cada caso a mano."
+            },
+            {
+              "t": "p",
+              "x": "Da a cada función un solo propósito y un nombre claro. Si una función ocupa más de una pantalla, probablemente conviene dividirla en dos."
+            }
+          ],
+          "practica": {
+            "titulo": "Organizar datos con funciones",
+            "pasos": [
+              "Crea `puertos.py` con la función `es_puerto_valido` y pruébala con 22 y con 70000.",
+              "Añade el diccionario `puertos` y consulta el valor de la clave 22.",
+              "Recorre la lista `abiertos` e imprime cada puerto con su nombre o con «sin identificar».",
+              "Añade `nginx` a una lista de servicios con `append` y muestra cuántos hay con `len`.",
+              "Pide una posición que no existe, como `servicios[10]`, y lee el mensaje del IndexError."
+            ],
+            "comprobacion": "La función devuelve True para 22 y False para 70000, y el informe muestra «sin identificar» para el puerto 9999."
+          },
+          "recursos": [
+            "python-tutorial",
+            "mdn"
+          ]
+        },
+        {
+          "id": "f04-m2-l3",
+          "titulo": "Archivos, errores y módulos",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás leer y escribir archivos de forma segura, capturar errores concretos con try y usar módulos de la biblioteca estándar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Para automatizar necesitas leer y escribir archivos. La forma recomendada es `with open(...)`, que cierra el archivo aunque ocurra un error. Indica siempre `encoding=\"utf-8\"` para que los acentos no salgan rotos."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "with open(\"notas.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"primera línea\\n\")\n    f.write(\"segunda línea\\n\")\n\nwith open(\"notas.txt\", encoding=\"utf-8\") as f:\n    for linea in f:\n        print(linea.rstrip())"
+            },
+            {
+              "t": "p",
+              "x": "El modo `\"w\"` crea el archivo o sustituye su contenido, `\"a\"` añade al final y `\"r\"` solo lee. `rstrip()` quita el salto de línea del final de cada línea."
+            },
+            {
+              "t": "h",
+              "x": "Errores"
+            },
+            {
+              "t": "p",
+              "x": "Un error durante la ejecución lanza una excepción y detiene el programa. Con `try` y `except` capturas el error concreto, informas y sigues. Capturar cualquier error con un `except` sin tipo oculta fallos reales, así que evítalo."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "try:\n    with open(\"no_existe.txt\", encoding=\"utf-8\") as f:\n        contenido = f.read()\nexcept FileNotFoundError:\n    print(\"El archivo no existe, se omite.\")\nelse:\n    print(len(contenido))"
+            },
+            {
+              "t": "aviso",
+              "x": "No escribas `except:` sin indicar el tipo. Así capturarías también la interrupción con Ctrl+C, y el programa no podría detenerse de forma normal."
+            },
+            {
+              "t": "h",
+              "x": "Módulos de la biblioteca estándar"
+            },
+            {
+              "t": "p",
+              "x": "Un **módulo** es un archivo `.py` que puedes importar. Python incluye una biblioteca estándar muy completa: `os` para el sistema, `pathlib` para rutas, `json` para datos, `datetime` para fechas y `socket` para redes."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import os\nfrom pathlib import Path\n\nprint(os.name)\nruta = Path(\"/etc\") / \"hosts\"\nprint(ruta, ruta.exists())"
+            },
+            {
+              "t": "p",
+              "x": "`pathlib` construye rutas con el operador `/` y funciona igual en Windows y en Linux. Eso es útil porque tu anfitrión es Windows y tu laboratorio es Linux."
+            },
+            {
+              "t": "nota",
+              "x": "No llames a tu archivo igual que un módulo estándar, como `json.py`. Python importaría tu archivo en lugar del módulo real y el error sería difícil de encontrar."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def contar_lineas(ruta):\n    with open(ruta, encoding=\"utf-8\") as f:\n        return sum(1 for _ in f)\n\nprint(contar_lineas(\"notas.txt\"))"
+            },
+            {
+              "t": "p",
+              "x": "Esta función cuenta líneas de cualquier archivo sin cargarlo entero en memoria, porque recorre el archivo línea a línea. Es el patrón que usarás para analizar registros grandes."
+            }
+          ],
+          "practica": {
+            "titulo": "Leer, escribir y tolerar errores",
+            "pasos": [
+              "Crea `archivo.py` con el primer ejemplo y ejecútalo con `python3 archivo.py`.",
+              "Ejecuta el bloque `try` con un nombre de archivo que no exista y observa el mensaje.",
+              "Usa `from pathlib import Path` y comprueba con `.exists()` la ruta `/etc/hosts`.",
+              "Crea `contar.py` con la función `contar_lineas` y aplícala a `notas.txt`.",
+              "Compara el número de líneas que devuelve la función con el que muestra el primer programa."
+            ],
+            "comprobacion": "`contar_lineas` devuelve 2 con el archivo del primer ejemplo, y el bloque `try` imprime el aviso sin que el programa se cierre."
+          },
+          "recursos": [
+            "python-tutorial"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué resultado da `\"3\" + 4` en Python?",
+          "o": [
+            "7, porque Python convierte el texto en número",
+            "El texto \"34\", porque une los dos valores",
+            "Un error TypeError",
+            "None, sin ningún aviso"
+          ],
+          "c": 2,
+          "e": "Python no convierte textos en números de forma automática, así que sumar un str y un int lanza TypeError."
+        },
+        {
+          "p": "¿Qué imprime `list(range(1, 4))`?",
+          "o": [
+            "[1, 2, 3, 4]",
+            "[1, 2, 3]",
+            "[0, 1, 2, 3]",
+            "[2, 3, 4]"
+          ],
+          "c": 1,
+          "e": "`range` no incluye su límite final: el 4 queda fuera."
+        },
+        {
+          "p": "¿Qué devuelve `diccionario.get(\"x\", \"nada\")` si la clave `x` no existe?",
+          "o": [
+            "None siempre",
+            "El texto \"nada\"",
+            "Un error KeyError",
+            "Una lista vacía"
+          ],
+          "c": 1,
+          "e": "`.get` devuelve el valor por defecto que indicas cuando la clave no existe, sin lanzar un error."
+        },
+        {
+          "p": "¿Para qué sirve `with open(...)`?",
+          "o": [
+            "Para borrar el archivo al terminar el programa",
+            "Para convertir el archivo en JSON",
+            "Para abrir el archivo solo en modo lectura",
+            "Para cerrar el archivo automáticamente aunque haya un error"
+          ],
+          "c": 3,
+          "e": "El bloque `with` cierra el archivo al salir, incluso si se produce una excepción dentro."
+        },
+        {
+          "p": "¿Qué es un módulo en Python?",
+          "o": [
+            "Una función incluida en Python",
+            "Un bloque de código con indentación dentro de un mismo programa",
+            "Una variable que agrupa otras variables y se consulta por su clave",
+            "Un archivo .py que puedes importar con su código"
+          ],
+          "c": 3,
+          "e": "Un módulo es un archivo de Python que otro programa puede importar para usar sus funciones y variables."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "str, int, float, bool",
+          "r": "Tipos básicos de Python: texto, entero, decimal y verdadero o falso."
+        },
+        {
+          "f": "Indentación",
+          "r": "Los espacios al inicio de la línea definen los bloques de if, for, while y def. Python no usa llaves."
+        },
+        {
+          "f": "range(1, 4)",
+          "r": "Genera 1, 2 y 3. El límite final no se incluye."
+        },
+        {
+          "f": "Lista",
+          "r": "Colección ordenada y modificable entre corchetes. Se accede por posición desde cero."
+        },
+        {
+          "f": "Diccionario",
+          "r": "Asocia claves con valores entre llaves. .get permite un valor por defecto sin error."
+        },
+        {
+          "f": "with open",
+          "r": "Abre un archivo y lo cierra automáticamente al terminar el bloque, incluso con errores."
+        },
+        {
+          "f": "try / except",
+          "r": "Captura un error concreto para tratarlo sin que se detenga el programa."
+        }
+      ]
+    },
+    {
+      "id": "f04-m3",
+      "titulo": "Python para seguridad",
+      "lecciones": [
+        {
+          "id": "f04-m3-l1",
+          "titulo": "Analizar registros con expresiones regulares",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás usar el módulo re para extraer direcciones IP y datos de un registro de autenticación y contar eventos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un registro de autenticación es un archivo de texto con una línea por evento. Buscar a mano en miles de líneas no funciona; con Python puedes filtrar, contar y resumir. La herramienta clave es la **expresión regular**, un patrón que describe una forma de texto."
+            },
+            {
+              "t": "h",
+              "x": "Lo básico de las expresiones regulares"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Patrón",
+                "Significa"
+              ],
+              "filas": [
+                [
+                  "\\d",
+                  "Un dígito del 0 al 9"
+                ],
+                [
+                  "\\d+",
+                  "Uno o más dígitos seguidos"
+                ],
+                [
+                  ".",
+                  "Cualquier carácter, salvo el salto de línea"
+                ],
+                [
+                  "\\.",
+                  "Un punto literal"
+                ],
+                [
+                  "\\s",
+                  "Un espacio en blanco"
+                ],
+                [
+                  "(...)",
+                  "Grupo que captura la parte que te interesa"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Escribe los patrones como cadenas *raw*, con la `r` delante de las comillas, por ejemplo `r\"\\d+\"`. Así Python no interpreta las barras invertidas antes de que las reciba la expresión regular."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import re\n\nlinea = \"Failed password for alumno from 192.168.56.20 port 52044\"\npatron = r\"from (\\d+\\.\\d+\\.\\d+\\.\\d+)\"\nm = re.search(patron, linea)\nif m:\n    print(\"IP:\", m.group(1))"
+            },
+            {
+              "t": "p",
+              "x": "`re.search` busca el patrón en cualquier parte de la línea y devuelve un objeto de coincidencia o `None`. `m.group(1)` devuelve el texto del primer grupo entre paréntesis. Comprobar que `m` no es `None` evita errores cuando una línea no encaja."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import re\n\npatron = re.compile(r\"Failed password for (\\w+) from (\\S+)\")\nfor linea in [\"Failed password for alumno from 10.0.0.5 port 22\", \"Accepted password for ana\"]:\n    m = patron.search(linea)\n    if m:\n        print(m.group(1), m.group(2))"
+            },
+            {
+              "t": "aviso",
+              "x": "Un patrón demasiado amplio da falsos positivos. Prueba siempre la expresión con líneas que sí quieres capturar y con líneas que no, antes de confiar en los resultados."
+            },
+            {
+              "t": "h",
+              "x": "Contar eventos"
+            },
+            {
+              "t": "p",
+              "x": "Combinando `re` con un contador puedes saber cuántos intentos fallidos llegan desde cada dirección. Un contador que sube cuando aparece una IP repetida es la base de muchas herramientas de defensa."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from collections import Counter\nimport re\n\nintentos = Counter()\nwith open(\"auth.log\", encoding=\"utf-8\") as f:\n    for linea in f:\n        m = re.search(r\"from (\\d+\\.\\d+\\.\\d+\\.\\d+)\", linea)\n        if m and \"Failed password\" in linea:\n            intentos[m.group(1)] += 1\nprint(intentos.most_common(5))"
+            },
+            {
+              "t": "nota",
+              "x": "Analiza registros que tú generes o los de tu laboratorio. No analices registros de terceros ni de equipos que no administras."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: si tu VM registra diez intentos fallidos desde 192.168.56.20, el contador devuelve esa IP con 10. Eso indica dónde mirar primero, no un ataque confirmado: hay que contrastarlo con otros registros."
+            },
+            {
+              "t": "p",
+              "x": "Regla práctica: prueba la expresión primero con una sola línea, después con un archivo pequeño y solo al final con el registro completo."
+            }
+          ],
+          "practica": {
+            "titulo": "Extraer IP de un registro de prueba",
+            "pasos": [
+              "Crea `auth.log` con dos líneas de intento fallido y una de acceso aceptado, escritas por ti como texto de prueba.",
+              "Ejecuta el primer ejemplo y comprueba que imprime la IP.",
+              "Cambia el patrón a `\\d+` y observa qué coincide; después vuelve al patrón completo.",
+              "Ejecuta el contador sobre `auth.log` y revisa el resultado de `most_common`.",
+              "Añade una línea que no sea de fallo y confirma que no se cuenta."
+            ],
+            "comprobacion": "El contador devuelve la IP de prueba con el número de intentos que escribiste, y la línea aceptada no suma."
+          },
+          "recursos": [
+            "python-tutorial",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f04-m3-l2",
+          "titulo": "Peticiones HTTP y JSON",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás pedir una página con urllib, leer una respuesta JSON y comprobar cabeceras de seguridad en tu propia aplicación de laboratorio.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "HTTP es el protocolo con el que un navegador pide una página a un servidor. Una petición tiene un método (`GET` para leer, `POST` para enviar datos), una dirección y cabeceras. La respuesta trae un código de estado (200 correcto, 404 no encontrado, 500 error del servidor) y un cuerpo con el contenido."
+            },
+            {
+              "t": "h",
+              "x": "Hacer peticiones con la biblioteca estándar"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from urllib.request import urlopen\n\nrespuesta = urlopen(\"http://localhost:8000/\", timeout=5)\nprint(respuesta.status)\nprint(respuesta.headers.get(\"Content-Type\"))"
+            },
+            {
+              "t": "p",
+              "x": "`timeout=5` evita que el programa espere para siempre si el servidor no responde. Ponlo siempre en los scripts. Este ejemplo apunta a `localhost`, es decir, a tu propio equipo, donde corre la aplicación de prueba."
+            },
+            {
+              "t": "aviso",
+              "x": "Haz peticiones solo a aplicaciones que administras o que indica el curso, como las del laboratorio. Enviar peticiones masivas a un sitio ajeno puede ser un ataque y es ilegal en muchos países."
+            },
+            {
+              "t": "h",
+              "x": "Leer JSON"
+            },
+            {
+              "t": "p",
+              "x": "JSON es un formato de texto para datos estructurados: objetos `{clave: valor}`, listas `[...]`, textos, números, `true`, `false` y `null`. `json.loads` convierte ese texto en diccionarios y listas de Python."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import json\n\ntexto = '{\"servicio\": \"ssh\", \"puerto\": 22, \"activo\": true}'\ndatos = json.loads(texto)\nprint(datos[\"puerto\"] + 1)\nprint(datos[\"activo\"])"
+            },
+            {
+              "t": "p",
+              "x": "`json.loads` lee texto y `json.load` lee directamente de un archivo abierto. El `true` de JSON se convierte en `True` de Python, y el `null` en `None`. El segundo ejemplo pide la ruta `/api/estado`: si no existe, el servidor responde 404 y `urlopen` lanza un `HTTPError`. Para probarlo, crea en la carpeta del servidor el archivo `api/estado` con el texto `{\"estado\": \"ok\"}`."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import json\nfrom urllib.request import urlopen\n\nwith urlopen(\"http://localhost:8000/api/estado\", timeout=5) as r:\n    datos = json.loads(r.read().decode(\"utf-8\"))\nprint(datos.get(\"estado\", \"sin dato\"))"
+            },
+            {
+              "t": "h",
+              "x": "Comprobar cabeceras de seguridad"
+            },
+            {
+              "t": "p",
+              "x": "Las cabeceras de respuesta indican al navegador cómo debe comportarse. Algunas importantes son `Content-Security-Policy` (qué recursos puede cargar la página), `Strict-Transport-Security` (usar siempre HTTPS) y `X-Content-Type-Options` (no adivinar el tipo de contenido)."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from urllib.request import urlopen\n\nr = urlopen(\"http://localhost:8000/\", timeout=5)\nfor cabecera in [\"Content-Security-Policy\", \"X-Content-Type-Options\"]:\n    print(cabecera, \"->\", r.headers.get(cabecera, \"FALTA\"))"
+            },
+            {
+              "t": "nota",
+              "x": "Si el servidor no está en marcha, `urlopen` lanza un `URLError`. Captúralo con `try`, como en la lección anterior, y muestra un mensaje claro."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: en tu aplicación de laboratorio, este script avisa si falta la política de contenido. Detectas configuraciones incompletas sin cambiar nada en el servidor."
+            }
+          ],
+          "practica": {
+            "titulo": "Hablar con un servidor local",
+            "pasos": [
+              "En una carpeta de prácticas, arranca un servidor de prueba con `python3 -m http.server 8000`.",
+              "Ejecuta el script de `urlopen` contra `http://localhost:8000/` y comprueba que el estado es 200.",
+              "Cambia el puerto a 8001, donde no hay nada, y captura el `URLError` con `try`.",
+              "Prueba `json.loads` con el texto del ejemplo y cambia `puerto` a 443.",
+              "Detén el servidor con Ctrl+C cuando termines."
+            ],
+            "comprobacion": "El código de estado es 200. Con el puerto 8001 aparece el mensaje controlado en lugar de un error sin tratar."
+          },
+          "recursos": [
+            "mdn",
+            "cloudflare-learning"
+          ]
+        },
+        {
+          "id": "f04-m3-l3",
+          "titulo": "Sockets y escáner de puertos para tu laboratorio",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás explicar cómo se establece una conexión TCP y escribir un escáner sencillo que solo acepte objetivos de tu laboratorio 192.168.56.0/24.",
+          "contenido": [
+            {
+              "t": "aviso",
+              "x": "Comprobar puertos de equipos ajenos sin permiso es ilegal en muchos países, aunque solo quieras ver si responden. Este ejercicio se hace únicamente contra tus máquinas del laboratorio 192.168.56.0/24, en red solo anfitrión. Si una dirección no es tuya, no la escanees."
+            },
+            {
+              "t": "p",
+              "x": "Un **socket** es un extremo de una conexión de red. Un servidor escucha en un **puerto**, un número de 0 a 65535, y un cliente se conecta a él. TCP abre la conexión con un intercambio de tres mensajes; si el puerto está abierto, la conexión se completa, y si está cerrado, el sistema responde con un rechazo."
+            },
+            {
+              "t": "p",
+              "x": "Un escáner de tipo TCP connect hace exactamente eso: intenta conectar con cada puerto y anota cuáles responden. Es lento y deja rastro en los registros del objetivo, por eso sirve sobre todo para aprender. Para auditorías reales se usan herramientas especializadas como Nmap."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import socket\n\ndef puerto_abierto(ip, puerto, tiempo=0.5):\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n        s.settimeout(tiempo)\n        return s.connect_ex((ip, puerto)) == 0"
+            },
+            {
+              "t": "p",
+              "x": "`connect_ex` devuelve 0 si la conexión se establece y un código de error si no. Usarlo en lugar de `connect` evita capturar una excepción por cada puerto. `settimeout` impide esperar indefinidamente."
+            },
+            {
+              "t": "h",
+              "x": "Escáner limitado al laboratorio"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import ipaddress\nimport socket\n\nRED = ipaddress.ip_network(\"192.168.56.0/24\")\n\ndef puerto_abierto(ip, puerto, tiempo=0.5):\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n        s.settimeout(tiempo)\n        return s.connect_ex((ip, puerto)) == 0\n\ndef escanear(ip, puertos):\n    if ipaddress.ip_address(ip) not in RED:\n        raise ValueError(\"Fuera del laboratorio: \" + ip)\n    return [p for p in puertos if puerto_abierto(ip, p)]"
+            },
+            {
+              "t": "p",
+              "x": "La comprobación `not in RED` impide escanear por error una dirección que no pertenezca al laboratorio. Es una protección sencilla, y su valor está en revisar la lista de objetivos antes de ejecutar nada."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "if __name__ == \"__main__\":\n    objetivo = \"192.168.56.10\"  # cambia por la IP de tu Ubuntu\n    abiertos = escanear(objetivo, [22, 80, 443])\n    print(\"Abiertos en\", objetivo, \":\", abiertos)"
+            },
+            {
+              "t": "h",
+              "x": "Interpretar los resultados"
+            },
+            {
+              "t": "p",
+              "x": "Un puerto abierto indica que hay un servicio escuchando, no que sea vulnerable. Compara el resultado con lo que esperas: si la VM Ubuntu solo debe tener SSH, un puerto 80 abierto merece investigación. Para confirmarlo, mira en la propia máquina qué proceso escucha."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ss -tlnp\nsudo ufw status verbose"
+            },
+            {
+              "t": "nota",
+              "x": "Una respuesta lenta o un tiempo de espera agotado no siempre significa puerto cerrado. A veces un cortafuegos descarta los paquetes sin responder."
+            },
+            {
+              "t": "p",
+              "x": "Ejercicio de defensa: aplica el mismo escáner a tu VM antes y después de configurar ufw. Medir antes y después es la forma correcta de comprobar un cambio de seguridad."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar el puerto 22 de tu VM",
+            "pasos": [
+              "Confirma que SSH está activo en la VM Ubuntu con `systemctl status ssh`.",
+              "Copia las funciones `puerto_abierto` y `escanear` en `escaner.py`, junto con el bloque `if __name__`.",
+              "Ejecuta `python3 escaner.py` contra la dirección de tu VM dentro de 192.168.56.0/24.",
+              "Revisa la configuración de ufw y repite el escaneo; anota la diferencia.",
+              "Compara la salida con `ss -tlnp` ejecutado dentro de la VM."
+            ],
+            "comprobacion": "El puerto 22 aparece como abierto mientras SSH funciona, y deja de aparecer si lo bloqueas con ufw o paras el servicio."
+          },
+          "recursos": [
+            "nmap-libro",
+            "cloudflare-learning"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué devuelve `re.search` cuando el patrón no aparece en la línea?",
+          "o": [
+            "Lanza un error",
+            "None",
+            "Una cadena vacía",
+            "El propio patrón"
+          ],
+          "c": 1,
+          "e": "`re.search` devuelve `None` si no hay coincidencia, por eso conviene comprobarlo antes de usar `m.group`."
+        },
+        {
+          "p": "¿Qué significa `\\d+` en una expresión regular?",
+          "o": [
+            "Una barra invertida seguida de una o más letras d",
+            "Exactamente un dígito, ni más ni menos",
+            "Uno o más dígitos seguidos",
+            "Cualquier número de caracteres que no sean dígitos"
+          ],
+          "c": 2,
+          "e": "`\\d` representa un dígito y `+` indica uno o más. Por eso `\\d+` encaja con números como 22 o 52044."
+        },
+        {
+          "p": "¿Por qué los patrones se escriben como `r\"...\"`?",
+          "o": [
+            "Para que Python compile el patrón una sola vez y la búsqueda en archivos grandes sea más rápida",
+            "Para que Python no interprete las barras invertidas antes de que las reciba la expresión regular",
+            "Para que la búsqueda no distinga entre mayúsculas y minúsculas al comparar el patrón con cada línea",
+            "Para que la función `re.search` devuelva todas las coincidencias de la línea en lugar de la primera"
+          ],
+          "c": 1,
+          "e": "La cadena raw evita que Python procese las barras invertidas antes de pasárselas a `re`."
+        },
+        {
+          "p": "¿Qué comprueba `ipaddress.ip_address(ip) not in RED` en el escáner del laboratorio?",
+          "o": [
+            "Que la dirección pertenece a la red del laboratorio antes de escanear",
+            "Que la dirección está escrita con el formato correcto, sea de la red que sea, antes de escanear",
+            "Que el equipo del laboratorio responde",
+            "Que la dirección no es la de tu propio equipo, para que el escáner no se analice a sí mismo"
+          ],
+          "c": 0,
+          "e": "Esa condición corta el programa si la dirección no está dentro de 192.168.56.0/24, para no escanear equipos ajenos por error."
+        },
+        {
+          "p": "¿Qué significa que `connect_ex` devuelva 0?",
+          "o": [
+            "Que el puerto está cerrado",
+            "Que el tiempo de espera se agotó",
+            "Que la conexión se estableció correctamente",
+            "Que el equipo no existe"
+          ],
+          "c": 2,
+          "e": "`connect_ex` devuelve 0 cuando la conexión se completa; cualquier otro valor indica un error, como puerto cerrado o tiempo agotado."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Expresión regular",
+          "r": "Patrón que describe una forma de texto. Python la usa a través del módulo re."
+        },
+        {
+          "f": "Cadena raw r\"...\"",
+          "r": "Cadena en la que Python no procesa las barras invertidas, pensada para patrones."
+        },
+        {
+          "f": "re.search",
+          "r": "Busca un patrón en cualquier parte del texto. Devuelve una coincidencia o None."
+        },
+        {
+          "f": "Counter",
+          "r": "Herramienta de la biblioteca estándar que cuenta repeticiones de elementos."
+        },
+        {
+          "f": "Código HTTP 200 / 404 / 500",
+          "r": "Respuesta correcta, no encontrado y error del servidor, respectivamente."
+        },
+        {
+          "f": "JSON",
+          "r": "Formato de texto para datos estructurados con objetos, listas y valores simples."
+        },
+        {
+          "f": "Socket",
+          "r": "Extremo de una conexión de red. Un servidor escucha en un puerto y un cliente se conecta a él."
+        },
+        {
+          "f": "connect_ex",
+          "r": "Intenta conectar y devuelve 0 si tiene éxito, o un código de error en caso contrario."
+        }
+      ]
+    },
+    {
+      "id": "f04-m4",
+      "titulo": "PowerShell y Git",
+      "lecciones": [
+        {
+          "id": "f04-m4-l1",
+          "titulo": "Comandos y objetos en PowerShell",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás usar cmdlets con el formato verbo-sustantivo, filtrar objetos en el pipeline y explicar la diferencia con un shell que solo mueve texto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**PowerShell** es el shell de Windows. A diferencia de bash, que pasa texto entre programas, PowerShell pasa **objetos** por la tubería: cada objeto tiene propiedades con nombre y tipo. Sus órdenes se llaman **cmdlets** y siguen el patrón verbo-sustantivo, como `Get-Process` o `Get-Service`."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Command *service*\nGet-Service -Name Spooler\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 5"
+            },
+            {
+              "t": "p",
+              "x": "Cada cmdlet devuelve objetos. `Select-Object` elige propiedades, `Where-Object` filtra y `Sort-Object` ordena. Como el pipeline mueve objetos, no tienes que cortar texto con separadores frágiles."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Service | Where-Object { $_.Status -eq 'Running' } | Select-Object Name, DisplayName -First 5"
+            },
+            {
+              "t": "p",
+              "x": "`$_` representa el objeto actual dentro de las llaves. Los operadores de comparación en PowerShell son palabras como `-eq`, `-ne`, `-gt` o `-lt`, en lugar de `==`."
+            },
+            {
+              "t": "h",
+              "x": "Ayuda y descubrimiento"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Help Get-Service -Examples\nGet-Service | Get-Member | Select-Object -First 5"
+            },
+            {
+              "t": "p",
+              "x": "`Get-Help` muestra la documentación y, con `-Examples`, ejemplos concretos. `Get-Member` lista las propiedades y métodos de un objeto, y es la forma de saber qué puedes filtrar."
+            },
+            {
+              "t": "aviso",
+              "x": "Algunos cmdlets cambian el sistema, como `Stop-Service`, `Remove-Item` o `Set-ExecutionPolicy`. Antes de ejecutar un verbo como Stop, Remove o Set, mira si admite `-WhatIf`, que muestra lo que haría sin hacerlo."
+            },
+            {
+              "t": "nota",
+              "x": "Windows 10 incluye PowerShell 5.1. Las versiones modernas se llaman PowerShell 7. Muchos cmdlets son iguales, pero no todos."
+            },
+            {
+              "t": "h",
+              "x": "Alias"
+            },
+            {
+              "t": "p",
+              "x": "Existen alias cortos como `ls`, `dir` o `ps`. Son cómodos en la terminal, pero en scripts y documentos conviene usar el nombre completo del cmdlet, porque es más claro y no depende de la configuración."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-ChildItem C:\\Windows | Select-Object -First 3\nGet-Process -Name explorer"
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: un script de revisión en Windows puede listar los servicios en ejecución y guardar el resultado en un archivo con `Out-File`, sin cambiar ningún servicio."
+            }
+          ],
+          "practica": {
+            "titulo": "Explorar objetos con PowerShell",
+            "pasos": [
+              "Abre PowerShell y busca cmdlets con `Get-Command *service*`.",
+              "Consulta un servicio concreto con `Get-Service -Name Spooler`.",
+              "Lista los cinco procesos con más CPU con el pipeline del primer ejemplo.",
+              "Descubre propiedades con `Get-Service | Get-Member | Select-Object -First 5`.",
+              "Cuenta los servicios en ejecución con `Get-Service | Where-Object { $_.Status -eq 'Running' } | Measure-Object`."
+            ],
+            "comprobacion": "Sabes nombrar dos propiedades de un servicio, y el recuento de `Measure-Object` coincide con los servicios en ejecución que ves en `Get-Service`."
+          },
+          "recursos": [
+            "powershell-docs",
+            "ms-learn"
+          ]
+        },
+        {
+          "id": "f04-m4-l2",
+          "titulo": "Consultar eventos y procesos",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás consultar registros de eventos y procesos de Windows en modo de solo lectura, y guardar un informe.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los **eventos** de Windows son registros de inicios de sesión, errores y cambios que el sistema guarda en el visor de eventos. El cmdlet `Get-WinEvent` los consulta desde PowerShell, de forma más flexible que la interfaz gráfica."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-WinEvent -ListLog Security | Select-Object LogName, RecordCount\nGet-WinEvent -LogName System -MaxEvents 5 | Select-Object TimeCreated, Id, LevelDisplayName, Message"
+            },
+            {
+              "t": "p",
+              "x": "`-MaxEvents` limita cuántos eventos se devuelven, algo esencial en registros grandes. El campo `Id` identifica el tipo de evento. En el registro de seguridad, el 4624 corresponde a un inicio de sesión correcto y el 4625 a uno fallido."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 10 | Select-Object TimeCreated, Message"
+            },
+            {
+              "t": "aviso",
+              "x": "Leer el registro de seguridad normalmente requiere PowerShell como administrador. Hazlo solo en tu propio equipo y no compartas los mensajes con terceros: incluyen nombres de cuenta y direcciones."
+            },
+            {
+              "t": "h",
+              "x": "Procesos y servicios"
+            },
+            {
+              "t": "p",
+              "x": "Para investigar una máquina, compara lo que se ejecuta con lo que esperas. `Get-Process` muestra el nombre, el identificador y la ruta del ejecutable. Un proceso con un nombre parecido a uno legítimo, pero en una carpeta inesperada, merece revisión."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "Get-Process | Select-Object -First 5 Name, Id, Path\nGet-CimInstance Win32_Service -Filter \"State='Running'\" | Select-Object -First 5 Name, StartName"
+            },
+            {
+              "t": "nota",
+              "x": "La propiedad `Path` puede estar vacía en procesos protegidos del sistema. Eso no es sospechoso por sí mismo."
+            },
+            {
+              "t": "p",
+              "x": "Un programa que se ejecuta desde una carpeta de descargas no es necesariamente malicioso, pero sí merece atención si no lo reconoces. El método correcto es comparar con una línea base de lo que debería estar, no sospechar de cada proceso aislado."
+            },
+            {
+              "t": "h",
+              "x": "Guardar un informe"
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "$fecha = Get-Date -Format 'yyyy-MM-dd'\nGet-Service | Where-Object Status -eq 'Running' | Export-Csv -Path \"$HOME\\informe_$fecha.csv\" -NoTypeInformation -Encoding UTF8"
+            },
+            {
+              "t": "p",
+              "x": "`Export-Csv` guarda los objetos como una tabla. `-NoTypeInformation` evita una línea extra al principio, y `-Encoding UTF8` mantiene bien los acentos. Guarda los informes en tu carpeta personal, no en lugares compartidos."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: un informe semanal de servicios en ejecución permite comparar dos fechas y detectar un servicio nuevo que nadie instaló."
+            }
+          ],
+          "practica": {
+            "titulo": "Informe de solo lectura",
+            "pasos": [
+              "Abre PowerShell y ejecuta `Get-WinEvent -ListLog System` para ver cuántos registros tiene.",
+              "Lee cinco eventos del sistema con `Get-WinEvent -LogName System -MaxEvents 5`.",
+              "Lista cinco procesos con `Get-Process | Select-Object -First 5 Name, Id`.",
+              "Exporta los servicios en ejecución con `Export-Csv` a tu carpeta personal.",
+              "Abre el CSV con el Bloc de notas y comprueba que tiene cabecera y una fila por servicio."
+            ],
+            "comprobacion": "El archivo CSV existe en tu carpeta personal, tiene una fila de cabecera con los nombres de las columnas y una fila por cada servicio en ejecución."
+          },
+          "recursos": [
+            "ms-learn",
+            "sysmon"
+          ]
+        },
+        {
+          "id": "f04-m4-l3",
+          "titulo": "Git y GitHub sin filtrar secretos",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás crear un repositorio, confirmar cambios y evitar que contraseñas o claves acaben en el historial.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**Git** guarda el historial de cambios de una carpeta. Cada cambio confirmado, llamado *commit*, tiene autor, fecha y mensaje, y puedes volver atrás cuando quieras. **GitHub** aloja repositorios Git en internet. Para este curso, úsalo solo con código que no contenga datos sensibles."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git --version\ngit config --global user.name \"Tu nombre\"\ngit config --global user.email \"tu@example.com\"\ngit init proyecto-lab\ncd proyecto-lab\ngit status"
+            },
+            {
+              "t": "p",
+              "x": "El ciclo básico tiene tres pasos: modificar archivos, preparar los cambios con `git add` y registrarlos con `git commit`. `git status` muestra qué ha cambiado y `git log` muestra el historial."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "echo \"# Laboratorio\" > README.md\ngit add README.md\ngit commit -m \"Añade descripción del laboratorio\"\ngit log --oneline"
+            },
+            {
+              "t": "h",
+              "x": "Qué no debe entrar nunca"
+            },
+            {
+              "t": "p",
+              "x": "Un secreto subido a Git queda en el historial aunque lo borres en el commit siguiente. Cualquiera que clone el repositorio puede verlo, y existen buscadores que localizan claves publicadas en poco tiempo. Contraseñas, claves privadas SSH, tokens de acceso y archivos `.env` no deben entrar nunca."
+            },
+            {
+              "t": "aviso",
+              "x": "Si publicas un secreto por error, considéralo comprometido y cámbialo en el servicio original. Borrarlo del repositorio no basta, porque ya quedó en el historial y en las copias que otros hayan hecho."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "# .gitignore: archivos que Git debe ignorar\nid_ed25519\n*.key\n.env\n*.log\n__pycache__/"
+            },
+            {
+              "t": "p",
+              "x": "El archivo `.gitignore` indica a Git qué no debe seguir. Créalo antes del primer `git add`. Pero no protege nada que ya esté en el historial: solo evita errores nuevos."
+            },
+            {
+              "t": "h",
+              "x": "Repositorios en GitHub"
+            },
+            {
+              "t": "p",
+              "x": "Para subir un repositorio local, crea uno vacío en GitHub y enlázalo con `git remote add origin` seguido de su dirección. La rama inicial puede llamarse `master`; `git branch -M main` la renombra a `main`. Después usa `git push`. Autentícate con un token o con una clave SSH, nunca escribiendo la contraseña de la cuenta en un archivo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git remote -v\ngit branch -M main\ngit push -u origin main\ngit diff --staged"
+            },
+            {
+              "t": "p",
+              "x": "Revisa siempre `git diff --staged` antes de confirmar. Es tu última oportunidad para ver un secreto antes de que entre en el historial."
+            },
+            {
+              "t": "nota",
+              "x": "Herramientas como `gitleaks` buscan patrones de claves antes de confirmar. Son útiles, pero no sustituyen tu propia revisión."
+            },
+            {
+              "t": "p",
+              "x": "Imagina un repositorio de scripts de revisión donde, por error, se confirma la clave privada de la VM. Habría que cambiar esa clave y reescribir el historial. Por eso el hábito de revisar antes de confirmar importa más que cualquier herramienta."
+            }
+          ],
+          "practica": {
+            "titulo": "Repositorio limpio",
+            "pasos": [
+              "Crea `proyecto-lab` con `git init` y configura tu nombre y correo con `git config --global`.",
+              "Crea `.gitignore` con las reglas del ejemplo, incluidas `*.key` y `.env`.",
+              "Añade `README.md`, prepáralo con `git add` y revisa el resultado con `git status`.",
+              "Confirma con `git commit -m \"Primer commit\"` y consulta `git log --oneline`.",
+              "Crea un archivo `.env` de prueba, comprueba con `git status` que no aparece como cambio pendiente, y bórralo."
+            ],
+            "comprobacion": "`git status` no lista `.env` y `git log --oneline` muestra un único commit con el mensaje que escribiste."
+          },
+          "recursos": [
+            "git-libro",
+            "github-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué pasa por la tubería en PowerShell?",
+          "o": [
+            "Solo texto plano",
+            "Objetos con propiedades",
+            "Archivos comprimidos",
+            "Contraseñas cifradas"
+          ],
+          "c": 1,
+          "e": "PowerShell pasa objetos con propiedades entre cmdlets, y por eso puedes filtrarlos por nombre sin cortar texto."
+        },
+        {
+          "p": "¿Qué hace `Get-Member` sobre un objeto?",
+          "o": [
+            "Muestra los miembros del grupo de usuarios al que pertenece el objeto",
+            "Exporta el objeto a CSV",
+            "Añade una propiedad nueva al objeto para usarla después en el pipeline",
+            "Lista sus propiedades y métodos"
+          ],
+          "c": 3,
+          "e": "`Get-Member` muestra qué propiedades y métodos tiene un objeto, lo que te dice qué puedes filtrar o mostrar."
+        },
+        {
+          "p": "¿Qué ID de evento corresponde a un inicio de sesión fallido en el registro de seguridad?",
+          "o": [
+            "4624",
+            "4625",
+            "4688",
+            "1000"
+          ],
+          "c": 1,
+          "e": "El 4625 es un inicio de sesión fallido; el 4624 es un inicio de sesión correcto."
+        },
+        {
+          "p": "¿Por qué no debe subirse una clave privada a un repositorio aunque se borre en el siguiente commit?",
+          "o": [
+            "Porque Git sube primero el commit antiguo y GitHub no permite borrar archivos una vez publicados",
+            "Porque el archivo borrado sigue en la carpeta de trabajo de quien clone y puede recuperarse desde la papelera",
+            "Porque el secreto queda en el historial y cualquiera que clone el repositorio puede verlo",
+            "Porque `.gitignore` deja de funcionar con los archivos que se han borrado y vuelve a subirlos en cada commit"
+          ],
+          "c": 2,
+          "e": "El historial conserva cada versión. Borrar el archivo después no elimina el secreto de los commits anteriores."
+        },
+        {
+          "p": "En el ciclo básico de Git, ¿qué hace `git add`?",
+          "o": [
+            "Sube el repositorio a GitHub",
+            "Crea un repositorio nuevo",
+            "Prepara los cambios para el siguiente commit",
+            "Registra el cambio de forma permanente en el historial"
+          ],
+          "c": 2,
+          "e": "`git add` prepara los cambios en el área de preparación. El registro definitivo lo hace `git commit`."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Cmdlet",
+          "r": "Orden de PowerShell con formato verbo-sustantivo, como Get-Service."
+        },
+        {
+          "f": "Pipeline de objetos",
+          "r": "En PowerShell, la tubería pasa objetos con propiedades, no solo texto."
+        },
+        {
+          "f": "Get-Member",
+          "r": "Muestra las propiedades y métodos de un objeto para saber qué puedes filtrar."
+        },
+        {
+          "f": "Evento 4625",
+          "r": "Registro de seguridad de un inicio de sesión fallido. El 4624 es el correcto."
+        },
+        {
+          "f": "Export-Csv",
+          "r": "Guarda objetos en un archivo CSV con una fila de cabecera y una fila por objeto."
+        },
+        {
+          "f": "git commit",
+          "r": "Registra en el historial los cambios que has preparado con git add."
+        },
+        {
+          "f": ".gitignore",
+          "r": "Archivo que indica a Git qué no debe seguir. No borra secretos que ya estén en el historial."
+        },
+        {
+          "f": "git diff --staged",
+          "r": "Muestra lo que está preparado para confirmar. Úsalo para revisar secretos antes del commit."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Caja de herramientas de automatización",
+    "descripcion": "Un repositorio con tus scripts de Bash y Python de solo lectura, documentados y sin secretos, listo para tu portafolio.",
+    "criterios": [
+      "Incluye un script Bash con argumentos, condicionales y al menos una función",
+      "Incluye un programa Python que analice un registro de prueba con expresiones regulares y cuente eventos",
+      "Incluye un escáner limitado a la red 192.168.56.0/24 con la comprobación de pertenencia a esa red",
+      "Usa Git con un archivo .gitignore y no contiene contraseñas, claves privadas ni archivos .env",
+      "Incluye un README que explica qué hace cada script y cómo se ejecuta"
+    ]
+  }
+}

@@ -1,0 +1,1473 @@
+{
+  "id": "f03",
+  "numero": 3,
+  "titulo": "Linux",
+  "resumen": "Al terminar sabrás moverte por la terminal de Linux, gestionar usuarios y permisos, encadenar herramientas de texto, y administrar un servidor con acceso SSH por clave, registros y cortafuegos.",
+  "modulos": [
+    {
+      "id": "f03-m1",
+      "titulo": "Moverse por la terminal",
+      "lecciones": [
+        {
+          "id": "f03-m1-l1",
+          "titulo": "Distribuciones, shell y ayuda",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás distinguir distribución y shell, leer un indicador de terminal y consultar la ayuda de cualquier orden sin adivinar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Linux es un sistema operativo libre construido sobre el **núcleo Linux**. Casi nunca se usa solo: se reparte en **distribuciones** (Ubuntu, Debian, Fedora, Kali...), que empaquetan el núcleo con programas, un instalador y un gestor de paquetes. En este curso usarás **Ubuntu Server** y **Kali Linux**. Ambas derivan de Debian, así que las órdenes que aprendas servirán en las dos."
+            },
+            {
+              "t": "h",
+              "x": "La terminal y el shell"
+            },
+            {
+              "t": "p",
+              "x": "La **terminal** es la ventana de texto donde escribes. El **shell** (intérprete de órdenes) es el programa que lee lo que escribes y lo ejecuta. El shell más habitual es **bash**. Cuando ves algo como `usuario@ubuntu:~$` el sistema te espera: el símbolo `$` indica una cuenta normal, mientras que `#` indica el superusuario root."
+            },
+            {
+              "t": "p",
+              "x": "Una orden tiene la forma `orden -opciones argumentos`. En `ls -l /etc` la orden es `ls`, la opción `-l` cambia el formato de la salida y `/etc` es el argumento: el directorio que quieres listar. Las opciones distinguen mayúsculas, así que `-l` no es lo mismo que `-L`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "whoami\nhostname\nuname -a\nls -l /etc | head -n 5"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`whoami` muestra tu nombre de usuario actual.",
+                "`hostname` muestra el nombre de la máquina.",
+                "`uname -a` muestra el núcleo y la arquitectura.",
+                "`head -n 5` se queda con las cinco primeras líneas de la salida."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Pedir ayuda sin adivinar"
+            },
+            {
+              "t": "p",
+              "x": "Nadie recuerda todas las opciones. Tienes tres herramientas: `--help` da un resumen rápido, `man` abre el manual completo (se sale con la tecla `q`) y `apropos` busca órdenes por palabra clave cuando no sabes su nombre. Las páginas del manual están en inglés, así que busca con palabras en inglés: `apropos copy`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls --help | head -n 10\nman ls\napropos copy"
+            },
+            {
+              "t": "aviso",
+              "x": "No copies órdenes de internet sin leerlas. Una orden como `rm -rf /` borra el sistema entero. Antes de ejecutar algo nuevo, consulta `man` y entiende qué hace cada opción."
+            },
+            {
+              "t": "nota",
+              "x": "Linux distingue mayúsculas y minúsculas: `Documentos` y `documentos` son dos carpetas distintas."
+            },
+            {
+              "t": "h",
+              "x": "Saber si una orden ha funcionado"
+            },
+            {
+              "t": "p",
+              "x": "Muchas órdenes no dicen nada cuando salen bien. Un código de salida **0** significa éxito y cualquier otro valor indica fallo. Puedes verlo con `echo $?` justo después de ejecutar la orden. Es la base para escribir scripts fiables en la fase de programación."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls /etc/passwd\necho $?\nls /no-existe\necho $?"
+            },
+            {
+              "t": "p",
+              "x": "En tu laboratorio, la VM Ubuntu Server no tiene escritorio: todo se hace con la terminal. Por eso este módulo es la base del resto del curso."
+            }
+          ],
+          "practica": {
+            "titulo": "Primeras órdenes en la VM Ubuntu",
+            "pasos": [
+              "Abre la terminal de la VM Ubuntu y escribe `whoami` y `hostname`.",
+              "Consulta la ayuda de `ls` con `ls --help | head -n 10`.",
+              "Abre el manual de `cp` con `man cp` y sal con `q`.",
+              "Busca una orden de red con `apropos ping`.",
+              "Ejecuta `ls /no-existe` y después `echo $?` para ver el código de fallo."
+            ],
+            "comprobacion": "`echo $?` devuelve un número distinto de cero tras el `ls` fallido, y en `man cp` sabes salir con `q`."
+          },
+          "recursos": [
+            "linux-journey",
+            "bash-manual"
+          ]
+        },
+        {
+          "id": "f03-m1-l2",
+          "titulo": "Sistema de archivos y navegación",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás moverte por el árbol de directorios con rutas absolutas y relativas, y explicar para qué sirve cada zona principal de Linux.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En Linux todo cuelga de una única raíz, representada por la barra `/`. No existen unidades como `C:` o `D:` de Windows: un disco se **monta** en alguna carpeta del árbol. Las carpetas se llaman **directorios**, y todo lo que contienen son archivos o más directorios."
+            },
+            {
+              "t": "h",
+              "x": "Zonas que conviene conocer"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Ruta",
+                "Para qué sirve"
+              ],
+              "filas": [
+                [
+                  "/etc",
+                  "Configuración del sistema y de los servicios"
+                ],
+                [
+                  "/home",
+                  "Carpetas personales de cada usuario"
+                ],
+                [
+                  "/var/log",
+                  "Registros del sistema y de las aplicaciones"
+                ],
+                [
+                  "/tmp",
+                  "Archivos temporales que usan los programas"
+                ],
+                [
+                  "/usr/bin",
+                  "Programas de uso general"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Rutas absolutas y relativas"
+            },
+            {
+              "t": "p",
+              "x": "Una **ruta absoluta** empieza en `/`, por ejemplo `/etc/ssh`, y funciona desde cualquier lugar. Una **ruta relativa** parte de donde estás: si estás en `/etc`, la ruta `ssh` apunta a `/etc/ssh`. El punto `.` es el directorio actual y `..` es el directorio padre."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "pwd\ncd /etc\npwd\ncd ssh\npwd\ncd ..\npwd"
+            },
+            {
+              "t": "p",
+              "x": "`cd` sin argumentos te lleva a tu carpeta personal (`~`), y `cd -` vuelve al directorio anterior. Con `pwd` (print working directory) compruebas dónde estás. Hazlo siempre antes de borrar o mover algo: el error más común es operar en la carpeta equivocada."
+            },
+            {
+              "t": "h",
+              "x": "Listar contenido"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls\nls -l\nls -a\nls -la /var/log"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`ls -l` muestra permisos, propietario, tamaño y fecha de cada entrada.",
+                "`ls -a` incluye los archivos ocultos, cuyo nombre empieza por punto.",
+                "`ls -la` combina ambas opciones. Es la vista que usarás más a menudo."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Usa la tecla Tab para autocompletar nombres de archivos y carpetas. Ahorra tiempo y evita errores de escritura."
+            },
+            {
+              "t": "aviso",
+              "x": "Un error muy frecuente es ejecutar órdenes de borrado o movimiento sin comprobar la ruta actual. Escribe `pwd` antes de `rm` o `mv`."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: en la VM Ubuntu, `cd /var/log` y después `ls -l` muestran los registros del sistema. En este módulo solo los vas a leer, nunca a cambiar."
+            }
+          ],
+          "practica": {
+            "titulo": "Recorrer el árbol de directorios",
+            "pasos": [
+              "Abre la terminal de la VM Ubuntu y escribe `pwd`.",
+              "Ve a `/etc` con `cd /etc` y confirma con `pwd`.",
+              "Entra en `ssh` con una ruta relativa y sube un nivel con `cd ..`.",
+              "Vuelve a tu carpeta personal con `cd` y lista su contenido con `ls -la`."
+            ],
+            "comprobacion": "Al final, `pwd` muestra tu carpeta personal, algo como `/home/usuario`, y `ls -la` incluye los archivos ocultos que empiezan por punto."
+          },
+          "recursos": [
+            "linux-journey"
+          ]
+        },
+        {
+          "id": "f03-m1-l3",
+          "titulo": "Crear, copiar, buscar y ver archivos",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás crear, copiar, mover, buscar y leer archivos desde la terminal, sin usar el ratón.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Gran parte del trabajo en Linux consiste en manipular archivos. Estas órdenes son la base de todo lo que harás después, en el laboratorio y en la administración de servidores."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "mkdir practica\ncd practica\ntouch notas.txt\necho 'primera linea' > notas.txt\ncp notas.txt copia.txt\nmv copia.txt respaldo.txt\nls -l"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`mkdir` crea directorios. Con `-p` crea también los intermedios: `mkdir -p a/b/c`.",
+                "`touch` crea un archivo vacío o actualiza la fecha de uno existente.",
+                "`cp` copia un archivo. Con `-r` copia carpetas completas.",
+                "`mv` mueve o renombra. Linux no tiene una orden aparte para renombrar.",
+                "`rm` borra. No hay papelera: lo borrado con `rm` no vuelve."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "`rm -r` borra una carpeta y todo su contenido sin preguntar. Antes de usarlo, comprueba la ruta con `pwd` y lista con `ls`."
+            },
+            {
+              "t": "h",
+              "x": "Buscar"
+            },
+            {
+              "t": "p",
+              "x": "`find` busca archivos por nombre, tipo o tamaño dentro de un árbol de directorios. `grep` busca texto dentro de los archivos. Son herramientas distintas: una busca nombres y la otra contenido."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "find /etc -name \"*.conf\" 2>/dev/null | head -n 5\ngrep -rn \"Port\" /etc/ssh 2>/dev/null"
+            },
+            {
+              "t": "p",
+              "x": "Las comillas alrededor de `\"*.conf\"` evitan que el shell expanda el asterisco antes de tiempo. El `2>/dev/null` oculta los mensajes de permiso denegado que no te interesan. Ni `find` ni `grep` modifican nada: solo muestran coincidencias."
+            },
+            {
+              "t": "h",
+              "x": "Ver contenido"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "cat notas.txt\nless /etc/services\nhead -n 3 /etc/passwd\ntail -n 3 notas.txt"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`cat` vuelca el archivo entero en pantalla. Sirve para archivos cortos.",
+                "`less` permite desplazarte por un archivo largo. Sale con `q`.",
+                "`head` y `tail` muestran el principio o el final. Con `tail -f` sigues un archivo mientras crece."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "`/etc/passwd` contiene las cuentas de usuario, pero no sus contraseñas. Leerlo es normal. Las contraseñas cifradas están en `/etc/shadow`, que solo root puede leer."
+            },
+            {
+              "t": "p",
+              "x": "Trabaja siempre dentro de un directorio propio, como `practica`, y no en las carpetas del sistema. Cuando dudes, `pwd` y `ls` te dicen dónde estás y qué hay."
+            }
+          ],
+          "practica": {
+            "titulo": "Crear y limpiar un directorio de práctica",
+            "pasos": [
+              "Crea `practica` con `mkdir` y entra con `cd`.",
+              "Crea `notas.txt` con `touch` y escribe una línea con `echo`.",
+              "Copia el archivo con `cp` y renómbralo con `mv`.",
+              "Busca los archivos con `find . -name \"*.txt\"`.",
+              "Borra solo `respaldo.txt` con `rm` y comprueba el resultado con `ls`."
+            ],
+            "comprobacion": "`ls` muestra `notas.txt` y no muestra `respaldo.txt`, y `cat notas.txt` muestra la línea que escribiste."
+          },
+          "recursos": [
+            "linux-journey",
+            "bandit"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué orden muestra el manual completo de `ls`?",
+          "o": [
+            "`apropos ls`",
+            "`man ls`",
+            "`ls --manual`",
+            "`help ls --completo`"
+          ],
+          "c": 1,
+          "e": "`man` abre el manual completo. `apropos` busca órdenes por palabra clave y `--help` da un resumen corto."
+        },
+        {
+          "p": "¿Qué significa un código de salida 0 al terminar una orden?",
+          "o": [
+            "Que la orden falló",
+            "Que la orden está todavía en ejecución",
+            "Que la orden terminó con éxito",
+            "Que se creó un archivo nuevo"
+          ],
+          "c": 2,
+          "e": "Por convención, 0 significa éxito y cualquier valor distinto de 0 indica fallo."
+        },
+        {
+          "p": "¿Cuál es la diferencia entre una ruta absoluta y una relativa?",
+          "o": [
+            "La absoluta empieza en la raíz `/`; la relativa parte del directorio actual",
+            "La absoluta empieza en tu carpeta personal `~`; la relativa parte de la raíz `/` del sistema",
+            "La absoluta sirve para las carpetas del sistema; la relativa, solo para las carpetas que has creado tú",
+            "La absoluta solo funciona con `sudo`"
+          ],
+          "c": 0,
+          "e": "Una ruta absoluta siempre parte de la raíz. Una relativa depende de dónde estés cuando la escribes."
+        },
+        {
+          "p": "¿Qué hace `rm -r carpeta`?",
+          "o": [
+            "Borra la carpeta solo si está vacía",
+            "Borra los archivos de la carpeta, pero conserva las subcarpetas vacías",
+            "Borra la carpeta y su contenido sin pedir confirmación",
+            "Mueve la carpeta y su contenido a una papelera de la que puedes recuperarlos"
+          ],
+          "c": 2,
+          "e": "Linux no tiene papelera para `rm`. Con `-r` borra de forma recursiva, así que conviene revisar la ruta antes."
+        },
+        {
+          "p": "¿Para qué sirve `grep -r` en una búsqueda?",
+          "o": [
+            "Para buscar texto dentro de los archivos de una carpeta y sus subcarpetas",
+            "Para buscar archivos por su nombre dentro de una carpeta y de todas sus subcarpetas",
+            "Para buscar el texto en un archivo mostrando las coincidencias en orden inverso",
+            "Para sustituir un texto por otro en todos los archivos de una carpeta"
+          ],
+          "c": 0,
+          "e": "La opción `-r` hace que grep recorra también los subdirectorios. Cambiar permisos en bloque es `chmod -R`."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Shell",
+          "r": "Programa que lee las órdenes que escribes en la terminal y las ejecuta. El más habitual en Linux es bash."
+        },
+        {
+          "f": "Distribución",
+          "r": "Versión de Linux que reúne el núcleo, programas, un instalador y un gestor de paquetes. Ubuntu y Kali son ejemplos."
+        },
+        {
+          "f": "Ruta absoluta",
+          "r": "Ruta que empieza en la raíz `/` y funciona desde cualquier directorio, como `/etc/ssh`."
+        },
+        {
+          "f": "Código de salida 0",
+          "r": "Indica que la orden terminó con éxito. Cualquier otro valor indica un fallo."
+        },
+        {
+          "f": "Tubería de búsqueda",
+          "r": "`find` busca archivos por nombre o tipo; `grep` busca texto dentro de ellos. Son herramientas distintas."
+        },
+        {
+          "f": "rm -r",
+          "r": "Borra una carpeta con todo su contenido. En Linux no hay papelera: revisa la ruta con pwd antes."
+        }
+      ]
+    },
+    {
+      "id": "f03-m2",
+      "titulo": "Usuarios y permisos",
+      "lecciones": [
+        {
+          "id": "f03-m2-l1",
+          "titulo": "Usuarios, grupos y sudo",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás crear un usuario, añadirlo a un grupo y explicar por qué no conviene trabajar siempre como root.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Linux es un sistema multiusuario. Cada persona o servicio tiene una **cuenta de usuario** con un nombre, un identificador numérico (UID) y una carpeta personal. Un **grupo** reúne cuentas que comparten permisos. El usuario **root** tiene UID 0 y puede hacerlo todo, por eso conviene usarlo lo menos posible."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "id\nwhoami\ngroups"
+            },
+            {
+              "t": "p",
+              "x": "`id` muestra tu UID y los grupos a los que perteneces. En Ubuntu, quien pertenece al grupo `sudo` puede usar **sudo**, que ejecuta una orden como root tras pedir tu propia contraseña y deja constancia de ello en los registros."
+            },
+            {
+              "t": "h",
+              "x": "Crear una cuenta"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo adduser alumno\nsudo usermod -aG sudo alumno\nid alumno"
+            },
+            {
+              "t": "aviso",
+              "x": "La opción `-a` es imprescindible en `usermod -aG`. Sin ella, `-G` sustituye todos los grupos secundarios del usuario por los que indiques."
+            },
+            {
+              "t": "p",
+              "x": "`adduser` crea la carpeta personal y pide la contraseña de forma guiada, y es la opción recomendada en Ubuntu. Su versión más básica, `useradd`, no crea la carpeta personal salvo que se lo pidas."
+            },
+            {
+              "t": "h",
+              "x": "Principio de mínimo privilegio"
+            },
+            {
+              "t": "p",
+              "x": "Imagina que ejecutas un navegador como root y tiene un fallo de seguridad: el atacante obtendría control total del equipo. Si lo ejecutas como usuario normal, el daño queda limitado a tu cuenta. Este principio, dar solo los permisos necesarios, es uno de los más importantes de la seguridad."
+            },
+            {
+              "t": "nota",
+              "x": "Para editar la configuración de sudo usa siempre `sudo visudo`, que valida la sintaxis antes de guardar. Un error en ese archivo puede dejarte sin acceso a sudo."
+            },
+            {
+              "t": "p",
+              "x": "Para cambiar la contraseña de una cuenta usa `sudo passwd alumno`. Nunca escribas contraseñas dentro de una orden: quedan guardadas en el historial del shell."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`sudo -l` muestra qué órdenes puede ejecutar tu usuario con sudo.",
+                "`su - alumno` cambia a otra cuenta y carga su entorno.",
+                "`exit` cierra la sesión actual y vuelve a la anterior."
+              ]
+            }
+          ],
+          "practica": {
+            "titulo": "Crear un usuario de prácticas",
+            "pasos": [
+              "Crea el usuario `alumno` con `sudo adduser alumno` y apunta su contraseña: lo usarás en el módulo 4.",
+              "Añádelo al grupo sudo con `sudo usermod -aG sudo alumno`.",
+              "Comprueba sus grupos con `id alumno`.",
+              "Entra como `alumno` con `su - alumno`, ejecuta `sudo -l` y sal con `exit`.",
+              "Crea una cuenta desechable con `sudo adduser temporal`.",
+              "Bórrala con `sudo deluser --remove-home temporal`. No borres `alumno`."
+            ],
+            "comprobacion": "`id alumno` incluye el grupo sudo y `sudo -l` muestra las órdenes permitidas. `id temporal` devuelve un error porque la cuenta ya no existe, y `alumno` se conserva."
+          },
+          "recursos": [
+            "ubuntu-server"
+          ]
+        },
+        {
+          "id": "f03-m2-l2",
+          "titulo": "Permisos rwx y propietarios",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás leer la salida de `ls -l`, convertir permisos a notación octal y cambiar propietario y permisos de un archivo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cada archivo tiene un **propietario**, un **grupo** y tres conjuntos de permisos: para el propietario, para el grupo y para **otros**. Cada conjunto puede tener `r` (lectura), `w` (escritura) y `x` (ejecución). En un directorio, `x` significa poder entrar en él con `cd`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls -l notas.txt"
+            },
+            {
+              "t": "p",
+              "x": "El primer carácter de la salida indica el tipo: `-` es un archivo y `d` un directorio. Después vienen nueve caracteres en tres bloques de tres: propietario, grupo y otros. Un guion en lugar de una letra significa que ese permiso no está concedido."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Permiso",
+                "En un archivo",
+                "En un directorio"
+              ],
+              "filas": [
+                [
+                  "r (4)",
+                  "Leer el contenido",
+                  "Listar los nombres"
+                ],
+                [
+                  "w (2)",
+                  "Modificar el contenido",
+                  "Crear, borrar o renombrar entradas"
+                ],
+                [
+                  "x (1)",
+                  "Ejecutarlo como programa",
+                  "Entrar en el directorio con cd"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Notación octal"
+            },
+            {
+              "t": "p",
+              "x": "Cada bloque de tres letras se convierte en un número sumando sus valores: `rw-` vale 4 + 2 = 6, `r--` vale 4 y `r-x` vale 5. Así `rw-r--r--` es `644` y `rwxr-x---` es `750`. Con esta notación, `chmod 640 notas.txt` deja al propietario leer y escribir, al grupo leer, y a los demás nada."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "chmod 640 notas.txt\nchmod u+x script.sh\nchmod go-w notas.txt\nsudo chown alumno:alumno notas.txt"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`chmod` cambia permisos. `u` es el propietario, `g` el grupo, `o` los demás y `a` todos.",
+                "`chown` cambia propietario y grupo. Solo root puede entregar un archivo a otro usuario."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "`chmod 777` da todos los permisos a todo el mundo. Es casi siempre un error y una vulnerabilidad. Nunca lo uses como solución rápida."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo real: una clave privada SSH debe ser legible solo por su dueño. Con `chmod 600` evitas que otros usuarios la lean, y SSH se niega a usarla si los permisos son demasiado abiertos."
+            },
+            {
+              "t": "nota",
+              "x": "Los permisos de un directorio afectan a lo que hay dentro. Sin `x` en un directorio no puedes entrar en él, aunque los archivos que contiene tengan permisos correctos."
+            },
+            {
+              "t": "p",
+              "x": "Practica siempre con archivos de prueba. Antes de cambiar permisos en `/etc` o en carpetas del sistema, piensa qué servicio puede dejar de funcionar."
+            }
+          ],
+          "practica": {
+            "titulo": "Cambiar permisos con octal",
+            "pasos": [
+              "Crea `secreto.txt` con `echo 'dato' > secreto.txt`.",
+              "Consulta sus permisos con `ls -l secreto.txt`.",
+              "Quita la escritura al propietario con `chmod 400 secreto.txt`.",
+              "Intenta añadir texto con `echo nuevo >> secreto.txt` y observa el mensaje de permiso denegado.",
+              "Devuelve permisos de lectura y escritura al propietario con `chmod 600 secreto.txt`."
+            ],
+            "comprobacion": "Tras `chmod 400`, `ls -l` muestra `-r--------` y la escritura falla. Tras `chmod 600`, la escritura vuelve a funcionar."
+          },
+          "recursos": [
+            "linux-journey"
+          ]
+        },
+        {
+          "id": "f03-m2-l3",
+          "titulo": "SUID, SGID y sticky bit",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás reconocer los bits especiales en `ls -l`, localizar binarios SUID del sistema y explicar el riesgo de cada uno.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Además de `rwx`, existen tres bits especiales. Aparecen en la letra del permiso de ejecución: una `s` o una `t` en lugar de la `x`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Bit",
+                "Valor octal",
+                "Efecto",
+                "Ejemplo habitual"
+              ],
+              "filas": [
+                [
+                  "SUID",
+                  "4",
+                  "El programa se ejecuta con los permisos de su propietario",
+                  "passwd, para cambiar contraseñas"
+                ],
+                [
+                  "SGID",
+                  "2",
+                  "En un directorio, los archivos nuevos heredan el grupo de la carpeta",
+                  "Carpetas compartidas por un grupo"
+                ],
+                [
+                  "Sticky",
+                  "1",
+                  "En un directorio, solo el propietario de cada archivo puede borrarlo",
+                  "/tmp"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Verlos y localizarlos"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls -l /usr/bin/passwd\nls -ld /tmp\nfind /usr -perm -4000 -type f 2>/dev/null | head -n 10"
+            },
+            {
+              "t": "p",
+              "x": "En `ls -l`, un SUID aparece como `rws` y un sticky bit como `rwt`. La opción `-d` de `ls` muestra el propio directorio en lugar de su contenido. El `find` del ejemplo lista los archivos con el bit SUID activado dentro de `/usr`."
+            },
+            {
+              "t": "aviso",
+              "x": "Un programa SUID mal diseñado es una vía de escalada de privilegios: si acepta datos sin validarlos, un usuario normal puede hacer que actúe como root. Por eso no conviene añadir el bit SUID a programas propios."
+            },
+            {
+              "t": "p",
+              "x": "Para auditar, compara la lista de SUID con lo que esperas. Si aparece un binario inesperado, averigua de qué paquete viene con `dpkg -S` y no confíes en él hasta saber su origen."
+            },
+            {
+              "t": "nota",
+              "x": "La referencia GTFOBins describe cómo se abusa de binarios de Linux mal configurados. Úsala para entender por qué un SUID es peligroso, no para explotarlo fuera del laboratorio."
+            },
+            {
+              "t": "h",
+              "x": "Activarlos en tu laboratorio"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "mkdir -p /tmp/compartida\nchmod 1777 /tmp/compartida\nls -ld /tmp/compartida"
+            },
+            {
+              "t": "p",
+              "x": "El valor `1777` combina el sticky bit (1) con lectura, escritura y ejecución para todos (777). Cualquiera puede crear archivos en la carpeta, pero solo borra los suyos. Es el mismo esquema que protege `/tmp`."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`chmod u+s` activa SUID en un archivo.",
+                "`chmod g+s` activa SGID en un directorio.",
+                "`chmod +t` activa el sticky bit en un directorio."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "No quites el SUID de `passwd` o de `sudo` para «probar». Romperías el cambio de contraseñas y el acceso como root, y tendrías que restaurarlo desde otra sesión."
+            }
+          ],
+          "practica": {
+            "titulo": "Localizar bits especiales",
+            "pasos": [
+              "Ejecuta `ls -l /usr/bin/passwd` y localiza la letra `s` del propietario.",
+              "Ejecuta `ls -ld /tmp` y localiza la letra `t` del final.",
+              "Cuenta los binarios SUID con `find /usr -perm -4000 -type f 2>/dev/null | wc -l`.",
+              "Crea `/tmp/compartida`, dale sticky bit con `chmod +t` y verifica con `ls -ld`.",
+              "Anota en tu cuaderno cualquier programa SUID que no reconozcas y busca su paquete con `dpkg -S ruta`."
+            ],
+            "comprobacion": "Sabes señalar en `ls -l` el bit `s` de `passwd` y el bit `t` de `/tmp`, y puedes explicar cada uno en una frase."
+          },
+          "recursos": [
+            "gtfobins",
+            "ubuntu-server"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué ocurre si usas `usermod -G sudo alumno` sin la opción `-a`?",
+          "o": [
+            "Se borran todos los grupos secundarios y solo queda sudo",
+            "El usuario se añade al grupo sudo y conserva el resto de grupos",
+            "La orden falla siempre porque falta el argumento",
+            "Se crea una carpeta personal nueva para el usuario"
+          ],
+          "c": 0,
+          "e": "Sin `-a`, `-G` sustituye la lista de grupos secundarios por la que indiques. Por eso se usa `-aG`."
+        },
+        {
+          "p": "¿Qué permiso numérico corresponde a `rw-r--r--`?",
+          "o": [
+            "755",
+            "600",
+            "644",
+            "777"
+          ],
+          "c": 2,
+          "e": "`rw-` vale 6, `r--` vale 4 y otra vez `r--` vale 4, así que el resultado es 644."
+        },
+        {
+          "p": "¿Para qué sirve `sudo visudo`?",
+          "o": [
+            "Para ver las horas de inicio de sesión de todos los usuarios",
+            "Para editar la configuración de sudo validando la sintaxis",
+            "Para cambiar la contraseña de root",
+            "Para mostrar los permisos de los archivos de /etc"
+          ],
+          "c": 1,
+          "e": "`visudo` abre la configuración de sudo y comprueba la sintaxis antes de guardar, lo que evita dejarte fuera."
+        },
+        {
+          "p": "¿Qué efecto tiene el bit SUID sobre un programa?",
+          "o": [
+            "Lo oculta en las listas de archivos",
+            "Lo ejecuta con los permisos de su propietario",
+            "Impide que se pueda borrar",
+            "Lo convierte en un directorio"
+          ],
+          "c": 1,
+          "e": "Con SUID, el programa se ejecuta con los permisos de su propietario, por eso un SUID mal diseñado es un riesgo."
+        },
+        {
+          "p": "¿Por qué la carpeta `/tmp` tiene el sticky bit activado?",
+          "o": [
+            "Para que todos puedan crear archivos, pero solo borren los suyos",
+            "Para que solo root pueda crear archivos",
+            "Para que los archivos nuevos hereden el grupo de la carpeta y todo el grupo los edite",
+            "Para que los programas guardados allí se ejecuten con los permisos de su propietario"
+          ],
+          "c": 0,
+          "e": "El sticky bit evita que un usuario borre archivos ajenos en una carpeta donde todos pueden escribir."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Propietario, grupo y otros",
+          "r": "Los tres destinatarios de los permisos de un archivo. Cada uno tiene su propio bloque rwx."
+        },
+        {
+          "f": "chmod 640",
+          "r": "Propietario con lectura y escritura, grupo solo con lectura y los demás sin acceso."
+        },
+        {
+          "f": "Permiso x en un directorio",
+          "r": "Permite entrar en la carpeta con cd. Sin él no puedes acceder a lo que contiene."
+        },
+        {
+          "f": "sudo",
+          "r": "Permite a un usuario autorizado ejecutar una orden como root tras introducir su propia contraseña."
+        },
+        {
+          "f": "Bit SUID",
+          "r": "Hace que un programa se ejecute con los permisos de su propietario. Es útil y, mal usado, peligroso."
+        },
+        {
+          "f": "Sticky bit",
+          "r": "En un directorio compartido, impide borrar archivos ajenos. Lo usa /tmp."
+        }
+      ]
+    },
+    {
+      "id": "f03-m3",
+      "titulo": "Texto y procesos",
+      "lecciones": [
+        {
+          "id": "f03-m3-l1",
+          "titulo": "Tuberías, redirecciones y grep",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás encadenar órdenes con tuberías, redirigir su salida a archivos y filtrar líneas con grep.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cada programa de Linux hace una cosa y la hace bien. Los programas leen de una **entrada estándar** y escriben en una **salida estándar**, y puedes conectarlos como piezas de un mecanismo. Esa idea es la fuerza del shell."
+            },
+            {
+              "t": "h",
+              "x": "Redirecciones"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Símbolo",
+                "Qué hace"
+              ],
+              "filas": [
+                [
+                  ">",
+                  "Escribe la salida en un archivo y sustituye su contenido anterior"
+                ],
+                [
+                  ">>",
+                  "Añade la salida al final del archivo"
+                ],
+                [
+                  "2>",
+                  "Redirige solo los mensajes de error"
+                ],
+                [
+                  "<",
+                  "Toma la entrada desde un archivo"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls /etc > lista.txt\necho \"fin\" >> lista.txt\nls /no-existe 2> errores.txt\ncat errores.txt"
+            },
+            {
+              "t": "aviso",
+              "x": "`>` borra el contenido anterior del archivo sin preguntar. Si quieres conservarlo, usa `>>`."
+            },
+            {
+              "t": "h",
+              "x": "Tuberías"
+            },
+            {
+              "t": "p",
+              "x": "La **tubería** `|` envía la salida de una orden como entrada de la siguiente. Por ejemplo, para contar cuántas entradas hay en `/etc`, `ls /etc` produce una lista y `wc -l` cuenta sus líneas."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls /etc | wc -l\ncat /etc/passwd | head -n 5\nps aux | grep ssh"
+            },
+            {
+              "t": "p",
+              "x": "El último ejemplo mostrará también la propia orden `grep` entre los resultados, porque su nombre contiene el texto buscado. Es normal y se entiende al leer la salida."
+            },
+            {
+              "t": "h",
+              "x": "grep"
+            },
+            {
+              "t": "p",
+              "x": "`grep` muestra las líneas que contienen un texto o un patrón. Sus opciones más útiles son `-i` (sin distinguir mayúsculas), `-n` (número de línea), `-v` (líneas que no coinciden) y `-r` (recorrer carpetas)."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "grep -in \"port\" /etc/ssh/sshd_config\ngrep -v \"^#\" /etc/ssh/sshd_config | grep -v \"^$\""
+            },
+            {
+              "t": "nota",
+              "x": "`grep` entiende expresiones regulares. Con `-E` obtienes la sintaxis extendida: `grep -E \"ERROR|FAIL\" archivo.log` busca cualquiera de las dos palabras."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo práctico: al revisar la configuración SSH, `grep -v \"^#\"` oculta los comentarios, que empiezan por almohadilla, y las líneas vacías quedan fuera con el segundo filtro. Así ves solo las directivas activas, que son las que realmente aplica el servidor."
+            }
+          ],
+          "practica": {
+            "titulo": "Filtrar texto con redirecciones",
+            "pasos": [
+              "Crea `lista.txt` con `ls /etc > lista.txt`.",
+              "Añade una línea con `echo \"fin\" >> lista.txt` y comprueba con `tail -n 2 lista.txt`.",
+              "Cuenta las líneas con `wc -l lista.txt`.",
+              "Busca `ssh` sin distinguir mayúsculas con `grep -i ssh lista.txt`.",
+              "Muestra las directivas activas de `/etc/ssh/sshd_config` con `grep -v \"^#\" /etc/ssh/sshd_config | grep -v \"^$\"`."
+            ],
+            "comprobacion": "`wc -l` devuelve el número de líneas de `lista.txt`, y el último filtro no muestra comentarios ni líneas vacías."
+          },
+          "recursos": [
+            "bash-manual",
+            "bandit"
+          ]
+        },
+        {
+          "id": "f03-m3-l2",
+          "titulo": "cut, sort, uniq, sed y awk",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás extraer columnas, ordenar, contar repeticiones y hacer sustituciones sencillas en texto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los registros y los archivos de configuración son texto organizado en columnas. Estas órdenes te permiten extraerlas y transformarlas: `cut`, `sort`, `uniq`, `sed` y `awk`. Casi nunca se usan solas: se combinan con tuberías."
+            },
+            {
+              "t": "h",
+              "x": "Extraer columnas con cut"
+            },
+            {
+              "t": "p",
+              "x": "`cut` corta por campos usando un separador. En `/etc/passwd` los campos van separados por dos puntos: el primero es el nombre de usuario y el séptimo es la shell que usa cada cuenta."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "cut -d: -f1 /etc/passwd | head -n 5\ncut -d: -f1,7 /etc/passwd | head -n 3"
+            },
+            {
+              "t": "h",
+              "x": "Ordenar y contar"
+            },
+            {
+              "t": "p",
+              "x": "`sort` ordena las líneas y `uniq` elimina duplicados, pero solo los contiguos. Por eso casi siempre van juntos. `uniq -c` cuenta cuántas veces aparece cada línea y `sort -rn` ordena numéricamente de mayor a menor."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sort lista.txt | head -n 5\ncut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn"
+            },
+            {
+              "t": "aviso",
+              "x": "`uniq` solo elimina duplicados que estén seguidos. Sin un `sort` previo, líneas repetidas separadas por otras no se detectan."
+            },
+            {
+              "t": "h",
+              "x": "Sustituir texto con sed"
+            },
+            {
+              "t": "p",
+              "x": "`sed` edita un flujo de texto línea a línea. La orden `s/antiguo/nuevo/` cambia la primera coincidencia de cada línea; añadir `g` al final cambia todas. Por defecto `sed` no modifica el archivo: escribe el resultado en pantalla."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sed 's/127.0.0.1/127.0.0.2/' /etc/hosts | head -n 3\nsed -i.bak 's/yes/no/' prueba.txt"
+            },
+            {
+              "t": "p",
+              "x": "La opción `-i` modifica el archivo de verdad. Con `-i.bak` guarda antes una copia con extensión `.bak`, para poder volver atrás. Úsala siempre sobre copias y nunca directamente sobre la configuración de un servicio en producción."
+            },
+            {
+              "t": "h",
+              "x": "Columnas y condiciones con awk"
+            },
+            {
+              "t": "p",
+              "x": "`awk` trata cada línea como una lista de campos. `$1` es el primer campo y `$NF` el último. Con `-F` indicas el separador, y entre llaves escribes la acción a realizar sobre cada línea."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "awk -F: '{print $1, $7}' /etc/passwd | head -n 3\nawk -F: '$3 >= 1000 {print $1}' /etc/passwd"
+            },
+            {
+              "t": "nota",
+              "x": "Pon el programa de `awk` entre comillas simples. Así el shell no intenta interpretar `$1` antes de tiempo. En Ubuntu, las cuentas de usuario normal suelen tener UID 1000 o superior."
+            }
+          ],
+          "practica": {
+            "titulo": "Analizar /etc/passwd",
+            "pasos": [
+              "Muestra los nombres de usuario con `cut -d: -f1 /etc/passwd`.",
+              "Cuenta las shells usadas con `cut -d: -f7 /etc/passwd | sort | uniq -c`.",
+              "Muestra nombre y shell de cada cuenta con `awk -F: '{print $1, $7}' /etc/passwd`.",
+              "Prueba `sed` sobre una copia: `cp /etc/hosts prueba.txt` y después `sed 's/127.0.0.1/127.0.0.2/' prueba.txt`.",
+              "Borra la copia con `rm prueba.txt` y comprueba que `/etc/hosts` no ha cambiado."
+            ],
+            "comprobacion": "El recuento de `uniq -c` suma tantas líneas como cuentas tiene el archivo, y `/etc/hosts` sigue igual porque `sed` solo escribió en la copia."
+          },
+          "recursos": [
+            "bash-manual"
+          ]
+        },
+        {
+          "id": "f03-m3-l3",
+          "titulo": "Procesos, servicios y systemd",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás listar procesos, terminar uno con criterio y consultar el estado de un servicio con systemctl y journalctl.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **proceso** es un programa en ejecución, con su propio número de identificación (PID). Un **servicio** es un proceso que arranca solo y sigue en segundo plano, como el servidor SSH o el de registros. En Ubuntu, el sistema de arranque y de servicios se llama **systemd**."
+            },
+            {
+              "t": "h",
+              "x": "Ver procesos"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ps aux | head -n 6\nps -ef | grep sshd\ntop"
+            },
+            {
+              "t": "p",
+              "x": "`ps aux` muestra todos los procesos. Las columnas clave son PID, usuario (USER), uso de CPU y memoria, y el comando que se ejecuta. `top` actualiza la lista en vivo y sale con la tecla `q`."
+            },
+            {
+              "t": "h",
+              "x": "Terminar un proceso"
+            },
+            {
+              "t": "p",
+              "x": "`kill PID` pide al proceso que termine de forma ordenada, mediante la señal SIGTERM. Solo si no responde conviene `kill -9 PID` (SIGKILL), porque el proceso no tiene ocasión de guardar sus datos."
+            },
+            {
+              "t": "aviso",
+              "x": "Matar procesos del sistema puede dejar servicios caídos. Antes de terminar uno, confirma con `ps` qué es y quién lo ejecuta."
+            },
+            {
+              "t": "h",
+              "x": "systemctl y journalctl"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "systemctl status ssh\nsudo systemctl restart ssh\nsystemctl list-units --type=service --state=running | head -n 8\nsudo journalctl -u ssh -n 10 --no-pager"
+            },
+            {
+              "t": "p",
+              "x": "`systemctl status` indica si el servicio está activo y muestra las últimas líneas de su registro. `restart` lo reinicia ahora. `journalctl -u` filtra los registros de una unidad concreta. Como lees registros de sistema, usa `sudo` para verlos completos."
+            },
+            {
+              "t": "nota",
+              "x": "Si una orden no encuentra un servicio, lista las unidades con `systemctl list-units` y busca el nombre exacto antes de insistir."
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo del laboratorio: si la VM Ubuntu no acepta conexiones SSH, `systemctl status ssh` te dice si el servicio está parado. Si está caído, `journalctl -u ssh` muestra el motivo del error al arrancar."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`systemctl status` consulta el estado sin cambiar nada.",
+                "`systemctl restart` reinicia el servicio ahora.",
+                "`systemctl enable --now` lo activa al arrancar el sistema y lo pone en marcha."
+              ]
+            }
+          ],
+          "practica": {
+            "titulo": "Revisar un servicio y un proceso",
+            "pasos": [
+              "Lista procesos con `ps aux | head -n 6` y localiza el PID de una línea cualquiera.",
+              "Consulta el servicio con `systemctl status ssh`.",
+              "Muestra sus registros con `sudo journalctl -u ssh -n 10 --no-pager`.",
+              "Crea un proceso de prueba con `sleep 300 &` y localízalo con `ps -ef | grep sleep`.",
+              "Termínalo con `kill` seguido del PID que anotaste y confirma que ya no aparece en `ps`."
+            ],
+            "comprobacion": "`systemctl status ssh` indica si el servicio está activo, y el proceso de `sleep` desaparece de `ps` tras el `kill`."
+          },
+          "recursos": [
+            "ubuntu-server",
+            "bandit"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué diferencia hay entre `>` y `>>`?",
+          "o": [
+            "Son equivalentes; solo cambia la velocidad",
+            "`>` añade al final del archivo y `>>` lo sustituye",
+            "`>>` solo funciona con mensajes de error",
+            "`>` sustituye el contenido del archivo y `>>` lo añade al final"
+          ],
+          "c": 3,
+          "e": "`>` escribe desde cero y borra lo anterior; `>>` añade la salida al final sin tocar lo que ya existía."
+        },
+        {
+          "p": "¿Qué hace la orden `ls /etc | wc -l`?",
+          "o": [
+            "Muestra /etc en columnas",
+            "Cuenta las líneas de la lista de /etc",
+            "Borra los archivos de /etc que tienen una sola línea",
+            "Ordena alfabéticamente los archivos de /etc"
+          ],
+          "c": 1,
+          "e": "La tubería envía la lista de `ls` a `wc -l`, que cuenta las líneas. Cada línea corresponde a una entrada."
+        },
+        {
+          "p": "¿Qué opción de `grep` muestra las líneas que NO contienen el texto buscado?",
+          "o": [
+            "`-i`",
+            "`-n`",
+            "`-v`",
+            "`-r`"
+          ],
+          "c": 2,
+          "e": "`-v` invierte la búsqueda. Es útil para ocultar comentarios con `grep -v \"^#\"`."
+        },
+        {
+          "p": "¿Por qué `uniq` suele ir después de `sort`?",
+          "o": [
+            "Porque `uniq` solo elimina duplicados que estén seguidos",
+            "Porque `uniq` necesita que las líneas lleven un número delante para poder contarlas",
+            "Porque `sort` elimina los espacios que impiden a `uniq` comparar las líneas",
+            "Porque `uniq` solo acepta datos que lleguen desde una tubería, no desde un archivo"
+          ],
+          "c": 0,
+          "e": "Sin ordenar antes, las líneas repetidas separadas por otras no se detectan como duplicados."
+        },
+        {
+          "p": "¿Qué hace `sed -i.bak` sobre un archivo?",
+          "o": [
+            "Solo muestra el archivo, sin cambiarlo",
+            "Modifica el archivo y guarda una copia previa con extensión .bak",
+            "Modifica solo los archivos cuyo nombre termina en .bak y deja intactos los demás",
+            "Deja el original intacto y escribe los cambios en un archivo nuevo acabado en .bak"
+          ],
+          "c": 1,
+          "e": "`-i` edita el archivo en su sitio y la extensión indicada crea una copia de seguridad antes de cambiarlo."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Tubería",
+          "r": "El símbolo `|` envía la salida de una orden como entrada de la siguiente."
+        },
+        {
+          "f": "Redirección >>",
+          "r": "Añade la salida al final de un archivo sin borrar su contenido anterior."
+        },
+        {
+          "f": "grep -v",
+          "r": "Muestra las líneas que no contienen el texto buscado. Sirve para ocultar comentarios."
+        },
+        {
+          "f": "uniq -c",
+          "r": "Cuenta cuántas veces aparece cada línea consecutiva. Requiere ordenar antes con sort."
+        },
+        {
+          "f": "awk $1",
+          "r": "Primer campo de la línea actual. Con -F indicas el separador de campos."
+        },
+        {
+          "f": "PID",
+          "r": "Número que identifica a cada proceso en ejecución. Lo muestra ps."
+        },
+        {
+          "f": "systemd",
+          "r": "Sistema de arranque y gestión de servicios de Ubuntu. Se controla con systemctl."
+        }
+      ]
+    },
+    {
+      "id": "f03-m4",
+      "titulo": "Administrar un servidor",
+      "lecciones": [
+        {
+          "id": "f03-m4-l1",
+          "titulo": "Paquetes y actualizaciones",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás buscar, instalar, actualizar y eliminar software con apt, y comprobar la versión del sistema.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **paquete** es un programa empaquetado con sus archivos, sus dependencias y las instrucciones de instalación. Ubuntu los gestiona con **APT** (Advanced Package Tool), que descarga software desde repositorios oficiales firmados digitalmente."
+            },
+            {
+              "t": "p",
+              "x": "Antes de instalar nada, distingue dos pasos. `apt update` descarga la lista de paquetes disponibles y sus versiones. `apt upgrade` instala las actualizaciones de los programas que ya tienes. Ejecutar `update` sin `upgrade` no cambia ningún programa instalado."
+            },
+            {
+              "t": "nota",
+              "x": "`apt` descarga desde internet. Antes de empezar, apaga Metasploitable 2 y activa «Cable conectado» en el adaptador NAT de tu Ubuntu. Desconéctalo al terminar, como fijaste en la fase 00."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo apt update\napt list --upgradable\nsudo apt upgrade\napt search nmap | head -n 5\napt show nmap"
+            },
+            {
+              "t": "h",
+              "x": "Instalar y eliminar"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo apt install -y tree\ntree -L 1 /etc | head -n 8\nsudo apt remove tree\nsudo apt autoremove"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`install` instala el paquete y resuelve sus dependencias.",
+                "`remove` quita el programa y deja sus archivos de configuración.",
+                "`purge` quita también la configuración.",
+                "`autoremove` borra dependencias que ya no usa nadie."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Instala software solo desde los repositorios oficiales de tu distribución. Un paquete `.deb` descargado de una web cualquiera puede ejecutar código con privilegios de root durante la instalación."
+            },
+            {
+              "t": "h",
+              "x": "Actualizar con criterio"
+            },
+            {
+              "t": "p",
+              "x": "Mantener el sistema al día corrige vulnerabilidades ya conocidas, y por eso es una de las tareas más importantes de un administrador. En un servidor conviene revisar qué cambia y reiniciar en un momento planificado, porque una actualización del núcleo solo se aplica al arrancar de nuevo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "cat /etc/os-release\nuname -r"
+            },
+            {
+              "t": "nota",
+              "x": "Existe un mecanismo llamado `unattended-upgrades` que aplica parches de seguridad solos. Es útil, pero antes de activarlo lee qué hace y qué reinicia."
+            },
+            {
+              "t": "p",
+              "x": "Para ver la versión instalada de un paquete usa `apt policy` seguido del nombre del paquete. Para ver la versión de un programa concreto, muchas herramientas aceptan la opción `--version`."
+            }
+          ],
+          "practica": {
+            "titulo": "Mantener la VM Ubuntu",
+            "pasos": [
+              "Con Metasploitable 2 apagada, conecta el adaptador NAT de tu Ubuntu.",
+              "Comprueba tu versión con `cat /etc/os-release` y actualiza la lista de paquetes con `sudo apt update`.",
+              "Consulta las actualizaciones pendientes con `apt list --upgradable`.",
+              "Aplícalas con `sudo apt upgrade` y confirma con `S` o `Y`, según el idioma del sistema.",
+              "Instala `tree` con `sudo apt install -y tree` y bórralo con `sudo apt remove tree`.",
+              "Desconecta el cable del adaptador NAT."
+            ],
+            "comprobacion": "Tras `sudo apt remove tree`, `which tree` no devuelve ninguna ruta, y `apt list --upgradable` muestra menos paquetes o ninguno."
+          },
+          "recursos": [
+            "ubuntu-server"
+          ]
+        },
+        {
+          "id": "f03-m4-l2",
+          "titulo": "SSH con claves",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás generar un par de claves, entrar por SSH sin contraseña y endurecer la configuración del servidor sin quedarte fuera.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**SSH** (Secure Shell) permite abrir una terminal en otra máquina a través de una conexión cifrada. Es la vía habitual para administrar servidores y sustituye a protocolos antiguos como Telnet, que enviaban todo, incluidas las contraseñas, en texto plano."
+            },
+            {
+              "t": "h",
+              "x": "Contraseña frente a clave"
+            },
+            {
+              "t": "p",
+              "x": "Una contraseña puede adivinarse por fuerza bruta: un programa prueba miles de combinaciones. Un par de **claves** funciona de otra forma. La **clave privada** se queda solo en tu equipo y la **clave pública** se copia al servidor. El servidor comprueba que tienes la privada sin que esta viaje por la red."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ssh-keygen -t ed25519 -C \"laboratorio\"\nssh-copy-id alumno@192.168.56.10\nssh alumno@192.168.56.10"
+            },
+            {
+              "t": "nota",
+              "x": "`192.168.56.10` es un ejemplo: cámbiala por la dirección de tu Ubuntu, que ves en ella con `ip -br addr`. `ssh-keygen` pedirá una frase de paso para la clave privada. Ponla: protege la clave si alguien llega a copiar el archivo."
+            },
+            {
+              "t": "h",
+              "x": "Endurecer el servidor"
+            },
+            {
+              "t": "p",
+              "x": "Cuando la entrada con clave funcione, puedes desactivar las contraseñas en `/etc/ssh/sshd_config`. Las directivas importantes son `PasswordAuthentication no` y `PermitRootLogin no`, que impide entrar directamente como root."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo nano /etc/ssh/sshd_config\nsudo sshd -t\nsudo systemctl restart ssh"
+            },
+            {
+              "t": "p",
+              "x": "En Ubuntu Server, un archivo de `/etc/ssh/sshd_config.d/` puede imponer `PasswordAuthentication` por encima de lo que escribas en `sshd_config`. No te fíes del archivo: comprueba el valor efectivo con `sudo sshd -T | grep -i passwordauthentication`. Si no es el que esperas, corrige el archivo de esa carpeta."
+            },
+            {
+              "t": "aviso",
+              "x": "Antes de desactivar las contraseñas, abre una segunda sesión SSH y comprueba que la clave funciona. Si cierras la única sesión abierta y la configuración falla, te quedarás fuera de la VM."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`sudo sshd -t` valida la sintaxis antes de reiniciar el servicio.",
+                "Mantén una sesión abierta mientras pruebas los cambios.",
+                "Revisa las directivas activas con `grep -v \"^#\"`, como viste en el módulo anterior."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Los permisos importan. Con `~/.ssh` en modo 700 y `authorized_keys` en modo 600, SSH acepta la clave. Si los permisos son demasiado abiertos, SSH la rechaza por seguridad."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ls -ld ~/.ssh\nls -l ~/.ssh/authorized_keys"
+            },
+            {
+              "t": "p",
+              "x": "Nunca compartas la clave privada `id_ed25519` ni la subas a un repositorio. Solo la clave pública, la que termina en `.pub`, se puede copiar a otros equipos."
+            }
+          ],
+          "practica": {
+            "titulo": "Entrar por clave y probar el endurecimiento",
+            "pasos": [
+              "En Kali, genera la clave con `ssh-keygen -t ed25519` y acepta la ruta por defecto.",
+              "Copia la clave pública con `ssh-copy-id alumno@IP-de-tu-Ubuntu`.",
+              "Entra con `ssh alumno@IP-de-tu-Ubuntu`, confirma con `whoami` y deja esa sesión abierta como respaldo.",
+              "En Ubuntu, pon `PasswordAuthentication no` y `PermitRootLogin no`, valida con `sudo sshd -t` y ejecuta `sudo systemctl restart ssh`.",
+              "Comprueba el valor efectivo con `sudo sshd -T | grep -i passwordauthentication`; debe decir no.",
+              "Desde una segunda terminal de Kali, confirma que sigues entrando con la clave.",
+              "Vuelve a poner `PasswordAuthentication yes`, reinicia SSH y comprueba con `sudo sshd -T` que dice yes."
+            ],
+            "comprobacion": "Has entrado con clave y `whoami` devuelve `alumno`. Terminas con las contraseñas activas en el laboratorio porque en las fases 05 y 07 necesitarás ver intentos fallidos; en un servidor real se dejan desactivadas."
+          },
+          "recursos": [
+            "ubuntu-server",
+            "cloudflare-learning"
+          ]
+        },
+        {
+          "id": "f03-m4-l3",
+          "titulo": "Registros, cron y firewall ufw",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás leer registros de acceso, programar una tarea con cron y activar un cortafuegos que solo permita lo necesario.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un servidor sin registros es un servidor a ciegas. Los **registros** (logs) cuentan qué ocurrió, cuándo y quién lo provocó. En Ubuntu muchos están en `/var/log`, y el diario de systemd se consulta con `journalctl`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo tail -n 10 /var/log/auth.log\nsudo grep \"Failed password\" /var/log/auth.log | tail -n 3\nsudo journalctl --since today | tail -n 5"
+            },
+            {
+              "t": "nota",
+              "x": "Un intento fallido de contraseña no siempre es un ataque: alguien puede haberse equivocado al escribir. Lo que importa es el patrón, es decir, muchos intentos seguidos desde la misma dirección."
+            },
+            {
+              "t": "h",
+              "x": "Programar tareas con cron"
+            },
+            {
+              "t": "p",
+              "x": "`cron` ejecuta órdenes en horas fijas. Cada usuario edita su tabla con `crontab -e`. Una línea tiene cinco campos de tiempo (minuto, hora, día del mes, mes y día de la semana) seguidos del comando."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "crontab -e\n# Cada día a las 02:00, añade la fecha a un registro\n0 2 * * * date >> $HOME/fecha.log"
+            },
+            {
+              "t": "aviso",
+              "x": "Las tareas de cron se ejecutan sin terminal y sin que nadie las mire. Usa rutas absolutas en el comando y redirige la salida a un archivo para poder revisar los errores."
+            },
+            {
+              "t": "h",
+              "x": "Cortafuegos con ufw"
+            },
+            {
+              "t": "p",
+              "x": "`ufw` (Uncomplicated Firewall) es una interfaz sencilla sobre el cortafuegos del núcleo. Su regla básica es denegar lo que entra y permitir solo lo necesario. El orden importa: permite SSH antes de activarlo, o te quedarás fuera de la máquina."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow OpenSSH\nsudo ufw enable\nsudo ufw status verbose"
+            },
+            {
+              "t": "p",
+              "x": "Ejemplo: en el laboratorio, la VM Ubuntu solo necesita SSH desde la red 192.168.56.0/24. Puedes restringirlo con `sudo ufw allow from 192.168.56.0/24 to any port 22 proto tcp`, y así ningún otro equipo puede entrar por ese puerto."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`deny` descarta el tráfico sin responder.",
+                "`reject` lo rechaza y responde al origen.",
+                "`status numbered` numera las reglas para borrar una con `delete`."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Comprueba siempre desde otro equipo del laboratorio que el servicio que necesitas sigue accesible y que los puertos que no usas están cerrados."
+            }
+          ],
+          "practica": {
+            "titulo": "Revisar registros y proteger la VM",
+            "pasos": [
+              "Lee los últimos intentos fallidos con `sudo grep \"Failed password\" /var/log/auth.log | tail -n 3`.",
+              "Abre `crontab -e` y añade una tarea que escriba la fecha cada minuto: `* * * * * date >> $HOME/fecha.log`.",
+              "Espera dos minutos y revisa el resultado con `cat $HOME/fecha.log`.",
+              "Borra la tarea de prueba desde `crontab -e` y guarda.",
+              "Permite SSH con `sudo ufw allow OpenSSH` y activa el cortafuegos con `sudo ufw enable`.",
+              "Revisa el resultado con `sudo ufw status verbose`."
+            ],
+            "comprobacion": "`ufw status verbose` dice que está activo y muestra OpenSSH como ALLOW, y `fecha.log` contiene al menos dos líneas con fechas."
+          },
+          "recursos": [
+            "ubuntu-server",
+            "kali-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué diferencia hay entre `apt update` y `apt upgrade`?",
+          "o": [
+            "`update` instala las actualizaciones de seguridad y `upgrade` instala todas las demás versiones nuevas",
+            "`update` actualiza los programas instalados y `upgrade` pasa a la siguiente versión de Ubuntu",
+            "`update` instala programas nuevos y `upgrade` elimina los que se han quedado sin uso en el sistema",
+            "`update` descarga la lista de versiones y `upgrade` instala las actualizaciones"
+          ],
+          "c": 3,
+          "e": "`update` refresca la información de paquetes disponibles. `upgrade` aplica las versiones nuevas a los programas instalados."
+        },
+        {
+          "p": "¿Por qué SSH con clave es más seguro que con contraseña?",
+          "o": [
+            "Porque la clave privada no viaja por la red y no puede adivinarse por fuerza bruta",
+            "Porque la clave privada se copia al servidor, que la compara cada vez que entras sin pedirte nada",
+            "Porque con claves la conexión va cifrada, mientras que con contraseña viaja en texto plano",
+            "Porque la clave pública es secreta y solo pueden conocerla tu equipo y el servidor"
+          ],
+          "c": 0,
+          "e": "La clave privada se queda en tu equipo y la pública no sirve para entrar sin ella. Así se evitan los ataques de adivinación de contraseñas."
+        },
+        {
+          "p": "¿Qué sintaxis de cron ejecuta una orden cada día a las 02:00?",
+          "o": [
+            "`0 2 * * * orden`",
+            "`2 0 * * * orden`",
+            "`* * 2 0 * orden`",
+            "`02:00 * * * * orden`"
+          ],
+          "c": 0,
+          "e": "Los campos son minuto, hora, día del mes, mes y día de la semana. Un asterisco significa «cualquiera»."
+        },
+        {
+          "p": "¿Por qué debes permitir SSH antes de activar ufw?",
+          "o": [
+            "Porque ufw no deja añadir reglas nuevas mientras está activo, así que habría que desactivarlo otra vez",
+            "Porque la regla por defecto deniega las conexiones entrantes y podrías quedarte fuera",
+            "Porque al activarse, ufw detiene el servicio SSH y solo vuelve a arrancarlo si encuentra una regla para él",
+            "Porque la regla por defecto bloquea el tráfico saliente y el servidor no podría contestar a tu conexión SSH"
+          ],
+          "c": 1,
+          "e": "La política por defecto deniega lo entrante. Si no permites SSH antes, la conexión que usas para administrar la máquina se corta."
+        },
+        {
+          "p": "¿Qué revela `grep \"Failed password\" /var/log/auth.log`?",
+          "o": [
+            "Las contraseñas que se escribieron mal, junto con la cuenta que se intentaba usar",
+            "Los intentos fallidos de contraseña registrados por el sistema de autenticación",
+            "Las órdenes de `sudo` que han fallado porque el usuario no tenía permiso para ejecutarlas",
+            "Las cuentas que están bloqueadas ahora mismo y que ya no pueden volver a iniciar sesión"
+          ],
+          "c": 3,
+          "e": "El registro de autenticación guarda los intentos fallidos. Lo que importa es el patrón de muchos intentos seguidos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Paquete",
+          "r": "Programa empaquetado con sus archivos, dependencias e instrucciones de instalación."
+        },
+        {
+          "f": "apt update",
+          "r": "Descarga la lista de paquetes y versiones disponibles. No instala nada por sí mismo."
+        },
+        {
+          "f": "SSH",
+          "r": "Protocolo que abre una terminal remota cifrada. Sustituye a Telnet, que iba en texto plano."
+        },
+        {
+          "f": "Clave privada",
+          "r": "Archivo que solo debe estar en tu equipo. Demuestra tu identidad sin enviar nada secreto por la red."
+        },
+        {
+          "f": "sshd -t",
+          "r": "Comprueba la sintaxis de la configuración de SSH antes de reiniciar el servicio."
+        },
+        {
+          "f": "Cron",
+          "r": "Programador de tareas que ejecuta órdenes en horas fijas según cinco campos de tiempo."
+        },
+        {
+          "f": "ufw",
+          "r": "Interfaz sencilla del cortafuegos de Linux. Su política básica es denegar lo entrante y permitir lo necesario."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Ficha de administración de tu VM Ubuntu",
+    "descripcion": "Un documento con los pasos que seguiste en tu laboratorio para navegar, gestionar usuarios y permisos, revisar servicios, acceder por clave y proteger la máquina. Sirve como pieza de tu portafolio, sin datos sensibles.",
+    "criterios": [
+      "Muestra la ruta de trabajo y las órdenes de navegación usadas, con un resumen de su salida",
+      "Incluye un ejemplo de permisos en octal y explica qué significa un bit especial",
+      "Documenta cómo revisaste un servicio con systemctl y journalctl",
+      "Explica qué puertos permite ufw y por qué has elegido esa política",
+      "No incluye contraseñas, claves privadas ni direcciones reales de equipos"
+    ]
+  }
+}
