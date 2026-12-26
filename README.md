@@ -4,6 +4,37 @@ Plataforma local de estudio con lecciones, práctica, quizzes, proyectos y repas
 
 La plataforma aloja varios cursos independientes (cada uno con su propio progreso, ajustes y copia de seguridad): se eligen en la pantalla de inicio, «Rutas de estudio», y se vuelve a ella con el enlace «Cursos».
 
+## A qué apunta
+
+A que una persona hispanohablante **sin conocimientos previos** pueda formarse en ciberseguridad hasta tener bases prácticas para buscar su primer puesto (por ejemplo, analista SOC o pruebas de penetración de nivel inicial), estudiando en su propio equipo, a su ritmo y sin pagar una plataforma. La Ruta de inglés lo complementa: gran parte de la documentación del sector está en inglés.
+
+Los principios que guían el proyecto:
+
+- **Aprender haciendo:** cada curso combina lecciones con práctica, quizzes, proyectos y repaso espaciado. En Ciberruta las prácticas se hacen en máquinas virtuales propias.
+- **Ética y legalidad:** las técnicas ofensivas se practican solo en un laboratorio aislado o en sistemas con autorización.
+- **Privacidad y sencillez:** sin cuentas, sin servidor y sin dependencias; el progreso no sale del equipo.
+
+## Alcance
+
+**Incluye**
+
+- **Ciberruta:** 11 fases, 43 módulos y 129 lecciones (unas 105 horas de lección según sus tiempos estimados), de la informática básica a redes, Linux, programación, fundamentos de seguridad, seguridad web, defensa (SOC), pruebas de penetración, Active Directory y nube, y empleo.
+- Una infografía por cada módulo y lección de Ciberruta (172).
+- **Ruta de inglés:** 11 fases, desde cero hasta un nivel intermedio (A1 a B1-B2 del MCER).
+- Quizzes por módulo y por fase, progreso y copia de seguridad por curso.
+
+**No incluye**
+
+- Cuentas, sincronización entre equipos ni seguimiento de varios alumnos.
+- Certificaciones oficiales ni garantía de empleo.
+- Laboratorios alojados: las máquinas virtuales las monta cada persona.
+- Infografías en la Ruta de inglés.
+
+**Estado y límites**
+
+- El contenido y las imágenes se elaboraron con ayuda de IA. Las revisiones ([evaluación académica](docs/EVALUACION-CIBERRUTA.md)) no sustituyen la de un docente.
+- Las prácticas corregidas no se han ejecutado todavía en las máquinas virtuales.
+
 ## Abrir
 
 Haz doble clic en `index.html`. Si ves «Falta generar el contenido», ejecuta `node scripts/construir.mjs`.
