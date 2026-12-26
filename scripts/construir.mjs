@@ -1,5 +1,5 @@
 // Valida todos los cursos y genera js/datos.js. Si hay errores no escribe nada.
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CURSOS, cargar } from './validar.mjs';
 
@@ -8,12 +8,19 @@ const filtro = process.argv.slice(2);
 const aConstruir = filtro.length ? CURSOS.filter(c => filtro.includes(c.id)) : CURSOS;
 if (!aConstruir.length) { console.error(`Ningún curso coincide con: ${filtro.join(', ')}`); process.exit(1); }
 
+// Infografía opcional de cada tema y subtema: img/<curso>/<id>.jpg (scripts/generar-imagenes.mjs).
+const conImagen = (curso, x) => {
+  const ruta = `img/${curso}/${x.id}.jpg`;
+  if (existsSync(new URL('../' + ruta, import.meta.url))) x.imagen = ruta;
+};
+
 const cursos = [];
 let errores = 0;
 for (const c of aConstruir) {
   const r = cargar(c.id, c.modulos.map((_, i) => i));
   r.errores.forEach(e => console.error('ERROR', e));
   errores += r.errores.length;
+  for (const m of r.fases.flatMap(f => f.modulos)) [m, ...m.lecciones].forEach(x => conImagen(c.id, x));
   cursos.push({
     id: c.id, titulo: c.titulo, subtitulo: c.subtitulo, descripcion: c.descripcion,
     icono: c.icono, clave: c.clave, fases: r.fases, recursos: r.recursos

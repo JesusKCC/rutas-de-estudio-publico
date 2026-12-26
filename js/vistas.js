@@ -117,6 +117,13 @@
   };
 
   /* ---------- Ruta ---------- */
+  // La infografía se abre a tamaño completo en otra pestaña para poder leerla con calma.
+  const infografia = (x, titulo) => h('figure', { class: 'infografia' },
+    h('a', { href: x.imagen, target: '_blank', rel: 'noopener', title: 'Abrir a tamaño completo' },
+      h('img', { src: x.imagen, alt: `Infografía que resume: ${titulo}`, width: 1376, height: 768, loading: 'lazy' })));
+  const resumenTema = m => m.imagen && h('details', { class: 'resumen-tema' },
+    h('summary', null, 'Ver el resumen visual del tema'), infografia(m, m.titulo));
+
   V.ruta = () => {
     const e = A.estado();
     const cal = previstas();
@@ -137,7 +144,8 @@
         const mejor = intentos.length ? Math.max(...intentos.map(q => q.aciertos)) : null;
         nodos.push(h('li', { class: clases('modulo', false, L.hecha(e, m.lecciones[0].id)) },
           h('h3', null, m.titulo),
-          enlace(deCurso('quiz/' + m.id), mejor === null ? 'Hacer el quiz' : `Quiz: ${mejor} de 5`, 'menor')));
+          enlace(deCurso('quiz/' + m.id), mejor === null ? 'Hacer el quiz' : `Quiz: ${mejor} de 5`, 'menor'),
+          resumenTema(m)));
         for (const l of m.lecciones) {
           const ok = L.hecha(e, l.id);
           const es = actual && actual.id === l.id;
@@ -264,6 +272,8 @@
       h('p', { class: 'objetivo' }, rico(leccion.objetivo)),
       h('p', { class: 'menor' }, `${leccion.minutos} minutos` + (terminada ? ' · terminada' : cal.fechas[id] ? ` · prevista para el ${fechaCorta(cal.fechas[id])}` : '')),
       h('div', { class: 'acciones' }, controlCrono),
+      leccion.imagen && infografia(leccion, leccion.titulo),
+      resumenTema(modulo),
       h('div', { class: 'texto' }, leccion.contenido.map(bloque)),
       h('section', { class: 'practica' },
         h('h2', null, `Práctica: ${leccion.practica.titulo}`),

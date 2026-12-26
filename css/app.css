@@ -117,6 +117,12 @@ dialog { width: min(30rem, calc(100% - 2rem)); background: var(--superficie); co
 dialog h2 { margin-top: 0; }
 dialog::backdrop { background: rgb(0 0 0 / .5); }
 
+/* Infografías de temas y subtemas */
+.infografia { margin: 1.25rem 0; }
+.infografia img { display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid var(--linea); border-radius: 10px; }
+.resumen-tema { margin: .5rem 0 1rem; }
+.resumen-tema summary { cursor: pointer; color: var(--principal); }
+
 /* Hoy */
 .siguiente { padding: 0 0 1.5rem; border-bottom: 1px solid var(--linea); }
 .titulo-grande { font-size: 1.7rem; margin: .2rem 0 .6rem; }

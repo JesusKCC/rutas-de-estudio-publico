@@ -40,6 +40,16 @@ Necesitas Node.js.
 3. `npm run construir` genera `js/datos.js`. Si hay errores no escribe nada.
 4. Recarga la página.
 
+## Infografías
+
+Cada tema y subtema puede llevar una imagen en `img/<curso>/<id>.jpg`. Para generarlas con Antigravity (usa tu cuenta y necesita internet):
+
+```powershell
+node scripts/generar-imagenes.mjs
+```
+
+Salta las que ya existen, así que si se agota la cuota se puede repetir más tarde. Para rehacer una, bórrala. Después ejecuta `npm run construir`. Las genera una IA: revisa que el texto y los datos coincidan con la lección.
+
 No cambies los ids de lecciones o módulos existentes: tu progreso depende de ellos.
 
 ## Desarrollo
