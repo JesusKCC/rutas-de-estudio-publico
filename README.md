@@ -93,3 +93,7 @@ No cambies los ids de lecciones o módulos existentes: tu progreso depende de el
 
 - `npm test` ejecuta las pruebas de la lógica.
 - `node scripts/servir.mjs` sirve la aplicación en `http://127.0.0.1:4173` (solo en tu equipo).
+
+## Licencia
+
+[MIT](LICENSE).
