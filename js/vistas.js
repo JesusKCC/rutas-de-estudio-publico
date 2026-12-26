@@ -147,6 +147,10 @@
               : [es ? 'Siguiente · ' : '', `${l.minutos} min`, cal.fechas[l.id] ? ` · ${fechaCorta(cal.fechas[l.id])}` : ''])));
         }
       }
+      const deFase = e.quizzesFase[f.id] || [];
+      nodos.push(h('li', { class: clases('modulo', false, n === ls.length) },
+        h('h3', null, enlace(deCurso('quizfase/' + f.id), 'Quiz de la fase')),
+        h('span', { class: 'menor' }, deFase.length ? `Mejor resultado: ${Math.max(...deFase.map(q => q.aciertos))} de ${deFase[0].total}` : 'Repaso acumulativo')));
       const p = e.proyectos[f.id];
       const marcados = p ? p.criterios.filter(i => i < f.proyecto.criterios.length).length : 0;
       nodos.push(h('li', { class: clases('modulo', false, n === ls.length) },
@@ -280,23 +284,18 @@
       h('nav', { class: 'paginas', 'aria-label': 'Lecciones' },
         ant ? enlace(deCurso('leccion/' + ant.id), `Anterior: ${ant.leccion.titulo}`) : h('span'),
         post ? enlace(deCurso('leccion/' + post.id), `Siguiente: ${post.leccion.titulo}`) : h('span')),
-      h('p', null, enlace(deCurso('quiz/' + modulo.id), 'Quiz del módulo'), ' · ', enlace(deCurso('proyecto/' + fase.id), 'Proyecto de la fase')));
+      h('p', null, enlace(deCurso('quiz/' + modulo.id), 'Quiz del módulo'), ' · ', enlace(deCurso('quizfase/' + fase.id), 'Quiz de la fase'), ' · ', enlace(deCurso('proyecto/' + fase.id), 'Proyecto de la fase')));
   };
 
   /* ---------- Quiz ---------- */
-  const barajar = v => {
-    const a = [...v];
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
-  };
-
-  V.quiz = r => {
-    let fase, modulo;
-    for (const f of A.plan.fases) for (const m of f.modulos) if (m.id === r.arg) { fase = f; modulo = m; }
-    if (!modulo) return V.noencontrada();
-    const nueva = () => ({ n: 0, aciertos: 0, elegida: null, ordenes: modulo.quiz.map(q => barajar(q.o.map((_, i) => i))) });
+  // elegir() da las preguntas [{q, modulo, fase}] de cada intento; guardarEn(estado) da la lista donde se anota
+  function cuestionario({ elegir, guardarEn, volver, repaso, origen }) {
+    const nueva = () => {
+      const preguntas = elegir();
+      return { n: 0, aciertos: 0, elegida: null, falladas: [], preguntas, ordenes: preguntas.map(({ q }) => L.barajar(q.o.map((_, i) => i))) };
+    };
     const t = A.temporal.quiz || (A.temporal.quiz = nueva());
-    const total = modulo.quiz.length;
+    const total = t.preguntas.length;
     const cuerpo = h('div', null);
     const pintarPregunta = () => {
       if (t.n >= total) {
@@ -304,25 +303,29 @@
         cuerpo.replaceChildren(
           h('h2', { id: 'foco', tabindex: -1 }, `${t.aciertos} de ${total}: ${aprobado ? 'aprobado' : 'todavía no'}`),
           h('p', null, aprobado ? 'Buen trabajo.' : `Necesitas ${Math.ceil(total * 0.8)} aciertos. Repasa las lecciones y repite.`),
+          repaso && t.falladas.length ? h('div', null,
+            h('h3', null, 'Qué repasar'),
+            h('ul', null, [...new Set(t.falladas)].map(m =>
+              h('li', null, enlace(deCurso('leccion/' + m.lecciones[0].id), m.titulo), ` · ${plural(t.falladas.filter(x => x === m).length, 'fallo', 'fallos')}`)))) : '',
           h('div', { class: 'acciones' },
             boton('Repetir quiz', () => { Object.assign(t, nueva()); pintarPregunta(); $('foco').focus(); }, 'principal'),
-            enlace(deCurso('leccion/' + modulo.lecciones[0].id), 'Volver a las lecciones', 'boton secundario')));
+            enlace(volver, 'Volver a las lecciones', 'boton secundario')));
         return;
       }
-      const q = modulo.quiz[t.n];
+      const { q, modulo, fase } = t.preguntas[t.n];
       const respondida = t.elegida !== null;
       const opciones = t.ordenes[t.n].map(i => {
         const marca = !respondida ? '' : i === q.c ? ' correcta' : i === t.elegida ? ' incorrecta' : '';
         return h('li', null, h('button', { type: 'button', class: 'opcion' + marca, disabled: respondida, onclick: () => {
           t.elegida = i;
-          if (i === q.c) t.aciertos++;
+          if (i === q.c) t.aciertos++; else t.falladas.push(modulo);
           pintarPregunta();
           $('foco').focus();
           anunciar(i === q.c ? 'Correcto' : 'Incorrecto');
         } }, rico(q.o[i]), marca ? h('span', { class: 'veredicto' }, i === q.c ? ' (correcta)' : ' (tu respuesta)') : null));
       });
       cuerpo.replaceChildren(
-        h('p', { class: 'menor' }, `Pregunta ${t.n + 1} de ${total}`),
+        h('p', { class: 'menor' }, `Pregunta ${t.n + 1} de ${total}` + (origen ? ` · ${origen(fase)}` : '')),
         h('h2', null, rico(q.p)),
         h('ul', { class: 'opciones' }, opciones),
         respondida ? h('div', { class: 'nota', id: 'foco', tabindex: -1 },
@@ -330,7 +333,7 @@
         respondida ? boton(t.n + 1 === total ? 'Ver resultado' : 'Siguiente pregunta', () => {
           t.n++;
           t.elegida = null;
-          if (t.n === total) mutar(s => (s.quizzes[modulo.id] || (s.quizzes[modulo.id] = [])).push({ fecha: hoy(), aciertos: t.aciertos, total, ts: Date.now() }));
+          if (t.n === total) mutar(s => guardarEn(s).push({ fecha: hoy(), aciertos: t.aciertos, total, ts: Date.now() }));
           pintarPregunta();
           const d = cuerpo.querySelector('h2');
           d.tabIndex = -1;
@@ -338,8 +341,34 @@
         }, 'principal') : '');
     };
     pintarPregunta();
+    return cuerpo;
+  }
+
+  V.quiz = r => {
+    let fase, modulo;
+    for (const f of A.plan.fases) for (const m of f.modulos) if (m.id === r.arg) { fase = f; modulo = m; }
+    if (!modulo) return V.noencontrada();
     return vista('lectura', h('p', { class: 'migas' }, enlace(deCurso('ruta/' + fase.id), `Fase ${fase.numero}: ${fase.titulo}`)),
-      h('h1', null, `Quiz: ${modulo.titulo}`), cuerpo);
+      h('h1', null, `Quiz: ${modulo.titulo}`), cuestionario({
+        elegir: () => modulo.quiz.map(q => ({ q, modulo, fase })),
+        guardarEn: s => s.quizzes[modulo.id] || (s.quizzes[modulo.id] = []),
+        volver: deCurso('leccion/' + modulo.lecciones[0].id)
+      }));
+  };
+
+  // Al cerrar una fase: mezcla sus preguntas con otras de fases anteriores
+  V.quizfase = r => {
+    const fase = A.plan.fases.find(f => f.id === r.arg);
+    if (!fase) return V.noencontrada();
+    return vista('lectura', h('p', { class: 'migas' }, enlace(deCurso('ruta/' + fase.id), `Fase ${fase.numero}: ${fase.titulo}`)),
+      h('h1', null, `Quiz de la fase: ${fase.titulo}`),
+      h('p', { class: 'menor' }, 'Mezcla preguntas de esta fase con otras de fases anteriores que ya empezaste. Cambian en cada intento.'),
+      cuestionario({
+        elegir: () => L.preguntasDeFase(A.plan.fases, fase.id, A.estado()),
+        guardarEn: s => s.quizzesFase[fase.id] || (s.quizzesFase[fase.id] = []),
+        volver: deCurso('ruta/' + fase.id), repaso: true,
+        origen: f => (f === fase ? 'esta fase' : `repaso de la fase ${f.numero}`)
+      }));
   };
 
   /* ---------- Proyecto ---------- */
@@ -438,15 +467,20 @@
     const semanas = L.minutosPorSemana(e.sesiones, hoy(), 8);
     const maximo = Math.max(e.config.minutosSemana, ...semanas.map(s => s.minutos));
     const nombreModulo = new Map(A.plan.fases.flatMap(f => f.modulos.map(m => [m.id, m.titulo])));
-    const quizzes = Object.entries(e.quizzes).filter(([id, v]) => v.length && nombreModulo.has(id)).sort();
+    const nombreFase = new Map(A.plan.fases.map(f => [f.id, `Fase ${f.numero}: ${f.titulo}`]));
+    const conNombre = (intentos, nombres, ruta) => Object.entries(intentos).filter(([id, v]) => v.length && nombres.has(id))
+      .map(([id, v]) => ({ id, v, nombre: nombres.get(id), href: deCurso(ruta + id) }));
+    // "f03" ordena detrás de "f03-m4": el quiz de fase va al final de la suya
+    const quizzes = [...conNombre(e.quizzes, nombreModulo, 'quiz/'), ...conNombre(e.quizzesFase, nombreFase, 'quizfase/')]
+      .sort((a, b) => (a.id + '-n').localeCompare(b.id + '-n'));
 
     const actividad = [];
     for (const s of e.sesiones) if (s.origen === 'crono' && A.porId.has(s.leccion))
       actividad.push({ fecha: s.fecha, ts: s.ts, texto: `${s.minutos} min en «${A.porId.get(s.leccion).leccion.titulo}»` });
     for (const [id, l] of Object.entries(e.lecciones)) if (l.hecha && A.porId.has(id))
       actividad.push({ fecha: l.hecha, ts: l.ts, texto: `Terminaste «${A.porId.get(id).leccion.titulo}»` });
-    for (const [id, v] of quizzes) for (const q of v)
-      actividad.push({ fecha: q.fecha, ts: q.ts, texto: `Quiz de «${nombreModulo.get(id)}»: ${q.aciertos} de ${q.total}` });
+    for (const { v, nombre } of quizzes) for (const q of v)
+      actividad.push({ fecha: q.fecha, ts: q.ts, texto: `Quiz de «${nombre}»: ${q.aciertos} de ${q.total}` });
     for (const [fecha, n] of Object.entries(e.repasos))
       actividad.push({ fecha, ts: 0, texto: `Repasaste ${plural(n, 'tarjeta', 'tarjetas')}` });
     actividad.sort((a, b) => b.fecha.localeCompare(a.fecha) || b.ts - a.ts);
@@ -464,11 +498,11 @@
         h('ul', { class: 'avances' }, semanas.map(s => fila(`Desde ${fechaCorta(s.lunes)}`, s.minutos, maximo, `${s.minutos} min`)))),
       h('section', null, h('h2', null, 'Quizzes'), quizzes.length
         ? h('div', { class: 'tabla', tabindex: 0 }, h('table', null,
-          h('thead', null, h('tr', null, ['Módulo', 'Último', 'Mejor', 'Intentos'].map(c => h('th', { scope: 'col' }, c)))),
-          h('tbody', null, quizzes.map(([id, v]) => h('tr', null,
-            h('td', null, enlace(deCurso('quiz/' + id), nombreModulo.get(id))), h('td', null, `${v[v.length - 1].aciertos}/${v[v.length - 1].total}`),
-            h('td', null, `${Math.max(...v.map(q => q.aciertos))}/5`), h('td', null, String(v.length)))))))
-        : h('p', null, 'Todavía no has hecho ningún quiz. Encontrarás uno al final de cada módulo.')),
+          h('thead', null, h('tr', null, ['Quiz', 'Último', 'Mejor', 'Intentos'].map(c => h('th', { scope: 'col' }, c)))),
+          h('tbody', null, quizzes.map(({ v, nombre, href }) => h('tr', null,
+            h('td', null, enlace(href, nombre)), h('td', null, `${v[v.length - 1].aciertos}/${v[v.length - 1].total}`),
+            h('td', null, `${Math.max(...v.map(q => q.aciertos))}/${v[0].total}`), h('td', null, String(v.length)))))))
+        : h('p', null, 'Todavía no has hecho ningún quiz. Encontrarás uno al final de cada módulo y otro al final de cada fase.')),
       h('section', null, h('h2', null, 'Actividad reciente'), actividad.length
         ? h('ul', { class: 'actividad' }, actividad.slice(0, 20).map(a => h('li', null, h('span', { class: 'menor' }, fechaCorta(a.fecha)), ' ', a.texto)))
         : h('p', null, 'Aún no hay actividad. Aparecerá cuando estudies tu primera lección.')));

@@ -371,7 +371,7 @@
         {
           "id": "f08-m2-l1",
           "titulo": "Buscar y valorar vulnerabilidades (CVE, CVSS)",
-          "minutos": 40,
+          "minutos": 50,
           "objetivo": "Al terminar podrás buscar vulnerabilidades conocidas por su identificador CVE y priorizar qué corregir primero usando su puntuación CVSS y el contexto de tu laboratorio.",
           "contenido": [
             {
@@ -396,7 +396,7 @@
             },
             {
               "t": "p",
-              "x": "**CVSS** (Common Vulnerability Scoring System) valora la gravedad técnica de un fallo entre 0.0 y 10.0. Tiene en cuenta si puede explotarse por red sin autenticación y cuánto compromete la confidencialidad, integridad y disponibilidad del sistema."
+              "x": "**CVSS** (Common Vulnerability Scoring System) valora la gravedad técnica de un fallo entre 0.0 y 10.0. Tiene en cuenta si puede explotarse por red sin autenticación y cuánto compromete la confidencialidad, integridad y disponibilidad del sistema. La versión actual es la 4.0, pero muchas fichas antiguas solo tienen la 3.1 o la 2.0: anota siempre la versión y no compares puntuaciones de versiones distintas."
             },
             {
               "t": "tabla",
@@ -433,6 +433,35 @@
               "x": "Un CVSS alto no implica siempre la misma urgencia. Un fallo crítico en un puerto bloqueado por el firewall tiene menor riesgo inmediato que un fallo alto expuesto directamente al tráfico externo."
             },
             {
+              "t": "h",
+              "x": "Gravedad no es riesgo: añade KEV y EPSS"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fuente",
+                "Qué responde"
+              ],
+              "filas": [
+                [
+                  "CVSS-B (solo métricas base)",
+                  "¿Qué gravedad técnica tiene el fallo?"
+                ],
+                [
+                  "CVSS-BT, BE o BTE",
+                  "¿Y si añado la amenaza actual (T), mi entorno (E) o ambos?"
+                ],
+                [
+                  "**KEV**, catálogo de vulnerabilidades explotadas de la agencia CISA",
+                  "¿Se está explotando ya en ataques reales?"
+                ],
+                [
+                  "**EPSS** (Exploit Prediction Scoring System)",
+                  "¿Qué probabilidad hay de que se explote en los próximos 30 días?"
+                ]
+              ]
+            },
+            {
               "t": "code",
               "lang": "bash",
               "x": "# Buscar referencias locales sobre servicios detectados en Metasploitable 2\nsearchsploit vsftpd 2.3.4\nsearchsploit samba 3.0.20"
@@ -456,15 +485,15 @@
               "Arranca `kali` y Metasploitable 2 en tu red solo anfitrión `192.168.56.0/24` y anota la IP del objetivo.",
               "Ejecuta en `kali` un escaneo de servicios y versiones con `nmap -sV <IP_METASPLOITABLE>`.",
               "Elige tres servicios detectados (por ejemplo, FTP, Samba e IRC) y búscalos con `searchsploit <servicio>`.",
-              "Consulta sus códigos CVE en la NVD para anotar la puntuación CVSS y el impacto principal de cada uno.",
+              "Consulta sus códigos CVE en la NVD para anotar la puntuación CVSS con su versión y el impacto principal de cada uno. Comprueba si aparecen en el catálogo KEV y busca su valor EPSS.",
               "Ordena los tres hallazgos de mayor a menor prioridad e indica qué parche o cierre de puerto aplicaría un administrador."
             ],
-            "comprobacion": "Dispones de una tabla en tus notas con al menos tres servicios de Metasploitable 2, su código CVE, su gravedad CVSS y una medida concreta de mitigación."
+            "comprobacion": "Dispones de una tabla en tus notas con al menos tres servicios de Metasploitable 2, su código CVE, su gravedad CVSS con la versión, su presencia o no en KEV, su valor EPSS y una medida concreta de mitigación."
           },
           "recursos": [
             "nvd",
-            "cvss",
-            "metasploitable"
+            "cisa-kev",
+            "epss"
           ]
         },
         {
@@ -572,12 +601,12 @@
             },
             {
               "t": "p",
-              "x": "La velocidad de prueba depende del algoritmo. Funciones rápidas y sin sal como **MD5** (Message Digest 5) permiten millones de intentos por segundo, mientras que algoritmos lentos con sal como **bcrypt**, **Argon2** o **SHA-512** (Secure Hash Algorithm de 512 bits) multiplican el esfuerzo necesario."
+              "x": "La velocidad de prueba depende del algoritmo. Funciones rápidas y sin sal como **MD5** (Message Digest 5) permiten millones de intentos por segundo, mientras que algoritmos lentos con sal como **bcrypt**, **Argon2** o **sha512crypt** multiplican el esfuerzo necesario. No confundas este último con **SHA-512** (Secure Hash Algorithm de 512 bits) a secas, que es rápido y no sirve para guardar contraseñas: sha512crypt lo repite miles de veces y añade una sal."
             },
             {
               "t": "code",
               "lang": "bash",
-              "x": "# Crear un hash de prueba propio en Kali (SHA-512 crypt)\necho \"auditoria:$(openssl passwd -6 clave123)\" > hashes_prueba.txt\necho \"admin\" > diccionario_lab.txt\necho \"clave123\" >> diccionario_lab.txt\necho \"Segura#2026\" >> diccionario_lab.txt\njohn --wordlist=diccionario_lab.txt hashes_prueba.txt\njohn --show hashes_prueba.txt"
+              "x": "# Crear un hash de prueba propio en Kali (sha512crypt, prefijo $6$)\necho \"auditoria:$(openssl passwd -6 clave123)\" > hashes_prueba.txt\necho \"admin\" > diccionario_lab.txt\necho \"clave123\" >> diccionario_lab.txt\necho \"Segura#2026\" >> diccionario_lab.txt\njohn --wordlist=diccionario_lab.txt hashes_prueba.txt\njohn --show hashes_prueba.txt"
             },
             {
               "t": "nota",
@@ -1298,10 +1327,11 @@
             "titulo": "Aplica una corrección en Ubuntu Server y ejecuta la reprueba",
             "pasos": [
               "Crea una instantánea de seguridad de tu VM ubuntu en VirtualBox antes de modificar nada.",
-              "En tu VM ubuntu, inicia un servicio temporal de prueba ejecutando python3 -m http.server 8080 y confirma desde kali con nmap sobre el puerto 8080 (usa la IP de tu VM ubuntu en 192.168.56.0/24) que el puerto aparece abierto.",
+              "En tu VM ubuntu, abre el puerto solo para kali con `sudo ufw allow from IP_DE_KALI to any port 8080 proto tcp`, inicia un servicio temporal en una carpeta vacía con `python3 -m http.server 8080` y confirma desde kali con nmap sobre el puerto 8080 (usa la IP de tu VM ubuntu en 192.168.56.0/24) que el puerto aparece abierto.",
               "Detén el servicio temporal en ubuntu con Ctrl+C y asegúrate de que el puerto no quede escuchando.",
               "Desde kali, ejecuta la reprueba dirigida únicamente al puerto 8080 con nmap -Pn -p 8080 seguido de la IP de ubuntu y guarda la salida con fecha y hora.",
-              "Documenta en un breve registro de reprueba el estado inicial (Abierto), el cambio aplicado y el estado final (Corregido) tras verificar que el puerto responde como closed."
+              "Documenta en un breve registro de reprueba el estado inicial (Abierto), el cambio aplicado y el estado final (Corregido) tras verificar que el puerto responde como closed.",
+              "Retira la regla temporal con `sudo ufw delete allow from IP_DE_KALI to any port 8080 proto tcp`. Si repites el escaneo, el puerto pasará de closed a filtered: ahora lo descarta el cortafuegos."
             ],
             "comprobacion": "La salida final de Nmap desde Kali muestra 8080/tcp closed y tu registro de reprueba incluye tanto la evidencia inicial como la de verificación posterior."
           },
@@ -1403,7 +1433,7 @@
     "criterios": [
       "Incluye un documento de alcance y reglas de actuación que delimita las direcciones IP (Internet Protocol, protocolo de red) autorizadas en 192.168.56.0/24, las máquinas incluidas y las acciones excluidas antes de lanzar cualquier herramienta.",
       "Documenta la enumeración activa realizada con Nmap (puertos abiertos, servicios y versiones) y justifica qué vectores se seleccionan para la fase de explotación.",
-      "Aporta evidencias reproducibles de al menos dos explotaciones controladas en Metasploitable 2 (una mediante Metasploit), una escalada de privilegios exitosa y la auditoría de hashes de contraseñas propios obtenidos en el laboratorio.",
+      "Aporta evidencias reproducibles de al menos dos explotaciones controladas en Metasploitable 2 (una mediante Metasploit), una vía de escalada de privilegios identificada y corregida en tu máquina Ubuntu, y la auditoría de hashes de contraseñas propios obtenidos en el laboratorio.",
       "Describe qué registros o alertas genera cada técnica aplicada para facilitar su detección defensiva y demuestra que restauraste el entorno a un estado limpio mediante instantáneas de VirtualBox.",
       "Clasifica los hallazgos con identificadores CVE (Common Vulnerabilities and Exposures, catálogo público de vulnerabilidades) y puntuación CVSS (Common Vulnerability Scoring System, sistema estándar de puntuación de gravedad), separando un resumen ejecutivo de los pasos técnicos de reproducción.",
       "Presenta un plan de corrección priorizado por riesgo, aplica al menos una mitigación en la máquina objetivo (como cerrar un servicio innecesario o corregir credenciales débiles) y adjunta la evidencia de la nueva prueba que confirma que el fallo ya no es explotable."

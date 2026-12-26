@@ -126,6 +126,32 @@
     return lista;
   }
 
+  /* ---------- Quiz de fase ---------- */
+  const PREGUNTAS_FASE = 10, PREGUNTAS_PREVIAS = 4;
+
+  function barajar(v, azar = Math.random) {
+    const a = [...v];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  // Preguntas de la fase mezcladas con otras de fases anteriores ya empezadas, repartidas entre módulos
+  function preguntasDeFase(fases, id, estado, azar = Math.random) {
+    const n = fases.findIndex(f => f.id === id);
+    if (n < 0) return [];
+    const repartir = (lista, cuantas) => {
+      const montones = barajar(lista, azar).map(({ fase, modulo }) => barajar(modulo.quiz, azar).map(q => ({ q, modulo, fase })));
+      const elegidas = [];
+      for (let vuelta = 0; montones.some(m => m[vuelta]); vuelta++)
+        for (const m of montones) if (m[vuelta] && elegidas.length < cuantas) elegidas.push(m[vuelta]);
+      return elegidas;
+    };
+    const modulos = lista => lista.flatMap(fase => fase.modulos.map(modulo => ({ fase, modulo })));
+    const empezado = ({ modulo }) => modulo.lecciones.some(l => hecha(estado, l.id));
+    const previas = repartir(modulos(fases.slice(0, n)).filter(empezado), PREGUNTAS_PREVIAS);
+    return barajar([...repartir(modulos([fases[n]]), PREGUNTAS_FASE - previas.length), ...previas], azar);
+  }
+
   /* ---------- Texto y búsqueda ---------- */
   const normalizar = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -172,7 +198,7 @@
     return {
       version: VERSION,
       config: { minutosSemana: 360, dias: [1, 3, 5], inicio: hoy, configurado: false, tema: 'sistema' },
-      lecciones: {}, sesiones: [], tarjetas: {}, repasos: {}, quizzes: {}, proyectos: {}, crono: null
+      lecciones: {}, sesiones: [], tarjetas: {}, repasos: {}, quizzes: {}, quizzesFase: {}, proyectos: {}, crono: null
     };
   }
 
@@ -266,10 +292,10 @@
       }
     }
 
-    seccion('quizzes', 'modulos', (id, lista) => {
+    for (const [nombre, tipo] of [['quizzes', 'modulos'], ['quizzesFase', 'fases']]) seccion(nombre, tipo, (id, lista) => {
       if (!Array.isArray(lista) || !lista.every(q => esObjeto(q) && fechaValida(q.fecha) && entero(q.total, 1, 100) && entero(q.aciertos, 0, q.total)))
         return mal(`quiz ${id}`);
-      limpio.quizzes[id] = lista.map(q => ({ fecha: q.fecha, aciertos: q.aciertos, total: q.total, ts: numero(q.ts) ? q.ts : 0 }));
+      limpio[nombre][id] = lista.map(q => ({ fecha: q.fecha, aciertos: q.aciertos, total: q.total, ts: numero(q.ts) ? q.ts : 0 }));
     });
 
     seccion('proyectos', 'fases', (id, p) => {
@@ -297,6 +323,7 @@
     diasEstudiados, racha, minutosPorSemana, duracion,
     minutosCrono, registro, marcarTerminada, desmarcar,
     calificar, tocaRepasar, tarjetasActivas,
+    barajar, preguntasDeFase,
     normalizar, coincide, extracto, tramos, urlSegura,
     transcurrido, resumenCrono,
     estadoInicial, idsDelPlan, limpiarEstado

@@ -182,11 +182,15 @@
             {
               "t": "code",
               "lang": "bash",
-              "x": "seccion \"Disco\"\ndf -h / | tee -a \"$registro\"\nseccion \"Servicios\"\nfor s in ssh ufw; do\n  if systemctl is-active --quiet \"$s\"; then\n    echo \"$s: activo\" | tee -a \"$registro\"\n  else\n    echo \"$s: inactivo o no instalado\" | tee -a \"$registro\"\n  fi\ndone"
+              "x": "seccion \"Disco\"\ndf -h / | tee -a \"$registro\"\nseccion \"Servicios\"\nfor s in ssh cron; do\n  if systemctl is-active --quiet \"$s\"; then\n    echo \"$s: activo\" | tee -a \"$registro\"\n  else\n    echo \"$s: inactivo o no instalado\" | tee -a \"$registro\"\n  fi\ndone\nif sudo env LC_ALL=C ufw status | grep -q \"Status: active\"; then\n  echo \"ufw: activo\" | tee -a \"$registro\"\nelse\n  echo \"ufw: inactivo o no instalado\" | tee -a \"$registro\"\nfi"
             },
             {
               "t": "p",
               "x": "`systemctl is-active` devuelve 0 si el servicio está activo, y `--quiet` evita imprimir texto propio. El `if` decide qué mensaje mostrar. Es una comprobación de lectura: no arranca ni para ningún servicio."
+            },
+            {
+              "t": "nota",
+              "x": "`ufw` se comprueba aparte. Su servicio carga las reglas y termina, así que `systemctl` puede decir que está activo aunque el cortafuegos esté apagado. Quien lo sabe es `ufw status`, que necesita `sudo`. `LC_ALL=C` fuerza la salida en inglés para que `grep` encuentre siempre el mismo texto."
             },
             {
               "t": "h",
@@ -235,7 +239,7 @@
             "titulo": "Ejecutar la revisión en tu VM",
             "pasos": [
               "Crea `revision.sh` con las dos primeras secciones y dale permiso con `chmod +x`.",
-              "Añade la sección de servicios con el bucle `for`.",
+              "Añade la sección de servicios con el bucle `for` y la comprobación de `ufw`. Compara su resultado con `sudo ufw status`.",
               "Ejecuta `./revision.sh` y revisa la salida en pantalla.",
               "Abre el registro con `less \"$HOME\"/revision_*.log` y localiza la sección de Servicios.",
               "Cambia la lista de servicios para comprobar `nginx` además de `ssh` y explica en una frase por qué un resultado inactivo puede ser normal."
@@ -343,7 +347,7 @@
         {
           "id": "f04-m2-l1",
           "titulo": "Tipos, condicionales y bucles",
-          "minutos": 55,
+          "minutos": 75,
           "objetivo": "Al terminar podrás escribir programas Python sencillos con variables de distintos tipos, condicionales y bucles.",
           "contenido": [
             {
@@ -425,7 +429,7 @@
         {
           "id": "f04-m2-l2",
           "titulo": "Funciones, listas y diccionarios",
-          "minutos": 60,
+          "minutos": 80,
           "objetivo": "Al terminar podrás escribir funciones con parámetros y organizar datos en listas y diccionarios.",
           "contenido": [
             {
@@ -512,7 +516,7 @@
         {
           "id": "f04-m2-l3",
           "titulo": "Archivos, errores y módulos",
-          "minutos": 60,
+          "minutos": 80,
           "objetivo": "Al terminar podrás leer y escribir archivos de forma segura, capturar errores concretos con try y usar módulos de la biblioteca estándar.",
           "contenido": [
             {

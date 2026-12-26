@@ -226,3 +226,31 @@ test('importar: rechaza una versión futura', () => {
   assert.equal(r.ok, false);
   assert.equal(r.futura, true);
 });
+
+test('quiz de fase: sin repetir, repartido entre módulos y con previas solo de lo ya empezado', () => {
+  const plan = [0, 1, 2].map(n => ({
+    id: `f0${n}`,
+    modulos: [1, 2, 3].map(m => ({
+      id: `f0${n}-m${m}`, lecciones: [{ id: `f0${n}-m${m}-l1` }], quiz: [1, 2, 3, 4, 5].map(q => ({ p: `${n}-${m}-${q}` }))
+    }))
+  }));
+  const e = vacio();
+  const de = (lista, id) => lista.filter(x => x.fase.id === id);
+  assert.equal(de(L.preguntasDeFase(plan, 'f02', e), 'f02').length, 10); // nada empezado antes
+  L.marcarTerminada(e, 'f00-m1-l1', 45, HOY, 1);
+  L.marcarTerminada(e, 'f01-m2-l1', 45, HOY, 2);
+  const r = L.preguntasDeFase(plan, 'f02', e);
+  assert.equal(new Set(r.map(x => x.q.p)).size, 10);
+  assert.deepEqual(['f00-m1', 'f01-m2', 'f02-m1', 'f02-m2', 'f02-m3'].map(id => r.filter(x => x.modulo.id === id).length), [2, 2, 2, 2, 2]);
+  assert.equal(L.preguntasDeFase(plan, 'f00', e).length, 10);
+  assert.deepEqual(L.preguntasDeFase(plan, 'f99', e), []);
+});
+
+test('quiz de fase: se conserva al cargar; las copias antiguas valen y los ids ajenos se descartan', () => {
+  const intento = { fecha: HOY, aciertos: 8, total: 10, ts: 1 };
+  const r = L.limpiarEstado({ version: 1, quizzesFase: { f00: [intento], 'f00-m1': [intento] } }, HOY, null);
+  assert.deepEqual(r.estado.quizzesFase, { f00: [intento] });
+  assert.equal(r.descartados, 1);
+  assert.deepEqual(L.limpiarEstado({ version: 1 }, HOY, null).estado.quizzesFase, {});
+  assert.equal(L.limpiarEstado({ version: 1, quizzesFase: { f00: [{ ...intento, aciertos: 11 }] } }, HOY, null).ok, false);
+});

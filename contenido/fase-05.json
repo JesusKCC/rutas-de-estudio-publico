@@ -249,11 +249,11 @@
             {
               "t": "code",
               "lang": "bash",
-              "x": "sudo ufw default deny incoming\nsudo ufw allow from 192.168.56.101 to any port 22 proto tcp\nsudo ufw enable\nsudo ufw status numbered"
+              "x": "sudo ufw default deny incoming\nsudo ufw allow from 192.168.56.101 to any port 22 proto tcp\nsudo ufw delete allow OpenSSH\nsudo ufw enable\nsudo ufw status numbered"
             },
             {
               "t": "nota",
-              "x": "Estas reglas unen ambos conceptos: añades una capa en el propio sistema (`ufw`) y verificas qué dirección IP exacta puede conectarse, sin abrir el puerto a toda la subred."
+              "x": "Estas reglas unen ambos conceptos: añades una capa en el propio sistema (`ufw`) y verificas qué dirección IP exacta puede conectarse, sin abrir el puerto a toda la subred. La línea `delete` retira la regla general `OpenSSH` que creaste en la fase de Linux: si se queda, cualquier equipo puede seguir entrando aunque exista la regla de `kali`."
             },
             {
               "t": "aviso",
@@ -265,7 +265,8 @@
             "pasos": [
               "Comprueba la dirección IP actual de `kali` ejecutando `ip -4 addr show` y anótala.",
               "En la consola local de `ubuntu`, revisa el firewall con `sudo ufw status` y fija la política entrante por defecto en denegar con `sudo ufw default deny incoming`.",
-              "Permite el puerto 22 solo desde la dirección IP de `kali` con `sudo ufw allow from IP_DE_KALI to any port 22 proto tcp` y activa el firewall con `sudo ufw enable`.",
+              "Permite el puerto 22 solo desde la dirección IP de `kali` con `sudo ufw allow from IP_DE_KALI to any port 22 proto tcp`.",
+              "Retira la regla general de la fase de Linux con `sudo ufw delete allow OpenSSH`, activa el firewall con `sudo ufw enable` y revisa `sudo ufw status numbered`. Si queda otra regla que abra el puerto 22, bórrala con `sudo ufw delete` y su número.",
               "Inicia sesión por SSH desde `kali` y comprueba en `ubuntu` las últimas líneas del registro con `sudo tail -n 15 /var/log/auth.log`.",
               "Si dispones de otra dirección IP en el laboratorio, comprueba que el intento al puerto 22 queda bloqueado cuando el origen no coincide con la regla."
             ],
@@ -369,7 +370,7 @@
         {
           "id": "f05-m2-l1",
           "titulo": "Cifrado simétrico y asimétrico",
-          "minutos": 45,
+          "minutos": 55,
           "objetivo": "Al terminar podrás elegir entre cifrado simétrico y asimétrico según el problema a resolver y cifrar archivos de prueba en tu laboratorio.",
           "contenido": [
             {
@@ -438,6 +439,22 @@
               "t": "code",
               "lang": "bash",
               "x": "# Cifrado y descifrado simétrico con AES-256 en laboratorio\nopenssl enc -aes-256-cbc -pbkdf2 -in notas.txt -out notas.enc\nopenssl enc -d -aes-256-cbc -pbkdf2 -in notas.enc -out notas_dec.txt"
+            },
+            {
+              "t": "h",
+              "x": "Cifrar no basta: integridad y futuro"
+            },
+            {
+              "t": "p",
+              "x": "El modo **CBC** del ejemplo oculta el contenido, pero no avisa si alguien altera el archivo cifrado. El **cifrado autenticado** (AEAD, siglas en inglés de cifrado autenticado con datos asociados) resuelve las dos cosas: al descifrar comprueba una etiqueta y rechaza los datos si han cambiado. **AES-GCM** y **ChaCha20-Poly1305** funcionan así, y TLS 1.3 solo admite cifrados de este tipo. En un programa propio, elige siempre uno de ellos."
+            },
+            {
+              "t": "p",
+              "x": "RSA y ECC tienen otro límite: un ordenador cuántico suficientemente potente podría romperlos. Aún no existe, pero alguien puede guardar hoy tráfico cifrado para descifrarlo entonces. La **criptografía poscuántica** usa problemas matemáticos que se consideran resistentes. En agosto de 2024, NIST publicó dos estándares principales: **ML-KEM**, para acordar claves, y **ML-DSA**, para firmar."
+            },
+            {
+              "t": "nota",
+              "x": "El ejemplo usa CBC porque la orden `openssl enc` no admite modos autenticados como GCM. Sirve para aprender el concepto, no como modelo para proteger datos importantes."
             },
             {
               "t": "aviso",
@@ -545,7 +562,7 @@
               "Calcula sus resúmenes con `sha256sum a.txt b.txt` y observa que variar un carácter cambia toda la salida.",
               "Simula dos cuentas con la misma contraseña `ClaveLab2026` y distinta sal usando el formato de Linux: `openssl passwd -6 -salt salUno11 ClaveLab2026` y `openssl passwd -6 -salt salDos22 ClaveLab2026`.",
               "Compara ambas salidas y comprueba que los hashes finales no se parecen en nada.",
-              "Ejecuta `sudo grep ubuntu /etc/shadow` para localizar el identificador del algoritmo (verás `$y$` si usa yescrypt, el valor por defecto en Ubuntu reciente, o `$6$` si usa SHA-512), seguido de la sal y el hash que guarda el sistema."
+              "Ejecuta `sudo grep ubuntu /etc/shadow` para localizar el identificador del algoritmo (verás `$y$` si usa yescrypt, el valor por defecto en Ubuntu reciente, o `$6$` si usa sha512crypt), seguido de la sal y el hash que guarda el sistema."
             ],
             "comprobacion": "Verificas que `a.txt` y `b.txt` dan hashes completamente distintos y que `ClaveLab2026` con distinta sal produce cadenas diferentes en formato `/etc/shadow`."
           },
@@ -909,7 +926,7 @@
         {
           "id": "f05-m3-l3",
           "titulo": "Gestores de contraseñas y ataques a credenciales",
-          "minutos": 50,
+          "minutos": 60,
           "objetivo": "Al terminar podrás proteger credenciales con un gestor cifrado, diferenciar los ataques habituales contra contraseñas y localizar su rastro en registros.",
           "contenido": [
             {
@@ -927,6 +944,43 @@
             {
               "t": "p",
               "x": "Un **gestor de contraseñas** genera y guarda una clave larga, aleatoria y distinta para cada servicio dentro de una bóveda cifrada. Solo memorizas una **contraseña maestra** robusta —por ejemplo, una frase de paso con cinco palabras al azar— protegida además con **MFA** (autenticación multifactor). Muchos gestores rellenan la clave únicamente si el dominio coincide, evitando errores en sitios falsos."
+            },
+            {
+              "t": "h",
+              "x": "Qué pide hoy una buena política de contraseñas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Aspecto",
+                "Criterio de NIST (SP 800-63B-4, 2025)"
+              ],
+              "filas": [
+                [
+                  "Longitud",
+                  "Mínimo 15 caracteres si es el único factor; mínimo 8 si se usa junto con MFA"
+                ],
+                [
+                  "Composición",
+                  "No obligar a mezclar mayúsculas, números y símbolos"
+                ],
+                [
+                  "Cambio",
+                  "No exigirlo cada cierto tiempo; sí cuando haya indicios de robo"
+                ],
+                [
+                  "Lista de bloqueo",
+                  "Rechazar claves comunes, previsibles o ya filtradas"
+                ],
+                [
+                  "Gestores",
+                  "Permitir su uso y el autorrelleno"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Estas reglas corrigen costumbres antiguas: obligar a cambiar la clave cada tres meses produce `Invierno2026!` y luego `Primavera2026!`. Las **passkeys** van un paso más allá: sustituyen la contraseña por un par de claves criptográficas ligado al dominio del servicio, como las llaves FIDO2 que ya viste. No hay secreto que escribir en una página falsa ni que robar de la base de datos del sitio."
             },
             {
               "t": "h",
@@ -998,7 +1052,7 @@
           "recursos": [
             "incibe",
             "owasp-cheatsheets",
-            "tryhackme"
+            "nist-800-63b"
           ]
         }
       ],
@@ -1138,13 +1192,17 @@
                 ],
                 [
                   "DKIM (DomainKeys Identified Mail)",
-                  "Firma criptográfica que prueba que el correo no cambió en tránsito"
+                  "Firma criptográfica que prueba qué dominio firmó el correo y que lo firmado no cambió en tránsito"
                 ],
                 [
                   "DMARC (Domain-based Message Authentication, Reporting, and Conformance)",
-                  "Qué hacer si fallan SPF o DKIM: vigilar, aislar o rechazar"
+                  "Que SPF o DKIM pase para el mismo dominio que ve el usuario en `From`; si ninguno lo logra, indica si vigilar, aislar o rechazar"
                 ]
               ]
+            },
+            {
+              "t": "p",
+              "x": "La clave de **DMARC** es la **alineación**. No basta con que SPF pase: un estafador puede enviar desde su propio dominio, con su SPF correcto, y poner el de tu banco en `From`. DMARC lo detecta porque los dos dominios no coinciden. Al revés, basta con que uno de los dos controles pase y esté alineado: un correo reenviado puede fallar en SPF y seguir siendo válido por DKIM."
             },
             {
               "t": "code",
@@ -1166,9 +1224,9 @@
               "Abre la terminal en tu VM `kali` y crea una carpeta de práctica con `mkdir -p ~/lab_phishing && cd ~/lab_phishing`.",
               "Crea el archivo `aviso_falso.eml` con cuatro líneas: `From: soporte@miempresa.local`, `Return-Path: <alerta@externo-prueba.local>`, `Reply-To: cobrar@otro-dominio.local` y `Authentication-Results: mx.local; spf=fail; dkim=none`.",
               "Filtra las cabeceras de identidad ejecutando `grep -iE '^(From|Return-Path|Reply-To|Authentication-Results):' aviso_falso.eml`.",
-              "Anota en tu cuaderno qué dos incoherencias demuestran la suplantación y qué política DMARC impediría su entrega."
+              "Anota en tu cuaderno qué dos incoherencias demuestran la suplantación y qué política DMARC impediría su entrega. Explica qué diría DMARC si el SPF de `externo-prueba.local` hubiera pasado."
             ],
-            "comprobacion": "La terminal muestra las cuatro cabeceras y puedes explicar por qué el fallo de SPF junto con el `Return-Path` distinto delatan el engaño."
+            "comprobacion": "La terminal muestra las cuatro cabeceras y puedes explicar por qué el fallo de SPF junto con el `Return-Path` distinto delatan el engaño, y por qué DMARC fallaría aunque ese SPF pasara: no está alineado con `From`."
           },
           "recursos": [
             "incibe",
@@ -1424,7 +1482,7 @@
         },
         {
           "f": "¿Qué indican SPF, DKIM y DMARC en el correo?",
-          "r": "SPF lista los servidores autorizados a enviar, DKIM firma criptográficamente el mensaje y DMARC define qué hacer si esas comprobaciones fallan."
+          "r": "SPF lista los servidores autorizados a enviar y DKIM firma el mensaje. DMARC exige que al menos uno pase y coincida con el dominio de From, y define qué hacer si no."
         },
         {
           "f": "¿Qué es un ataque BEC (compromiso de correo corporativo)?",
@@ -2129,12 +2187,12 @@
           "p": "¿Qué distingue al responsable del encargado del tratamiento de datos?",
           "o": [
             "El responsable programa el sistema; el encargado compra el equipo",
-            "El responsable decide para qué se usan; el encargado los trata por su cuenta",
+            "El responsable decide para qué se usan; el encargado los trata por cuenta del responsable",
             "El responsable es externo y el encargado siempre es interno",
             "No hay diferencia: son dos nombres del mismo papel"
           ],
           "c": 1,
-          "e": "Quien determina la finalidad es el responsable."
+          "e": "Quien determina la finalidad es el responsable. El encargado actúa siguiendo sus instrucciones."
         }
       ],
       "tarjetas": [

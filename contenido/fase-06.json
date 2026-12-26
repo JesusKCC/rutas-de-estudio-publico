@@ -227,7 +227,7 @@
         {
           "id": "f06-m1-l3",
           "titulo": "Interceptar tráfico con Burp Suite",
-          "minutos": 50,
+          "minutos": 65,
           "objetivo": "Al terminar podrás configurar Burp Suite como proxy en Kali para capturar, inspeccionar y reenviar una petición HTTP hacia tu laboratorio.",
           "contenido": [
             {
@@ -276,6 +276,23 @@
               "x": "En defensa, las ráfagas de peticiones modificadas desde **Repeater** dejan huella en los registros del servidor (códigos `400`, `403` o `500` repetidos) y suelen disparar alertas en un **WAF** (Cortafuegos de Aplicaciones Web)."
             },
             {
+              "t": "h",
+              "x": "Preparar las aplicaciones del resto de la fase"
+            },
+            {
+              "t": "p",
+              "x": "La DVWA de Metasploitable 2 es muy antigua y le faltan ejemplos de código seguro. Kali ofrece paquetes de una DVWA actual y de OWASP Juice Shop. Ambas se abren solo dentro de `kali`, en `127.0.0.1`, así que no quedan expuestas a la red. Para instalarlas, apaga Metasploitable 2 y conecta un momento el adaptador NAT."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "sudo apt update && sudo apt install -y dvwa juice-shop\ndvwa-start          # DVWA en 127.0.0.1, puerto 42001 (admin / password)\njuice-shop-start    # Juice Shop en 127.0.0.1, puerto 42000\n# Al terminar: dvwa-stop y juice-shop-stop"
+            },
+            {
+              "t": "nota",
+              "x": "Usa el navegador integrado de Burp para estas dos aplicaciones: Firefox no envía al proxy las direcciones locales como `127.0.0.1` si no cambias su configuración."
+            },
+            {
               "t": "aviso",
               "x": "Usa Burp Suite únicamente contra tu laboratorio aislado (`192.168.56.0/24`, como Metasploitable 2, DVWA o Juice Shop) o en plataformas autorizadas. Interceptar o alterar peticiones en aplicaciones ajenas sin permiso escrito es ilegal."
             }
@@ -288,9 +305,10 @@
               "Abre el navegador integrado de Burp desde Proxy > Intercept o configura Firefox en `kali` para usar `127.0.0.1:8080` como proxy HTTP.",
               "Activa la intercepción, visita la página de DVWA en Metasploitable 2 (`192.168.56.0/24`) y observa la petición detenida; pulsa Forward para dejarla pasar.",
               "Desactiva la intercepción, entra en el historial HTTP, selecciona una petición `GET` a DVWA y envíala a Repeater con `Ctrl+R`.",
-              "En Repeater, cambia el valor de la cabecera `User-Agent` por `Prueba-Lab` y pulsa Send para observar la respuesta del servidor."
+              "En Repeater, cambia el valor de la cabecera `User-Agent` por `Prueba-Lab` y pulsa Send para observar la respuesta del servidor.",
+              "Apaga Metasploitable 2, conecta el NAT, instala DVWA y Juice Shop como en la lección y vuelve a desconectarlo. Abre ambas en el navegador integrado de Burp y, en DVWA, crea la base de datos si te lo pide."
             ],
-            "comprobacion": "Ves la petición capturada en el historial HTTP de Burp Suite y recibes una respuesta HTTP 200 o 302 en el panel derecho de Repeater tras modificar la cabecera."
+            "comprobacion": "Ves la petición capturada en el historial HTTP de Burp Suite y recibes una respuesta HTTP 200 o 302 en el panel derecho de Repeater tras modificar la cabecera. DVWA y Juice Shop se abren en los puertos 42001 y 42000 de `kali`."
           },
           "recursos": [
             "portswigger",
@@ -459,13 +477,13 @@
           "practica": {
             "titulo": "Analizar consultas seguras frente a concatenadas en DVWA",
             "pasos": [
-              "Inicia tu máquina Kali y verifica en VirtualBox que estás en la red aislada `192.168.56.0/24` junto a DVWA.",
-              "Accede a DVWA desde el navegador configurado con Burp Suite dejando el historial de tráfico activo.",
-              "Abre el módulo de pruebas de consultas en nivel bajo, envía un identificador numérico válido y observa en Burp Suite cómo viaja el parámetro.",
-              "Abre la vista de código fuente de DVWA y compara la versión vulnerable que concatena cadenas con la versión segura que parametriza la consulta.",
-              "Cambia la seguridad de DVWA a nivel alto y repite la observación para comprobar cómo cambia la validación de entrada."
+              "Inicia tu máquina Kali con el NAT desconectado y arranca la DVWA que instalaste en ella con `dvwa-start`. No uses la de Metasploitable 2: es más antigua y no incluye la versión parametrizada.",
+              "Abre DVWA, en el puerto 42001 de `127.0.0.1`, con el navegador integrado de Burp Suite para que el tráfico quede en el historial.",
+              "Abre el módulo SQL Injection en nivel `low`, envía un identificador numérico válido y observa en Burp Suite cómo viaja el parámetro.",
+              "Abre la vista de código fuente del módulo y compara los niveles: `low` concatena la entrada; `impossible` usa `prepare` y `bindParam`.",
+              "Mira también el nivel `high`: el dato llega por otro camino, pero la consulta sigue concatenándolo. Explica en tus notas por qué eso dificulta el ataque sin corregir la causa."
             ],
-            "comprobacion": "Identificas en el código fuente de DVWA la diferencia exacta entre concatenar la entrada y utilizar consultas parametrizadas."
+            "comprobacion": "Identificas en el código fuente de DVWA la línea que concatena la entrada en `low` y `high`, y la que la separa con `bindParam` en `impossible`."
           },
           "recursos": [
             "owasp-cheatsheets",
@@ -549,7 +567,7 @@
           "practica": {
             "titulo": "Comprobar la codificación de salida en el laboratorio",
             "pasos": [
-              "Abre OWASP Juice Shop o DVWA dentro de tu red aislada `192.168.56.0/24`.",
+              "Arranca en `kali` Juice Shop con `juice-shop-start` o DVWA con `dvwa-start` y ábrela en el navegador integrado de Burp Suite.",
               "Introduce una cadena benigna con caracteres especiales como `<marcador_texto>` en un buscador o formulario de prueba.",
               "Abre las herramientas de desarrollo del navegador en la pestaña de elementos e inspecciona el código HTML generado.",
               "Comprueba si los signos menor y mayor aparecen escapados como entidades seguras o si el navegador intenta interpretarlos.",
@@ -635,8 +653,8 @@
           "practica": {
             "titulo": "Inspeccionar funciones de diagnóstico y validación en DVWA",
             "pasos": [
-              "Arranca DVWA en tu entorno de laboratorio aislado y selecciona el módulo de ejecución de comandos en nivel alto.",
-              "Revisa el código fuente desde la interfaz de DVWA para identificar cómo valida el formato de dirección IP mediante listas permitidas.",
+              "Arranca la DVWA de `kali` con `dvwa-start` y abre el módulo Command Injection en nivel `impossible`.",
+              "Revisa el código fuente desde la interfaz de DVWA y comprueba que exige cuatro números separados por puntos. Compáralo con el nivel `high`, que solo borra caracteres de una lista de prohibidos.",
               "Envía una dirección válida de tu red de laboratorio (`192.168.56.1`) y después una cadena con caracteres no permitidos.",
               "Observa en Burp Suite la respuesta del servidor y comprueba cómo rechaza el formato no válido antes de invocar al sistema."
             ],
@@ -802,11 +820,11 @@
             }
           ],
           "practica": {
-            "titulo": "Comprobar el control de acceso en DVWA o Juice Shop",
+            "titulo": "Comprobar el control de acceso en Juice Shop",
             "pasos": [
-              "Inicia tu máquina Kali y la aplicación vulnerable local (OWASP Juice Shop o DVWA) dentro de la red aislada 192.168.56.0/24.",
-              "Crea dos cuentas de prueba con privilegios normales e inicia sesión con la primera observando el tráfico en Burp Suite.",
-              "Localiza una petición que consulte un recurso propio mediante un identificador y comprueba en el servidor cómo responde al consultar el identificador de tu segunda cuenta de prueba.",
+              "Inicia tu máquina Kali con el NAT desconectado, arranca Juice Shop con `juice-shop-start` y ábrela en el puerto 42000 de `127.0.0.1` con el navegador integrado de Burp Suite.",
+              "Registra dos cuentas de prueba en la tienda, añade un producto distinto al carrito de cada una e inicia sesión con la primera.",
+              "Abre tu carrito, busca en el historial de Burp la petición que lo consulta por su número y envíala a Repeater. Cambia el número por el del carrito de tu segunda cuenta y observa la respuesta.",
               "Documenta qué validación faltó en el código del servidor para asociar el recurso con la sesión autenticada."
             ],
             "comprobacion": "Confirmas si el servidor entrega datos ajenos o bloquea la consulta con un código 403 Forbidden y dejas anotada la regla de autorización necesaria."
@@ -889,8 +907,8 @@
           "practica": {
             "titulo": "Analizar protecciones CSRF y validación de destinos en el laboratorio",
             "pasos": [
-              "Abre DVWA en tu red aislada 192.168.56.0/24 con nivel de seguridad bajo y observa la petición de cambio de contraseña desde Burp Suite o las herramientas del navegador.",
-              "Cambia el nivel de seguridad de DVWA a alto, repite la observación del formulario y localiza el token oculto generado por el servidor.",
+              "Arranca la DVWA de `kali` con `dvwa-start`, abre el módulo CSRF en nivel `low` y observa la petición de cambio de contraseña desde Burp Suite o las herramientas del navegador.",
+              "Cambia el nivel a `high`, repite la observación y localiza en el formulario el campo oculto `user_token` que genera el servidor.",
               "Completa un laboratorio introductorio de SSRF en PortSwigger observando qué parámetro recibe la dirección y por qué el servidor accede a un recurso interno.",
               "Redacta en tus notas las comprobaciones que añadirías en el servidor para bloquear peticiones externas no deseadas y direcciones privadas."
             ],
@@ -905,7 +923,7 @@
         {
           "id": "f06-m3-l3",
           "titulo": "Configuraciones inseguras y componentes vulnerables",
-          "minutos": 40,
+          "minutos": 50,
           "objetivo": "Al terminar podrás detectar configuraciones inseguras frecuentes en servidores web y localizar componentes desactualizados con vulnerabilidades conocidas.",
           "contenido": [
             {
@@ -970,6 +988,43 @@
                   "Actualizar el paquete y automatizar alertas de dependencias"
                 ]
               ]
+            },
+            {
+              "t": "h",
+              "x": "Dónde encaja en el OWASP Top 10 de 2025"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Categoría",
+                "Qué recoge de esta fase"
+              ],
+              "filas": [
+                [
+                  "A01 Control de acceso roto",
+                  "IDOR y, desde esta edición, también SSRF"
+                ],
+                [
+                  "A02 Configuración de seguridad incorrecta",
+                  "Cuentas predeterminadas, listados y CORS abierto"
+                ],
+                [
+                  "A03 Fallos en la cadena de suministro de software",
+                  "Componentes vulnerables, y además cómo se obtienen, construyen y distribuyen"
+                ],
+                [
+                  "A05 Inyección",
+                  "SQL, comandos y XSS"
+                ],
+                [
+                  "A10 Mal manejo de condiciones excepcionales",
+                  "Errores que revelan datos o que dejan pasar cuando algo falla"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Dos ideas son nuevas respecto a la edición de 2021. La **cadena de suministro** va más allá de parchear: importa también de dónde viene cada paquete y quién puede alterar tu proceso de construcción. Y un programa debe **fallar de forma segura**: si la comprobación de permisos da un error, la respuesta correcta es denegar, no continuar."
             },
             {
               "t": "nota",
@@ -1178,7 +1233,7 @@
         {
           "id": "f06-m4-l2",
           "titulo": "Cabeceras de seguridad y CSP",
-          "minutos": 45,
+          "minutos": 55,
           "objetivo": "Al terminar podrás configurar e inspeccionar cabeceras de seguridad HTTP y una política CSP básica en un servidor web de laboratorio.",
           "contenido": [
             {
@@ -1252,11 +1307,13 @@
           "practica": {
             "titulo": "Configurar y comprobar cabeceras seguras en Nginx",
             "pasos": [
-              "En tu VM `ubuntu` dentro de la red aislada `192.168.56.0/24`, asegúrate de tener Nginx instalado y en ejecución.",
-              "Abre la configuración del sitio por defecto y añade dentro del bloque `server` las directivas `add_header X-Content-Type-Options \"nosniff\" always;` y `add_header Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none';\" always;`.",
+              "Con Metasploitable 2 apagada, conecta el NAT de `ubuntu`, instala el servidor con `sudo apt update && sudo apt install -y nginx` y desconecta el NAT.",
+              "Abre el puerto web solo para `kali` con `sudo ufw allow from IP_DE_KALI to any port 80 proto tcp`; sin esta regla, el cortafuegos bloqueará la prueba.",
+              "Abre `/etc/nginx/sites-available/default` y añade dentro del bloque `server` las directivas `add_header X-Content-Type-Options \"nosniff\" always;` y `add_header Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none';\" always;`.",
               "Comprueba que no haya errores de sintaxis con `sudo nginx -t` y aplica los cambios con `sudo systemctl reload nginx`.",
               "Desde tu VM `kali`, lanza `curl -I` contra la IP de `ubuntu` en el laboratorio para ver las cabeceras de respuesta.",
-              "Añade temporalmente un `<script>alert(1)</script>` en una página de prueba de Nginx, ábrela desde el navegador de `kali` y observa el aviso de bloqueo en la consola de desarrollo."
+              "Añade temporalmente un `<script>alert(1)</script>` en una página de prueba de Nginx, ábrela desde el navegador de `kali` y observa el aviso de bloqueo en la consola de desarrollo.",
+              "Al terminar, borra la página de prueba y retira la regla con `sudo ufw delete allow from IP_DE_KALI to any port 80 proto tcp`."
             ],
             "comprobacion": "La salida de `curl -I` incluye `X-Content-Type-Options: nosniff` y la cabecera `Content-Security-Policy`, y la consola del navegador informa del bloqueo del script en línea."
           },
@@ -1325,7 +1382,7 @@
             },
             {
               "t": "nota",
-              "x": "Anota siempre en qué entorno de prácticas verificaste el fallo, por ejemplo OWASP Juice Shop o DVWA en tu red `192.168.56.0/24`, y nunca incluyas contraseñas ni datos personales reales en las evidencias."
+              "x": "Anota siempre en qué entorno de prácticas verificaste el fallo, por ejemplo la DVWA o la Juice Shop instaladas en tu `kali`, y nunca incluyas contraseñas ni datos personales reales en las evidencias."
             },
             {
               "t": "aviso",
@@ -1335,7 +1392,7 @@
           "practica": {
             "titulo": "Redactar un informe reproducible de tu laboratorio",
             "pasos": [
-              "Inicia OWASP Juice Shop o DVWA en tu entorno aislado y reproduce un fallo ya visto en esta fase, como una inyección SQL básica o un XSS reflejado.",
+              "Arranca en `kali` Juice Shop o DVWA, con el NAT desconectado, y reproduce un fallo ya visto en esta fase, como una inyección SQL básica o un XSS reflejado.",
               "Captura con Burp Suite o `curl -i` la petición enviada y el fragmento de respuesta donde se aprecia el fallo.",
               "Crea un archivo `informe-hallazgo.md` en tu carpeta de trabajo con los cinco apartados: título, gravedad justificada, descripción, pasos para reproducir y recomendación.",
               "Incluye en la recomendación un ejemplo concreto de código seguro o cabecera de refuerzo adaptado al fallo encontrado.",

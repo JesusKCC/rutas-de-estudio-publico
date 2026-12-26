@@ -185,7 +185,7 @@
         {
           "id": "f00-m1-l3",
           "titulo": "Ética, ley y autorización por escrito",
-          "minutos": 40,
+          "minutos": 45,
           "objetivo": "Al terminar podrás explicar por qué ninguna prueba de seguridad se hace sin permiso escrito y enumerar lo que debe incluir ese permiso.",
           "contenido": [
             {
@@ -224,6 +224,26 @@
               "x": "Una prueba sin permiso no se convierte en legal porque el resultado sea útil, ni porque el sistema esté mal protegido. Si encuentras un fallo en un sistema ajeno, deja de tocarlo y comunícalo al responsable."
             },
             {
+              "t": "h",
+              "x": "Normas y códigos que conviene conocer"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**La ley de tu país**: es la que se te aplica. Búscala en el diario oficial o en la web del parlamento, no en un resumen de un foro.",
+                "**El Convenio de Budapest** sobre ciberdelincuencia (2001): tratado internacional que pide a los países que lo firman castigar, entre otras conductas, el acceso a un sistema sin tener derecho a ello.",
+                "**El código ético de la ACM**, una asociación profesional de informática: pide acceder a los sistemas solo con autorización o por un interés público que lo justifique. Un código ético no te protege ante la ley."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Si encuentras un fallo por casualidad"
+            },
+            {
+              "t": "p",
+              "x": "La **divulgación coordinada** consiste en avisar en privado a quien puede arreglarlo y acordar cuándo se hace público, para que haya tiempo de corregirlo. Muchas organizaciones indican a quién escribir en un archivo llamado `security.txt`, dentro de la carpeta `/.well-known/` de su web. Que ese archivo exista no te da permiso para hacer pruebas: solo dice cómo avisar."
+            },
+            {
               "t": "p",
               "x": "Tu laboratorio es distinto. Son máquinas que tú creas y que no están conectadas a nada ajeno. Esa es la regla de todo este curso: practicar solo en sistemas propios o en plataformas que lo autorizan, como las que verás en los recursos."
             }
@@ -235,13 +255,15 @@
               "Escribe el nombre de quien autoriza, que serás tú mismo, y la fecha.",
               "Lista las máquinas dentro del alcance por su nombre: Kali, Ubuntu Server y Metasploitable 2. Deja un hueco para la IP de cada una.",
               "Lista como fuera de alcance cualquier equipo de tu red doméstica.",
-              "Guarda el documento con el nombre alcance-laboratorio.txt. Completarás las IP al acabar el módulo 2."
+              "Guarda el documento con el nombre alcance-laboratorio.txt. Completarás las IP al acabar el módulo 2.",
+              "Busca el nombre de la ley de tu país que castiga el acceso no autorizado a sistemas y anótalo al final del documento, con la fuente oficial donde la encontraste."
             ],
-            "comprobacion": "El documento tiene autorización, fecha y máquinas dentro y fuera del alcance. Al acabar el módulo 2, vuelve a abrirlo y comprueba que las IP que anotes coinciden con las reales de tu laboratorio."
+            "comprobacion": "El documento tiene autorización, fecha, máquinas dentro y fuera del alcance y la ley de tu país con su fuente oficial. Al acabar el módulo 2, vuelve a abrirlo y comprueba que las IP que anotes coinciden con las reales de tu laboratorio."
           },
           "recursos": [
-            "cis",
-            "nist-csf"
+            "convenio-budapest",
+            "acm-etica",
+            "incibe"
           ]
         }
       ],
@@ -428,7 +450,7 @@
         {
           "id": "f00-m2-l2",
           "titulo": "Instalar Kali y Ubuntu Server",
-          "minutos": 60,
+          "minutos": 90,
           "objetivo": "Al terminar podrás crear dos máquinas virtuales, Kali y Ubuntu Server, y actualizarlas con una conexión NAT.",
           "contenido": [
             {
@@ -517,7 +539,7 @@
         {
           "id": "f00-m2-l3",
           "titulo": "Red aislada, Metasploitable 2 e instantáneas",
-          "minutos": 75,
+          "minutos": 90,
           "objetivo": "Al terminar podrás montar una red solo anfitrión, aislar el laboratorio y crear instantáneas de tus máquinas.",
           "contenido": [
             {
@@ -694,7 +716,7 @@
         {
           "id": "f00-m3-l1",
           "titulo": "Método de estudio y repaso espaciado",
-          "minutos": 40,
+          "minutos": 45,
           "objetivo": "Al terminar podrás organizar una semana de estudio con sesiones cortas y aplicar un sistema de repaso espaciado con cajas.",
           "contenido": [
             {
@@ -751,7 +773,7 @@
             {
               "t": "ul",
               "x": [
-                "Sesiones de 30 a 50 minutos, cuatro o cinco días por semana.",
+                "Sesiones de 30 a 60 minutos, de tres a cinco días por semana. Una lección larga puede ocupar dos sesiones.",
                 "Cada sesión: un tema nuevo, después un repaso de tarjetas pendientes.",
                 "Un día a la semana sin contenido nuevo, solo repaso y práctica libre."
               ]
@@ -761,6 +783,39 @@
               "x": "Estudiar cuatro horas un domingo y no volver a tocar el tema hasta el siguiente es el método que más olvido produce. Mejor poco y frecuente."
             },
             {
+              "t": "h",
+              "x": "Cuánto tiempo te va a llevar"
+            },
+            {
+              "t": "p",
+              "x": "Las lecciones suman unas 104 horas. A eso hay que añadir los 11 proyectos (calcula de 2 a 4 horas cada uno), los repasos y los ratos en que algo no funciona. Una previsión prudente ronda las 160 horas en total. Es una orientación, no una medida: si empiezas de cero, algunas prácticas te llevarán el doble."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Horas por semana",
+                "Duración aproximada"
+              ],
+              "filas": [
+                [
+                  "3",
+                  "Un año"
+                ],
+                [
+                  "6",
+                  "Seis o siete meses"
+                ],
+                [
+                  "10",
+                  "Cuatro meses"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La fecha de «Fin estimado» de la aplicación cuenta solo las lecciones. Para una fecha realista, añade más o menos la mitad del tiempo que te indique, y revísala al terminar cada fase con tus minutos reales."
+            },
+            {
               "t": "nota",
               "x": "Si una tarjeta te cuesta siempre, no la abandones: escribe una versión más corta o un ejemplo propio para entenderla mejor."
             }
@@ -768,13 +823,13 @@
           "practica": {
             "titulo": "Monta tu semana y tus primeras tarjetas",
             "pasos": [
-              "Elige tres días de la semana y una hora fija para estudiar.",
+              "Elige de tres a cinco días de la semana y una hora fija para estudiar. Pon esos días y tus horas reales en Ajustes.",
               "Escribe en una hoja qué harás en cada sesión: contenido nuevo y repaso.",
               "Crea diez tarjetas con términos de esta fase, una pregunta en un lado y la respuesta en el otro.",
               "Colócalas en la caja 1 y repasa las tarjetas de la caja que toque cada día.",
               "Al final de la semana, cuenta cuántas tarjetas avanzaron de caja."
             ],
-            "comprobacion": "Tienes un horario semanal escrito y diez tarjetas repartidas en cajas. Al final de la semana, algunas han subido de caja y las falladas han vuelto a la 1."
+            "comprobacion": "Tienes un horario semanal escrito, con las mismas horas que en Ajustes, y diez tarjetas repartidas en cajas. Al final de la semana, algunas han subido de caja y las falladas han vuelto a la 1."
           },
           "recursos": [
             "anki"

@@ -169,6 +169,8 @@ test('todos los cursos: se pintan las vistas, lecciones, quizzes y proyectos', (
     }
     for (const f of curso.fases) {
       visitar('/ruta/' + f.id);
+      visitar('/quizfase/' + f.id);
+      assert.equal(app.todos('button').length, 4);
       visitar('/proyecto/' + f.id);
       assert.equal(app.todos('h1')[0].textContent, f.proyecto.titulo);
       for (const m of f.modulos) {
@@ -188,7 +190,7 @@ test('rutas desconocidas: curso o vista que no existen', () => {
   assert.ok(app.texto().includes('Ese curso no existe'));
   assert.equal(app.$('menu').hidden, true);
   assert.equal(app.$('ir-cursos').hidden, false);
-  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/constructor']) {
+  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/quizfase/f99', '#/cyber/constructor']) {
     app.ir(hash);
     assert.ok(app.texto().includes('Esa página no existe'), hash);
     revisarEnlaces(app, 'cyber');
@@ -321,4 +323,30 @@ test('datos guardados antes del cambio, datos dañados y otra pestaña', () => {
   app.almacen['ciberruta.v1'] = JSON.stringify({ version: 1 });
   app.otraPestana('ciberruta.v1');
   assert.ok(!app.texto().includes('1 de '));
+});
+
+test('quiz de fase: diez preguntas, qué repasar, y el resultado aparece en Ruta y Progreso', () => {
+  const app = ejemplar().arrancar('#/cyber/leccion/f00-m1-l1');
+  app.pulsar('Marcar como terminada');
+  app.ir('#/cyber/quizfase/f01');
+  const preguntas = new Map(app.ventana.CURSOS[0].fases.flatMap(f => f.modulos.flatMap(m => m.quiz.map(q => [q.p.replace(/\*\*|`/g, ''), q]))));
+  let previas = 0;
+  for (let i = 0; i < 10; i++) {
+    if (app.texto().includes('repaso de la fase 0')) previas++;
+    const q = preguntas.get(app.todos('h2')[0].textContent);
+    const buena = q.o[q.c].replace(/\*\*|`/g, '');
+    const opcion = app.todos('button').find(b => (b.textContent === buena) === (i > 0)); // falla solo la primera
+    opcion.emitir('click');
+    app.pulsar(i === 9 ? 'Ver resultado' : 'Siguiente pregunta');
+  }
+  assert.equal(previas, 4);
+  assert.ok(app.texto().includes('9 de 10: aprobado'));
+  assert.ok(app.texto().includes('Qué repasar'));
+  const [intento] = JSON.parse(app.almacen['ciberruta.v1']).quizzesFase.f01;
+  assert.deepEqual([intento.aciertos, intento.total], [9, 10]);
+  app.ir('#/cyber/ruta');
+  assert.ok(app.texto().includes('Mejor resultado: 9 de 10'));
+  app.ir('#/cyber/progreso');
+  assert.ok(app.texto().includes('9/10'));
+  revisarEnlaces(app, 'cyber');
 });

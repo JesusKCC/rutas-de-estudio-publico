@@ -106,7 +106,7 @@
         {
           "id": "f07-m1-l2",
           "titulo": "Eventos de Windows y Sysmon",
-          "minutos": 45,
+          "minutos": 60,
           "objetivo": "Al terminar podrás interpretar los identificadores de evento clave de Windows, explicar qué añade Sysmon y consultar eventos concretos con PowerShell.",
           "contenido": [
             {
@@ -142,7 +142,7 @@
                   "Security",
                   "`4688`",
                   "Proceso creado",
-                  "Indica el programa lanzado y su línea de comandos"
+                  "Indica el programa lanzado; hay que activar antes su auditoría, y aparte la línea de comandos"
                 ],
                 [
                   "Security",
@@ -174,7 +174,7 @@
               "t": "ul",
               "x": [
                 "**Sysmon ID 1 (Creación de proceso)**: registra ruta, argumentos, **PID** (Process Identifier, identificador de proceso), **PPID** (Parent Process Identifier, proceso padre) y huella **SHA-256** (Secure Hash Algorithm 256-bit).",
-                "**Sysmon ID 3 (Conexión de red)**: asocia una IP y un puerto de destino al ejecutable que abrió el tráfico.",
+                "**Sysmon ID 3 (Conexión de red)**: asocia una IP y un puerto de destino al ejecutable que abrió el tráfico. Viene desactivado: se activa en el archivo de configuración.",
                 "**Sysmon ID 11 y 13**: anotan creación de archivos (`11`) y cambios en valores del Registro (`13`).",
                 "**Sysmon ID 22 (Consulta DNS)**: muestra qué proceso consultó cada dominio."
               ]
@@ -182,6 +182,19 @@
             {
               "t": "p",
               "x": "Ejemplo concreto: si `winword.exe` figura como proceso padre (`ParentImage`) lanzando `powershell.exe` con comandos codificados, Sysmon ID 1 lo delata al instante, aunque el usuario tuviera permiso para usar PowerShell."
+            },
+            {
+              "t": "h",
+              "x": "Instalar Sysmon o usar la vía ligera"
+            },
+            {
+              "t": "p",
+              "x": "La versión actual de Sysmon exige Windows 11 o Windows Server 2019 en adelante. Si tu anfitrión lo cumple, descárgala de la página oficial enlazada en los recursos, descomprímela y ejecuta en PowerShell como administrador, dentro de esa carpeta, la primera orden. Si tienes Windows 10, usa la vía ligera: la segunda activa el evento `4688` del propio Windows."
+            },
+            {
+              "t": "code",
+              "lang": "powershell",
+              "x": "# Con Windows 11: instalar Sysmon (para quitarlo: .\\Sysmon64.exe -u)\n.\\Sysmon64.exe -accepteula -i\n\n# Vía ligera: auditar la creación de procesos (para quitarlo: /success:disable)\nauditpol /set /subcategory:\"{0CCE922B-69AE-11D9-BED3-505054503030}\" /success:enable"
             },
             {
               "t": "h",
@@ -199,6 +212,10 @@
             {
               "t": "nota",
               "x": "Para consultar el canal `Security` necesitas ejecutar PowerShell como administrador."
+            },
+            {
+              "t": "aviso",
+              "x": "La línea de comandos de un proceso puede contener contraseñas, y quien lea el registro las verá. Actívala solo si la necesitas y no publiques esos eventos sin revisarlos."
             }
           ],
           "practica": {
@@ -208,9 +225,10 @@
               "Consulta los cinco inicios de sesión exitosos más recientes ejecutando `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624} -MaxEvents 5 | Format-List TimeCreated, Message`.",
               "Localiza el campo `Tipo de inicio de sesión` (`Logon Type`) en la salida e identifica qué número corresponde a tu sesión local.",
               "Revisa los servicios instalados recientemente en el canal `System` con `Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045} -MaxEvents 5`.",
-              "Comprueba si hay intentos fallidos recientes cambiando `Id=4624` por `Id=4625` en la consulta sobre el canal `Security`."
+              "Comprueba si hay intentos fallidos recientes cambiando `Id=4624` por `Id=4625` en la consulta sobre el canal `Security`.",
+              "Instala Sysmon o activa la vía ligera, abre el Bloc de notas y busca su evento: con Sysmon, `Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=1} -MaxEvents 5`; con la vía ligera, `Id=4688` en el canal `Security`."
             ],
-            "comprobacion": "Obtienes los eventos ordenados con su fecha y hora, identificas el `Logon Type` en `4624` y visualizas el historial del evento `7045` sin errores de acceso."
+            "comprobacion": "Obtienes los eventos ordenados con su fecha y hora, identificas el `Logon Type` en `4624` visualizas el historial del evento `7045` y encuentras el evento de creación de proceso de `notepad.exe`."
           },
           "recursos": [
             "sysmon",
@@ -220,7 +238,7 @@
         {
           "id": "f07-m1-l3",
           "titulo": "Qué hace un SIEM y consultas básicas",
-          "minutos": 50,
+          "minutos": 75,
           "objetivo": "Al terminar podrás explicar cómo recolecta, normaliza y correlaciona eventos un SIEM y escribir consultas básicas de filtrado y agrupación.",
           "contenido": [
             {
@@ -291,6 +309,38 @@
               ]
             },
             {
+              "t": "h",
+              "x": "Montar tu SIEM: dos vías"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Vía",
+                "Qué necesitas",
+                "Qué haces"
+              ],
+              "filas": [
+                [
+                  "Completa: Wazuh",
+                  "Una máquina virtual aparte con 4 procesadores virtuales, 8 GB de RAM y 120 GB de disco recomendados, además de lo que use tu Windows",
+                  "Sigue la guía de inicio rápido enlazada: instala el servidor en un solo equipo y después un agente en `ubuntu` y otro en Windows"
+                ],
+                [
+                  "Ligera: registros reunidos",
+                  "Nada nuevo",
+                  "Copias los registros de cada equipo a una carpeta de `kali` y buscas en todos a la vez con `grep`, `sort` y `uniq`"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Elige según tu equipo, no según tu ambición: con 16 GB de RAM o menos, la vía ligera es la sensata. Enseña la misma lógica (reunir, filtrar, agrupar y correlacionar) y sirve para el proyecto de la fase. Para ver un SIEM real sin instalarlo, usa una sala guiada de las plataformas enlazadas."
+            },
+            {
+              "t": "nota",
+              "x": "Instala Wazuh con el adaptador NAT conectado y Metasploitable 2 apagada. Crea una instantánea antes y vuelve a la red solo anfitrión al terminar."
+            },
+            {
               "t": "aviso",
               "x": "Un SIEM sin ajuste continuo genera cientos de falsos positivos diarios hasta que el equipo ignora las alertas. Vigila también el estado de los agentes: un agente caído te deja ciego sin avisar."
             }
@@ -302,9 +352,11 @@
               "En `ubuntu`, filtra solo los eventos de autenticación relevantes como haría un SIEM ejecutando `sudo grep -E 'Failed password|Accepted' /var/log/auth.log | tail -n 10`.",
               "Agrupa y cuenta cuántas veces aparece cada dirección IP en los fallos con `sudo grep 'Failed password' /var/log/auth.log | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr`.",
               "Comprueba en la salida cronológica del segundo paso si la IP con mayor número de fallos consiguió después un registro `Accepted`.",
-              "Redacta en tus notas una regla de correlación en una frase indicando condición, umbral de intentos, ventana de tiempo y severidad."
+              "Redacta en tus notas una regla de correlación en una frase indicando condición, umbral de intentos, ventana de tiempo y severidad.",
+              "Reúne los registros: desde `kali`, crea la carpeta `siem` y copia en ella el registro de `ubuntu` con `ssh USUARIO@IP_DE_UBUNTU \"grep sshd /var/log/auth.log\" > siem/ubuntu.log`. Tu usuario debe pertenecer al grupo `adm` para leerlo.",
+              "Si elegiste la vía completa, busca los mismos fallos en el panel de Wazuh y compara el recuento con el tuyo."
             ],
-            "comprobacion": "Ves en el conteo agrupado al menos 4 fallos asociados a la IP de `kali` y verificas en la secuencia temporal que el evento `Accepted` aparece inmediatamente después."
+            "comprobacion": "Ves en el conteo agrupado al menos 4 fallos asociados a la IP de `kali` y verificas en la secuencia temporal que el evento `Accepted` aparece inmediatamente después. El archivo `siem/ubuntu.log` contiene esas mismas líneas."
           },
           "recursos": [
             "wazuh",
@@ -505,11 +557,11 @@
             {
               "t": "code",
               "lang": "yaml",
-              "x": "title: Interprete lanzado por servidor web\nstatus: experimental\nlogsource:\n  product: linux\n  service: auditd\ndetection:\n  selection:\n    exe|endswith: '/bash'\n    parent_exe|endswith: '/apache2'\n  condition: selection\nlevel: high"
+              "x": "title: Interprete lanzado por servidor web\nstatus: experimental\nlogsource:\n  product: linux\n  category: process_creation\ndetection:\n  selection:\n    ParentImage|endswith: '/apache2'\n    Image|endswith: '/bash'\n  condition: selection\nlevel: high"
             },
             {
               "t": "p",
-              "x": "Esta regla vigila si el servicio web en Linux ejecuta un intérprete de comandos, un comportamiento anómalo que suele aparecer tras explotar un fallo en una aplicación web. El modificador `endswith` comprueba únicamente el final de la ruta del binario, evitando que la regla falle si cambia el directorio base."
+              "x": "Esta regla vigila si el servicio web en Linux ejecuta un intérprete de comandos, un comportamiento anómalo que suele aparecer tras explotar un fallo en una aplicación web. El modificador `endswith` comprueba únicamente el final de la ruta del binario, evitando que la regla falle si cambia el directorio base. `process_creation` es la categoría de Sigma para procesos nuevos, y en ella el programa se llama `Image` y su proceso padre, `ParentImage`. Usa siempre los nombres de su taxonomía: si inventas un campo, la regla no se podrá traducir."
             },
             {
               "t": "h",
@@ -738,7 +790,7 @@
             },
             {
               "t": "p",
-              "x": "El modelo del Instituto Nacional de Estándares y Tecnología (NIST, por sus siglas en inglés) organiza la respuesta en cuatro grandes fases continuas. La tercera agrupa tres tareas operativas que se encadenan hasta devolver la normalidad."
+              "x": "El modelo clásico del Instituto Nacional de Estándares y Tecnología (NIST, por sus siglas en inglés) organiza la respuesta en cuatro grandes fases. Sigue siendo la forma más clara de aprender el orden de trabajo. La tercera agrupa tres tareas operativas que se encadenan hasta devolver la normalidad."
             },
             {
               "t": "tabla",
@@ -772,6 +824,43 @@
             },
             {
               "t": "h",
+              "x": "Qué cambió en la guía actual"
+            },
+            {
+              "t": "p",
+              "x": "Ese ciclo viene de la revisión 2 de la guía SP 800-61, que NIST sustituyó en abril de 2025 por la revisión 3. La nueva ya no trata la respuesta como un ciclo aparte: la reparte entre las seis funciones de su Marco de Ciberseguridad (CSF 2.0), que viste en la fase 05."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fase clásica",
+                "Funciones del CSF 2.0"
+              ],
+              "filas": [
+                [
+                  "Preparación",
+                  "Gobernar, Identificar y Proteger"
+                ],
+                [
+                  "Detección y análisis",
+                  "Detectar y Responder"
+                ],
+                [
+                  "Contención, erradicación y recuperación",
+                  "Responder y Recuperar"
+                ],
+                [
+                  "Actividad posterior",
+                  "Identificar, en su categoría de Mejora"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Usa las cuatro fases para organizar tu trabajo y las funciones del CSF para hablar con el resto de la organización. En una entrevista, conviene saber que la revisión 2 está retirada."
+            },
+            {
+              "t": "h",
               "x": "Ejemplo práctico: de alerta a incidente"
             },
             {
@@ -798,7 +887,7 @@
             "titulo": "Clasificar alertas y preparar tu guía de respuesta",
             "pasos": [
               "Enciende tu máquina virtual ubuntu en la red solo anfitrión 192.168.56.0/24 y comprueba en VirtualBox que tienes una instantánea limpia previa.",
-              "Crea un archivo llamado plan_respuesta.md en tu carpeta de notas con las cuatro fases del ciclo de respuesta.",
+              "Crea un archivo llamado plan_respuesta.md en tu carpeta de notas con las cuatro fases del ciclo clásico y, junto a cada una, su función del CSF 2.0.",
               "Evalúa tres situaciones en ese archivo: un escaneo de puertos bloqueado por ufw, un acceso SSH exitoso fuera de horario y la caída de un servicio web por disco lleno.",
               "Escribe para cada caso si es evento o incidente, qué propiedad (confidencialidad, integridad o disponibilidad) se ve afectada y en qué fase actuarías primero."
             ],
@@ -807,7 +896,7 @@
           "recursos": [
             "incibe",
             "nist-csf",
-            "wazuh"
+            "nist-800-61"
           ]
         },
         {
@@ -831,11 +920,19 @@
             {
               "t": "code",
               "lang": "bash",
-              "x": "sudo ss -tulpn\nsudo ufw deny from 192.168.56.101 to any\nsudo usermod -L soporte"
+              "x": "sudo ss -tulpn\nsudo ufw prepend deny from 192.168.56.101\nsudo ufw status numbered\nsudo usermod -L -e 1 soporte\nsudo pkill -KILL -u soporte"
             },
             {
               "t": "p",
-              "x": "En este ejemplo sobre `ubuntu`, primero observas puertos y conexiones activas con `ss -tulpn`, luego bloqueas la dirección IP sospechosa en `ufw` y por último bloqueas la cuenta comprometida con `usermod -L` sin borrar todavía sus archivos ni su historial."
+              "x": "En este ejemplo sobre `ubuntu`, primero observas puertos y conexiones activas con `ss -tulpn`, luego bloqueas la dirección IP sospechosa en `ufw` y la cuenta comprometida con `usermod`, y por último cierras sus procesos con `pkill`, sin borrar todavía sus archivos ni su historial."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**El orden de las reglas importa**: `ufw` aplica la primera que coincide. Un `deny` normal se añade al final, detrás del `allow` de SSH que ya tenías, y no bloquearía nada. `prepend` lo coloca el primero.",
+                "**Bloquear la contraseña no basta**: `usermod -L` solo impide entrar con contraseña; una clave SSH seguiría sirviendo. Con `-e 1` la cuenta queda además caducada.",
+                "**Una sesión abierta puede sobrevivir a la regla nueva**: por eso se cierran los procesos del usuario y se comprueba con una conexión nueva. Anota antes qué procesos tenía, porque al cerrarlos pierdes esa evidencia."
+              ]
             },
             {
               "t": "h",
@@ -869,13 +966,15 @@
           "practica": {
             "titulo": "Simular contención, erradicación y recuperación en ubuntu",
             "pasos": [
-              "En ubuntu (red 192.168.56.0/24), crea un usuario temporal llamado prueba_ir y añade una tarea cron inofensiva que escriba la fecha cada minuto en /tmp/marca.txt.",
+              "En ubuntu (red 192.168.56.0/24), crea un usuario temporal con `sudo adduser prueba_ir` y añade con `sudo crontab -u prueba_ir -e` una tarea inofensiva que escriba la fecha cada minuto en /tmp/marca.txt.",
               "Desde kali, inicia una sesión SSH con prueba_ir hacia ubuntu para simular un acceso no autorizado en tu laboratorio.",
-              "En ubuntu, aplica contención: identifica la sesión activa con who o ss -tp, bloquea la IP de kali con sudo ufw deny from y bloquea la cuenta con sudo usermod -L prueba_ir.",
-              "Aplica erradicación eliminando la tarea cron creada, revisando el archivo authorized_keys de prueba_ir y borrando la cuenta temporal tras anotar las pruebas.",
-              "Retira la regla temporal de prueba en ufw si ya no la necesitas y verifica con systemctl status ssh que el servicio funciona con normalidad."
+              "Trabaja ahora en la consola de VirtualBox de ubuntu, no por SSH. Anota la sesión activa con `who` y `sudo ss -tp`, y los procesos con `ps -u prueba_ir`.",
+              "Aplica la contención: `sudo ufw prepend deny from IP_DE_KALI`, `sudo usermod -L -e 1 prueba_ir` y `sudo pkill -KILL -u prueba_ir`. Comprueba con `sudo ufw status numbered` que el `DENY` aparece antes que cualquier `ALLOW`.",
+              "Desde kali, intenta abrir una conexión SSH nueva y confirma que no responde.",
+              "Aplica la erradicación: elimina la tarea con `sudo crontab -r -u prueba_ir`, revisa si existe un archivo authorized_keys de prueba_ir y, tras anotar las pruebas, borra la cuenta con `sudo deluser --remove-home prueba_ir`.",
+              "Recupera el servicio: retira la regla con `sudo ufw delete deny from IP_DE_KALI` y entra desde kali con tu usuario habitual."
             ],
-            "comprobacion": "La sesión desde kali queda bloqueada, /tmp/marca.txt deja de recibir líneas nuevas y systemctl status ssh muestra el servicio activo sin errores."
+            "comprobacion": "La sesión abierta desde kali se cierra, una conexión nueva no responde mientras la regla está puesta, /tmp/marca.txt deja de recibir líneas y, al retirar la regla, tu usuario habitual vuelve a entrar por SSH."
           },
           "recursos": [
             "ubuntu-server",
@@ -1787,7 +1886,7 @@
     "titulo": "Simulacro de detección y respuesta a incidentes en el laboratorio",
     "descripcion": "Informe completo de respuesta a incidentes y paquete de detección reproducible a partir de actividad sospechosa simulada desde Kali hacia el servidor Ubuntu y el anfitrión Windows dentro de la red aislada 192.168.56.0/24, pensado para demostrar criterio de analista defensivo en tu portafolio.",
     "criterios": [
-      "Activas el registro avanzado con System Monitor (Sysmon) en el anfitrión Windows y envías sus eventos junto con los registros del servidor Ubuntu a un sistema de Gestión de Eventos e Información de Seguridad (SIEM) instalado en el laboratorio.",
+      "Registras la creación de procesos en el anfitrión Windows (con System Monitor, Sysmon, o con el evento 4688) y la reúnes con los registros del servidor Ubuntu en un punto central: un sistema de Gestión de Eventos e Información de Seguridad (SIEM) como Wazuh o, si tu equipo no llega, la carpeta de registros reunidos de la vía ligera. Indicas cuál usaste y por qué.",
       "Generas en la red solo anfitrión actividad controlada desde Kali (un escaneo de puertos e intentos fallidos de acceso por Secure Shell, SSH, o peticiones anómalas a una aplicación web del laboratorio) mezclada con actividad normal para simular tráfico real.",
       "Escribes al menos dos reglas de detección en formato Sigma vinculadas a técnicas de la matriz MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge) y realizas el triaje de alertas separando los incidentes reales de los falsos positivos.",
       "Ejecutas una contención reversible en el servidor Ubuntu bloqueando la dirección de origen con el cortafuegos Uncomplicated Firewall (UFW) o deshabilitando temporalmente la cuenta afectada, y compruebas que los servicios legítimos siguen disponibles.",

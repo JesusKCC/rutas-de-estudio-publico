@@ -273,7 +273,7 @@
             {
               "t": "code",
               "lang": "bash",
-              "x": "ip addr show dev eth0\nip route show"
+              "x": "ip -br addr\nip route show"
             },
             {
               "t": "p",
@@ -1297,7 +1297,7 @@
             },
             {
               "t": "p",
-              "x": "Al abrir Wireshark en Kali, selecciona la interfaz conectada a la red `192.168.56.0/24` (normalmente `eth0`). Si escoges una interfaz sin movimiento, no aparecerán paquetes. Al iniciar la captura verás tres paneles principales:"
+              "x": "Al abrir Wireshark en Kali, selecciona la interfaz conectada a la red `192.168.56.0/24` (suele ser `eth1`, porque `eth0` es el adaptador NAT). Para no adivinar, ejecuta `ip -br addr` y elige la que tenga una IP `192.168.56.x`. Si escoges una interfaz sin movimiento, no aparecerán paquetes. Al iniciar la captura verás tres paneles principales:"
             },
             {
               "t": "ul",
@@ -1364,7 +1364,7 @@
           "practica": {
             "titulo": "Capturar e inspeccionar tráfico ICMP y ARP en Kali",
             "pasos": [
-              "Abre Wireshark en Kali y haz doble clic sobre la interfaz conectada a `192.168.56.0/24` (habitualmente `eth0`) para empezar a capturar.",
+              "Abre Wireshark en Kali y haz doble clic sobre la interfaz conectada a `192.168.56.0/24` (la que muestra una IP `192.168.56.x` en `ip -br addr`) para empezar a capturar.",
               "Abre una terminal en Kali y lanza tres pings hacia Ubuntu o Metasploitable 2 con `ping -c 3` seguido de su IP.",
               "Pulsa el botón rojo de detener en Wireshark y escribe `icmp` en la barra de filtro de visualización pulsando Intro.",
               "Selecciona una trama de tipo Echo Request y despliega las secciones Ethernet, Internet Protocol Version 4 e ICMP en el panel central.",

@@ -123,6 +123,22 @@
             },
             {
               "t": "h",
+              "x": "Comprueba la versión del examen"
+            },
+            {
+              "t": "p",
+              "x": "Los exámenes se renuevan cada pocos años y un curso o libro antiguo puede preparar una versión que ya no existe. Dos ejemplos recientes: CompTIA lanzó la versión `SY0-801` de Security+ el 17 de noviembre de 2026, posterior a la `SY0-701`, e ISC2 cambió el temario de Certified in Cybersecurity el 1 de septiembre de 2026."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Anota el código del examen y la fecha de su temario antes de elegir materiales.",
+                "Comprueba que el libro, curso o simulador indique ese mismo código.",
+                "Si aún se ofrece la versión anterior, mira en la web oficial hasta qué día puedes presentarte."
+              ]
+            },
+            {
+              "t": "h",
               "x": "Criterios para elegir"
             },
             {
@@ -151,12 +167,12 @@
             "titulo": "Compara objetivos oficiales de dos certificaciones",
             "pasos": [
               "Abre la página oficial de la certificación de entrada desde el recurso enlazado.",
-              "Localiza el documento de objetivos o temario del examen.",
+              "Localiza el documento de objetivos o temario del examen y anota su código o versión y su fecha.",
               "Haz la misma búsqueda para la segunda certificación.",
               "Marca tres temas que ya dominas por tus prácticas y tres que te faltan.",
               "Decide cuál encaja mejor con tu camino y escribe el motivo."
             ],
-            "comprobacion": "Tienes dos listas de temas comparadas con tus prácticas, una decisión escrita y una frase que explica por qué la certificación elegida encaja con tu camino."
+            "comprobacion": "Tienes la versión y la fecha de cada examen, dos listas de temas comparadas con tus prácticas, una decisión escrita y una frase que explica por qué la certificación elegida encaja con tu camino."
           },
           "recursos": [
             "isc2-cc",
@@ -166,12 +182,12 @@
         {
           "id": "f10-m1-l3",
           "titulo": "Plan de los próximos seis meses",
-          "minutos": 45,
+          "minutos": 60,
           "objetivo": "Al terminar podrás redactar un plan de seis meses con objetivos mensuales medibles, horas semanales y criterios para revisarlo.",
           "contenido": [
             {
               "t": "p",
-              "x": "Un buen plan no es una lista de temas, sino una serie de objetivos que puedes comprobar. «Estudiar redes» no se puede verificar. «Dividir una red en subredes para 200 equipos y explicar cada cálculo» sí. Un plan de seis meses cabe en una página si cada mes tiene un entregable y una forma de comprobarlo."
+              "x": "Un buen plan no es una lista de temas, sino una serie de objetivos que puedes comprobar. «Estudiar redes» no se puede verificar. «Dividir una red en subredes para 200 equipos y explicar cada cálculo» sí. Un plan de seis meses cabe en una página si cada mes tiene un entregable y una forma de comprobarlo. Este plan empieza donde acaba el curso: no repite las fases, sino que profundiza en el camino que elegiste en la primera lección de este módulo."
             },
             {
               "t": "tabla",
@@ -183,35 +199,68 @@
               "filas": [
                 [
                   "1",
-                  "Repasar las fases 00 a 03 y resolver el laboratorio de Linux",
-                  "Una práctica documentada por fase"
+                  "Cerrar huecos: repetir sin ayuda las tres prácticas que peor te salieron",
+                  "Tres notas con el resultado y lo que fallaba antes"
                 ],
                 [
-                  "2",
-                  "Completar redes y el laboratorio de capturas",
-                  "Un análisis de tráfico con conclusiones"
-                ],
-                [
-                  "3",
-                  "Seguridad web con prácticas en un laboratorio",
-                  "Dos fallos explotados y corregidos en tu entorno"
+                  "2 y 3",
+                  "Profundizar en tu camino con una ruta guiada",
+                  "Ruta terminada y una práctica documentada por semana"
                 ],
                 [
                   "4",
-                  "Detección y respuesta con registros",
-                  "Una regla de detección probada"
+                  "Un proyecto propio de tu camino",
+                  "Un repositorio que otra persona puede reproducir"
                 ],
                 [
                   "5",
-                  "Preparar el portafolio",
-                  "Tres publicaciones revisadas"
+                  "Preparar la certificación elegida, si te conviene, y publicar",
+                  "Un simulacro del temario oficial y dos publicaciones revisadas"
                 ],
                 [
                   "6",
                   "Búsqueda de empleo y entrevistas simuladas",
-                  "Currículum final y cinco entrevistas practicadas"
+                  "Currículum adaptado a tres ofertas y cinco entrevistas practicadas"
                 ]
               ]
+            },
+            {
+              "t": "h",
+              "x": "Los meses 2 a 4 según tu camino"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Camino",
+                "Meses 2 y 3",
+                "Proyecto del mes 4"
+              ],
+              "filas": [
+                [
+                  "Defensa",
+                  "Retos de análisis en CyberDefenders y búsquedas en un SIEM",
+                  "Cinco reglas Sigma probadas, con sus falsos positivos explicados"
+                ],
+                [
+                  "Ofensiva",
+                  "Laboratorios de PortSwigger y una ruta de Hack The Box Academy o TryHackMe",
+                  "Informe completo de una máquina retirada o de tu laboratorio, con correcciones"
+                ],
+                [
+                  "Nube",
+                  "Ruta de identidad y registros en Microsoft Learn o AWS Skill Builder",
+                  "Un entorno pequeño con mínimo privilegio, alertas de gasto y registros activos"
+                ],
+                [
+                  "Gobierno",
+                  "NIST CSF 2.0 y gestión de riesgos aplicados a una empresa ficticia",
+                  "Registro de riesgos, dos políticas y un plan de auditoría"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "En la nube, algunos servicios cobran aunque no los uses. Configura una alerta de gasto antes de crear nada y borra los recursos al terminar cada práctica."
             },
             {
               "t": "h",
@@ -227,7 +276,7 @@
             },
             {
               "t": "p",
-              "x": "Un objetivo como «aprender criptografía este mes» no dice cuánto ni cómo sabrás que se cumplió. Versión mejorada: «explicar con mis palabras la diferencia entre cifrado simétrico y asimétrico, y resolver cinco ejercicios de la fase 05 sin ayuda». Si al final de mes puedes mostrar esos ejercicios, el objetivo se cumplió; si no, sabes exactamente qué falta."
+              "x": "Un objetivo como «aprender criptografía este mes» no dice cuánto ni cómo sabrás que se cumplió. Versión mejorada: «explicar con mis palabras la diferencia entre cifrado simétrico y asimétrico, y cifrar y descifrar un archivo con cada uno sin mirar los apuntes». Si al final de mes puedes mostrarlo, el objetivo se cumplió; si no, sabes exactamente qué falta."
             },
             {
               "t": "aviso",
@@ -238,7 +287,7 @@
             "titulo": "Escribe tu plan de seis meses",
             "pasos": [
               "Calcula tus horas semanales reales y escríbelas en una hoja.",
-              "Copia la tabla de la lección y adapta cada mes a tu situación.",
+              "Copia la tabla de la lección, sustituye los meses 2 a 4 por los de tu camino y adáptalos a tus horas.",
               "Para cada mes, define un entregable y la forma exacta de comprobarlo.",
               "Fija una fecha de revisión al final de cada mes en tu calendario.",
               "Guarda el plan junto a tu cuaderno de notas."
@@ -246,8 +295,9 @@
             "comprobacion": "Tienes seis meses con un entregable y una comprobación cada uno, horas semanales realistas y seis fechas de revisión ya puestas en el calendario."
           },
           "recursos": [
-            "anki",
-            "splunk-training"
+            "nice",
+            "cyberdefenders",
+            "ms-learn"
           ]
         }
       ],
@@ -604,7 +654,7 @@
             "Para que las instantáneas de VirtualBox se creen solas cada vez que modificas algo",
             "Para ocultar en el historial las contraseñas que se escribieron en los archivos"
           ],
-          "c": 1,
+          "c": 0,
           "e": "Git registra la historia de cambios y permite recuperar versiones anteriores. No acelera máquinas ni sustituye copias de seguridad."
         },
         {

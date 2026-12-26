@@ -1423,7 +1423,7 @@
             "Las órdenes de `sudo` que han fallado porque el usuario no tenía permiso para ejecutarlas",
             "Las cuentas que están bloqueadas ahora mismo y que ya no pueden volver a iniciar sesión"
           ],
-          "c": 3,
+          "c": 1,
           "e": "El registro de autenticación guarda los intentos fallidos. Lo que importa es el patrón de muchos intentos seguidos."
         }
       ],

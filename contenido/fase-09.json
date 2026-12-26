@@ -113,8 +113,8 @@
               "t": "ol",
               "x": [
                 "**Obtención del tique inicial**: el equipo demuestra su identidad al **centro de distribución de claves (KDC, Key Distribution Center)** del DC cifrando una marca de tiempo con una clave derivada de tu contraseña. Si es válida, recibe un **tique de concesión de tiques (TGT, Ticket Granting Ticket)** firmado con la clave secreta de la cuenta `krbtgt`.",
-                "**Solicitud de tique de servicio**: cuando quieres abrir archivos mediante el **bloque de mensajes de servidor (SMB, Server Message Block)**, tu equipo presenta el TGT al KDC y pide un **tique de servicio (TGS, Ticket Granting Service)** asociado al **nombre principal de servicio (SPN, Service Principal Name)** del servidor, como `cifs/srv01.taller.lab`.",
-                "**Acceso al recurso**: el cliente envía el TGS a `srv01.taller.lab`, que lo valida con su propia clave sin consultar al DC en cada petición."
+                "**Solicitud de tique de servicio**: cuando quieres abrir archivos mediante el **bloque de mensajes de servidor (SMB, Server Message Block)**, tu equipo presenta el TGT al KDC y pide un **tique de servicio** (service ticket) asociado al **nombre principal de servicio (SPN, Service Principal Name)** del servidor, como `cifs/srv01.taller.lab`. La parte del KDC que lo emite se llama **TGS (Ticket Granting Service, servicio de concesión de tiques)**. Muchas herramientas y artículos llaman «TGS» también al propio tique; aquí los distinguimos.",
+                "**Acceso al recurso**: el cliente envía el tique de servicio a `srv01.taller.lab`, que lo valida con su propia clave sin consultar al DC en cada petición."
               ]
             },
             {
@@ -173,7 +173,7 @@
               "Limpia la caché de tiques de tu sesión de prueba con `klist purge` y comprueba con `klist` qué ocurre al volver a listarlos tras acceder a un recurso compartido.",
               "Explica por escrito en dos líneas por qué `\\\\192.168.56.20\\datos` fuerza NTLM mientras `\\\\srv01.taller.lab\\datos` permite usar Kerberos."
             ],
-            "comprobacion": "Has interpretado la salida de `klist` diferenciando TGT y TGS y justificado el papel del nombre DNS frente a la dirección IP."
+            "comprobacion": "Has interpretado la salida de `klist` diferenciando el TGT de los tiques de servicio y justificado el papel del nombre DNS frente a la dirección IP."
           },
           "recursos": [
             "ms-learn",
@@ -198,7 +198,7 @@
             {
               "t": "ul",
               "x": [
-                "**Cuentas de servicio con contraseñas débiles (Kerberoasting)**: cualquier usuario del dominio puede pedir un TGS para una cuenta con SPN. Si la contraseña es corta, en un laboratorio se puede intentar descifrar sin conexión. Se corrige usando **cuentas de servicio administradas de grupo (gMSA, Group Managed Service Account)** con rotación automática o claves aleatorias muy largas y **estándar de cifrado avanzado (AES, Advanced Encryption Standard)** en lugar de **RC4 (Rivest Cipher 4)**.",
+                "**Cuentas de servicio con contraseñas débiles (Kerberoasting)**: cualquier usuario del dominio puede pedir un tique de servicio para una cuenta con SPN. Si la contraseña es corta, en un laboratorio se puede intentar descifrar sin conexión. Se corrige usando **cuentas de servicio administradas de grupo (gMSA, Group Managed Service Account)** con rotación automática o claves aleatorias muy largas y **estándar de cifrado avanzado (AES, Advanced Encryption Standard)** en lugar de **RC4 (Rivest Cipher 4)**.",
                 "**Permisos excesivos en listas de control de acceso (ACL, Access Control List)**: otorgar permisos como `GenericAll` o `WriteDacl` a un grupo de soporte sobre cuentas sensibles permite modificar contraseñas o añadir miembros a grupos privilegiados.",
                 "**Sesiones privilegiadas en equipos de usuario**: iniciar sesión como administrador de dominio en un equipo normal deja credenciales en la memoria del **subsistema de autoridad de seguridad local (LSASS, Local Security Authority Subsystem Service)**, exponiéndolas si ese equipo cae."
               ]
@@ -214,7 +214,7 @@
               "filas": [
                 [
                   "Cuenta con SPN y clave débil",
-                  "Descifrado sin conexión del TGS",
+                  "Descifrado sin conexión del tique de servicio",
                   "Picos de eventos 4769 con cifrado RC4",
                   "Usar gMSA o claves largas con AES"
                 ],
@@ -294,7 +294,7 @@
             "La contraseña del administrador del dominio cifrada con NTLM"
           ],
           "c": 0,
-          "e": "Tras comprobar la identidad inicial, el KDC emite un TGT (tique de concesión de tiques) que el cliente usa luego para solicitar tiques de servicio (TGS) sin reenviar su contraseña."
+          "e": "Tras comprobar la identidad inicial, el KDC emite un TGT (tique de concesión de tiques) que el cliente usa luego para solicitar tiques de servicio sin reenviar su contraseña."
         },
         {
           "p": "¿Qué situación frecuente provoca que un equipo en dominio use NTLM en lugar de Kerberos al abrir una carpeta compartida?",
@@ -316,7 +316,7 @@
             "Desactivar el registro de eventos de seguridad 4769 en el controlador de dominio"
           ],
           "c": 1,
-          "e": "Cualquier usuario autenticado puede pedir un TGS para un SPN; la defensa eficaz consiste en usar cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES en vez de RC4."
+          "e": "Cualquier usuario autenticado puede pedir un tique de servicio para un SPN; la defensa eficaz consiste en usar cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES en vez de RC4."
         },
         {
           "p": "¿Por qué se recomienda evitar iniciar sesión con una cuenta de Domain Admins en estaciones de trabajo de usuarios?",
@@ -340,8 +340,8 @@
           "r": "Una OU es un contenedor lógico para organizar usuarios o equipos, y un GPO es un conjunto de reglas de configuración. Vincular un GPO a una OU aplica esas normas solo a los objetos que contiene."
         },
         {
-          "f": "Diferencia entre TGT y TGS en Kerberos",
-          "r": "El TGT demuestra que el KDC ya autenticó al usuario y sirve para pedir acceso a servicios sin reenviar la contraseña. El TGS es el tique concreto que el cliente entrega al servidor al que desea acceder."
+          "f": "Diferencia entre TGT y tique de servicio en Kerberos",
+          "r": "El TGT demuestra que el KDC ya autenticó al usuario y sirve para pedir acceso a servicios sin reenviar la contraseña. El tique de servicio, que emite el TGS del KDC, es el que el cliente entrega al servidor al que desea acceder."
         },
         {
           "f": "¿Por qué se limita NTLM frente a Kerberos?",
@@ -349,7 +349,7 @@
         },
         {
           "f": "Kerberoasting y cómo frenarlo",
-          "r": "Consiste en pedir tiques TGS de cuentas con SPN para intentar descifrar su clave sin conexión en un laboratorio. Se mitiga usando cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES."
+          "r": "Consiste en pedir tiques de servicio de cuentas con SPN para intentar descifrar su clave sin conexión en un laboratorio. Se mitiga usando cuentas gMSA con rotación automática o contraseñas muy largas y cifrado AES."
         },
         {
           "f": "Separación por niveles (tiering) en Active Directory",
@@ -701,7 +701,7 @@
         {
           "id": "f09-m3-l1",
           "titulo": "Docker y sus riesgos",
-          "minutos": 45,
+          "minutos": 60,
           "objetivo": "Al terminar podrás explicar la diferencia entre un contenedor y una máquina virtual, identificar los riesgos de ejecutar contenedores como `root` o con el socket de Docker expuesto y aplicar medidas básicas de endurecimiento.",
           "contenido": [
             {
@@ -763,6 +763,19 @@
               "x": "FROM python:3.12-slim\nRUN useradd --create-home appuser\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nUSER appuser\nCMD [\"python\", \"app.py\"]"
             },
             {
+              "t": "h",
+              "x": "Publicar puertos sin saltarte el cortafuegos"
+            },
+            {
+              "t": "p",
+              "x": "Cuando publicas un puerto con `-p 8080:80`, Docker lo abre en todas las interfaces y desvía ese tráfico antes de que lo vean las reglas de `ufw`. El cortafuegos puede decir que todo está cerrado y el contenedor seguir accesible. Por eso conviene limitar la dirección en la que escucha y comprobarlo desde otro equipo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Solo accesible desde la propia ubuntu\nsudo docker run -d --name web -p 127.0.0.1:8080:80 nginx\n\n# Accesible en la red del laboratorio, usando la IP de tu ubuntu\nsudo docker run -d --name web-lab -p 192.168.56.102:8081:80 nginx\n\n# Desde kali: solo debe responder el 8081\nnmap -Pn -p 8080,8081 192.168.56.102"
+            },
+            {
               "t": "nota",
               "x": "Docker construye las imágenes por capas. Si copias una clave en una instrucción y la borras en un `RUN` posterior, el secreto sigue existiendo en la capa anterior del historial."
             },
@@ -778,9 +791,10 @@
               "Crea una carpeta vacía y dentro un archivo `Dockerfile` con `FROM alpine:latest`, `RUN adduser -D alumno` y `USER alumno`.",
               "Construye la imagen con `sudo docker build -t demo-segura .` y ejecuta `sudo docker run --rm demo-segura id`.",
               "Compara el resultado ejecutando `sudo docker run --rm alpine:latest id` sin usuario definido.",
-              "Prueba a lanzar la imagen segura añadiendo `--cap-drop=ALL --read-only` antes del nombre de la imagen para comprobar que sigue funcionando con mínimos privilegios."
+              "Prueba a lanzar la imagen segura añadiendo `--cap-drop=ALL --read-only` antes del nombre de la imagen para comprobar que sigue funcionando con mínimos privilegios.",
+              "Con Metasploitable 2 apagada y el NAT conectado para descargar la imagen, lanza los dos contenedores `nginx` de la lección con la IP real de `ubuntu`, escanea ambos puertos desde `kali` y bórralos con `sudo docker rm -f web web-lab`. Anota qué dice mientras tanto `sudo ufw status`."
             ],
-            "comprobacion": "La ejecución sobre `demo-segura` devuelve `uid=1000(alumno)` (sin privilegios), mientras que `alpine:latest` sin `USER` devuelve `uid=0(root)`."
+            "comprobacion": "La ejecución sobre `demo-segura` devuelve `uid=1000(alumno)` (sin privilegios), mientras que `alpine:latest` sin `USER` devuelve `uid=0(root)`. Desde `kali`, el puerto 8081 aparece abierto aunque `ufw` no tenga ninguna regla para él, y el 8080 no es accesible."
           },
           "recursos": [
             "docker-docs",
@@ -852,11 +866,11 @@
             {
               "t": "code",
               "lang": "yaml",
-              "x": "name: Revision de seguridad\non: [push, pull_request]\njobs:\n  dependencias:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - name: Auditar paquetes Python\n        run: pip install pip-audit && pip-audit"
+              "x": "name: Revision de seguridad\non: [push, pull_request]\njobs:\n  dependencias:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n      - name: Auditar paquetes Python\n        run: pip install pip-audit && pip-audit -r requirements.txt"
             },
             {
               "t": "p",
-              "x": "En este archivo en formato `YAML` (lenguaje legible para configuraciones), la línea `permissions` aplica el principio de mínimo privilegio dando solo lectura al código, mientras que `pip-audit` comprueba si las dependencias instaladas tienen vulnerabilidades públicas."
+              "x": "En este archivo en formato `YAML` (lenguaje legible para configuraciones), la línea `permissions` aplica el principio de mínimo privilegio dando solo lectura al código, mientras que `pip-audit` comprueba si las dependencias de `requirements.txt` tienen vulnerabilidades públicas. Sin `-r` revisaría solo lo instalado en el equipo que ejecuta el flujo, no lo que usa tu proyecto."
             },
             {
               "t": "nota",
@@ -900,7 +914,7 @@
             },
             {
               "t": "p",
-              "x": "Como ya viste, los identificadores **CVE** nombran cada vulnerabilidad pública y el sistema **CVSS** puntúa su gravedad técnica de 0 a 10. Sin embargo, dos sistemas con un `CVSS` de 9,8 no exigen la misma prisa: un servicio web expuesto a internet con código de ataque público es urgente, mientras que un entorno aislado de pruebas puede esperar a la ventana de mantenimiento."
+              "x": "Como ya viste, los identificadores **CVE** nombran cada vulnerabilidad pública y el sistema **CVSS** puntúa su gravedad técnica de 0 a 10. Sin embargo, dos sistemas con un `CVSS` de 9,8 no exigen la misma prisa: un servicio web expuesto a internet con código de ataque público es urgente, mientras que un entorno aislado de pruebas puede esperar a la ventana de mantenimiento. Para concretarlo, combina CVSS con las dos fuentes que ya conoces: **KEV**, que recoge lo que ya se explota, y **EPSS**, que estima lo que se explotará en 30 días."
             },
             {
               "t": "tabla",
@@ -917,8 +931,8 @@
                 ],
                 [
                   "Explotación activa",
-                  "¿Hay ataque público o uso real?",
-                  "Existen pruebas de concepto o campañas activas"
+                  "¿Está en el catálogo KEV? ¿Qué valor EPSS tiene?",
+                  "Figura en KEV, o EPSS le da una probabilidad alta de explotación"
                 ],
                 [
                   "Valor del activo",
@@ -947,7 +961,7 @@
             },
             {
               "t": "p",
-              "x": "Cuando el fabricante aún no ha publicado parche o una actualización rompe el servicio, aplica **controles compensatorios**: restringe el acceso con el firewall `ufw`, desactiva la función afectada o limita quién alcanza el puerto hasta poder actualizar."
+              "x": "Cuando el fabricante aún no ha publicado parche o una actualización rompe el servicio, aplica **controles compensatorios**: restringe el acceso con el firewall, desactiva la función afectada o limita quién alcanza el puerto hasta poder actualizar. Ojo con los contenedores: el tráfico hacia los puertos que publica Docker se desvía antes de llegar a las reglas de `ufw`, así que un `deny` no los protege."
             },
             {
               "t": "nota",
@@ -965,14 +979,14 @@
               "Inicia sesión en `ubuntu` y actualiza el índice de repositorios con `sudo apt update`.",
               "Lista los paquetes pendientes con `apt list --upgradable` e identifica cuáles provienen de repositorios de seguridad (`-security`).",
               "Instala las actualizaciones con `sudo apt upgrade -y` y comprueba después con `apt list --upgradable` que la lista queda vacía.",
-              "Consulta en NVD dos CVE recientes (uno explotable por red y otro solo local) y escribe en un archivo de texto cuál parchearías primero justificando exposición, criticidad y controles previos."
+              "Consulta en NVD dos CVE recientes (uno explotable por red y otro solo local) y escribe en un archivo de texto cuál parchearías primero justificando exposición, presencia en KEV, valor EPSS, criticidad y controles previos."
             ],
             "comprobacion": "Después de `sudo apt upgrade -y`, el comando `apt list --upgradable` ya no muestra paquetes pendientes y tienes la instantánea previa guardada en VirtualBox."
           },
           "recursos": [
             "nvd",
-            "cvss",
-            "cis"
+            "cisa-kev",
+            "epss"
           ]
         }
       ],
@@ -1066,7 +1080,7 @@
     "descripcion": "En tu máquina virtual ubuntu (dentro de la red aislada 192.168.56.0/24), desplegarás un servicio web sencillo en contenedores con Docker aplicando medidas de endurecimiento, control de versiones con Git y revisión de parches. Además, redactarás para tu portafolio la documentación técnica de un entorno híbrido de ejemplo que integre ese servicio con Active Directory (AD) y la nube, detallando controles de identidad, red, registros y corrección de fallos habituales.",
     "criterios": [
       "El contenedor se ejecuta en la máquina virtual ubuntu con un usuario sin privilegios de administrador, capacidades mínimas del sistema y sin secretos ni contraseñas en el archivo de construcción ni en el historial de Git.",
-      "La red de Docker publica únicamente el puerto necesario en la red solo anfitrión 192.168.56.0/24 y compruebas desde la máquina virtual kali que no quedan servicios internos expuestos.",
+      "La red de Docker publica únicamente el puerto necesario, ligado a la IP de ubuntu en la red solo anfitrión 192.168.56.0/24 y sin confiar en ufw para protegerlo, y compruebas desde la máquina virtual kali que no quedan servicios internos expuestos.",
       "El repositorio local de Git incluye una comprobación automatizada mediante un script en Bash o Python que verifica la ausencia de claves en el código y revisa si hay paquetes desactualizados en el sistema y en el contenedor.",
       "La documentación de nube incluye una matriz de responsabilidad compartida, reglas de gestión de identidades y accesos (IAM, Identity and Access Management) basadas en mínimo privilegio y los registros necesarios para auditar la actividad.",
       "El apartado de Active Directory explica cómo estructurar unidades organizativas, aplicar políticas de grupo (GPO, Group Policy Objects) de endurecimiento y mitigar riesgos frecuentes en Kerberos y NTLM (NT LAN Manager).",

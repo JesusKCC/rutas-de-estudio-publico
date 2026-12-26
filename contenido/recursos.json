@@ -52,5 +52,11 @@
   "owasp-llm": {"nombre": "OWASP Top 10 para aplicaciones con LLM", "url": "https://genai.owasp.org/llm-top-10/", "tipo": "Referencia", "idioma": "en", "nota": "Riesgos principales de las aplicaciones con modelos de lenguaje"},
   "nist-ai-rmf": {"nombre": "NIST AI Risk Management Framework", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "tipo": "Referencia", "idioma": "en", "nota": "Marco para gestionar riesgos de la inteligencia artificial"},
   "nist-800-30": {"nombre": "NIST SP 800-30", "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final", "tipo": "Referencia", "idioma": "en", "nota": "Guía para evaluar riesgos"},
-  "nist-800-34": {"nombre": "NIST SP 800-34", "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final", "tipo": "Referencia", "idioma": "en", "nota": "Guía de planes de contingencia y recuperación"}
+  "nist-800-34": {"nombre": "NIST SP 800-34", "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final", "tipo": "Referencia", "idioma": "en", "nota": "Guía de planes de contingencia y recuperación"},
+  "nist-800-61": {"nombre": "NIST SP 800-61 Rev. 3", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "tipo": "Referencia", "idioma": "en", "nota": "Respuesta a incidentes según el CSF 2.0"},
+  "nist-800-63b": {"nombre": "NIST SP 800-63B-4", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html", "tipo": "Referencia", "idioma": "en", "nota": "Requisitos vigentes de contraseñas y autenticación"},
+  "cisa-kev": {"nombre": "Catálogo KEV de CISA", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", "tipo": "Referencia", "idioma": "en", "nota": "Vulnerabilidades que ya se explotan en ataques reales"},
+  "epss": {"nombre": "EPSS (FIRST)", "url": "https://www.first.org/epss/", "tipo": "Referencia", "idioma": "en", "nota": "Probabilidad de explotación en los próximos 30 días"},
+  "convenio-budapest": {"nombre": "Convenio de Budapest", "url": "https://www.coe.int/en/web/cybercrime/the-budapest-convention", "tipo": "Referencia", "idioma": "en", "nota": "Tratado internacional sobre ciberdelincuencia"},
+  "acm-etica": {"nombre": "Código ético de la ACM", "url": "https://www.acm.org/code-of-ethics", "tipo": "Referencia", "idioma": "en", "nota": "Principios de la profesión informática"}
 }

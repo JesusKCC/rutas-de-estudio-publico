@@ -27,6 +27,10 @@ En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su p
 
 En **Ajustes**, «Exportar copia» descarga un archivo JSON. Para recuperarlo (o pasarlo a otro navegador), usa «Importar una copia»: reemplaza lo que haya, con confirmación previa.
 
+## Quizzes
+
+Cada módulo tiene su quiz de 5 preguntas. Al final de cada fase hay otro de 10 que mezcla hasta 4 preguntas de fases anteriores ya empezadas. Se aprueba con el 80 %. Las preguntas salen de los quizzes de los módulos: no hay que escribirlas aparte.
+
 ## Editar contenido y reconstruir
 
 Necesitas Node.js.

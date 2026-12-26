@@ -841,7 +841,7 @@
           "contenido": [
             {
               "t": "p",
-              "x": "Una **base de datos** organiza datos en tablas, con filas que son registros y columnas que son campos. El lenguaje **SQL** permite consultarlas y modificarlas. Casi todas las aplicaciones web guardan usuarios, pedidos o mensajes en una base de datos, y casi todos los ataques contra esas aplicaciones acaban en una consulta SQL mal construida."
+              "x": "Una **base de datos** organiza datos en tablas, con filas que son registros y columnas que son campos. El lenguaje **SQL** permite consultarlas y modificarlas. Casi todas las aplicaciones web guardan usuarios, pedidos o mensajes en una base de datos, y una consulta SQL mal construida es una causa clásica de robo de datos en ellas."
             },
             {
               "t": "code",
