@@ -117,9 +117,26 @@
   };
 
   /* ---------- Ruta ---------- */
-  // La infografía se abre a tamaño completo en otra pestaña para poder leerla con calma.
+  // La infografía se abre en un visor dentro de la aplicación; otro clic la amplía para leer el detalle.
+  function verInfografia(x, titulo) {
+    const alternar = () => {
+      const ampliada = lienzo.getAttribute('aria-pressed') !== 'true';
+      lienzo.setAttribute('aria-pressed', ampliada);
+      lienzo.setAttribute('title', ampliada ? 'Ajustar a la ventana' : 'Ampliar');
+    };
+    const lienzo = h('button', { type: 'button', class: 'lienzo', title: 'Ampliar', 'aria-pressed': 'false', 'aria-label': `Ampliar la infografía: ${titulo}`, onclick: alternar },
+      h('img', { src: x.imagen, alt: `Infografía que resume: ${titulo}`, width: 1376, height: 768 }));
+    dialogo(titulo, h('div', { class: 'visor-marco' }, lienzo), [{ texto: 'Cerrar' }], 'visor');
+  }
+  $('dialogo').addEventListener('click', ev => {
+    const d = $('dialogo');
+    if (ev.target !== d || d.getAttribute('class') !== 'visor') return;
+    // El fondo oscuro también recibe el clic como si fuera el diálogo
+    const r = d.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) d.close();
+  });
   const infografia = (x, titulo) => h('figure', { class: 'infografia' },
-    h('a', { href: x.imagen, target: '_blank', rel: 'noopener', title: 'Abrir a tamaño completo' },
+    h('button', { type: 'button', class: 'abrir-visor', title: 'Ver en grande', 'aria-haspopup': 'dialog', onclick: () => verInfografia(x, titulo) },
       h('img', { src: x.imagen, alt: `Infografía que resume: ${titulo}`, width: 1376, height: 768, loading: 'lazy' })));
   const resumenTema = m => m.imagen && h('details', { class: 'resumen-tema' },
     h('summary', null, 'Ver el resumen visual del tema'), infografia(m, m.titulo));
@@ -177,16 +194,18 @@
   };
 
   /* ---------- Lección ---------- */
-  function copiar(texto) {
+  // Se usa el documento del botón: desde la ventana flotante, el de la principal no tiene el foco
+  function copiar(texto, doc) {
     const antiguo = () => {
       const t = h('textarea', { class: 'solo-lector', 'aria-hidden': 'true', value: texto });
-      document.body.append(t);
+      doc.body.append(t);
       t.select();
-      const ok = document.execCommand('copy');
+      const ok = doc.execCommand('copy');
       t.remove();
       return ok ? Promise.resolve() : Promise.reject(new Error('copia no disponible'));
     };
-    const p = navigator.clipboard ? navigator.clipboard.writeText(texto).catch(antiguo) : antiguo();
+    const { clipboard } = doc.defaultView.navigator;
+    const p = clipboard ? clipboard.writeText(texto).catch(antiguo) : antiguo();
     p.then(() => anunciar('Código copiado'), () => anunciar('No se pudo copiar. Selecciona el texto a mano.'));
     return p;
   }
@@ -196,7 +215,7 @@
       case 'h': return h('h2', null, rico(b.x));
       case 'ul': case 'ol': return h(b.t, null, b.x.map(x => h('li', null, rico(x))));
       case 'code': {
-        const bt = boton('Copiar', () => copiar(b.x).then(() => {
+        const bt = boton('Copiar', () => copiar(b.x, bt.ownerDocument).then(() => {
           bt.textContent = 'Copiado';
           setTimeout(() => { bt.textContent = 'Copiar'; }, 2000);
         }, () => {}), 'secundario pequeno');
@@ -217,6 +236,27 @@
   const casilla = (id, texto, marcada, al) =>
     h('label', { class: 'casilla' }, h('input', { type: 'checkbox', id, checked: marcada, onchange: ev => al(ev.target.checked) }), h('span', null, rico(texto)));
   const alternar = (lista, i, si) => { const s = new Set(lista); si ? s.add(i) : s.delete(i); return [...s]; };
+
+  const practica = (id, p, hechos, alMarcar) => h('section', { class: 'practica' },
+    h('h2', null, `Práctica: ${p.titulo}`),
+    p.pasos.map((paso, n) => casilla(`paso-${n}`, paso, hechos.includes(n), si => {
+      mutar(s => { const l = L.registro(s, id); l.pasos = alternar(l.pasos, n, si); });
+      alMarcar();
+    })),
+    h('p', null, h('strong', null, 'Comprueba: '), rico(p.comprobacion)));
+
+  // Lo que muestra la ventana flotante del cronómetro
+  A.contenidoFlotante = id => {
+    const x = A.porId.get(id);
+    if (!x) return h('p', null, 'Esa lección ya no existe.');
+    const { leccion } = x;
+    const reg = A.estado().lecciones[id];
+    return h('div', null,
+      h('h1', null, leccion.titulo),
+      h('div', { class: 'texto' }, leccion.contenido.map(bloque)),
+      // Repintar otra vista borraría lo que se esté escribiendo en ella
+      practica(id, leccion.practica, reg ? reg.pasos : [], () => { if (A.ruta().vista === 'leccion') A.repintar(); }));
+  };
 
   function notas(id, texto, guardarEn) {
     const aviso = h('span', { class: 'menor', 'aria-live': 'polite' });
@@ -275,11 +315,7 @@
       leccion.imagen && infografia(leccion, leccion.titulo),
       resumenTema(modulo),
       h('div', { class: 'texto' }, leccion.contenido.map(bloque)),
-      h('section', { class: 'practica' },
-        h('h2', null, `Práctica: ${leccion.practica.titulo}`),
-        leccion.practica.pasos.map((paso, n) => casilla(`paso-${n}`, paso, reg.pasos.includes(n),
-          si => mutar(s => { const l = L.registro(s, id); l.pasos = alternar(l.pasos, n, si); }))),
-        h('p', null, h('strong', null, 'Comprueba: '), rico(leccion.practica.comprobacion))),
+      practica(id, leccion.practica, reg.pasos, A.sincronizarFlotante),
       h('section', null, h('h2', null, 'Recursos'),
         h('p', { class: 'menor' }, 'Son páginas externas: necesitan internet.'),
         h('ul', { class: 'recursos' }, leccion.recursos.map(rid => {

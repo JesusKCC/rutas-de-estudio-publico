@@ -156,8 +156,9 @@
   }
 
   /* ---------- Diálogo ---------- */
-  function dialogo(titulo, cuerpo, acciones) {
+  function dialogo(titulo, cuerpo, acciones, clase = '') {
     const d = $('dialogo');
+    d.setAttribute('class', clase);
     const cerrar = () => d.close();
     d.replaceChildren(
       h('h2', { id: 'dialogo-titulo' }, titulo), cuerpo,
@@ -178,6 +179,7 @@
     mutar(e => { if (!e.crono) e.crono = { leccion: id, inicio: Date.now(), acumulado: 0 }; });
     pintarCrono();
     anunciar('Cronómetro iniciado');
+    abrirFlotante(); // sin await antes: el navegador exige que sea dentro del clic
   }
 
   function pausarCrono() {
@@ -222,12 +224,17 @@
     ]);
   }
 
+  const textoReloj = k => {
+    const ms = L.transcurrido(k, Date.now());
+    return reloj(ms) + (k.inicio === null ? ' en pausa' : ms > L.LIMITE_CRONO_MS ? ' (más de 3 horas)' : '');
+  };
+
   let firmaCrono = '';
   function pintarCrono() {
     const caja = $('crono'), k = estado.crono;
     const firma = k ? `${A.curso.id}|${k.leccion}|${k.inicio === null}` : '';
     caja.hidden = !k;
-    if (!k) { firmaCrono = ''; caja.replaceChildren(); return; }
+    if (!k) { firmaCrono = ''; caja.replaceChildren(); return pintarFlotante(); }
     if (firma !== firmaCrono) {
       firmaCrono = firma;
       caja.replaceChildren(h('div', { class: 'barra' },
@@ -235,13 +242,93 @@
         h('a', { href: A.href('leccion/' + k.leccion), class: 'crono-titulo' }, tituloLeccion(k.leccion)),
         h('span', { class: 'acciones' },
           h('button', { type: 'button', class: 'boton secundario', onclick: pausarCrono }, k.inicio === null ? 'Reanudar' : 'Pausar'),
+          puedeFlotar() && h('button', { type: 'button', class: 'boton secundario', id: 'flotar', onclick: abrirFlotante }, 'Ventana flotante'),
           h('button', { type: 'button', class: 'boton principal', onclick: () => detenerCrono() }, 'Guardar tiempo'),
           h('button', { type: 'button', class: 'boton secundario', onclick: () => {
             if (confirm('¿Descartar el tiempo del cronómetro?')) { cerrarCrono(0); A.repintar(); }
           } }, 'Descartar'))));
     }
-    const ms = L.transcurrido(k, Date.now());
-    $('reloj').textContent = reloj(ms) + (k.inicio === null ? ' en pausa' : ms > L.LIMITE_CRONO_MS ? ' (más de 3 horas)' : '');
+    $('reloj').textContent = textoReloj(k);
+    if ($('flotar')) $('flotar').hidden = Boolean(flotante);
+    pintarFlotante();
+  }
+
+  /* ---------- Ventana flotante ---------- */
+  // Siempre encima y redimensionable (Document Picture-in-Picture), con la lección que se está cronometrando
+  let flotante = null, leccionFlotante = '', firmaFlotante = '';
+  let partes = null; // nodos de la ventana: cab, cuerpo, reloj y pausa
+  const puedeFlotar = () => 'documentPictureInPicture' in globalThis;
+
+  async function abrirFlotante() {
+    if (!puedeFlotar() || !estado.crono) return;
+    let w;
+    try {
+      w = await documentPictureInPicture.requestWindow({ width: 520, height: 640 });
+    } catch {
+      return alerta('No se pudo abrir la ventana flotante. Prueba con el botón «Ventana flotante» de la barra del cronómetro.', 'flotante');
+    }
+    if (!estado.crono) return w.close();
+    const doc = w.document;
+    doc.documentElement.lang = 'es';
+    // La CSP no admite estilos en línea: se enlaza la misma hoja, con su URL absoluta
+    doc.head.append(h('link', { rel: 'stylesheet', href: document.querySelector('link[rel="stylesheet"]').href }));
+    partes = { cab: h('header', { class: 'flotante-cab' }), cuerpo: h('main', { class: 'flotante-cuerpo' }) };
+    doc.body.setAttribute('class', 'flotante');
+    doc.body.append(partes.cab, partes.cuerpo);
+    flotante = w;
+    leccionFlotante = firmaFlotante = '';
+    // El navegador frena los temporizadores de la ventana principal cuando queda tapada; la flotante siempre se ve
+    w.setInterval(pintarCrono, 1000);
+    // Al abrir otra se cierra la anterior: su aviso no debe afectar a la nueva
+    w.addEventListener('pagehide', () => {
+      if (flotante !== w) return;
+      flotante = null;
+      leccionFlotante = '';
+      pintarCrono();
+    });
+    pintarCrono();
+  }
+
+  function pintarFlotante() {
+    if (!flotante) return;
+    const k = estado.crono;
+    if (!k) {
+      const w = flotante;
+      flotante = null;
+      leccionFlotante = '';
+      return w.close();
+    }
+    const doc = flotante.document;
+    // El navegador puede dar a la flotante un esquema de color distinto: manda el que se ve en la principal
+    const t = estado.config.tema;
+    doc.documentElement.dataset.tema = t !== 'sistema' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    const clave = `${A.curso.id}|${k.leccion}`;
+    // El contenido solo se rehace si cambia la lección: rehacerlo perdería el desplazamiento
+    if (clave !== leccionFlotante) {
+      leccionFlotante = clave;
+      partes.cuerpo.replaceChildren(A.contenidoFlotante(k.leccion));
+      doc.title = tituloLeccion(k.leccion);
+      flotante.scrollTo(0, 0);
+    }
+    const firma = `${clave}|${k.inicio === null}`;
+    if (firma !== firmaFlotante) {
+      firmaFlotante = firma;
+      const conFoco = Boolean(partes.pausa) && doc.activeElement === partes.pausa;
+      partes.reloj = h('span', { class: 'reloj', role: 'timer' });
+      partes.pausa = h('button', { type: 'button', class: 'boton secundario pequeno', onclick: pausarCrono }, k.inicio === null ? 'Reanudar' : 'Pausar');
+      partes.cab.replaceChildren(partes.reloj, h('span', { class: 'flotante-titulo' }, tituloLeccion(k.leccion)), partes.pausa);
+      if (conFoco) partes.pausa.focus();
+    }
+    partes.reloj.textContent = textoReloj(k);
+    sincronizarFlotante();
+  }
+
+  // Ajusta las casillas de la flotante a lo guardado, sin rehacerlas
+  function sincronizarFlotante() {
+    const k = estado.crono;
+    if (!flotante || !k) return;
+    const reg = estado.lecciones[k.leccion];
+    partes.cuerpo.querySelectorAll('input').forEach((c, n) => { c.checked = Boolean(reg && reg.pasos.includes(n)); });
   }
 
   /* ---------- Navegación: #/<curso>/<vista>/<arg>?<consulta> ---------- */
@@ -304,6 +391,8 @@
     const curso = A.cursos.find(c => c.id === r.curso) || null;
     if (curso !== A.curso) activar(curso);
     if (navegando) A.temporal = {};
+    // El botón Atrás no debe dejar la infografía encima de otra página
+    if (navegando && $('dialogo').getAttribute('class') === 'visor' && $('dialogo').open) $('dialogo').close();
     const vista = !r.camino ? 'inicio'
       : curso && r.vista !== 'inicio' && Object.hasOwn(A.vistas, r.vista) ? r.vista : 'noencontrada';
     aplicarTema();
@@ -330,7 +419,7 @@
 
   Object.assign(A, {
     $, h, rico, anunciar, plural, fechaCorta, hoy, barra, mutar, diferir, volcar, dialogo, alerta,
-    iniciarCrono, detenerCrono, ruta, pintar, resumenDe, claveDanada, href: (destino = '') => enCurso(destino),
+    iniciarCrono, detenerCrono, sincronizarFlotante, ruta, pintar, resumenDe, claveDanada, href: (destino = '') => enCurso(destino),
     repintar: () => pintar(false),
     estado: () => estado,
     reemplazarEstado(nuevo) { pendientes.forEach(p => clearTimeout(p.t)); pendientes.clear(); estado = nuevo; bloqueado = false; guardar(); }

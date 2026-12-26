@@ -120,6 +120,16 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 /* Infografías de temas y subtemas */
 .infografia { margin: 1.25rem 0; }
 .infografia img { display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid var(--linea); border-radius: 10px; }
+.abrir-visor, .lienzo { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.abrir-visor { width: 100%; border-radius: 10px; }
+dialog.visor { width: calc(100% - 2rem); max-width: 90rem; padding: 1rem; }
+.visor h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+.visor .acciones { margin-bottom: 0; }
+.visor-marco { overflow: auto; max-height: calc(100vh - 11rem); }
+.lienzo { margin: 0 auto; }
+.lienzo img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 11.5rem); background: #FFFFFF; }
+.lienzo[aria-pressed="true"] { cursor: zoom-out; margin: 0; }
+.lienzo[aria-pressed="true"] img { width: 1900px; max-width: none; max-height: none; }
 .resumen-tema { margin: .5rem 0 1rem; }
 .resumen-tema summary { cursor: pointer; color: var(--principal); }
 
@@ -237,6 +247,16 @@ th code, td code { overflow-wrap: normal; }
 }
 .actividad li, .resultados li { padding: .5rem 0; border-bottom: 1px solid var(--linea); }
 .resultados p { margin: 0; }
+
+/* Ventana flotante del cronómetro */
+.flotante-cab { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem; padding: .35rem .9rem; background: var(--superficie); border-bottom: 3px solid var(--principal); }
+.flotante-cab .reloj { font-size: 1rem; white-space: nowrap; }
+.flotante-titulo { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .875rem; }
+.flotante-cab .boton { flex: none; }
+.flotante-cuerpo { padding: .9rem; }
+.flotante-cuerpo h1 { font-size: 1.25rem; margin-bottom: 0; }
+.flotante-cuerpo .texto { margin-top: .9rem; }
+.flotante-cuerpo .practica { margin-top: 1.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }

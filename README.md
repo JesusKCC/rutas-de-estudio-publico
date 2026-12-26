@@ -47,6 +47,18 @@ Haz doble clic en «Ciberruta», en el escritorio. Se abre en una ventana propia
 powershell -ExecutionPolicy Bypass -File scripts\crear-acceso.ps1
 ```
 
+## Cronómetro y ventana flotante
+
+Al pulsar «Iniciar cronómetro» en una lección se abre una ventana flotante con el contenido de la lección, incluido el código y los pasos de la práctica. Se queda siempre encima de las demás ventanas, y se puede mover y cambiar de tamaño arrastrando sus bordes.
+
+Muestra el reloj y permite pausar, copiar el código y marcar pasos; los pasos marcados se reflejan en la ventana principal.
+
+Se cierra sola al guardar o descartar el tiempo. Si se cierra a mano o se recarga la página, el cronómetro sigue y se vuelve a abrir con «Ventana flotante», en la barra del cronómetro.
+
+Necesita Edge o Chrome de escritorio (versión 116 o posterior). En otros navegadores el cronómetro funciona igual, sin ventana flotante.
+
+El navegador solo permite abrirla tras un clic, por eso aparece al iniciar el cronómetro y no al cambiar de ventana.
+
 ## Dónde se guardan los datos
 
 En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su propia clave (`ciberruta.v1` para Ciberruta, `ingles.v1` para la Ruta de inglés), así que sus progresos son independientes. No salen de tu equipo.

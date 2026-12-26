@@ -12,12 +12,13 @@ const guiones = ['js/datos.js', 'js/logica.js', 'js/app.js', 'js/vistas.js'].map
 /* ---------- DOM mínimo ---------- */
 class Nodo {
   constructor(documento, etiqueta) {
-    Object.assign(this, { documento, etiqueta, atributos: {}, hijos: [], padre: null, oyentes: {}, dataset: {}, hidden: false, open: false, value: '' });
+    Object.assign(this, { documento, etiqueta, atributos: {}, hijos: [], padre: null, oyentes: {}, dataset: {}, hidden: false, open: false, value: '', checked: false });
   }
   setAttribute(k, v) { this.atributos[k] = String(v); }
   getAttribute(k) { return Object.hasOwn(this.atributos, k) ? this.atributos[k] : null; }
   removeAttribute(k) { delete this.atributos[k]; }
   get id() { return this.getAttribute('id') || ''; }
+  get ownerDocument() { return this.padre ? this.padre.ownerDocument : this.documento; }
   addEventListener(tipo, fn) { (this.oyentes[tipo] ||= []).push(fn); }
   emitir(tipo, extra = {}) { for (const fn of this.oyentes[tipo] || []) fn({ target: this, preventDefault() {}, ...extra }); }
   append(...nuevos) {
@@ -35,6 +36,7 @@ class Nodo {
   set textContent(t) { this.replaceChildren(String(t)); }
   todos() { return this.children.flatMap(h => [h, ...h.todos()]); }
   querySelector(etiqueta) { return this.todos().find(n => n.etiqueta === etiqueta) || null; }
+  querySelectorAll(etiqueta) { return this.todos().filter(n => n.etiqueta === etiqueta); }
   focus() { this.documento.activeElement = this; }
   matches() { return false; }
   closest() { return null; }
@@ -45,8 +47,30 @@ class Nodo {
   close() { this.open = false; }
 }
 
+/* ---------- Document Picture-in-Picture simulado ---------- */
+function flotantes({ rechaza = false } = {}) {
+  const abiertas = [];
+  return {
+    abiertas,
+    async requestWindow() {
+      if (rechaza) throw new Error('NotAllowedError');
+      const documento = { title: '', activeElement: null };
+      for (const n of ['documentElement', 'head', 'body']) documento[n] = new Nodo(documento, n);
+      const oyentes = [];
+      const w = {
+        document: documento, cerrada: false,
+        setInterval: () => 0, scrollTo() {},
+        addEventListener: (_tipo, fn) => oyentes.push(fn),
+        close() { if (w.cerrada) return; w.cerrada = true; for (const fn of oyentes) fn(); }
+      };
+      abiertas.push(w);
+      return w;
+    }
+  };
+}
+
 /* ---------- Arranque ---------- */
-function ejemplar() {
+function ejemplar({ pip } = {}) {
   const temporizadores = new Map();
   const descargas = [];
   let siguiente = 1;
@@ -61,6 +85,7 @@ function ejemplar() {
   const documento = { title: '', activeElement: null, hidden: false, oyentes: {} };
   documento.createElement = etiqueta => new Nodo(documento, etiqueta);
   documento.addEventListener = (tipo, fn) => { (documento.oyentes[tipo] ||= []).push(fn); };
+  documento.querySelector = () => ({ href: 'file:///app/css/app.css' });
   documento.documentElement = new Nodo(documento, 'html');
   documento.body = new Nodo(documento, 'body');
   documento.body.classList = { toggle() {} };
@@ -82,13 +107,15 @@ function ejemplar() {
   Object.assign(ventana, {
     window: ventana, document: documento, localStorage: almacen, URL: Direccion, URLSearchParams,
     Blob: class { constructor(partes) { this.partes = partes; } },
-    location: { hash: '' }, navigator: {}, scrollY: 0, scrollTo() {}, confirm: () => true,
+    location: { hash: '' }, navigator: {}, matchMedia: () => ({ matches: false }), scrollY: 0, scrollTo() {}, confirm: () => true,
     history: { replaceState(_e, _t, hash) { ventana.location.hash = hash; } },
     addEventListener: (tipo, fn) => { (oyentes[tipo] ||= []).push(fn); },
     setTimeout: fn => { temporizadores.set(siguiente, fn); return siguiente++; },
     clearTimeout: id => temporizadores.delete(id),
     setInterval: () => 0
   });
+  documento.defaultView = ventana;
+  if (pip) ventana.documentPictureInPicture = pip;
   vm.createContext(ventana);
 
   const app = {
@@ -349,4 +376,80 @@ test('quiz de fase: diez preguntas, qué repasar, y el resultado aparece en Ruta
   app.ir('#/cyber/progreso');
   assert.ok(app.texto().includes('9/10'));
   revisarEnlaces(app, 'cyber');
+});
+
+const asentar = () => new Promise(listo => setImmediate(listo));
+async function cronometrar(opciones) {
+  const pip = flotantes(opciones);
+  const app = ejemplar({ pip }).arrancar('#/cyber/leccion/f00-m1-l1');
+  app.pulsar('Iniciar cronómetro');
+  await asentar();
+  const leccion = lecciones(app.ventana.CURSOS[0]).find(l => l.contenido.some(b => b.t === 'code'));
+  return { app, pip, leccion, w: pip.abiertas[0] };
+}
+const casillas = raiz => raiz.querySelectorAll('input').filter(n => (n.id || '').startsWith('paso-'));
+const marcar = (c, si) => { c.checked = si; c.emitir('change', { target: c }); };
+
+test('ventana flotante: se abre al iniciar con la lección y su código; pausar no rehace el cuerpo', async () => {
+  const pip = flotantes();
+  const app = ejemplar({ pip }).arrancar('#/cyber');
+  const leccion = lecciones(app.ventana.CURSOS[0]).find(l => l.contenido.some(b => b.t === 'code'));
+  app.ir('#/cyber/leccion/' + leccion.id);
+  app.pulsar('Iniciar cronómetro');
+  await asentar();
+  assert.equal(pip.abiertas.length, 1);
+  const { document: doc } = pip.abiertas[0];
+  assert.equal(doc.title, leccion.titulo);
+  assert.equal(doc.head.querySelector('link').getAttribute('href'), 'file:///app/css/app.css');
+  assert.equal(doc.body.querySelector('h1').textContent, leccion.titulo);
+  const codigo = leccion.contenido.find(b => b.t === 'code').x;
+  assert.ok(doc.body.querySelectorAll('pre').some(p => p.textContent === codigo));
+  assert.equal(app.$('flotar').hidden, true);
+
+  const cuerpo = doc.body.querySelector('main').firstChild;
+  app.pulsar('Pausar', doc.body);
+  assert.equal(doc.body.querySelector('main').firstChild, cuerpo);
+  assert.ok(doc.body.querySelector('header').textContent.includes('en pausa'));
+  app.pulsar('Reanudar', doc.body);
+
+  app.pulsar('Guardar tiempo', app.$('crono'));
+  assert.equal(pip.abiertas[0].cerrada, true);
+});
+
+test('ventana flotante: cerrarla a mano devuelve el botón para reabrirla', async () => {
+  const { app, pip, w } = await cronometrar();
+  w.close();
+  assert.equal(app.$('flotar').hidden, false);
+  app.pulsar('Ventana flotante', app.$('crono'));
+  await asentar();
+  assert.equal(pip.abiertas.length, 2);
+  assert.equal(app.$('flotar').hidden, true);
+});
+
+test('ventana flotante: casillas sincronizadas en los dos sentidos', async () => {
+  const { app, w } = await cronometrar();
+  const enFlotante = () => casillas(w.document.body);
+  const enPrincipal = () => casillas(app.contenido());
+  marcar(enPrincipal()[0], true);
+  assert.equal(enFlotante()[0].checked, true);
+  marcar(enFlotante()[0], false);
+  assert.equal(enPrincipal()[0].checked, false);
+
+  const datos = JSON.parse(app.almacen['ciberruta.v1']);
+  datos.lecciones['f00-m1-l1'].pasos = [1];
+  app.almacen['ciberruta.v1'] = JSON.stringify(datos);
+  app.otraPestana('ciberruta.v1');
+  assert.equal(enFlotante()[1].checked, true);
+});
+
+test('sin ventana flotante disponible, o rechazada, el cronómetro sigue', async () => {
+  const sin = ejemplar().arrancar('#/cyber/leccion/f00-m1-l1');
+  sin.pulsar('Iniciar cronómetro');
+  assert.equal(sin.$('crono').hidden, false);
+  assert.equal(sin.$('flotar'), null);
+
+  const { app } = await cronometrar({ rechaza: true });
+  assert.ok(app.$('alertas').textContent.includes('No se pudo abrir la ventana flotante'));
+  assert.equal(app.$('crono').hidden, false);
+  assert.equal(app.$('flotar').hidden, false);
 });
