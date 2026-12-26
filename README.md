@@ -48,7 +48,13 @@ Cada tema y subtema puede llevar una imagen en `img/<curso>/<id>.jpg`. Para gene
 node scripts/generar-imagenes.mjs
 ```
 
-Salta las que ya existen, así que si se agota la cuota se puede repetir más tarde. Para rehacer una, bórrala. Después ejecuta `npm run construir`. Las genera una IA: revisa que el texto y los datos coincidan con la lección.
+Las que no tengan `.jpg` se pueden dibujar en SVG a partir de fichas de texto en `infografias/cyber/*.json`, sin cuota de imágenes:
+
+```powershell
+node scripts/dibujar-infografias.mjs
+```
+
+Si existen las dos, la plataforma usa el `.jpg`. El script de Antigravity salta las que ya tienen `.jpg`, así que si se agota la cuota se puede repetir más tarde. Para rehacer una, bórrala. Después ejecuta `npm run construir`. Las genera una IA: revisa que el texto y los datos coincidan con la lección.
 
 No cambies los ids de lecciones o módulos existentes: tu progreso depende de ellos.
 

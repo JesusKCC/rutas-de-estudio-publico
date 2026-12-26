@@ -920,11 +920,11 @@
             {
               "t": "code",
               "lang": "bash",
-              "x": "sudo ss -tulpn\nsudo ufw prepend deny from 192.168.56.101\nsudo ufw status numbered\nsudo usermod -L -e 1 soporte\nsudo pkill -KILL -u soporte"
+              "x": "sudo ss -tunap\nsudo ufw prepend deny from 192.168.56.101\nsudo ufw status numbered\nsudo usermod -L -e 1 soporte\nsudo pkill -KILL -u soporte"
             },
             {
               "t": "p",
-              "x": "En este ejemplo sobre `ubuntu`, primero observas puertos y conexiones activas con `ss -tulpn`, luego bloqueas la dirección IP sospechosa en `ufw` y la cuenta comprometida con `usermod`, y por último cierras sus procesos con `pkill`, sin borrar todavía sus archivos ni su historial."
+              "x": "En este ejemplo sobre `ubuntu`, primero observas puertos y conexiones activas con `ss -tunap`, luego bloqueas la dirección IP sospechosa en `ufw` y la cuenta comprometida con `usermod`, y por último cierras sus procesos con `pkill`, sin borrar todavía sus archivos ni su historial."
             },
             {
               "t": "ul",

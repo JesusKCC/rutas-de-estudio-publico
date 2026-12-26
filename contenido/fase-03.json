@@ -59,7 +59,7 @@
             },
             {
               "t": "aviso",
-              "x": "No copies órdenes de internet sin leerlas. Una orden como `rm -rf /` borra el sistema entero. Antes de ejecutar algo nuevo, consulta `man` y entiende qué hace cada opción."
+              "x": "No copies órdenes de internet sin leerlas. Una orden como `rm -rf /` puede borrar el sistema entero; muchas versiones de `rm` la frenan, pero no cuentes con esa protección. Antes de ejecutar algo nuevo, consulta `man` y entiende qué hace cada opción."
             },
             {
               "t": "nota",
@@ -268,7 +268,7 @@
             },
             {
               "t": "nota",
-              "x": "`/etc/passwd` contiene las cuentas de usuario, pero no sus contraseñas. Leerlo es normal. Las contraseñas cifradas están en `/etc/shadow`, que solo root puede leer."
+              "x": "`/etc/passwd` contiene las cuentas de usuario, pero no sus contraseñas. Leerlo es normal. Los hashes de las contraseñas están en `/etc/shadow`, que solo root puede leer."
             },
             {
               "t": "p",

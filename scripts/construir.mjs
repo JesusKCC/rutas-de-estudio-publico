@@ -8,10 +8,12 @@ const filtro = process.argv.slice(2);
 const aConstruir = filtro.length ? CURSOS.filter(c => filtro.includes(c.id)) : CURSOS;
 if (!aConstruir.length) { console.error(`Ningún curso coincide con: ${filtro.join(', ')}`); process.exit(1); }
 
-// Infografía opcional de cada tema y subtema: img/<curso>/<id>.jpg (scripts/generar-imagenes.mjs).
+// Infografía opcional de cada tema y subtema en img/<curso>/: <id>.jpg (generar-imagenes.mjs)
+// o, si no hay, <id>.svg (dibujar-infografias.mjs).
 const conImagen = (curso, x) => {
-  const ruta = `img/${curso}/${x.id}.jpg`;
-  if (existsSync(new URL('../' + ruta, import.meta.url))) x.imagen = ruta;
+  const ruta = ['jpg', 'svg'].map(ext => `img/${curso}/${x.id}.${ext}`)
+    .find(r => existsSync(new URL('../' + r, import.meta.url)));
+  if (ruta) x.imagen = ruta;
 };
 
 const cursos = [];

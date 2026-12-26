@@ -1,0 +1,18 @@
+[
+ {"id":"f01-m1-l2","titulo":"Binario, hexadecimal y unidades","subtitulo":"El mismo número escrito en tres bases",
+  "diagrama":{"tipo":"tabla","cab":["Decimal","Binario","Hexadecimal"],
+   "filas":[["0","0000","0"],["9","1001","9"],["10","1010","A"],["15","1111","F"],["165","10100101","A5"],["255","11111111","FF"]]},
+  "claves":["1 byte = 8 bits: 256 valores, de 0 a 255","Cada 4 bits forman un dígito hexadecimal (0x)","1 KiB = 1 024 bytes, pero 1 KB = 1 000 bytes"]},
+ {"id":"f01-m1-l3","titulo":"Procesos, memoria y almacenamiento","subtitulo":"De un archivo en el disco a algo en ejecución",
+  "diagrama":{"tipo":"flujo","nodos":[
+   {"icono":"disco","titulo":"Programa","lineas":["Archivo guardado en el disco"]},
+   {"icono":"cpu","titulo":"Proceso","lineas":["Programa en ejecución","Con memoria, PID e hilos"]},
+   {"icono":"lupa","titulo":"Revisión","lineas":["Nombre, ruta y quién lo lanzó","Consumo de CPU y memoria"]}]},
+  "aviso":"No cierres un proceso sospechoso sin registrar antes qué es: perderías la prueba",
+  "claves":["Cada copia abierta es un proceso distinto","Un programa del sistema en una carpeta temporal merece revisión","Borrar un archivo normalmente solo elimina la referencia"]},
+ {"id":"f01-m3-l1","titulo":"Archivos, extensiones y firmas","subtitulo":"La extensión es una pista; los primeros bytes mandan",
+  "diagrama":{"tipo":"tabla","cab":["Tipo","Primeros bytes (hex)","Texto visible"],
+   "filas":[["PDF","25 50 44 46","%PDF"],["ZIP y DOCX","50 4B 03 04","PK"],["PNG","89 50 4E 47","PNG tras un byte no imprimible"],["JPEG","FF D8 FF","Sin texto legible"],["Ejecutable de Windows","4D 5A","MZ"]]},
+  "aviso":"Un .pdf que empieza por MZ es un ejecutable disfrazado, como informe.pdf.exe",
+  "claves":["Comprueba la firma con Format-Hex antes de abrir","UTF-8 codifica la A como 41 y la é como C3 A9","Un .docx es un ZIP con XML dentro"]}
+]
