@@ -72,6 +72,10 @@ En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su p
 
 En **Ajustes**, «Exportar copia» descarga un archivo JSON. Para recuperarlo (o pasarlo a otro navegador), usa «Importar una copia»: reemplaza lo que haya, con confirmación previa.
 
+## Cajas de Leitner
+
+La vista **Cajas** muestra en qué caja está cada tarjeta del curso. Hay cinco cajas que se repasan cada 1, 3, 7, 14 y 30 días. Las tarjetas de un módulo entran en la caja 1 al terminar su primera lección. Un acierto en **Repaso** sube la tarjeta de caja y un fallo la devuelve a la 1. La práctica libre no cambia cajas ni fechas.
+
 ## Quizzes
 
 Cada módulo tiene su quiz de 5 preguntas. Al final de cada fase hay otro de 10 que mezcla hasta 4 preguntas de fases anteriores ya empezadas. Se aprueba con el 80 %. Las preguntas salen de los quizzes de los módulos: no hay que escribirlas aparte.

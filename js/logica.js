@@ -229,6 +229,17 @@
     return lista;
   }
 
+  // Siempre las 5 cajas. Dentro de cada una, por fecha: así las pendientes (y las nuevas) quedan primero
+  function repartirEnCajas(tarjetas, estado, hoy) {
+    const fecha = t => estado.tarjetas[t.id]?.proxima || '';
+    return INTERVALOS.map((dias, i) => {
+      const suyas = tarjetas.filter(t => (estado.tarjetas[t.id]?.caja || 1) === i + 1)
+        .sort((a, b) => fecha(a).localeCompare(fecha(b)));
+      const despues = suyas.filter(t => !tocaRepasar(estado.tarjetas[t.id], hoy));
+      return { caja: i + 1, dias, tarjetas: suyas, pendientes: suyas.length - despues.length, proxima: despues.length ? fecha(despues[0]) : null };
+    });
+  }
+
   /* ---------- Quiz de fase ---------- */
   const PREGUNTAS_FASE = 10, PREGUNTAS_PREVIAS = 4;
 
@@ -426,7 +437,7 @@
     diasEstudiados, racha, minutosPorSemana, duracion,
     minutosCrono, registro, marcarTerminada, desmarcar,
     gruposCompartidos, completar, fotoCompartida, cambiosCompartidos, aplicarCambios,
-    calificar, tocaRepasar, tarjetasActivas,
+    calificar, tocaRepasar, tarjetasActivas, repartirEnCajas,
     barajar, preguntasDeFase,
     normalizar, coincide, extracto, tramos, urlSegura,
     transcurrido, resumenCrono,

@@ -110,6 +110,54 @@ test('Leitner: cuándo toca y qué tarjetas están activas', () => {
   assert.deepEqual(L.tarjetasActivas(fases, e).map(t => t.id), ['f00-m1#0', 'f00-m1#1']);
 });
 
+test('cajas: siempre cinco, con sus intervalos en días', () => {
+  const r = L.repartirEnCajas([], vacio(), HOY);
+  assert.deepEqual(r.map(c => c.caja), [1, 2, 3, 4, 5]);
+  assert.deepEqual(r.map(c => c.dias), [1, 3, 7, 14, 30]);
+  assert.deepEqual(r.map(c => [c.tarjetas.length, c.pendientes, c.proxima]), [[0, 0, null], [0, 0, null], [0, 0, null], [0, 0, null], [0, 0, null]]);
+});
+
+test('cajas: una tarjeta sin registro está en la caja 1 y pendiente', () => {
+  const r = L.repartirEnCajas([{ id: 'a' }], vacio(), HOY);
+  assert.deepEqual(r[0].tarjetas.map(t => t.id), ['a']);
+  assert.equal(r[0].pendientes, 1);
+  assert.equal(r[0].proxima, null);
+  assert.deepEqual(r.slice(1).map(c => c.tarjetas.length), [0, 0, 0, 0]);
+});
+
+test('cajas: cada tarjeta va a la caja de su registro', () => {
+  const e = vacio();
+  e.tarjetas = { b: { caja: 3, proxima: '2026-03-10' }, c: { caja: 5, proxima: '2026-04-03' } };
+  const r = L.repartirEnCajas([{ id: 'a' }, { id: 'b' }, { id: 'c' }], e, HOY);
+  assert.deepEqual(r[0].tarjetas.map(t => t.id), ['a']);
+  assert.deepEqual(r[2].tarjetas.map(t => t.id), ['b']);
+  assert.deepEqual(r[4].tarjetas.map(t => t.id), ['c']);
+  assert.deepEqual(r.map(c => c.tarjetas.length), [1, 0, 1, 0, 1]);
+});
+
+test('cajas: pendientes primero, luego por fecha próxima ascendente', () => {
+  const e = vacio();
+  e.tarjetas = {
+    x: { caja: 3, proxima: '2026-03-10' },
+    y: { caja: 3, proxima: '2026-03-06' },
+    z: { caja: 3, proxima: '2026-03-01' } // vencida: pendiente
+  };
+  const [, , caja3] = L.repartirEnCajas([{ id: 'x' }, { id: 'y' }, { id: 'z' }], e, HOY);
+  assert.deepEqual(caja3.tarjetas.map(t => t.id), ['z', 'y', 'x']);
+  assert.equal(caja3.pendientes, 1);
+  assert.equal(caja3.proxima, '2026-03-06');
+});
+
+test('cajas: próxima es la fecha más cercana entre las no pendientes, o null', () => {
+  const e = vacio();
+  e.tarjetas = { x: { caja: 2, proxima: '2026-03-10' }, y: { caja: 2, proxima: '2026-03-08' } };
+  const r = L.repartirEnCajas([{ id: 'x' }, { id: 'y' }], e, HOY);
+  assert.equal(r[1].proxima, '2026-03-08');
+  assert.equal(r[1].pendientes, 0);
+  assert.equal(r[0].proxima, null);
+  assert.equal(r[2].proxima, null);
+});
+
 test('terminar sin cronómetro registra los minutos; desmarcar los revierte', () => {
   const e = vacio();
   L.marcarTerminada(e, 'f00-m1-l1', 45, HOY, 1);

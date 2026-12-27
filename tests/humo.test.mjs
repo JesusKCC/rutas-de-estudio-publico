@@ -207,12 +207,14 @@ test('todos los cursos: se pintan las vistas, lecciones, quizzes y proyectos', (
     assert.equal(app.$('menu').hidden, false);
     assert.equal(app.$('ir-cursos').hidden, false);
     assert.equal(app.$('marca-texto').textContent, curso.titulo);
-    assert.equal(app.$('menu').children.length, 6);
-    for (const v of ['ruta', 'repaso', 'progreso', 'buscar', 'ajustes']) {
+    assert.equal(app.$('menu').children.length, 7);
+    for (const v of ['ruta', 'repaso', 'cajas', 'progreso', 'buscar', 'ajustes']) {
       visitar('/' + v);
       const actual = app.$('menu').children.filter(a => a.getAttribute('aria-current') === 'page');
       assert.deepEqual(actual.map(a => a.getAttribute('href')), [`#/${curso.id}/${v}`]);
     }
+    visitar('/cajas/1');
+    visitar('/practica');
     for (const f of curso.fases) {
       visitar('/ruta/' + f.id);
       visitar('/quizfase/' + f.id);
@@ -236,7 +238,7 @@ test('rutas desconocidas: curso o vista que no existen', () => {
   assert.ok(app.texto().includes('Ese curso no existe'));
   assert.equal(app.$('menu').hidden, true);
   assert.equal(app.$('ir-cursos').hidden, false);
-  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/quizfase/f99', '#/cyber/constructor']) {
+  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/quizfase/f99', '#/cyber/constructor', '#/cyber/cajas/6', '#/cyber/cajas/x', '#/cyber/practica/9']) {
     app.ir(hash);
     assert.ok(app.texto().includes('Esa página no existe'), hash);
     revisarEnlaces(app, 'cyber');
@@ -637,4 +639,53 @@ test('cargar: referencias de temas compartidos resueltas y rechazadas', () => {
   ];
   for (const [modulo, error] of casos) assert.ok(de(modulo).errores[0]?.includes(error), `${error}: ${de(modulo).errores}`);
   assert.ok(de({ id: 'f00-m1', igual: 'o:f00-m1' }, suelta('o:f00-m1-l2')).errores[0].includes('ya se usa en f00-m1-l2'));
+});
+
+/* ---------- Cajas de Leitner ---------- */
+const botonPresente = (app, texto) => app.contenido().todos().some(n => n.etiqueta === 'button' && n.textContent === texto);
+
+test('cajas: una lección terminada mete todo el módulo en la caja 1; acertar en repaso sube a la 2', () => {
+  const app = ejemplar();
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3');
+  app.arrancar('#/cyber/cajas/1');
+  const total = app.ventana.CURSOS[0].fases[0].modulos[0].tarjetas.length;
+  assert.equal(app.todos('details').length, total);
+
+  app.ir('#/cyber/repaso');
+  app.pulsar('Mostrar respuesta (espacio)');
+  app.pulsar('Acerté (2)');
+  const tarjetas = datosDe(app, 'ciberruta.v1').tarjetas;
+  const claves = Object.keys(tarjetas);
+  assert.equal(claves.length, 1);
+  assert.equal(tarjetas[claves[0]].caja, 2);
+
+  app.ir('#/cyber/cajas/2');
+  assert.equal(app.todos('details').length, 1);
+  app.ir('#/cyber/cajas/1');
+  assert.equal(app.todos('details').length, total - 1);
+});
+
+test('práctica libre: recorre las tarjetas sin tocar el almacenamiento', () => {
+  const app = ejemplar();
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3');
+  app.arrancar('#/cyber/practica');
+  const total = app.ventana.CURSOS[0].fases[0].modulos[0].tarjetas.length;
+  assert.equal(app.todos('h1')[0].textContent, 'Práctica libre');
+  const antes = { ...app.almacen };
+
+  for (let i = 0; i < total; i++) {
+    app.pulsar('Mostrar respuesta (espacio)');
+    app.pulsar(i % 2 ? 'No la sabía (1)' : 'La sabía (2)');
+  }
+  assert.ok(app.texto().includes(`Sabías ${Math.ceil(total / 2)} de ${total}`));
+  assert.ok(botonPresente(app, 'Practicar otra vez'));
+  assert.deepEqual({ ...app.almacen }, antes);
+});
+
+test('cajas y práctica: sin lecciones terminadas, mensaje de vacío y nada guardado', () => {
+  const app = ejemplar().arrancar('#/cyber/cajas');
+  assert.ok(app.texto().includes('Aún no hay tarjetas. Las de cada módulo entran al terminar su primera lección.'));
+  app.ir('#/cyber/practica');
+  assert.ok(app.texto().includes('Aún no hay tarjetas'));
+  assert.deepEqual(Object.keys(app.almacen), []);
 });

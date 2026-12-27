@@ -4,7 +4,7 @@
 
   const L = globalThis.Logica;
   const PLATAFORMA = 'Rutas de estudio';
-  const SECCIONES = [['', 'Hoy'], ['ruta', 'Ruta'], ['repaso', 'Repaso'], ['progreso', 'Progreso'], ['buscar', 'Buscar'], ['ajustes', 'Ajustes']];
+  const SECCIONES = [['', 'Hoy'], ['ruta', 'Ruta'], ['repaso', 'Repaso'], ['cajas', 'Cajas'], ['progreso', 'Progreso'], ['buscar', 'Buscar'], ['ajustes', 'Ajustes']];
 
   // curso y plan son el curso activo (null en la pantalla de inicio)
   const A = (globalThis.App = { L, vistas: {}, temporal: {}, cursos: [], curso: null, plan: null, lista: [], porId: new Map(), ids: null });
