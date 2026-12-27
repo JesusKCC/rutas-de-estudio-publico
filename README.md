@@ -1,6 +1,6 @@
 # Rutas de estudio
 
-Plataforma local de estudio con lecciones, práctica, quizzes, proyectos y repaso espaciado. Sin cuentas, sin dependencias y sin internet (salvo los enlaces a recursos externos). Incluye dos cursos para empezar desde cero: **Ciberruta** (ciberseguridad) y **Ruta de inglés** (inglés para hispanohablantes), de 11 fases cada uno.
+Plataforma local de estudio con lecciones, práctica, quizzes, proyectos y repaso espaciado. Sin cuentas, sin dependencias y sin internet (salvo los enlaces a recursos externos). Incluye tres cursos para empezar desde cero: **Ciberruta** (ciberseguridad) y **Ruta de inglés** (inglés para hispanohablantes), de 11 fases cada uno, y **Seguridad de Apps** (seguridad de aplicaciones web), de 6 niveles.
 
 La plataforma aloja varios cursos independientes (cada uno con su propio progreso, ajustes y copia de seguridad): se eligen en la pantalla de inicio, «Rutas de estudio», y se vuelve a ella con el enlace «Cursos».
 
@@ -21,6 +21,7 @@ Los principios que guían el proyecto:
 - **Ciberruta:** 11 fases, 43 módulos y 129 lecciones (unas 105 horas de lección según sus tiempos estimados), de la informática básica a redes, Linux, programación, fundamentos de seguridad, seguridad web, defensa (SOC), pruebas de penetración, Active Directory y nube, y empleo.
 - Una infografía por cada módulo y lección de Ciberruta (172).
 - **Ruta de inglés:** 11 fases, desde cero hasta un nivel intermedio (A1 a B1-B2 del MCER).
+- **Seguridad de Apps:** 6 niveles, de cómo se construye una app web a revisar apps reales, vender el servicio y especializarse en apps con IA. De sus 129 lecciones (43 módulos), 53 se comparten con Ciberruta y 76 son nuevas. La app de prácticas está en [laboratorio/tareas](laboratorio/tareas/README.md).
 - Quizzes por módulo y por fase, progreso y copia de seguridad por curso.
 
 **No incluye**
@@ -29,6 +30,7 @@ Los principios que guían el proyecto:
 - Certificaciones oficiales ni garantía de empleo.
 - Laboratorios alojados: las máquinas virtuales las monta cada persona.
 - Infografías en la Ruta de inglés.
+- Infografías propias de Seguridad de Apps: por ahora solo se muestran las de Ciberruta en sus temas compartidos.
 
 **Estado y límites**
 
@@ -61,7 +63,7 @@ El navegador solo permite abrirla tras un clic, por eso aparece al iniciar el cr
 
 ## Dónde se guardan los datos
 
-En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su propia clave (`ciberruta.v1` para Ciberruta, `ingles.v1` para la Ruta de inglés), así que sus progresos son independientes. No salen de tu equipo.
+En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su propia clave (`ciberruta.v1` para Ciberruta, `ingles.v1` para la Ruta de inglés y `appsec.v1` para Seguridad de Apps), así que sus progresos se guardan por separado (salvo los [temas compartidos](#temas-compartidos-entre-cursos), que se completan en todos). No salen de tu equipo.
 
 - Cada navegador guarda lo suyo, y abrir con doble clic o por `http://127.0.0.1:4173` cuenta como dos sitios distintos.
 - Borrar los datos de navegación también borra tu progreso. Mover la carpeta puede hacer que algunos navegadores no lo encuentren.
@@ -74,12 +76,22 @@ En **Ajustes**, «Exportar copia» descarga un archivo JSON. Para recuperarlo (o
 
 Cada módulo tiene su quiz de 5 preguntas. Al final de cada fase hay otro de 10 que mezcla hasta 4 preguntas de fases anteriores ya empezadas. Se aprueba con el 80 %. Las preguntas salen de los quizzes de los módulos: no hay que escribirlas aparte.
 
+## Temas compartidos entre cursos
+
+Un módulo o una lección puede remitir a otro curso con `"igual": "cyber:f00-m2"` (o `"cyber:f00-m1-l3"`): su texto se escribe una sola vez, en el curso de origen.
+
+- Completarlo en un curso lo completa en los demás, y desmarcarlo lo desmarca en todos.
+- Los minutos de estudio cuentan solo donde se estudió.
+- Un módulo compartido entero comparte también su quiz y sus tarjetas de repaso. Notas, pasos marcados, proyectos y ajustes son de cada curso.
+
+Para añadir uno, en la fase del curso nuevo escribe solo `id` e `igual`, apuntando a un tema de otro curso. Un origen no puede ser a su vez `igual` ni estar en el mismo curso, y solo puede usarse una vez por curso; luego valida.
+
 ## Editar contenido y reconstruir
 
 Necesitas Node.js.
 
-1. Edita el contenido del curso: Ciberruta en `contenido/fase-NN.json` y `contenido/recursos.json` (formato en `docs/PLAN.md`); Ruta de inglés en `contenido/ingles/fase-NN.json` y `contenido/ingles/recursos.json` (formato en `docs/PLAN-INGLES.md`). Los cursos se registran en `contenido/cursos.json`.
-2. `npm run validar` comprueba el formato.
+1. Edita el contenido del curso: Ciberruta en `contenido/fase-NN.json` y `contenido/recursos.json` (formato en `docs/PLAN.md`); Ruta de inglés en `contenido/ingles/fase-NN.json` y `contenido/ingles/recursos.json` (formato en `docs/PLAN-INGLES.md`); Seguridad de Apps en `contenido/appsec/fase-NN.json` y `contenido/appsec/recursos.json` (formato en `docs/PLAN-APPSEC.md`). Los cursos se registran en `contenido/cursos.json`.
+2. `npm run validar` comprueba el formato. Para un solo curso: `node scripts/validar.mjs appsec`.
 3. `npm run construir` genera `js/datos.js`. Si hay errores no escribe nada.
 4. Recarga la página.
 
@@ -96,6 +108,8 @@ Las que no tengan `.jpg` se pueden dibujar en SVG a partir de fichas de texto en
 ```powershell
 node scripts/dibujar-infografias.mjs
 ```
+
+Las lecciones de Seguridad de Apps que son compartidas usan las de Ciberruta; las nuevas aún no tienen infografía.
 
 Si existen las dos, la plataforma usa el `.jpg`. El script de Antigravity salta las que ya tienen `.jpg`, así que si se agota la cuota se puede repetir más tarde. Para rehacer una, bórrala. Después ejecuta `npm run construir`. Las genera una IA: revisa que el texto y los datos coincidan con la lección.
 

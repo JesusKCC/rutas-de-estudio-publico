@@ -11,7 +11,9 @@ if (!aConstruir.length) { console.error(`Ningún curso coincide con: ${filtro.jo
 // Infografía opcional de cada tema y subtema en img/<curso>/: <id>.jpg (generar-imagenes.mjs)
 // o, si no hay, <id>.svg (dibujar-infografias.mjs).
 const conImagen = (curso, x) => {
-  const ruta = ['jpg', 'svg'].map(ext => `img/${curso}/${x.id}.${ext}`)
+  // Un tema compartido usa la imagen de su origen
+  const [de, id] = x.igual ? x.igual.split(':') : [curso, x.id];
+  const ruta = ['jpg', 'svg'].map(ext => `img/${de}/${id}.${ext}`)
     .find(r => existsSync(new URL('../' + r, import.meta.url)));
   if (ruta) x.imagen = ruta;
 };

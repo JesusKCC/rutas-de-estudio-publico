@@ -88,19 +88,85 @@ export function validarFase(f, n, contexto) {
   return err;
 }
 
+// Temas compartidos: `igual` ("curso:id") trae el módulo o la lección de otro curso.
+const REF = /^([\w-]+):(f(\d{2})-m\d+(-l\d+)?)$/;
+const ficheroFase = n => `fase-${String(n).padStart(2, '0')}.json`;
+const leerJson = ruta => JSON.parse(readFileSync(ruta, 'utf8').replace(/^\uFEFF/, ''));
+
+// leerFase(curso, n) da la fase sin resolver, null si falta y undefined si no existe el curso.
+// vistos (origen -> id propio) se comparte entre las fases de un mismo curso.
+export function resolver(f, cursoId, leerFase, vistos = new Map()) {
+  const errores = [], origenes = new Set();
+  const traer = (x, tipo) => {
+    const mal = que => { errores.push(`${x.id}: ${que} (igual: "${x.igual}")`); return null; };
+    const sobra = Object.keys(x).filter(k => k !== 'id' && k !== 'igual');
+    if (sobra.length) return mal(`una referencia solo admite id e igual, sobra ${sobra.join(', ')}`);
+    const r = typeof x.igual === 'string' && x.igual.match(REF);
+    if (!r) return mal('formato incorrecto: se espera "curso:fNN-mN" o "curso:fNN-mN-lN"');
+    const [, curso, id, n, esLeccion] = r;
+    if (Boolean(esLeccion) !== (tipo === 'lección')) return mal(`tipo equivocado: se esperaba un id de ${tipo}`);
+    if (curso === cursoId) return mal('el origen está en el mismo curso');
+    const fase = leerFase(curso, Number(n));
+    if (fase === undefined) return mal(`no existe el curso "${curso}"`);
+    const modulo = fase?.modulos?.find(m => m.id === id.replace(/-l\d+$/, ''));
+    const origen = esLeccion ? modulo?.lecciones?.find(l => l.id === id) : modulo;
+    // No se encadenan: así cada tema tiene un solo origen
+    if (modulo?.igual || origen?.igual || (!esLeccion && origen?.lecciones?.some(l => l.igual))) return mal('el origen es a su vez un "igual"');
+    if (!origen) return mal('no existe ese id');
+    origenes.add(curso);
+    return { ...structuredClone(origen), id: x.id, igual: x.igual };
+  };
+  const unico = l => {
+    if (vistos.has(l.igual)) errores.push(`${l.id}: el origen "${l.igual}" ya se usa en ${vistos.get(l.igual)}`);
+    else vistos.set(l.igual, l.id);
+  };
+  const modulos = (f.modulos ?? []).map(m => {
+    if (m.igual !== undefined) {
+      const copia = traer(m, 'módulo');
+      if (!copia) return m;
+      const curso = m.igual.split(':')[0];
+      copia.lecciones = (copia.lecciones ?? []).map((l, j) => ({ ...l, id: `${m.id}-l${j + 1}`, igual: `${curso}:${l.id}` }));
+      copia.lecciones.forEach(unico);
+      return copia;
+    }
+    return {
+      ...m,
+      lecciones: m.lecciones?.map(l => {
+        if (l.igual === undefined) return l;
+        const copia = traer(l, 'lección');
+        if (copia) unico(copia);
+        return copia ?? l;
+      })
+    };
+  });
+  return { fase: { ...f, modulos }, errores, origenes };
+}
+
 // cargar(cursoId, numeros) o, por compatibilidad, cargar(numeros) para el curso por defecto.
 export function cargar(cursoONumeros, numeros) {
   let curso, nums;
   if (Array.isArray(cursoONumeros)) { curso = cursoPorId(CURSO_DEFECTO); nums = cursoONumeros; }
   else { curso = cursoPorId(cursoONumeros) ?? cursoPorId(CURSO_DEFECTO); nums = numeros ?? curso.modulos.map((_, i) => i); }
-  const contexto = { modulos: curso.modulos, recursos: recursosDe(curso) };
+  const propios = recursosDe(curso);
+  const contexto = { modulos: curso.modulos, recursos: propios };
   const dir = dirCurso(curso);
   const fases = [], errores = [];
+  const vistos = new Map(), ajenos = {};
+  const leerFase = (id, n) => {
+    const c = cursoPorId(id);
+    if (!c) return undefined;
+    const ruta = join(dirCurso(c), ficheroFase(n));
+    return existsSync(ruta) ? leerJson(ruta) : null;
+  };
   for (const n of nums) {
-    const ruta = join(dir, `fase-${String(n).padStart(2, '0')}.json`);
+    const ruta = join(dir, ficheroFase(n));
     if (!existsSync(ruta)) { errores.push(`[${curso.id}] falta ${ruta}`); continue; }
     try {
-      const f = JSON.parse(readFileSync(ruta, 'utf8').replace(/^\uFEFF/, ''));
+      const { fase: f, errores: malas, origenes } = resolver(leerJson(ruta), curso.id, leerFase, vistos);
+      if (malas.length) { malas.forEach(e => errores.push(`[${curso.id}] ${e}`)); continue; }
+      // Los recursos de los temas traídos vienen de su curso; los propios mandan
+      for (const id of origenes) Object.assign(ajenos, recursosDe(cursoPorId(id)));
+      contexto.recursos = { ...ajenos, ...propios };
       validarFase(f, n, contexto).forEach(e => errores.push(`[${curso.id}] ${e}`));
       fases.push(f);
     } catch (e) { errores.push(`[${curso.id}] fase ${n}: ${e.message}`); }

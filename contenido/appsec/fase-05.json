@@ -1,0 +1,1866 @@
+{
+  "id": "f05",
+  "numero": 5,
+  "titulo": "Experto",
+  "resumen": "Sabrás investigar en código grande, encadenar fallas, automatizar su detección, divulgarlas con responsabilidad y asesorar a otros equipos.",
+  "modulos": [
+    {
+      "id": "f05-m1",
+      "titulo": "Caja blanca",
+      "lecciones": [
+        {
+          "id": "f05-m1-l1",
+          "titulo": "Orientarse en un código grande",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás trazar en una hora el mapa de entradas, controles y operaciones delicadas de un proyecto que no escribiste.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una revisión de **caja blanca** tienes el código fuente. La ventaja es enorme, y el problema también: un proyecto mediano tiene miles de líneas y leerlo de arriba abajo no sirve. Se lee con preguntas. La primera es siempre la misma: **por dónde entra un dato que no controlo y adónde llega**."
+            },
+            {
+              "t": "h",
+              "x": "El orden de lectura"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Lee el archivo de presentación del proyecto, la lista de dependencias y la configuración: te dicen qué hace y con qué está hecho.",
+                "Localiza las entradas: rutas web, tareas programadas, consumidores de colas, comandos y subida de archivos.",
+                "Busca el control de identidad y de permisos: decoradores, middleware o funciones que se llaman al empezar cada ruta.",
+                "Marca las operaciones delicadas: consultas, ejecución de procesos, rutas de archivos, peticiones salientes y plantillas.",
+                "Sigue dos o tres caminos completos, desde una entrada hasta una operación delicada."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Un mapa de rutas automático"
+            },
+            {
+              "t": "p",
+              "x": "En Flask cada ruta es una función con un decorador. El módulo `ast` de Python lee el código como un árbol, sin ejecutarlo, así que puedes listar las rutas y ver cuáles no llevan control. Guarda esto como `mapa.py` y ejecútalo con la carpeta del proyecto como argumento."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import ast\nimport sys\nfrom pathlib import Path\n\nPROTEGE = {\"requiere_login\", \"requiere_admin\"}\n\n\ndef nombre(nodo):\n    if isinstance(nodo, ast.Call):\n        nodo = nodo.func\n    return getattr(nodo, \"id\", getattr(nodo, \"attr\", \"\"))\n\n\nfor archivo in Path(sys.argv[1]).rglob(\"*.py\"):\n    if \"venv\" in archivo.parts:\n        continue\n    for f in ast.walk(ast.parse(archivo.read_text(encoding=\"utf-8\"))):\n        if not isinstance(f, ast.FunctionDef):\n            continue\n        rutas = [d.args[0].value for d in f.decorator_list\n                 if isinstance(d, ast.Call) and d.args and isinstance(d.args[0], ast.Constant)\n                 and nombre(d) in {\"route\", \"get\", \"post\", \"put\", \"delete\"}]\n        guardas = {nombre(d) for d in f.decorator_list} & PROTEGE\n        for ruta in rutas:\n            print(f\"{ruta:28} {f.name:18} {', '.join(guardas) or 'SIN GUARDA'}\")"
+            },
+            {
+              "t": "p",
+              "x": "La columna `SIN GUARDA` no es un hallazgo: la página de inicio de sesión debe ser pública. Es una lista de cosas que justificar. El programa también se equivoca: no ve un control hecho dentro de la función ni uno aplicado a toda la aplicación con `before_request`. Adapta `PROTEGE` a los nombres de tu proyecto."
+            },
+            {
+              "t": "h",
+              "x": "Búsquedas que rinden"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "grep -rnE \"execute\\(|subprocess|open\\(|send_file|render_template_string\" --include=*.py .\ngrep -rnE \"SECRET|TOKEN|PASSWORD\" --include=*.py .\ngit log --oneline -i --grep=\"fix\\|segur\\|security\""
+            },
+            {
+              "t": "p",
+              "x": "El historial de Git señala dónde ya hubo fallos. Donde se corrigió uno suele haber hermanos sin corregir, porque el mismo equipo repite el mismo patrón en archivos vecinos."
+            },
+            {
+              "t": "nota",
+              "x": "Toma notas en una tabla con cuatro columnas: entrada, control, operación delicada y duda pendiente. Sin notas volverás a leer lo mismo mañana."
+            },
+            {
+              "t": "aviso",
+              "x": "Leer código ajeno de código abierto es legítimo; probar contra un servidor que lo ejecuta y no es tuyo, no. Levanta siempre tu propia copia."
+            }
+          ],
+          "practica": {
+            "titulo": "Mapa de tu app tareas",
+            "pasos": [
+              "Copia `mapa.py` fuera del proyecto y ejecútalo pasando la carpeta de `tareas`.",
+              "Justifica por escrito cada ruta marcada como `SIN GUARDA`.",
+              "Ejecuta las búsquedas de operaciones delicadas y anota archivo y línea de cada resultado.",
+              "Elige una ruta que reciba datos y sigue el dato hasta la base de datos o el archivo final.",
+              "Cierra con media página: qué hace la app, quién puede hacer qué y tus tres dudas principales."
+            ],
+            "comprobacion": "Tienes una tabla con todas las rutas, su control y al menos un camino completo de entrada a operación delicada, con archivo y línea."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "owasp-asvs"
+          ]
+        },
+        {
+          "id": "f05-m1-l2",
+          "titulo": "Encadenar fallas",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás combinar dos o más debilidades de tu propia app, explicar el impacto conjunto y señalar qué corrección rompe la cadena.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un atacante no necesita un fallo grave. Le basta con que la salida de uno sea la entrada que otro necesita. Esto es **encadenar**: una fuga de datos que parece menor entrega justo la pieza que le faltaba a una función que parecía segura."
+            },
+            {
+              "t": "h",
+              "x": "Un ejemplo en tareas"
+            },
+            {
+              "t": "p",
+              "x": "Imagina dos decisiones de diseño en tu app. La ruta del perfil devuelve cualquier usuario por su identificador y con todas sus columnas. La recuperación de contraseña guarda el código en la tabla de usuarios, tal cual, y no caduca."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Eslabón",
+                "Qué permite",
+                "Visto por separado"
+              ],
+              "filas": [
+                [
+                  "Perfil sin control de propietario",
+                  "Leer la fila de cualquier cuenta",
+                  "Fuga de correos: medio"
+                ],
+                [
+                  "Recuperación pública",
+                  "Pedir un código para cualquier correo",
+                  "Funcionamiento normal"
+                ],
+                [
+                  "Código legible y sin caducidad",
+                  "Usar el código leído",
+                  "Mala práctica: bajo"
+                ],
+                [
+                  "Los tres juntos",
+                  "Tomar la cuenta de administración",
+                  "Crítico"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Vulnerable y corregido"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Vulnerable\n@app.get(\"/api/usuarios/<int:uid>\")\n@requiere_login\ndef ver_usuario(uid):\n    fila = db().execute(\"SELECT * FROM usuarios WHERE id = ?\", (uid,)).fetchone()\n    return jsonify(dict(fila))  # entrega cualquier usuario y todas las columnas"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Corregido\n@app.get(\"/api/usuarios/<int:uid>\")\n@requiere_login\ndef ver_usuario(uid):\n    if uid != session[\"usuario_id\"] and session.get(\"rol\") != \"admin\":\n        abort(404)\n    fila = db().execute(\n        \"SELECT id, email, rol FROM usuarios WHERE id = ?\", (uid,)\n    ).fetchone()\n    if fila is None:\n        abort(404)\n    return jsonify(dict(fila))\n\n\ndef guardar_token(uid):\n    token = secrets.token_urlsafe(32)\n    resumen = hashlib.sha256(token.encode()).hexdigest()\n    caduca = int(time.time()) + 900\n    db().execute(\n        \"UPDATE usuarios SET reset_hash = ?, reset_caduca = ? WHERE id = ?\",\n        (resumen, caduca, uid),\n    )\n    db().commit()\n    return token  # solo viaja al correo del dueño; la base guarda el resumen"
+            },
+            {
+              "t": "p",
+              "x": "La versión corregida rompe la cadena en tres sitios. Comprueba que pides tu propio perfil o que eres administrador, y responde 404 para no confirmar qué identificadores existen. Nombra las columnas en lugar de usar `SELECT *`, así una columna nueva no se publica sola. Y guarda solo el resumen del código, con caducidad de 15 minutos; al usarlo, bórralo. El fragmento necesita importar `secrets`, `hashlib`, `time` y, desde Flask, `session`, `abort` y `jsonify`. Las columnas extra se añaden con `ALTER TABLE usuarios ADD COLUMN email TEXT;`, y lo mismo para `reset_hash TEXT` y `reset_caduca INTEGER`."
+            },
+            {
+              "t": "h",
+              "x": "Cómo buscarlas y cómo informarlas"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Por cada hallazgo anota qué **entrega** (un dato, una acción, un permiso) y qué **necesita**. Las cadenas aparecen al cruzar ambas listas.",
+                "Para detectarlo en producción, registra quién pide el perfil de quién y vigila los accesos a identificadores consecutivos.",
+                "En el informe, valora la cadena completa y además cada eslabón: corregir uno solo deja los demás esperando a un nuevo compañero."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Demuestra la cadena solo entre cuentas de prueba creadas por ti. En un programa de recompensas, pide permiso antes de continuar más allá del primer eslabón: muchas reglas prohíben acceder a datos ajenos."
+            }
+          ],
+          "practica": {
+            "titulo": "Construye y rompe una cadena propia",
+            "pasos": [
+              "En una rama de `tareas`, añade la ruta vulnerable del perfil y la columna del código de recuperación.",
+              "Crea dos cuentas de prueba y haz el recorrido completo desde la primera hasta la segunda.",
+              "Escribe la tabla de eslabones con lo que entrega y necesita cada uno.",
+              "Aplica las tres correcciones y repite el recorrido.",
+              "Escribe una prueba por cada corrección y ejecútalas."
+            ],
+            "comprobacion": "El recorrido funciona antes de corregir, falla después y cada uno de los tres eslabones tiene su propia prueba."
+          },
+          "recursos": [
+            "portswigger",
+            "owasp-top10-2025"
+          ]
+        },
+        {
+          "id": "f05-m1-l3",
+          "titulo": "Pruebas de concepto mínimas y seguras",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás escribir una prueba de concepto que demuestre un fallo sin modificar datos, sin ver información ajena y sin poder dirigirse a otro equipo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **prueba de concepto** (PoC, *proof of concept*) responde una sola pregunta: ¿el fallo existe de verdad? No pretende llegar lo más lejos posible. Cuanto menos haga, menos daño puede causar y antes la entenderá quien debe corregir."
+            },
+            {
+              "t": "h",
+              "x": "Reglas de una buena PoC"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Mínima**: el menor número de peticiones que demuestra el problema.",
+                "**No destructiva**: solo lectura cuando se pueda; si hay que escribir, sobre un objeto de prueba creado por ti.",
+                "**Con datos propios**: dos cuentas tuyas, nunca las de otras personas.",
+                "**Contenida**: se niega a ejecutarse fuera del destino autorizado.",
+                "**Repetible**: indica versión, preparación y resultado esperado."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo"
+            },
+            {
+              "t": "p",
+              "x": "Este programa demuestra el acceso al perfil de otra cuenta. Lee la cookie de una variable de entorno para que no quede escrita en el archivo, comprueba el destino antes de enviar nada e imprime los nombres de los campos, no sus valores."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "\"\"\"PoC: una cuenta lee el perfil de otra. Solo lectura y solo contra tu equipo.\"\"\"\nimport json\nimport os\nimport sys\nimport urllib.error\nimport urllib.request\nfrom urllib.parse import urlsplit\n\nBASE = \"http://127.0.0.1:5000\"\nif urlsplit(BASE).hostname not in {\"127.0.0.1\", \"localhost\"}:\n    sys.exit(\"Esta prueba solo se ejecuta contra tu propia máquina\")\n\ncookie = os.environ[\"COOKIE_ANA\"]  # sesión de tu cuenta de prueba \"ana\"\nid_luis = int(sys.argv[1])         # id de tu segunda cuenta de prueba\n\npeticion = urllib.request.Request(\n    f\"{BASE}/api/usuarios/{id_luis}\", headers={\"Cookie\": cookie}\n)\ntry:\n    with urllib.request.urlopen(peticion, timeout=5) as respuesta:\n        campos = sorted(json.load(respuesta))\n    print(\"VULNERABLE: ana recibe los campos de luis:\", campos)\nexcept urllib.error.HTTPError as error:\n    print(\"Protegido: el servidor respondió\", error.code)"
+            },
+            {
+              "t": "p",
+              "x": "Ejecútalo con `COOKIE_ANA=\"session=...\" python3 poc.py 2`, donde el número es el identificador de tu segunda cuenta. Antes de la corrección responde `VULNERABLE` con la lista de campos; después, `Protegido` con el código 404. La misma PoC sirve así para el **re-test**, la comprobación posterior al arreglo."
+            },
+            {
+              "t": "h",
+              "x": "Qué no debe hacer"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "En vez de",
+                "Haz"
+              ],
+              "filas": [
+                [
+                  "Descargar toda la tabla",
+                  "Leer un registro de tu cuenta de prueba"
+                ],
+                [
+                  "Borrar algo para demostrarlo",
+                  "Mostrar que la petición se acepta sobre un objeto propio"
+                ],
+                [
+                  "Una orden que altere el sistema",
+                  "Una orden inocua y acordada, o una operación matemática"
+                ],
+                [
+                  "Capturas con datos reales",
+                  "Capturas con datos ocultos"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Acompaña siempre la PoC con la causa y la corrección propuesta. Una demostración sin arreglo deja el trabajo a medias."
+            },
+            {
+              "t": "aviso",
+              "x": "No ejecutes una PoC descargada de internet sin leerla entera: puede atacar tu propio equipo. Si no la entiendes, no la ejecutes."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe y verifica una PoC",
+            "pasos": [
+              "Arranca `tareas` en `127.0.0.1:5000` dentro de tu VM con la versión vulnerable en una rama.",
+              "Crea las cuentas `ana` y `luis`, inicia sesión con `ana` y copia su cookie a la variable `COOKIE_ANA`.",
+              "Ejecuta la PoC con el identificador de `luis` y guarda la salida.",
+              "Aplica la corrección, reinicia la app y vuelve a ejecutarla.",
+              "Cambia `BASE` a `http://app.example.com` y comprueba que el programa se detiene antes de enviar nada; después restáurala."
+            ],
+            "comprobacion": "Tienes dos salidas, antes y después, y la PoC rechaza cualquier destino que no sea tu máquina."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "portswigger"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué conviene localizar primero al revisar un proyecto desconocido?",
+          "o": [
+            "El archivo con más líneas del repositorio",
+            "Los comentarios marcados como pendientes",
+            "Los puntos por donde entran datos externos",
+            "Las funciones auxiliares de formato de texto"
+          ],
+          "c": 2,
+          "e": "Sin conocer las entradas no sabes qué datos controla un atacante ni qué caminos seguir."
+        },
+        {
+          "p": "Una ruta aparece como `SIN GUARDA` en tu mapa. ¿Qué significa?",
+          "o": [
+            "Que debes justificar por qué puede ser pública o revisar otros controles",
+            "Que es una vulnerabilidad confirmada",
+            "Que Flask la bloquea por defecto",
+            "Que nadie puede llegar a ella"
+          ],
+          "c": 0,
+          "e": "El script solo mira decoradores: el control puede estar dentro de la función o en `before_request`."
+        },
+        {
+          "p": "¿Por qué se valora la cadena además de cada fallo por separado?",
+          "o": [
+            "Porque así el informe tiene más páginas",
+            "Porque corregir el último eslabón arregla todos los anteriores",
+            "Porque los fallos bajos no se informan",
+            "Porque juntos pueden tener un impacto mucho mayor"
+          ],
+          "c": 3,
+          "e": "Una fuga media y una práctica débil pueden sumar la toma de una cuenta."
+        },
+        {
+          "p": "¿Cuál es la mejor forma de demostrar un acceso a datos ajenos?",
+          "o": [
+            "Exportar todos los registros para medir el alcance total",
+            "Leer un registro de una segunda cuenta tuya",
+            "Probar con la cuenta de un usuario real y borrar la captura después",
+            "Modificar el perfil para que el cambio sea visible"
+          ],
+          "c": 1,
+          "e": "Con dos cuentas propias demuestras el fallo sin tocar datos de nadie."
+        },
+        {
+          "p": "¿Para qué comprueba la PoC el nombre del destino antes de enviar?",
+          "o": [
+            "Para que no pueda ejecutarse contra un equipo no autorizado",
+            "Para que responda más rápido",
+            "Para cifrar la cookie durante el envío",
+            "Para evitar que la app registre la petición"
+          ],
+          "c": 0,
+          "e": "Un error al escribir la dirección no debe convertirse en una prueba contra terceros."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Caja blanca",
+          "r": "Revisión con acceso al código fuente y a la configuración de la aplicación."
+        },
+        {
+          "f": "Primera pregunta al leer código",
+          "r": "Por dónde entra un dato que no controlo y a qué operación delicada llega."
+        },
+        {
+          "f": "Encadenar fallas",
+          "r": "Usar la salida de una debilidad como la entrada que necesita otra para lograr más impacto."
+        },
+        {
+          "f": "Romper una cadena",
+          "r": "Corregir cada eslabón, no solo el último, y probar cada corrección."
+        },
+        {
+          "f": "Prueba de concepto (PoC)",
+          "r": "La demostración más pequeña, repetible y no destructiva de que un fallo existe."
+        },
+        {
+          "f": "Re-test",
+          "r": "Volver a ejecutar la prueba tras la corrección para confirmar que ya no funciona."
+        }
+      ]
+    },
+    {
+      "id": "f05-m2",
+      "titulo": "Automatización",
+      "lecciones": [
+        {
+          "id": "f05-m2-l1",
+          "titulo": "Reglas propias de Semgrep",
+          "minutos": 75,
+          "objetivo": "Al terminar podrás escribir una regla de Semgrep en modo de seguimiento de datos y demostrar con casos de prueba qué detecta y qué no.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Las reglas genéricas de Semgrep avisan de patrones comunes. Una regla propia conoce **tu** proyecto: sus funciones de acceso a datos, sus validadores y el error que ya cometiste una vez. El modo **taint** (seguimiento de datos contaminados) sigue un valor desde un origen no confiable hasta un punto peligroso, aunque pase por varias variables."
+            },
+            {
+              "t": "h",
+              "x": "Las tres piezas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Clave",
+                "Qué declara"
+              ],
+              "filas": [
+                [
+                  "`pattern-sources`",
+                  "De dónde sale el dato no confiable"
+                ],
+                [
+                  "`pattern-sanitizers`",
+                  "Qué lo vuelve seguro y corta el seguimiento"
+                ],
+                [
+                  "`pattern-sinks`",
+                  "Dónde sería peligroso que llegara"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Guarda la regla como `reglas/sql.yaml`. El operador `focus-metavariable` limita el aviso al primer argumento de `execute`: el texto de la consulta. Sin él, también avisaría cuando el dato viaja correctamente como parámetro."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "rules:\n  - id: sql-desde-peticion\n    mode: taint\n    languages: [python]\n    severity: ERROR\n    message: Un dato de la petición llega al texto de una consulta SQL. Usa parámetros.\n    pattern-sources:\n      - pattern: flask.request.args\n      - pattern: flask.request.form\n      - pattern: flask.request.get_json(...)\n    pattern-sanitizers:\n      - pattern: int(...)\n    pattern-sinks:\n      - patterns:\n          - pattern: $CURSOR.execute($SQL, ...)\n          - focus-metavariable: $SQL"
+            },
+            {
+              "t": "h",
+              "x": "Probar la regla"
+            },
+            {
+              "t": "p",
+              "x": "Junto a la regla, crea un archivo con el mismo nombre y extensión `.py`. El comentario `ruleid:` marca la línea que debe producir un aviso y `ok:` la que no debe producirlo."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import request\n\n\ndef mala(cur):\n    texto = request.args.get(\"q\", \"\")\n    # ruleid: sql-desde-peticion\n    cur.execute(\"SELECT id FROM tareas WHERE titulo LIKE '%\" + texto + \"%'\")\n\n\ndef buena(cur):\n    texto = request.args.get(\"q\", \"\")\n    # ok: sql-desde-peticion\n    cur.execute(\"SELECT id FROM tareas WHERE titulo LIKE ?\", (f\"%{texto}%\",))\n\n\ndef numero(cur):\n    limite = int(request.args.get(\"n\", \"10\"))\n    # ok: sql-desde-peticion\n    cur.execute(f\"SELECT id FROM tareas LIMIT {limite}\")"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "semgrep --test reglas/\nsemgrep --config reglas/sql.yaml ../tareas/"
+            },
+            {
+              "t": "p",
+              "x": "La primera orden comprueba las anotaciones; la segunda analiza tu app. El caso `buena` demuestra la corrección: la consulta es fija y el dato va aparte. El caso `numero` muestra un saneador: `int()` solo devuelve un número o lanza una excepción."
+            },
+            {
+              "t": "h",
+              "x": "Límites"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Sin las funciones de la versión de pago, el seguimiento no cruza de un archivo a otro.",
+                "Un saneador mal declarado oculta fallos reales: añade uno solo cuando puedas explicar por qué protege en ese contexto.",
+                "Cero avisos no significa cero fallos, y la autorización rota casi nunca se detecta así."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Cada corrección importante de una revisión es candidata a regla. Ejecútala en la integración continua para que el fallo no regrese."
+            },
+            {
+              "t": "p",
+              "x": "Antes de escribir la regla, formula en una frase qué quieres impedir. Aquí: ningún dato de una petición forma parte del texto de una consulta. Esa frase decide los orígenes, los destinos y los saneadores, y sirve de mensaje para quien reciba el aviso."
+            }
+          ],
+          "practica": {
+            "titulo": "Tu primera regla con pruebas",
+            "pasos": [
+              "Instala Semgrep en un entorno virtual dentro de `ubuntu` o `kali` siguiendo su documentación.",
+              "Crea los dos archivos de `reglas/` y ejecuta `semgrep --test reglas/`.",
+              "Quita `focus-metavariable`, repite la prueba, anota qué caso falla y restáuralo.",
+              "Añade un caso que construya la consulta con una f-string y márcalo como `ruleid:`.",
+              "Analiza `tareas` con la regla y revisa a mano cada aviso."
+            ],
+            "comprobacion": "La prueba de la regla pasa con al menos cuatro casos y puedes explicar por qué cada aviso o silencio es correcto."
+          },
+          "recursos": [
+            "semgrep-docs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f05-m2-l2",
+          "titulo": "Consultas de flujo de datos con CodeQL",
+          "minutos": 75,
+          "objetivo": "Al terminar podrás leer y adaptar una consulta de CodeQL para Python que muestre el camino desde una entrada remota hasta una consulta SQL.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**CodeQL** convierte el código en una base de datos y te deja interrogarlo con un lenguaje propio, QL. Frente a una regla por patrones, sigue los datos **entre funciones y archivos**, y conoce muchos marcos: no tienes que enumerar cómo llega una petición en Flask ni cómo se ejecuta SQL con `sqlite3`."
+            },
+            {
+              "t": "h",
+              "x": "La forma de una consulta"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Un módulo de configuración que implementa `DataFlow::ConfigSig` con `isSource` y `isSink`.",
+                "`TaintTracking::Global` aplicado a esa configuración: sigue el dato aunque se concatene o transforme. `DataFlow::Global` solo sigue el valor sin cambios.",
+                "Las clases ya hechas: `RemoteFlowSource` para entradas remotas y `SqlExecution` para ejecuciones de SQL.",
+                "Con `@kind path-problem`, el resultado incluye el camino paso a paso."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "ql",
+              "x": "/**\n * @name SQL construido con datos de la petición\n * @kind path-problem\n * @problem.severity error\n * @id tareas/sql-desde-peticion\n */\n\nimport python\nimport semmle.python.dataflow.new.DataFlow\nimport semmle.python.dataflow.new.TaintTracking\nimport semmle.python.dataflow.new.RemoteFlowSources\nimport semmle.python.Concepts\n\nmodule SqlConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { source instanceof RemoteFlowSource }\n\n  predicate isSink(DataFlow::Node sink) { sink = any(SqlExecution e).getSql() }\n}\n\nmodule SqlFlow = TaintTracking::Global<SqlConfig>;\n\nimport SqlFlow::PathGraph\n\nfrom SqlFlow::PathNode source, SqlFlow::PathNode sink\nwhere SqlFlow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Esta consulta depende de $@.\", source.getNode(),\n  \"un dato de la petición\""
+            },
+            {
+              "t": "p",
+              "x": "La cláusula `where` pide que exista un camino de origen a destino. La cláusula `select` coloca el aviso en el destino y enlaza el origen con `$@`. Si tu proyecto tiene una función propia de validación, añade el predicado `isBarrier` para que corte el camino."
+            },
+            {
+              "t": "h",
+              "x": "Ejecutarla"
+            },
+            {
+              "t": "p",
+              "x": "Crea una carpeta para tus consultas con un archivo `qlpack.yml` que declare de qué biblioteca dependes:"
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "name: tareas/consultas\nversion: 0.0.1\ndependencies:\n  codeql/python-all: \"*\""
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "codeql pack install\ncodeql database create ../db --language=python --source-root=../tareas\ncodeql database analyze ../db sql.ql --format=sarif-latest --output=resultado.sarif"
+            },
+            {
+              "t": "p",
+              "x": "La corrección de lo que encuentre es la de siempre: parámetros en lugar de texto concatenado, por ejemplo `cur.execute(\"SELECT id FROM tareas WHERE usuario_id = ?\", (uid,))`. Vuelve a crear la base de datos tras cambiar el código; la anterior es una foto antigua."
+            },
+            {
+              "t": "nota",
+              "x": "CodeQL ya trae una consulta de inyección SQL para Python. Léela antes de escribir la tuya: separa orígenes, destinos y barreras en archivos que puedes ampliar."
+            },
+            {
+              "t": "aviso",
+              "x": "La herramienta de línea de órdenes tiene condiciones de uso propias: es libre para código abierto e investigación, pero no para cualquier código privado. Léelas antes de usarla con el código de un cliente."
+            }
+          ],
+          "practica": {
+            "titulo": "Sigue un dato con CodeQL",
+            "pasos": [
+              "Descarga el paquete completo de CodeQL desde su sitio oficial y comprueba la instalación con `codeql resolve languages`.",
+              "En una rama de práctica de `tareas`, deja una búsqueda que concatene el parámetro, pasando por una función en otro archivo.",
+              "Guarda la consulta y `qlpack.yml`, instala las dependencias y crea la base de datos.",
+              "Analiza y revisa en el resultado cada paso del camino.",
+              "Corrige con parámetros, recrea la base y confirma que el aviso desaparece."
+            ],
+            "comprobacion": "El primer análisis muestra un camino que cruza dos archivos y el segundo, tras la corrección, no muestra ninguno."
+          },
+          "recursos": [
+            "codeql-docs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f05-m2-l3",
+          "titulo": "Fuzzing y herramientas propias",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás usar ffuf con límites sobre tu laboratorio y escribir un fuzzer pequeño y repetible para una función de tu código.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **fuzzing** consiste en probar muchas entradas de forma automática y observar qué se sale de lo esperado. Tiene dos usos distintos: descubrir rutas o parámetros que una web no anuncia, y someter una función propia a datos raros hasta que se rompa."
+            },
+            {
+              "t": "h",
+              "x": "ffuf contra tu app"
+            },
+            {
+              "t": "p",
+              "x": "`ffuf` sustituye la palabra `FUZZ` de la dirección por cada línea de un diccionario. Crea `rutas.txt` con unas decenas de nombres como `admin`, `backup`, `debug`, `api` o `login`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "ffuf -w rutas.txt -u http://127.0.0.1:5000/FUZZ -mc all -fc 404 \\\n  -rate 20 -t 5 -maxtime 60 -o ffuf.json -of json -noninteractive"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Opción",
+                "Efecto"
+              ],
+              "filas": [
+                [
+                  "`-mc all` y `-fc 404`",
+                  "Muestra cualquier código salvo 404"
+                ],
+                [
+                  "`-rate` y `-t`",
+                  "Limitan peticiones por segundo y trabajos simultáneos"
+                ],
+                [
+                  "`-maxtime`",
+                  "Detiene el proceso pasado ese número de segundos"
+                ],
+                [
+                  "`-fs`",
+                  "Oculta respuestas de un tamaño concreto, útil si el error responde 200"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Un 200 o un 403 en una ruta olvidada es una pista. La corrección es eliminar lo que no deba existir y exigir autorización en el resto; esconder el nombre no protege. En tus registros, una ráfaga de 404 desde un mismo origen delata este tipo de búsqueda."
+            },
+            {
+              "t": "h",
+              "x": "Un fuzzer para tu función"
+            },
+            {
+              "t": "p",
+              "x": "Guarda primero esta validación como `validar.py`. Recorta espacios y rechaza lo que no sea texto imprimible de 1 a 120 caracteres."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def validar_titulo(texto):\n    limpio = texto.strip()\n    if not 1 <= len(limpio) <= 120 or not limpio.isprintable():\n        raise ValueError(\"título no válido\")\n    return limpio"
+            },
+            {
+              "t": "p",
+              "x": "Y esto como `fuzz.py`. No busca salidas concretas sino **propiedades** que siempre deben cumplirse: o lanza `ValueError`, o devuelve un título válido."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import random\nimport string\n\nfrom validar import validar_titulo\n\nALFABETO = string.printable + \"ñáé\\x00\\u202e\"\nrandom.seed(2026)  # misma semilla, mismos casos: el fallo se puede repetir\n\nfor i in range(5000):\n    largo = random.choice([0, 1, 2, 119, 120, 121, 5000])\n    caso = \"\".join(random.choices(ALFABETO, k=largo))\n    try:\n        limpio = validar_titulo(caso)\n    except ValueError:\n        continue  # rechazo previsto\n    except Exception as error:\n        raise SystemExit(f\"Caso {i}: excepción no prevista {error!r}\")\n    assert 1 <= len(limpio) <= 120, f\"Caso {i}: longitud {len(limpio)}\"\n    assert \"\\x00\" not in limpio, f\"Caso {i}: aceptó un byte nulo\"\n\nprint(\"5000 casos sin fallos\")"
+            },
+            {
+              "t": "p",
+              "x": "La semilla fija hace que un fallo se pueda reproducir. Cuando encuentres uno, convierte ese caso en una prueba permanente y corrige la función."
+            },
+            {
+              "t": "aviso",
+              "x": "Lanza `ffuf` solo contra `127.0.0.1` o las VM de tu laboratorio. Contra un sitio ajeno es un ataque de volumen que puede tumbarlo, salvo autorización escrita con límites claros."
+            }
+          ],
+          "practica": {
+            "titulo": "Fuzzing con límites",
+            "pasos": [
+              "Con `tareas` arrancada en tu VM, ejecuta la orden de `ffuf` con tu diccionario.",
+              "Revisa cada ruta hallada y decide si debe existir y quién puede usarla.",
+              "Ejecuta `python3 fuzz.py` junto a `validar.py`.",
+              "Quita la comprobación `isprintable` y vuelve a ejecutar: anota el primer caso que falla.",
+              "Restaura la comprobación y guarda ese caso como prueba."
+            ],
+            "comprobacion": "Tienes el informe de `ffuf` explicado ruta por ruta y un caso reproducible que falla sin la comprobación y pasa con ella."
+          },
+          "recursos": [
+            "ffuf",
+            "pytest",
+            "owasp-wstg"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En una regla en modo taint, ¿qué hace un saneador?",
+          "o": [
+            "Borra del código la línea peligrosa",
+            "Corta el seguimiento del dato",
+            "Convierte cada aviso en un error grave",
+            "Define de dónde sale el dato no confiable"
+          ],
+          "c": 1,
+          "e": "Declarar un saneador dice a la herramienta que, tras pasar por él, el dato deja de estar contaminado."
+        },
+        {
+          "p": "¿Qué comprueba el comentario `ok:` en un archivo de prueba de Semgrep?",
+          "o": [
+            "Que la línea siguiente produce un aviso",
+            "Que el archivo compila sin errores de sintaxis",
+            "Que la regla se ha publicado",
+            "Que la línea siguiente no produce aviso"
+          ],
+          "c": 3,
+          "e": "Protege contra falsos positivos, igual que `ruleid:` protege contra falsos negativos."
+        },
+        {
+          "p": "¿Por qué la consulta de CodeQL usa `TaintTracking::Global`?",
+          "o": [
+            "Porque sigue el dato aunque se transforme y cruce funciones",
+            "Porque es la única forma de leer archivos Python",
+            "Porque ejecuta la aplicación y observa las peticiones",
+            "Porque corrige el código automáticamente al encontrarlo"
+          ],
+          "c": 0,
+          "e": "Una concatenación crea un valor nuevo; el seguimiento de contaminación lo sigue igualmente."
+        },
+        {
+          "p": "¿Qué opción de `ffuf` limita las peticiones por segundo?",
+          "o": [
+            "`-mc all`",
+            "`-fs 1200`",
+            "`-rate`",
+            "`-of json`"
+          ],
+          "c": 2,
+          "e": "`-rate` fija el ritmo; las otras filtran respuestas o cambian el formato de salida."
+        },
+        {
+          "p": "¿Qué debe hacer un fuzzer propio para que un fallo sea útil?",
+          "o": [
+            "Usar entradas distintas e imposibles de repetir en cada ejecución",
+            "Permitir reproducir el caso que falló",
+            "Ignorar las excepciones que no entienda",
+            "Probar únicamente entradas correctas y habituales"
+          ],
+          "c": 1,
+          "e": "Con una semilla fija puedes repetir el caso, corregirlo y convertirlo en prueba."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Modo taint",
+          "r": "Análisis que sigue un dato desde un origen no confiable hasta un punto peligroso."
+        },
+        {
+          "f": "`focus-metavariable`",
+          "r": "Limita el aviso de Semgrep a la parte del patrón que interesa, como el texto de la consulta."
+        },
+        {
+          "f": "Casos `ruleid:` y `ok:`",
+          "r": "Líneas que una regla debe detectar y líneas que no debe detectar."
+        },
+        {
+          "f": "`DataFlow::ConfigSig`",
+          "r": "Interfaz de CodeQL donde se declaran orígenes, destinos y barreras."
+        },
+        {
+          "f": "Fuzzing",
+          "r": "Probar muchas entradas automáticas para descubrir rutas ocultas o comportamientos no previstos."
+        },
+        {
+          "f": "Límites al fuzzear",
+          "r": "Destino propio o autorizado, ritmo reducido y tiempo máximo."
+        }
+      ]
+    },
+    {
+      "id": "f05-m3",
+      "titulo": "Investigación",
+      "lecciones": [
+        {
+          "id": "f05-m3-l1",
+          "titulo": "Programas de recompensas y sus reglas",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás leer la política de un programa de recompensas y decidir qué puedes probar, cómo y qué queda prohibido.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un programa de **recompensas por fallos** (*bug bounty*) es una autorización publicada: una organización permite investigar ciertos sistemas con ciertas condiciones y, a veces, paga por los hallazgos válidos. Las plataformas como HackerOne o Bugcrowd los reúnen. Fuera de esas condiciones no tienes permiso, aunque tu intención sea buena."
+            },
+            {
+              "t": "h",
+              "x": "Cómo leer una política"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Apartado",
+                "Qué buscar",
+                "Ejemplo ficticio"
+              ],
+              "filas": [
+                [
+                  "Alcance",
+                  "Direcciones y apps incluidas",
+                  "`app.example.com`"
+                ],
+                [
+                  "Fuera de alcance",
+                  "Lo que no se toca",
+                  "`pagos.example.com` y servicios de terceros"
+                ],
+                [
+                  "Técnicas prohibidas",
+                  "Límites de método",
+                  "Denegación de servicio, ingeniería social, escaneo automático"
+                ],
+                [
+                  "Cuentas",
+                  "Con qué identidad probar",
+                  "Solo cuentas creadas por ti"
+                ],
+                [
+                  "Divulgación",
+                  "Cuándo puedes contarlo",
+                  "Nunca sin permiso escrito"
+                ],
+                [
+                  "Puerto seguro",
+                  "Protección legal ofrecida",
+                  "Si cumples las reglas, no emprenderán acciones"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Un comodín como `*.example.com` incluye subdominios, pero las exclusiones mandan sobre él. Si algo es ambiguo, pregunta antes por el canal del programa y guarda la respuesta. El **puerto seguro** obliga a la organización que lo ofrece, no a terceros ni anula las leyes de tu país."
+            },
+            {
+              "t": "h",
+              "x": "Realidad del trabajo"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Se suele premiar solo el **primer** informe de un fallo; los demás son duplicados.",
+                "Muchos hallazgos se cierran como informativos porque no tienen un impacto demostrable.",
+                "Los ingresos son irregulares: trátalo como práctica con premio posible, no como sueldo.",
+                "Los programas sin pago, llamados de divulgación, también dan experiencia y reputación."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Antes de enviar una petición"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Copia el alcance y las reglas, con la fecha, en tus notas.",
+                "Configura el proxy para mostrar solo los dominios incluidos.",
+                "Decide el ritmo máximo y desactiva herramientas automáticas si no se permiten.",
+                "Ten claro qué harás si aparece un dato ajeno: parar, no guardarlo y avisar."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Un buen informe para un programa"
+            },
+            {
+              "t": "p",
+              "x": "El equipo que recibe informes los revisa en cola y con poco contexto. Escribe un título que diga qué fallo hay y dónde, los requisitos previos, pasos numerados que se puedan copiar, el resultado esperado frente al obtenido y el impacto concreto: qué podría hacer alguien, sobre qué datos y con qué cuenta. Adjunta solo la evidencia necesaria, tomada con tus cuentas de prueba. No infles la gravedad; si el equipo la rebaja, responde con hechos y acepta la decisión si no los tienes."
+            },
+            {
+              "t": "p",
+              "x": "Lee cada cierto tiempo la política otra vez: el alcance cambia y lo que valía el mes pasado puede haber salido de la lista. Si una prueba provoca errores o lentitud, detente y avisa de inmediato, con la hora y lo que hiciste."
+            },
+            {
+              "t": "aviso",
+              "x": "Que una web no tenga política no significa que puedas probarla. Sin autorización expresa, el único lugar para practicar es tu laboratorio o una plataforma hecha para eso."
+            }
+          ],
+          "practica": {
+            "titulo": "Analiza una política real sin probar nada",
+            "pasos": [
+              "Elige un programa público y lee su política completa.",
+              "Resume en una tabla alcance, exclusiones, técnicas prohibidas, cuentas, divulgación y puerto seguro.",
+              "Escribe tres acciones permitidas y tres prohibidas según ese texto.",
+              "Anota dos dudas que preguntarías antes de empezar.",
+              "No envíes ninguna petición de prueba: el ejercicio es de lectura."
+            ],
+            "comprobacion": "Otra persona puede leer tu resumen y decidir correctamente si una acción concreta está permitida."
+          },
+          "recursos": [
+            "hackerone",
+            "bugcrowd"
+          ]
+        },
+        {
+          "id": "f05-m3-l2",
+          "titulo": "Buscar variantes a partir de un CVE",
+          "minutos": 70,
+          "objetivo": "Al terminar podrás extraer la causa de una vulnerabilidad publicada a partir de su corrección y buscar el mismo error en otros lugares.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **CVE** (*Common Vulnerabilities and Exposures*) es el identificador público de una vulnerabilidad concreta. Cada uno es también una lección: alguien encontró un error que otras personas pueden haber repetido. Buscar **variantes** es localizar ese mismo error en otra función, otro módulo u otro proyecto."
+            },
+            {
+              "t": "h",
+              "x": "El método"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Lee el aviso: producto, versiones afectadas, versión corregida y tipo de fallo.",
+                "Encuentra la corrección en el repositorio y compara antes y después.",
+                "Formula la causa en una frase general, sin nombres del proyecto.",
+                "Convierte la frase en una búsqueda o una regla.",
+                "Revisa cada resultado a mano en una copia local."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git log --oneline v1.0..v1.1\ngit diff v1.0..v1.1 -- src/\ngit show <commit>"
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo"
+            },
+            {
+              "t": "p",
+              "x": "Supón un aviso ficticio: una app permite descargar archivos fuera de la carpeta de adjuntos. La corrección cambia esto:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Antes (vulnerable)\nnombre = request.args.get(\"f\", \"\")\nreturn send_file(os.path.join(\"adjuntos\", nombre))\n\n# Después (corregido)\nnombre = request.args.get(\"f\", \"\")\nreturn send_from_directory(\"adjuntos\", nombre)"
+            },
+            {
+              "t": "p",
+              "x": "La causa general: un nombre recibido de fuera forma parte de una ruta sin comprobar que quede dentro de la carpeta. `send_from_directory` rechaza las rutas que intentan salir. Con la causa clara, escribe la regla:"
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "rules:\n  - id: ruta-desde-peticion\n    mode: taint\n    languages: [python]\n    severity: WARNING\n    message: Un dato de la petición decide qué archivo se abre.\n    pattern-sources:\n      - pattern: flask.request.args\n    pattern-sanitizers:\n      - pattern: werkzeug.utils.secure_filename(...)\n    pattern-sinks:\n      - patterns:\n          - pattern-either:\n              - pattern: open($RUTA, ...)\n              - pattern: flask.send_file($RUTA, ...)\n          - focus-metavariable: $RUTA"
+            },
+            {
+              "t": "p",
+              "x": "La regla marca el primer caso y no el segundo. Un aviso es un candidato, no un hallazgo: comprueba si el dato es controlable, si hay un control previo y si la ruta es alcanzable. Después demuéstralo en tu copia con un archivo de prueba creado por ti fuera de la carpeta, nunca con archivos del sistema."
+            },
+            {
+              "t": "h",
+              "x": "Dónde mirar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Otras rutas del mismo proyecto que hagan algo parecido.",
+                "La misma función en ramas antiguas que aún reciben soporte.",
+                "Proyectos derivados que copiaron el código.",
+                "Bases como OSV o los avisos de GitHub, que suelen enlazar la corrección."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Antes de dar por buena una regla, pásala por la versión corregida: si sigue avisando en la línea arreglada, está describiendo un síntoma y no la causa. Anota además cuántos avisos revisaste y cuántos eran reales, para saber si merece la pena ejecutarla en otros proyectos."
+            },
+            {
+              "t": "aviso",
+              "x": "Una variante sin publicar es un fallo sin parche. No la comentes en público ni la pruebes en instalaciones ajenas: sigue la divulgación responsable."
+            }
+          ],
+          "practica": {
+            "titulo": "De un aviso a una regla",
+            "pasos": [
+              "Elige en los avisos de GitHub uno de un proyecto en Python que enlace su corrección.",
+              "Lee el cambio y escribe la causa en una frase sin nombres propios del proyecto.",
+              "Escribe una regla de Semgrep con un caso vulnerable y otro corregido y pruébala.",
+              "Ejecútala sobre una copia local de la versión anterior y confirma que señala el fallo original.",
+              "Ejecútala sobre la versión actual y revisa a mano los resultados."
+            ],
+            "comprobacion": "La regla encuentra el fallo original en la versión antigua y has clasificado cada resultado de la versión actual."
+          },
+          "recursos": [
+            "github-advisories",
+            "osv",
+            "semgrep-docs"
+          ]
+        },
+        {
+          "id": "f05-m3-l3",
+          "titulo": "Divulgación responsable",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás informar una vulnerabilidad por un canal privado, con la información necesaria, y explicar cómo se publica su identificador.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La **divulgación coordinada** es el acuerdo de avisar primero a quien puede corregir, darle un plazo razonable y publicar cuando los usuarios ya puedan protegerse. Publicar antes deja a la gente expuesta; callar para siempre, también."
+            },
+            {
+              "t": "h",
+              "x": "Encontrar el canal"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Busca el archivo `SECURITY.md` del repositorio o la política del programa.",
+                "En una web, busca `security.txt` en la ruta `/.well-known/`.",
+                "En GitHub, si está activado el informe privado, usa el botón **Report a vulnerability**.",
+                "Si no hay canal, pide un contacto de seguridad sin dar ningún detalle.",
+                "Si nadie responde, un centro coordinador como CERT/CC o el equipo nacional de respuesta puede mediar."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "# /.well-known/security.txt\nContact: mailto:seguridad@example.com\nExpires: 2027-12-31T23:00:00Z\nPreferred-Languages: es, en"
+            },
+            {
+              "t": "p",
+              "x": "`Contact` y `Expires` son los campos obligatorios del estándar."
+            },
+            {
+              "t": "h",
+              "x": "El informe"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Título: lectura de perfiles ajenos en la API\nVersiones: probado en 1.0\nRequisitos: una cuenta normal\nPasos: 1) crear dos cuentas  2) pedir /api/usuarios/<id> de la otra\nResultado: se reciben correo y datos internos\nImpacto: cualquier cuenta lee las demás\nCorrección propuesta: comprobar el propietario y limitar columnas\nFecha prevista de publicación: a convenir"
+            },
+            {
+              "t": "h",
+              "x": "Identificadores"
+            },
+            {
+              "t": "p",
+              "x": "Un CVE lo asigna una **CNA** (autoridad de numeración de CVE), que puede ser el fabricante, un coordinador o GitHub. En un aviso de seguridad de un repositorio de GitHub, quien lo mantiene redacta un borrador, puede corregir en una bifurcación privada temporal, solicitar el CVE y publicar cuando exista el parche. Los avisos publicados reciben además un identificador **GHSA**, propio de GitHub. Pedir el CVE no hace público el borrador."
+            },
+            {
+              "t": "p",
+              "x": "Acuerda el plazo por escrito. Es habitual usar alrededor de 90 días, pero no es una ley: depende de la gravedad, de si ya se está explotando y de lo que fije la política."
+            },
+            {
+              "t": "h",
+              "x": "Qué pasa después de enviar"
+            },
+            {
+              "t": "p",
+              "x": "Espera una confirmación de recepción. Quien mantiene el proyecto intentará reproducir el fallo, puede pedirte detalles y propondrá una corrección; ayuda comprobando que de verdad cierra el problema y que no hay variantes. Mientras tanto, guarda el informe en un lugar privado, no compartas la prueba de concepto y apunta cada intercambio con su fecha. Si el plazo acordado se acerca y no hay parche, avisa con antelación y propón una salida: una mitigación temporal, una prórroga con fecha o la mediación de un coordinador."
+            },
+            {
+              "t": "p",
+              "x": "Al publicar, incluye versiones afectadas, versión corregida, cómo actualizar o mitigar y el reconocimiento a quienes participaron. No hace falta publicar una prueba lista para usar: basta con que los usuarios entiendan el riesgo y sepan qué hacer."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca condiciones los detalles a un pago: puede considerarse extorsión. Si hay dudas legales, consulta a un profesional antes de escribir."
+            }
+          ],
+          "practica": {
+            "titulo": "Simula una divulgación completa",
+            "pasos": [
+              "Añade un archivo `SECURITY.md` a tu repositorio `tareas` con canal y plazo de respuesta.",
+              "Redacta un informe con la plantilla para el fallo del perfil.",
+              "En un repositorio propio de prueba, crea un borrador de aviso de seguridad y no lo publiques.",
+              "Escribe la cronología prevista: aviso, confirmación, corrección y publicación.",
+              "Redacta el mensaje de contacto inicial que enviarías sin revelar detalles."
+            ],
+            "comprobacion": "Tu informe permite reproducir el fallo sin preguntas y el primer contacto no revela ningún detalle técnico."
+          },
+          "recursos": [
+            "cert-cvd",
+            "security-txt",
+            "cve-programa"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un programa incluye `*.example.com` y excluye `pagos.example.com`. ¿Qué puedes probar en `pagos`?",
+          "o": [
+            "Todo, porque el comodín lo incluye",
+            "Solo pruebas manuales y lentas",
+            "Nada, porque la exclusión prevalece",
+            "Lo que quieras si usas cuentas propias"
+          ],
+          "c": 2,
+          "e": "Lo excluido queda fuera del permiso aunque coincida con un comodín."
+        },
+        {
+          "p": "¿Qué es el puerto seguro de un programa?",
+          "o": [
+            "El compromiso de no actuar contra quien cumpla las reglas",
+            "Un puerto de red donde se permite escanear",
+            "Un entorno aislado que entrega la organización",
+            "Un seguro que paga los daños que cause quien investiga"
+          ],
+          "c": 0,
+          "e": "Es una protección condicionada al cumplimiento de la política y no obliga a terceros."
+        },
+        {
+          "p": "¿Qué paso permite buscar el mismo error en otro sitio?",
+          "o": [
+            "Memorizar el número del CVE",
+            "Probar la carga publicada en muchos sitios",
+            "Copiar la puntuación de gravedad",
+            "Formular la causa de forma general"
+          ],
+          "c": 3,
+          "e": "Una causa descrita sin nombres propios se puede convertir en una búsqueda o una regla."
+        },
+        {
+          "p": "No encuentras canal de seguridad en un proyecto. ¿Qué haces?",
+          "o": [
+            "Abres una incidencia pública con los pasos completos para que la atiendan",
+            "Pides un contacto privado sin dar detalles",
+            "Publicas un artículo para presionar",
+            "Pruebas en instalaciones ajenas para medir el alcance"
+          ],
+          "c": 1,
+          "e": "Primero se consigue un canal privado; los detalles se entregan después."
+        },
+        {
+          "p": "¿Quién puede asignar un identificador CVE?",
+          "o": [
+            "Cualquier persona que descubra el fallo",
+            "Una autoridad de numeración (CNA)",
+            "Solo la policía del país afectado",
+            "El proveedor de internet del sitio"
+          ],
+          "c": 1,
+          "e": "Las CNA, como muchos fabricantes, coordinadores o GitHub, asignan los identificadores."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Bug bounty",
+          "r": "Programa que autoriza a investigar sistemas bajo reglas y puede pagar hallazgos válidos."
+        },
+        {
+          "f": "Alcance",
+          "r": "Lista de sistemas y acciones permitidos; las exclusiones prevalecen."
+        },
+        {
+          "f": "Análisis de variantes",
+          "r": "Buscar en otros lugares la misma causa de una vulnerabilidad conocida."
+        },
+        {
+          "f": "CVE y GHSA",
+          "r": "CVE es el identificador público general; GHSA es el de los avisos de GitHub."
+        },
+        {
+          "f": "Divulgación coordinada",
+          "r": "Avisar en privado, acordar un plazo y publicar cuando haya corrección."
+        },
+        {
+          "f": "`security.txt`",
+          "r": "Archivo en `/.well-known/` con el contacto y la caducidad para avisos de seguridad."
+        }
+      ]
+    },
+    {
+      "id": "f05-m4",
+      "titulo": "Especialidad",
+      "lecciones": [
+        {
+          "id": "f05-m4-l1",
+          "titulo": "Elegir un nicho",
+          "minutos": 35,
+          "objetivo": "Al terminar podrás elegir una especialidad con criterios escritos y planificar tres meses para comprobar si te conviene.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Tras varios niveles sabes un poco de muchas cosas. Ser experto pide lo contrario: conocer un terreno acotado mejor que casi nadie. Un **nicho** suele combinar una clase de fallos con una tecnología, por ejemplo autorización en API escritas en Python."
+            },
+            {
+              "t": "h",
+              "x": "Ejemplos de nichos"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Nicho",
+                "Qué dominas",
+                "Primer resultado posible"
+              ],
+              "filas": [
+                [
+                  "Autorización en APIs",
+                  "Modelos de permisos y lógica de negocio",
+                  "Guía de revisión para tu marco"
+                ],
+                [
+                  "Backend como servicio",
+                  "Políticas por filas y reglas de acceso",
+                  "Pruebas automáticas de políticas"
+                ],
+                [
+                  "Apps con IA",
+                  "Agentes, herramientas y permisos",
+                  "Banco de casos de inyección de instrucciones"
+                ],
+                [
+                  "Cadena de suministro",
+                  "Paquetes e integración continua",
+                  "Regla que detecta configuraciones de riesgo"
+                ],
+                [
+                  "Protocolos de identidad",
+                  "OAuth y OpenID Connect",
+                  "Lista de comprobación verificada en laboratorio"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Criterios para decidir"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Interés**: ¿lo estudiarías un sábado sin que nadie te lo pida?",
+                "**Base**: ¿qué hallaste ya por tu cuenta en ese terreno?",
+                "**Demanda**: ¿lo usan organizaciones que puedan ser tus clientes?",
+                "**Práctica legal**: ¿hay código abierto o laboratorios donde investigar?",
+                "**Hueco**: ¿falta documentación, reglas o herramientas en español o en general?"
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Puntúa cada candidato de 1 a 5 en los cinco criterios. La suma no decide por ti, pero muestra dónde te engañas: un tema atractivo sin lugar legal para practicar no sirve."
+            },
+            {
+              "t": "h",
+              "x": "Prueba de tres meses"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Mes 1: lee veinte avisos públicos del nicho y clasifica sus causas.",
+                "Mes 2: reproduce tres en tu laboratorio y escribe la corrección de cada uno.",
+                "Mes 3: publica algo pequeño, como un artículo o una regla, y pide opinión."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Al final decide con hechos: si aprendiste, si encontraste huecos y si disfrutaste el trabajo repetitivo. Cambiar de nicho no es perder el tiempo; el método de investigación se conserva."
+            },
+            {
+              "t": "nota",
+              "x": "Mantén una base amplia. Los fallos interesantes suelen estar donde tu nicho toca otra cosa: una sesión, un archivo o un permiso de la nube."
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo de ficha"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Nicho: autorización en APIs escritas con Flask\nPor qué: ya hallé y corregí fallos de propietario en mi app\nDónde practicar: Web Security Academy y proyectos abiertos en mi laboratorio\nPrimer entregable: regla que señala rutas con identificador y sin comprobación\nSalgo si: tras tres meses no reproduje ningún caso real"
+            },
+            {
+              "t": "p",
+              "x": "La ficha convierte una preferencia en una hipótesis que puedes comprobar. Revísala al final de cada mes: cambia el entregable si era demasiado grande, pero conserva la fecha. Un resultado pequeño terminado enseña más que un plan ambicioso a medias, y es lo que otras personas podrán ver, probar y comentar."
+            },
+            {
+              "t": "aviso",
+              "x": "No confundas seguir noticias con especializarte. Cuenta lo que produces: casos reproducidos, reglas probadas y textos publicados."
+            }
+          ],
+          "practica": {
+            "titulo": "Elige y planifica",
+            "pasos": [
+              "Escribe tres nichos candidatos con una frase cada uno.",
+              "Puntúa los cinco criterios de 1 a 5 y justifica cada nota con un hecho.",
+              "Elige uno y escribe el plan de tres meses con un entregable por mes.",
+              "Define qué resultado te haría abandonarlo y cuál seguir.",
+              "Pide a una persona del sector que critique el plan."
+            ],
+            "comprobacion": "Tienes una tabla puntuada, un plan con tres entregables fechados y un criterio de salida escrito."
+          },
+          "recursos": [
+            "portswigger-research",
+            "github-advisories"
+          ]
+        },
+        {
+          "id": "f05-m4-l2",
+          "titulo": "Tu laboratorio de investigación",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás montar un entorno aislado y reproducible donde ejecutar una versión concreta de un proyecto y volver al estado inicial.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Investigar exige repetir. Si hoy ves un fallo y mañana no puedes reproducirlo porque cambió una dependencia, no tienes nada. Un laboratorio de investigación cumple tres condiciones: **aislado**, **con versiones fijadas** y **restaurable**."
+            },
+            {
+              "t": "h",
+              "x": "Estructura por caso"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "casos/\n  adjuntos-2026/\n    NOTAS.md          objetivo, versión, hipótesis y resultados\n    compose.yaml      servicios del caso\n    requirements.txt  versiones exactas\n    pruebas/          pruebas de concepto y sus correcciones"
+            },
+            {
+              "t": "h",
+              "x": "Servicios solo en tu máquina"
+            },
+            {
+              "t": "p",
+              "x": "Con Docker Compose, publica los puertos indicando la dirección local. Si escribes solo `3000:3000`, el puerto queda expuesto en todas las interfaces de red."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "services:\n  practica:\n    image: bkimminich/juice-shop\n    ports:\n      - \"127.0.0.1:3000:3000\""
+            },
+            {
+              "t": "p",
+              "x": "Para Python, crea un entorno por caso y congela las versiones: así sabrás exactamente qué se probó."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "python3 -m venv .venv\n. .venv/bin/activate\npip install -r requirements.txt\npip freeze > versiones.txt\ngit -C fuente rev-parse HEAD"
+            },
+            {
+              "t": "p",
+              "x": "La última orden imprime el commit exacto del código estudiado. Anótalo junto con la versión de la imagen; una etiqueta como `latest` cambia con el tiempo."
+            },
+            {
+              "t": "h",
+              "x": "Aislamiento"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Trabaja en una VM dedicada, con una instantánea limpia antes de cada caso.",
+                "Instalar dependencias ejecuta código ajeno: nada de claves, sesiones ni carpetas personales dentro.",
+                "Corta la salida a internet después de instalar, salvo que el caso la necesite.",
+                "Usa datos inventados, nunca copias de datos reales.",
+                "Activa los registros de la app para ver qué ocurre desde el lado del servidor: te servirán para proponer la detección."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Las notas del caso"
+            },
+            {
+              "t": "p",
+              "x": "`NOTAS.md` es el diario del experimento. Empieza con la pregunta que quieres responder, por ejemplo si una cuenta normal puede leer adjuntos de otra. Después anota la preparación, cada prueba con su resultado, incluso las que no dan nada, y la conclusión. Los resultados negativos evitan repetir trabajo y muestran qué partes revisaste. Automatiza el arranque cuando repitas los mismos pasos: un archivo de órdenes corto, leído y entendido por ti, que instale las versiones fijadas, cree las cuentas de prueba y levante el servicio. Si alguien más puede reconstruir el caso con esa carpeta, tienes la mitad del informe hecha. Antes de dar un caso por cerrado, vuelve a la instantánea limpia y repite el recorrido completo una vez."
+            },
+            {
+              "t": "aviso",
+              "x": "Juice Shop y los proyectos con fallos son vulnerables a propósito o por accidente. Nunca los publiques en internet ni en la red de tu casa sin aislamiento."
+            }
+          ],
+          "practica": {
+            "titulo": "Monta un caso reproducible",
+            "pasos": [
+              "Crea la carpeta de un caso con `NOTAS.md` y un proyecto de código abierto en una versión concreta.",
+              "Publica el servicio solo en `127.0.0.1` y comprueba con `ss -ltn` en qué dirección escucha.",
+              "Guarda las versiones y el commit en las notas.",
+              "Toma una instantánea, borra el entorno y reconstrúyelo siguiendo solo tus notas.",
+              "Desconecta la red y verifica que el caso sigue funcionando."
+            ],
+            "comprobacion": "Reconstruyes el caso desde cero con las mismas versiones y ningún puerto escucha fuera de la máquina."
+          },
+          "recursos": [
+            "docker-docs",
+            "juice-shop",
+            "virtualbox"
+          ]
+        },
+        {
+          "id": "f05-m4-l3",
+          "titulo": "Contribuir a código abierto",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás preparar una contribución de seguridad pequeña, con pruebas, que respete las normas del proyecto.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El código abierto es el mejor sitio para demostrar lo que sabes: el trabajo es público, lo revisan personas expertas y ayuda a usuarios reales. No hace falta empezar encontrando un fallo crítico."
+            },
+            {
+              "t": "h",
+              "x": "Contribuciones que sirven"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Pruebas que fijan un comportamiento seguro y evitan que se pierda.",
+                "Documentación que explica cómo configurar algo sin riesgos.",
+                "Reglas de detección para un error que el proyecto ya cometió.",
+                "Endurecimiento: valores por defecto más estrictos, conversados antes."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Antes de escribir"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Lee `CONTRIBUTING.md`, `SECURITY.md` y la licencia.",
+                "Comprueba que las pruebas actuales pasan en tu copia.",
+                "Busca si alguien ya propuso el cambio.",
+                "Para cambios grandes, abre una conversación antes del código."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Una prueba de seguridad"
+            },
+            {
+              "t": "p",
+              "x": "Este archivo comprueba una validación de títulos: espacios solos, longitud excesiva y caracteres de control se rechazan. Se ejecuta con `python -m pytest`."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import pytest\n\nfrom validar import validar_titulo\n\n\n@pytest.mark.parametrize(\"malo\", [\"\", \"   \", \"a\" * 121, \"a\\x00b\", \"a\\u202eb\"])\ndef test_rechaza_entradas_no_validas(malo):\n    with pytest.raises(ValueError):\n        validar_titulo(malo)\n\n\ndef test_acepta_un_titulo_normal():\n    assert validar_titulo(\"  Revisar el informe  \") == \"Revisar el informe\""
+            },
+            {
+              "t": "p",
+              "x": "La función bajo prueba es la de `validar.py`, que usa `strip`, limita la longitud y exige `isprintable`. Una prueba así muestra la intención: si alguien relaja la validación, falla y obliga a explicar por qué."
+            },
+            {
+              "t": "h",
+              "x": "La solicitud de cambios"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git switch -c prueba-titulos\ngit add test_seguridad.py\ngit commit -m \"Añade pruebas de validación de títulos\"\ngit push -u origin prueba-titulos"
+            },
+            {
+              "t": "p",
+              "x": "Haz la solicitud pequeña, explica qué cambia, por qué y cómo lo probaste. Responde a la revisión con calma: un rechazo razonado también enseña."
+            },
+            {
+              "t": "p",
+              "x": "Ten presente que quien mantiene el proyecto asume el cuidado de tu cambio durante años. Sigue su estilo, no añadas dependencias sin hablarlo y no reformatees archivos que no tocas: una diferencia limpia se revisa antes. Guarda el enlace a tu solicitud y las lecciones de la revisión; forman parte de tu portafolio, se acepte o no. Si nadie responde en unas semanas, pregunta una sola vez con educación y, mientras tanto, sigue con otra mejora pequeña en tu copia. Los proyectos pequeños suelen depender de poco tiempo voluntario, así que la paciencia forma parte de contribuir bien. No envíes avisos en masa generados por herramientas. Cada reporte sin revisar consume tiempo de voluntarios y daña tu reputación."
+            },
+            {
+              "t": "aviso",
+              "x": "Si el cambio corrige una vulnerabilidad sin publicar, no abras una solicitud pública: el texto y el código la delatan. Usa el canal privado del proyecto."
+            }
+          ],
+          "practica": {
+            "titulo": "Primera contribución",
+            "pasos": [
+              "Elige un proyecto activo pequeño de tu nicho y lee sus normas.",
+              "Ejecuta sus pruebas en tu laboratorio.",
+              "Prepara una mejora pública: una prueba o una aclaración de documentación.",
+              "Revisa tu propio cambio línea a línea antes de enviarlo.",
+              "Abre la solicitud explicando el motivo y cómo lo verificaste."
+            ],
+            "comprobacion": "La solicitud está abierta, las pruebas pasan y el texto se entiende sin contexto previo."
+          },
+          "recursos": [
+            "github-docs",
+            "pytest",
+            "git-libro"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué define mejor un buen nicho?",
+          "o": [
+            "El tema del que más se habla esta semana",
+            "Todas las categorías web a la vez",
+            "Una herramienta comercial concreta",
+            "Un terreno acotado donde puedas practicar legalmente"
+          ],
+          "c": 3,
+          "e": "Acotar permite profundizar, y sin un lugar legal donde practicar no hay progreso."
+        },
+        {
+          "p": "En Compose, ¿por qué se escribe `127.0.0.1:3000:3000`?",
+          "o": [
+            "Para que el contenedor use menos memoria",
+            "Para que el puerto no quede expuesto a la red",
+            "Para cifrar el tráfico entre contenedores",
+            "Para que la imagen no se actualice"
+          ],
+          "c": 1,
+          "e": "Sin la dirección, el puerto se publica en todas las interfaces."
+        },
+        {
+          "p": "¿Qué debes anotar para poder reproducir un fallo?",
+          "o": [
+            "El commit y las versiones exactas",
+            "Solo el nombre del proyecto",
+            "La etiqueta `latest` de la imagen",
+            "La hora a la que lo viste"
+          ],
+          "c": 0,
+          "e": "Sin versiones exactas, un cambio posterior puede ocultar o alterar el fallo."
+        },
+        {
+          "p": "¿Qué aporta una prueba que rechaza entradas no válidas?",
+          "o": [
+            "Sustituye a la validación dentro de la aplicación en producción",
+            "Impide que alguien ataque el servidor",
+            "Avisa si un cambio futuro relaja el control",
+            "Garantiza que el proyecto no tiene vulnerabilidades"
+          ],
+          "c": 2,
+          "e": "La prueba fija el comportamiento esperado y falla si se pierde."
+        },
+        {
+          "p": "Tu cambio corrige un fallo aún no publicado. ¿Qué haces?",
+          "o": [
+            "Abres una solicitud pública con un título discreto",
+            "Usas el canal privado de seguridad del proyecto",
+            "Lo comentas en el chat de la comunidad",
+            "Esperas a que otra persona lo descubra"
+          ],
+          "c": 1,
+          "e": "Un cambio público revela el fallo antes de que los usuarios puedan actualizar."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Nicho",
+          "r": "Combinación acotada de clase de fallos y tecnología en la que profundizas."
+        },
+        {
+          "f": "Prueba de tres meses",
+          "r": "Leer avisos, reproducir casos y publicar algo antes de decidir si sigues."
+        },
+        {
+          "f": "Laboratorio reproducible",
+          "r": "Aislado, con versiones fijadas y restaurable a un estado limpio."
+        },
+        {
+          "f": "Publicar puertos en local",
+          "r": "Anteponer `127.0.0.1` para que el servicio no sea accesible desde la red."
+        },
+        {
+          "f": "Antes de contribuir",
+          "r": "Leer las normas, comprobar las pruebas y buscar propuestas anteriores."
+        },
+        {
+          "f": "Corrección de un fallo sin publicar",
+          "r": "Se envía por el canal privado, nunca en una solicitud pública."
+        }
+      ]
+    },
+    {
+      "id": "f05-m5",
+      "titulo": "Reconocimiento",
+      "lecciones": [
+        {
+          "id": "f05-m5-l1",
+          "igual": "cyber:f10-m2-l2"
+        },
+        {
+          "id": "f05-m5-l2",
+          "titulo": "Charlas, mentoría y reputación",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás preparar una charla corta sobre un trabajo propio y sostener una relación de mentoría con objetivos claros.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La **reputación** en seguridad se construye con hechos que otras personas pueden comprobar: informes bien escritos, correcciones útiles y explicaciones honestas. Hablar y enseñar la hacen visible, y además obligan a entender de verdad lo que crees saber."
+            },
+            {
+              "t": "h",
+              "x": "Una charla de quince minutos"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Bloque",
+                "Minutos",
+                "Contenido"
+              ],
+              "filas": [
+                [
+                  "El problema",
+                  "2",
+                  "Qué podía pasar y a quién afectaba"
+                ],
+                [
+                  "El contexto",
+                  "3",
+                  "Cómo funciona la pieza implicada"
+                ],
+                [
+                  "El fallo",
+                  "5",
+                  "Causa y demostración en laboratorio"
+                ],
+                [
+                  "La defensa",
+                  "4",
+                  "Corrección, detección y prueba"
+                ],
+                [
+                  "Cierre",
+                  "1",
+                  "Una idea para recordar"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Empieza en comunidades locales o reuniones de desarrolladores. Graba la demostración de antemano: las demostraciones en vivo fallan. Antes de presentar, comprueba que el fallo está corregido y publicado, y borra nombres, direcciones, cookies y datos de las capturas."
+            },
+            {
+              "t": "h",
+              "x": "Mentoría"
+            },
+            {
+              "t": "p",
+              "x": "Con quien te guíe, lleva preguntas concretas y el trabajo hecho. Acuerda frecuencia, duración y objetivo, por ejemplo una hora al mes durante seis meses para revisar tus informes. Cuando ayudes tú, devuelve pistas antes que soluciones y corrige el texto o el código, no a la persona."
+            },
+            {
+              "t": "h",
+              "x": "Reglas de reputación"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Di lo que no sabes y corrige en público lo que publicaste mal.",
+                "Atribuye ideas, herramientas y hallazgos a quien corresponda.",
+                "No exageres la gravedad para atraer atención.",
+                "Respeta los plazos de divulgación y los acuerdos de confidencialidad.",
+                "Separa tu opinión de lo que comprobaste."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Propuesta de charla\nTítulo: Tres fallos pequeños, una cuenta tomada\nPúblico: desarrolladores web\nAprenderás: a detectar y cortar una cadena de fallos\nDemostración: app propia en laboratorio"
+            },
+            {
+              "t": "h",
+              "x": "Construir sin prisa"
+            },
+            {
+              "t": "p",
+              "x": "Elige un ritmo que puedas mantener, por ejemplo un artículo cada dos meses y una charla al año. Cada trabajo puede reutilizarse con honestidad: un caso de laboratorio da un artículo, el artículo da una charla corta y las preguntas del público dan la siguiente investigación. Pide crítica antes de publicar a alguien que sepa más y a alguien que sepa menos: la primera persona detecta errores técnicos y la segunda, lo que no se entiende."
+            },
+            {
+              "t": "p",
+              "x": "Cuando recibas una corrección pública, comprueba, agradece y actualiza el texto indicando qué cambió. Eso genera más confianza que aparentar no equivocarse nunca. Guarda en una página pública una lista fechada de tus trabajos, con lo que hiciste tú y lo que hicieron otras personas en cada uno."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca presentes casos de clientes sin permiso escrito, aunque cambies los nombres: los detalles técnicos pueden bastar para reconocerlos."
+            }
+          ],
+          "practica": {
+            "titulo": "Prepara y ensaya una charla",
+            "pasos": [
+              "Elige un caso propio ya corregido, como la cadena de `tareas`.",
+              "Escribe la propuesta con título, público y aprendizaje.",
+              "Prepara como máximo diez diapositivas siguiendo los cinco bloques.",
+              "Ensaya con cronómetro ante una persona y recoge dos mejoras.",
+              "Revisa cada captura en busca de datos sensibles."
+            ],
+            "comprobacion": "La charla dura quince minutos o menos, incluye la defensa y la persona que la escuchó repite la idea principal."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "portswigger-research"
+          ]
+        },
+        {
+          "id": "f05-m5-l3",
+          "titulo": "Asesorar equipos y elegir certificaciones avanzadas",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás proponer a un equipo mejoras de seguridad priorizadas y decidir si una certificación avanzada te conviene ahora.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Asesorar es distinto de encontrar fallos. El objetivo es que el equipo cometa menos errores **cuando tú no estás**. Un informe con treinta recomendaciones suele quedar en un cajón; tres cambios bien elegidos se adoptan."
+            },
+            {
+              "t": "h",
+              "x": "Primera conversación"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "¿Qué datos o funciones harían más daño si fallaran?",
+                "¿Cómo llega un cambio a producción y quién lo revisa?",
+                "¿Qué fallos se han repetido?",
+                "¿Cuánto tiempo puede dedicar el equipo?"
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Priorizar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Medida",
+                "Riesgo que reduce",
+                "Esfuerzo",
+                "Cómo se comprueba"
+              ],
+              "filas": [
+                [
+                  "Autorización centralizada",
+                  "Acceso a datos ajenos",
+                  "Medio",
+                  "Pruebas con dos cuentas"
+                ],
+                [
+                  "Búsqueda de secretos en cada cambio",
+                  "Claves publicadas",
+                  "Bajo",
+                  "Un secreto falso bloquea el cambio"
+                ],
+                [
+                  "Regla para consultas concatenadas",
+                  "Inyección SQL",
+                  "Bajo",
+                  "El caso de prueba falla"
+                ],
+                [
+                  "Modelado breve antes de funciones nuevas",
+                  "Fallos de diseño",
+                  "Medio",
+                  "Casos de abuso en la tarea"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Propón cada medida con un responsable, una fecha y una forma de verificarla. Explica el riesgo en términos del negocio y ofrece el camino fácil: una función ya hecha vale más que una prohibición. Vuelve a medir al cabo de unos meses."
+            },
+            {
+              "t": "h",
+              "x": "Certificaciones avanzadas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Certificación",
+                "Datos comprobados en diciembre de 2026",
+                "Encaja si"
+              ],
+              "filas": [
+                [
+                  "BSCP (PortSwigger)",
+                  "Examen de 4 horas, vale 5 años y exige Burp Suite Professional activo",
+                  "Haces pruebas en caja negra y gris"
+                ],
+                [
+                  "OSWE (OffSec)",
+                  "US$1,749 con 90 días de acceso, examen de 48 horas, no caduca",
+                  "Revisas código en caja blanca"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Antes de pagar, confirma precio y condiciones en la fuente oficial, busca si los clientes o empleos que te interesan la piden y calcula las horas reales. Es opcional: un historial público de trabajo también acredita. Elige una a la vez."
+            },
+            {
+              "t": "h",
+              "x": "Seguimiento"
+            },
+            {
+              "t": "p",
+              "x": "Acuerda una revisión a los tres meses. Comprueba cada medida con su criterio, no con la impresión del equipo: ejecuta las pruebas, revisa si el control de secretos se activó y mira si el fallo repetido volvió. Si una medida no se usa, pregunta qué la hizo incómoda y simplifícala."
+            },
+            {
+              "t": "p",
+              "x": "Deja además algo que el equipo pueda mantener solo: una lista de revisión de una página, una función de autorización reutilizable y las pruebas. Tu trabajo habrá ido bien cuando consulten menos por lo básico y más por las decisiones difíciles. Anota también lo que quedó sin revisar y propón cuándo abordarlo, para que nadie interprete el silencio como una garantía."
+            },
+            {
+              "t": "aviso",
+              "x": "No asegures que un sistema quedará protegido. Delimita por escrito qué revisaste, qué no y con qué fecha, y consulta a un profesional para los contratos."
+            }
+          ],
+          "practica": {
+            "titulo": "Plan de asesoría y de certificación",
+            "pasos": [
+              "Toma tu app `tareas` como si fuera de un equipo y responde las cuatro preguntas.",
+              "Elige tres medidas con responsable, fecha y comprobación.",
+              "Escribe una página para alguien no técnico explicando los riesgos.",
+              "Compara una certificación avanzada: precio oficial actual, horas y utilidad para tu objetivo.",
+              "Decide por escrito si la harás este año y por qué."
+            ],
+            "comprobacion": "Las tres medidas se pueden verificar y la decisión sobre la certificación se apoya en datos consultados en la fuente oficial."
+          },
+          "recursos": [
+            "bscp",
+            "oswe",
+            "owasp-asvs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué debe tener un writeup publicado sobre un reto?",
+          "o": [
+            "Método y lecciones, sin la solución de retos activos",
+            "La respuesta exacta para que sirva a más gente",
+            "Todas las órdenes probadas, incluidas las irrelevantes",
+            "Capturas completas con todos los datos visibles"
+          ],
+          "c": 0,
+          "e": "Explicar el método enseña sin romper las normas de la plataforma."
+        },
+        {
+          "p": "En un writeup, ¿qué sostiene la conclusión?",
+          "o": [
+            "La extensión del texto",
+            "El número de herramientas usadas",
+            "Evidencias recortadas a lo relevante",
+            "La reputación de quien firma"
+          ],
+          "c": 2,
+          "e": "Las salidas reales, sin ruido ni datos sensibles, permiten comprobar lo afirmado."
+        },
+        {
+          "p": "Antes de dar una charla sobre un fallo, ¿qué compruebas?",
+          "o": [
+            "Que la demostración se haga en vivo contra el sitio afectado",
+            "Que la gravedad suene lo más alta posible",
+            "Que la sala tenga acceso a tu laboratorio",
+            "Que esté corregido y puedas contarlo"
+          ],
+          "c": 3,
+          "e": "Solo se presenta lo ya corregido, publicable y sin datos sensibles."
+        },
+        {
+          "p": "¿Qué hace que un equipo adopte una recomendación?",
+          "o": [
+            "Entregar la lista completa de todo lo mejorable",
+            "Pocas medidas con responsable y comprobación",
+            "Usar el mayor número de siglas y normas",
+            "Exigir que se detenga el desarrollo hasta terminar"
+          ],
+          "c": 1,
+          "e": "Las medidas concretas y verificables son las que se llevan a cabo."
+        },
+        {
+          "p": "¿Qué certificación orienta a la revisión de código en caja blanca?",
+          "o": [
+            "eJPT",
+            "BSCP",
+            "OSWE",
+            "Security+"
+          ],
+          "c": 2,
+          "e": "OSWE se centra en pruebas web avanzadas con acceso al código."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Secciones de un writeup",
+          "r": "Contexto, reconocimiento, método, evidencias y conclusión."
+        },
+        {
+          "f": "Retos activos",
+          "r": "No se publica su solución; se escribe sobre el método y lo aprendido."
+        },
+        {
+          "f": "Charla útil",
+          "r": "Problema, contexto, fallo, defensa y una idea para recordar."
+        },
+        {
+          "f": "Mentoría",
+          "r": "Relación con frecuencia y objetivo acordados, con preguntas concretas y trabajo hecho."
+        },
+        {
+          "f": "Buena recomendación",
+          "r": "Riesgo que reduce, esfuerzo, responsable, fecha y forma de comprobarla."
+        },
+        {
+          "f": "BSCP y OSWE",
+          "r": "BSCP evalúa pruebas web con Burp Suite; OSWE, pruebas avanzadas en caja blanca."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Investigación propia con una regla publicada",
+    "descripcion": "Investiga un proyecto de código abierto de tu nicho en tu laboratorio, convierte una causa en una regla de detección probada y publícala respetando la divulgación coordinada.",
+    "criterios": [
+      "El laboratorio es reproducible, con versiones y commit anotados.",
+      "La regla tiene casos que detecta y casos que no, y sus pruebas pasan.",
+      "La regla o herramienta está publicada con licencia y explicación de sus límites.",
+      "Cualquier vulnerabilidad nueva se informó por un canal privado antes de publicar nada.",
+      "El texto explica causa, detección y corrección sin cargas dirigidas a terceros.",
+      "Una persona profesional del sector revisó el trabajo y aplicaste sus observaciones."
+    ]
+  }
+}

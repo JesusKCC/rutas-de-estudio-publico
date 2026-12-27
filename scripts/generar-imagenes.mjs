@@ -41,13 +41,14 @@ const textoBloque = b => {
 const temas = [];
 for (const f of fases) {
   for (const m of f.modulos) {
-    temas.push({
+    // Los temas compartidos usan la imagen de su curso de origen
+    if (!m.igual) temas.push({
       id: m.id, tipo: 'tema', titulo: m.titulo,
       material: `Fase: ${f.titulo}\nSubtemas que agrupa (haz un mapa de cómo se conectan):\n` +
         m.lecciones.map(l => `- ${l.titulo}: ${l.objetivo}`).join('\n')
     });
     for (const l of m.lecciones) {
-      temas.push({
+      if (!l.igual) temas.push({
         id: l.id, tipo: 'subtema', titulo: l.titulo,
         material: `Tema: ${m.titulo}\nObjetivo: ${l.objetivo}\n\n${l.contenido.map(textoBloque).join('\n')}`
       });

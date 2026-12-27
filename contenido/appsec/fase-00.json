@@ -1,0 +1,733 @@
+{
+  "id": "f00",
+  "numero": 0,
+  "titulo": "Equipo, redes y terminal",
+  "resumen": "Sabrás montar y diagnosticar un laboratorio de dos máquinas en red, leer registros y documentar todo en Git, con la terminal como herramienta principal.",
+  "modulos": [
+    {
+      "id": "f00-m1",
+      "titulo": "Punto de partida",
+      "lecciones": [
+        {
+          "id": "f00-m1-l1",
+          "titulo": "Qué es la seguridad de aplicaciones y cómo usar esta ruta",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás explicar qué protege la seguridad de aplicaciones, cómo está organizada esta ruta y qué reglas cumplir mientras la sigues.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La seguridad de aplicaciones estudia los fallos que aparecen en el software que usa la gente: webs, apps para el móvil, APIs (interfaces de programación de aplicaciones) y servicios en la nube. Otras disciplinas protegen la red o los equipos. Esta se centra en el código y en cómo se comporta la aplicación cuando recibe datos que nadie previó."
+            },
+            {
+              "t": "h",
+              "x": "Un ejemplo para entender el problema"
+            },
+            {
+              "t": "p",
+              "x": "Imagina una tienda en línea que muestra el pedido en la ruta `/pedidos/1042`. Si cambiar ese número por `1043` muestra el pedido de otra persona, el servidor puede estar bien configurado, la red puede estar bien protegida y aun así hay un fallo grave. El código nunca comprobó que el pedido perteneciera a quien lo pedía. Ese tipo de error es el terreno de esta ruta."
+            },
+            {
+              "t": "h",
+              "x": "Por qué existen listas de riesgos"
+            },
+            {
+              "t": "p",
+              "x": "**OWASP** (Open Worldwide Application Security Project) es una fundación que publica guías y listas de riesgos gratuitas. Su lista más conocida, el **OWASP Top 10**, resume las categorías de fallo más frecuentes en aplicaciones web. La edición de 2025 incluye la cadena de suministro entre sus categorías principales, porque una dependencia comprometida puede afectar a tu aplicación aunque tu código esté bien escrito."
+            },
+            {
+              "t": "h",
+              "x": "Cómo está organizada la ruta"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Niveles**: son seis, del 0 al 5. Cada uno sube de dificultad y termina con una prueba de salida y un proyecto.",
+                "**Módulos**: agrupan lecciones sobre un mismo tema. Cada módulo termina con un quiz de cinco preguntas y seis tarjetas de repaso.",
+                "**Lecciones**: explican un concepto, incluyen un ejemplo, proponen una práctica y enlazan recursos."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Nivel",
+                "Tema principal"
+              ],
+              "filas": [
+                [
+                  "0",
+                  "Equipo, redes y terminal"
+                ],
+                [
+                  "1",
+                  "Cómo se construye una app web"
+                ],
+                [
+                  "2",
+                  "Cómo se rompe una app web"
+                ],
+                [
+                  "3",
+                  "Revisar apps reales y vender"
+                ],
+                [
+                  "4",
+                  "Especialista en apps y apps con IA"
+                ],
+                [
+                  "5",
+                  "Experto"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dos reglas que no se negocian"
+            },
+            {
+              "t": "aviso",
+              "x": "Practica solo en sistemas que sean tuyos o en plataformas que lo permitan. Probar una aplicación ajena sin permiso escrito es delito en muchos países, aunque tu intención sea ayudar."
+            },
+            {
+              "t": "p",
+              "x": "Tus prácticas se hacen en tu laboratorio o en plataformas de práctica como **DVWA**, **OWASP Juice Shop** o los laboratorios de PortSwigger. Cuando una práctica use una herramienta, verás también cómo se detecta el problema y cómo se corrige."
+            },
+            {
+              "t": "nota",
+              "x": "En los niveles 0 a 2, la IA solo explica y da pistas; no resuelve los ejercicios por ti. Si la usas para resolverlos, pierdes justo lo que el ejercicio quiere enseñarte."
+            },
+            {
+              "t": "h",
+              "x": "Cómo usar la ruta cada semana"
+            },
+            {
+              "t": "p",
+              "x": "El ritmo recomendado es de lunes a viernes, con 20 minutos de teoría y 40 de práctica. El sábado se dedica a un laboratorio más largo y el domingo a repasar. Se avanza al aprobar la prueba de salida de cada nivel, no al llegar a una fecha fija. Si una práctica no sale a la primera, forma parte del trabajo: anota qué intentaste y qué pasó, porque ese registro vale más que una solución copiada."
+            },
+            {
+              "t": "ol",
+              "x": [
+                "Lee la lección completa antes de tocar nada.",
+                "Haz la práctica en tu laboratorio y anota lo que hiciste y lo que salió.",
+                "Contesta el quiz del módulo sin mirar las lecciones.",
+                "Repasa las tarjetas que te toque en la app."
+              ]
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe tu cuaderno de ruta",
+            "pasos": [
+              "Crea un archivo de texto llamado `cuaderno.md` en una carpeta de tu equipo.",
+              "En la primera línea escribe el objetivo que quieres conseguir al terminar el nivel 3.",
+              "Escribe con tus palabras la regla de permiso por escrito, en una sola frase.",
+              "Anota la fecha de inicio y el número de días de estudio que vas a dedicar a la semana."
+            ],
+            "comprobacion": "El archivo tiene el objetivo, la regla y la fecha. Lo abres cada semana para añadir una línea."
+          },
+          "recursos": [
+            "owasp-top10-2025"
+          ]
+        },
+        {
+          "id": "f00-m1-l2",
+          "igual": "cyber:f00-m1-l3"
+        },
+        {
+          "id": "f00-m1-l3",
+          "igual": "cyber:f00-m3-l1"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué estudia la seguridad de aplicaciones?",
+          "o": [
+            "Los fallos de la red física y del cableado del edificio",
+            "Fallos del software ante datos inesperados",
+            "La vida útil de los equipos informáticos de una empresa",
+            "Solo las contraseñas que los usuarios eligen"
+          ],
+          "c": 1,
+          "e": "Se centra en el código y en cómo reacciona la aplicación cuando recibe datos no previstos. La red y el cableado son otras disciplinas."
+        },
+        {
+          "p": "¿Qué debe incluir, como mínimo, un permiso por escrito para una prueba?",
+          "o": [
+            "Solo el nombre de la empresa que hace la prueba y su domicilio fiscal completo",
+            "Quién autoriza, qué sistemas se prueban y cuándo",
+            "Una copia del código fuente del cliente y de sus datos",
+            "El precio de la factura, la forma de pago y el plazo de entrega"
+          ],
+          "c": 1,
+          "e": "Sin autorización, alcance y ventana temporal, no hay forma de demostrar que la prueba fue legítima."
+        },
+        {
+          "p": "En el método de cajas de Leitner, ¿a dónde pasa una tarjeta que se responde bien?",
+          "o": [
+            "A la caja 1, para empezar otra vez",
+            "Se borra de la colección",
+            "A la caja siguiente, con más días de espera",
+            "A la caja 5, y ya no se vuelve a repasar nunca más en el curso"
+          ],
+          "c": 2,
+          "e": "Cada acierto alarga el intervalo. Una tarjeta en la caja 5 se repasa cada 30 días, no se olvida."
+        },
+        {
+          "p": "Según la ruta, ¿cuándo se avanza de nivel?",
+          "o": [
+            "Al llegar a la fecha prevista del calendario",
+            "Al terminar de leer todas las lecciones",
+            "Al cumplir un número fijo de horas en la app",
+            "Al aprobar la prueba de salida del nivel"
+          ],
+          "c": 3,
+          "e": "La prueba de salida demuestra que dominas el nivel. Las horas y las fechas son solo estimaciones."
+        },
+        {
+          "p": "En los niveles 0 a 2, ¿qué papel tiene la IA según la regla de la ruta?",
+          "o": [
+            "Resolver los ejercicios para que avances más deprisa",
+            "Explicar y dar pistas, sin resolver ejercicios",
+            "Corregir las respuestas del quiz antes de que las veas",
+            "Sustituir a las prácticas en el laboratorio"
+          ],
+          "c": 1,
+          "e": "Resolver los ejercicios con IA evita que aprendas la técnica. Por eso la ruta limita su uso en esos niveles."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Seguridad de aplicaciones",
+          "r": "Disciplina que busca fallos en el software y en su comportamiento ante datos inesperados."
+        },
+        {
+          "f": "OWASP",
+          "r": "Fundación que publica guías abiertas y listas de riesgos, como el OWASP Top 10."
+        },
+        {
+          "f": "Permiso por escrito",
+          "r": "Documento que autoriza una prueba indicando quién la hace, sobre qué sistemas y en qué fechas."
+        },
+        {
+          "f": "Alcance",
+          "r": "Lista de sistemas, direcciones o aplicaciones que se pueden probar, y de los que quedan fuera."
+        },
+        {
+          "f": "Cajas de Leitner",
+          "r": "Sistema de cinco cajas en el que cada acierto alarga el intervalo de repaso de una tarjeta."
+        },
+        {
+          "f": "Prueba de salida",
+          "r": "Ejercicio que demuestra que dominas un nivel antes de pasar al siguiente."
+        }
+      ]
+    },
+    {
+      "id": "f00-m2",
+      "igual": "cyber:f00-m2"
+    },
+    {
+      "id": "f00-m3",
+      "igual": "cyber:f03-m1"
+    },
+    {
+      "id": "f00-m4",
+      "titulo": "Permisos, procesos y registros",
+      "lecciones": [
+        {
+          "id": "f00-m4-l1",
+          "igual": "cyber:f03-m2-l2"
+        },
+        {
+          "id": "f00-m4-l2",
+          "igual": "cyber:f03-m3-l3"
+        },
+        {
+          "id": "f00-m4-l3",
+          "igual": "cyber:f03-m4-l3"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué permisos en octal equivalen a `rw-r-----`?",
+          "o": [
+            "600",
+            "755",
+            "640",
+            "644"
+          ],
+          "c": 2,
+          "e": "Cada bloque suma 4 por leer, 2 por escribir y 1 por ejecutar: rw- son 6, r-- son 4 y --- son 0."
+        },
+        {
+          "p": "¿Qué hace por defecto la orden `kill PID`?",
+          "o": [
+            "Envía SIGTERM: pide un cierre ordenado",
+            "Borra el programa del disco duro",
+            "Reinicia el sistema operativo completo",
+            "Envía SIGKILL, que el proceso no puede limpiar al terminar"
+          ],
+          "c": 0,
+          "e": "SIGTERM pide un cierre ordenado. SIGKILL corta el proceso sin darle oportunidad de limpiar, así que se usa solo como último recurso."
+        },
+        {
+          "p": "¿Qué orden muestra los registros del servicio ssh en systemd?",
+          "o": [
+            "chmod 600 ssh",
+            "systemctl enable --now ssh",
+            "ufw status ssh",
+            "sudo journalctl -u ssh"
+          ],
+          "c": 3,
+          "e": "`journalctl -u` filtra los registros por unidad. `systemctl enable` activa el arranque automático y `chmod` cambia permisos de archivos."
+        },
+        {
+          "p": "En una tarea de cron, ¿qué significa la línea `0 2 * * *`?",
+          "o": [
+            "Cada dos minutos",
+            "Cada día a las 02:00",
+            "El día 2 de cada mes a medianoche, sin excepciones",
+            "Cada segundo día de la semana a las 00:00"
+          ],
+          "c": 1,
+          "e": "Los campos son minuto, hora, día del mes, mes y día de la semana. Un asterisco significa «cualquiera»."
+        },
+        {
+          "p": "¿Cuál es la regla base de un cortafuegos bien configurado?",
+          "o": [
+            "Permitir todo el tráfico entrante y bloquear el saliente",
+            "Denegar por defecto y permitir solo lo necesario",
+            "Desactivar el cortafuegos mientras se prueba el servidor",
+            "Permitir cualquier puerto que el servicio pida en cada momento"
+          ],
+          "c": 1,
+          "e": "Si no está permitido expresamente, se bloquea. Así cada apertura es una decisión consciente que puedes documentar."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Notación octal de permisos",
+          "r": "Suma 4 por leer, 2 por escribir y 1 por ejecutar en cada bloque: `rw-r--r--` es 644."
+        },
+        {
+          "f": "Proceso y PID",
+          "r": "Programa en ejecución y el número con el que el sistema lo identifica."
+        },
+        {
+          "f": "SIGTERM y SIGKILL",
+          "r": "SIGTERM pide al proceso que cierre. SIGKILL lo termina sin que pueda limpiar nada."
+        },
+        {
+          "f": "systemd y systemctl",
+          "r": "Gestor de servicios de Linux. `systemctl status` consulta el estado de una unidad como ssh."
+        },
+        {
+          "f": "Registros de autenticación",
+          "r": "En Ubuntu, `/var/log/auth.log` guarda los intentos de inicio de sesión y las acciones de sudo."
+        },
+        {
+          "f": "Cortafuegos ufw",
+          "r": "Interfaz sencilla del cortafuegos de Linux. Deniega lo entrante por defecto y permite lo necesario."
+        }
+      ]
+    },
+    {
+      "id": "f00-m5",
+      "igual": "cyber:f02-m2"
+    },
+    {
+      "id": "f00-m6",
+      "titulo": "Direcciones, firewall y diagnóstico",
+      "lecciones": [
+        {
+          "id": "f00-m6-l1",
+          "igual": "cyber:f02-m1-l2"
+        },
+        {
+          "id": "f00-m6-l2",
+          "igual": "cyber:f02-m3-l2"
+        },
+        {
+          "id": "f00-m6-l3",
+          "igual": "cyber:f02-m4-l1"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué identifica la dirección MAC y qué identifica la dirección IP?",
+          "o": [
+            "La MAC identifica la tarjeta; la IP, al equipo en la red",
+            "Las dos identifican exactamente lo mismo, el equipo y su usuario",
+            "La IP identifica la tarjeta y la MAC el dominio de la red",
+            "La MAC cambia cada vez que el equipo se conecta a internet"
+          ],
+          "c": 0,
+          "e": "La MAC es física y está ligada a la tarjeta. La IP es lógica y cambia según la red en la que estés."
+        },
+        {
+          "p": "¿Qué orden muestra la caché ARP en Linux?",
+          "o": [
+            "ip route add",
+            "ss -tulnp",
+            "ip neigh show",
+            "ping -c 1 192.168.56.102"
+          ],
+          "c": 2,
+          "e": "`ip neigh show` lista los pares IP y MAC que el sistema ha aprendido. `ss` muestra puertos y `ping` comprueba respuesta."
+        },
+        {
+          "p": "¿Por qué un firewall con estado puede permitir la respuesta a una petición que saliste a buscar?",
+          "o": [
+            "Porque desactiva todas las reglas mientras dura la respuesta",
+            "Porque recuerda la conexión abierta y reconoce su respuesta",
+            "Porque la respuesta siempre usa el puerto 22",
+            "Porque el router sustituye la IP de origen"
+          ],
+          "c": 1,
+          "e": "El firewall con estado guarda una tabla de conexiones. Las respuestas a conexiones iniciadas desde dentro se reconocen como tales."
+        },
+        {
+          "p": "¿Qué significa denegación por defecto?",
+          "o": [
+            "Bloquear todo lo que no esté permitido de forma expresa",
+            "Permitir todo lo que no esté bloqueado de forma expresa",
+            "Registrar el tráfico sin aplicar ninguna regla",
+            "Aplicar las reglas solo durante la noche"
+          ],
+          "c": 0,
+          "e": "Es el punto de partida seguro: cada apertura debe estar justificada y documentada en una regla."
+        },
+        {
+          "p": "Si `ping` a otro equipo no recibe respuesta, ¿qué conclusión es correcta?",
+          "o": [
+            "El equipo está apagado con toda seguridad",
+            "La red tiene un fallo grave que hay que reparar de inmediato",
+            "El cable está defectuoso y hay que cambiarlo",
+            "No prueba que esté apagado: un firewall puede descartar ICMP"
+          ],
+          "c": 3,
+          "e": "Un ping sin respuesta solo indica que no llegó respuesta ICMP. Puede haber un firewall de por medio, así que hay que diagnosticar más."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Dirección MAC",
+          "r": "Identificador físico de la tarjeta de red, de 48 bits y escrito en hexadecimal."
+        },
+        {
+          "f": "ARP",
+          "r": "Protocolo que traduce una dirección IP en la MAC de la tarjeta que la tiene en la red local."
+        },
+        {
+          "f": "Denegación por defecto",
+          "r": "Política de firewall que bloquea todo lo que no esté permitido de forma expresa."
+        },
+        {
+          "f": "DMZ",
+          "r": "Zona de red intermedia para los servicios públicos, separada de los equipos internos."
+        },
+        {
+          "f": "VPN",
+          "r": "Túnel cifrado entre tu equipo y un servidor, útil en redes que no son de confianza."
+        },
+        {
+          "f": "ss -tulnp",
+          "r": "Lista los puertos TCP y UDP en escucha en tu propio equipo, con el proceso que los usa."
+        }
+      ]
+    },
+    {
+      "id": "f00-m7",
+      "titulo": "Git",
+      "lecciones": [
+        {
+          "id": "f00-m7-l1",
+          "titulo": "Confirmar cambios y leer el historial",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás crear un repositorio Git, registrar cambios con commits y leer el historial para saber qué cambió y cuándo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**Git** es un sistema de control de versiones: guarda el historial de los cambios de una carpeta. Sin él, acabas con archivos llamados `informe-final-2` y `informe-definitivo-ahora`, sin saber cuál es el bueno ni qué cambió entre uno y otro. Con Git, cada cambio queda registrado con su autor, su fecha y un mensaje."
+            },
+            {
+              "t": "h",
+              "x": "El repositorio y el commit"
+            },
+            {
+              "t": "p",
+              "x": "Un **repositorio** es una carpeta que Git vigila. Un **commit** es una instantánea confirmada de los cambios, con un identificador único. Puedes volver a cualquier commit anterior, comparar dos de ellos o averiguar quién cambió una línea concreta."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git --version\ngit config --global user.name \"Tu nombre\"\ngit config --global user.email \"tu-correo@example.com\"\ngit init lab-ruta\ncd lab-ruta\ngit status"
+            },
+            {
+              "t": "p",
+              "x": "`git init` crea el repositorio. `git status` muestra qué archivos han cambiado y cuáles están preparados para confirmarse. Ejecútalo siempre antes de confirmar: es la forma más barata de evitar errores."
+            },
+            {
+              "t": "h",
+              "x": "El ciclo de tres pasos"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Modificar** archivos en la carpeta de trabajo.",
+                "**Preparar** los cambios con `git add`, que los mete en el área de preparación.",
+                "**Confirmar** con `git commit -m \"mensaje\"`, que crea el commit."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El área de preparación permite elegir qué entra en cada commit. Eso ayuda a que cada commit explique un solo cambio, y a que un error no se mezcle con el resto del trabajo."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "echo \"# Laboratorio de ruta\" > README.md\ngit add README.md\ngit commit -m \"Añade la descripción del laboratorio\"\ngit log --oneline"
+            },
+            {
+              "t": "h",
+              "x": "Leer el historial"
+            },
+            {
+              "t": "p",
+              "x": "`git log --oneline` muestra una línea por commit con su identificador abreviado y su mensaje. Para ver qué cambió exactamente, `git show` con el identificador muestra las líneas añadidas y eliminadas. Antes de confirmar, `git diff --staged` enseña lo que está preparado."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Orden",
+                "Para qué sirve"
+              ],
+              "filas": [
+                [
+                  "git status",
+                  "Ver qué ha cambiado y qué está preparado"
+                ],
+                [
+                  "git diff --staged",
+                  "Revisar exactamente lo que va a entrar en el commit"
+                ],
+                [
+                  "git log --oneline",
+                  "Ver el historial resumido"
+                ],
+                [
+                  "git show IDENTIFICADOR",
+                  "Ver los cambios de un commit concreto"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Un mensaje de commit describe lo que cambió y por qué, en imperativo o en presente: «Añade la descripción», no «cosas». Dentro de seis meses, ese mensaje es lo único que explica el cambio a quien lo lea."
+            },
+            {
+              "t": "aviso",
+              "x": "Antes de confirmar, revisa siempre el diff preparado. Un commit con una contraseña o una clave privada no se borra del historial con un commit posterior. Lo veremos en la lección sobre secretos."
+            },
+            {
+              "t": "p",
+              "x": "Haz el commit de forma pequeña y frecuente. Si cada commit toca una sola cosa, revertir un error es una sola orden y no un ejercicio de arqueología."
+            }
+          ],
+          "practica": {
+            "titulo": "Crear el repositorio del laboratorio",
+            "pasos": [
+              "Configura tu nombre y tu correo con `git config --global`, si no lo habías hecho.",
+              "Crea la carpeta `lab-ruta` con `git init` y entra en ella.",
+              "Crea un `README.md` con una línea de descripción, prepáralo con `git add` y confirma con un mensaje claro.",
+              "Modifica el README, revisa el cambio con `git diff` y confirma con otro mensaje.",
+              "Ejecuta `git log --oneline` y comprueba que aparecen dos commits."
+            ],
+            "comprobacion": "El historial muestra dos commits con los mensajes que escribiste, y `git status` dice que no hay cambios pendientes."
+          },
+          "recursos": [
+            "git-libro"
+          ]
+        },
+        {
+          "id": "f00-m7-l2",
+          "titulo": "Ramas, remotos y pull requests",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás trabajar en una rama separada, subirla a un repositorio remoto y explicar qué es una pull request y para qué sirve la revisión.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **rama** (branch) es una línea de trabajo independiente dentro del mismo repositorio. La rama principal suele llamarse `main`. Si quieres probar un cambio arriesgado, lo haces en una rama nueva: la principal sigue intacta y puedes abandonar la rama sin dejar rastro."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git switch -c revision-cabeceras\necho \"Revisar cabeceras de seguridad\" >> notas.md\ngit add notas.md\ngit commit -m \"Añade la tarea de revisión de cabeceras\"\ngit switch main"
+            },
+            {
+              "t": "p",
+              "x": "`git switch -c` crea la rama y te mueve a ella. `git switch main` te devuelve a la principal. Git guarda cada rama como un puntero a un commit, así que crearlas cuesta muy poco."
+            },
+            {
+              "t": "h",
+              "x": "Repositorios remotos"
+            },
+            {
+              "t": "p",
+              "x": "Un **remoto** es una copia del repositorio en otro sitio, por ejemplo un servicio de alojamiento de código. El nombre habitual del remoto principal es `origin`. Lo enlazas una vez con `git remote add` y luego subes tus ramas con `git push`."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "git remote add origin <direccion-del-repositorio>\ngit push -u origin revision-cabeceras\ngit pull"
+            },
+            {
+              "t": "p",
+              "x": "La opción `-u` en el primer `push` asocia tu rama local con la del remoto. `git pull` trae los cambios del remoto y los integra en la rama en la que estás. Nunca subas un secreto al remoto: lo que llega ahí se copia en el historial."
+            },
+            {
+              "t": "h",
+              "x": "La pull request"
+            },
+            {
+              "t": "p",
+              "x": "Una **pull request** (solicitud de cambios) es la propuesta de unir una rama a otra, normalmente a la principal. Otra persona revisa las líneas cambiadas, deja comentarios y aprueba o pide cambios. En muchos equipos es la única forma permitida de tocar la rama principal."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Título y descripción**: qué cambia, por qué y cómo se prueba.",
+                "**Revisión**: alguien lee el diff y comenta lo que falla.",
+                "**Fusión**: la rama se une a la principal solo después de la revisión."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Una pull request también sirve para ti. Si la lees como revisor antes de pedir la fusión, detectas errores que no viste al escribir el código."
+            },
+            {
+              "t": "aviso",
+              "x": "Cuando uses un servicio de alojamiento, revisa si el repositorio es público. Un repositorio público puede ser visto por cualquiera, incluidas las herramientas que buscan claves filtradas."
+            },
+            {
+              "t": "p",
+              "x": "En tu laboratorio la mayoría de las ramas no llegarán a fusionarse. Aun así, practicar la pull request te enseña a explicar un cambio con claridad, algo que harás a diario en las revisiones de seguridad."
+            }
+          ],
+          "practica": {
+            "titulo": "Proponer un cambio desde una rama",
+            "pasos": [
+              "Crea en `lab-ruta` una rama llamada `revision-cabeceras` con `git switch -c`.",
+              "Añade una línea a `notas.md`, confirma el cambio y vuelve a `main`.",
+              "Crea un repositorio vacío en tu cuenta de alojamiento de código, enlázalo con `git remote add origin` y sube la rama con `git push -u origin revision-cabeceras`.",
+              "Abre una pull request desde esa rama hacia `main` y escribe en la descripción qué cambia y cómo lo comprobarías.",
+              "Cierra la pull request sin fusionarla y borra la rama remota si ya no la necesitas."
+            ],
+            "comprobacion": "La pull request aparece cerrada con tu descripción, y `git branch` muestra la rama `revision-cabeceras` solo en tu equipo, o ninguna si la borraste."
+          },
+          "recursos": [
+            "git-libro",
+            "github-docs"
+          ]
+        },
+        {
+          "id": "f00-m7-l3",
+          "igual": "cyber:f04-m4-l3"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué hace `git add`?",
+          "o": [
+            "Prepara los cambios para el siguiente commit",
+            "Sube los cambios al repositorio remoto del equipo",
+            "Borra los cambios no confirmados",
+            "Crea una rama nueva con esos archivos"
+          ],
+          "c": 0,
+          "e": "`git add` pasa los cambios al área de preparación. Hasta que haces `git commit` no quedan registrados en el historial."
+        },
+        {
+          "p": "¿Por qué borrar un secreto en el commit siguiente no basta para protegerlo?",
+          "o": [
+            "Porque Git impide modificar archivos que ya se confirmaron",
+            "Porque el remoto lo restaura automáticamente cada noche",
+            "Porque el archivo `.gitignore` lo copia en cada rama",
+            "Porque sigue en el historial de commits anteriores"
+          ],
+          "c": 3,
+          "e": "El historial conserva todas las versiones confirmadas. Por eso, si un secreto llegó a confirmarse, hay que cambiarlo en el servicio original."
+        },
+        {
+          "p": "¿Qué orden crea una rama nueva y te cambia a ella?",
+          "o": [
+            "git merge nombre",
+            "git switch -c nombre",
+            "git status nombre",
+            "git remote add nombre"
+          ],
+          "c": 1,
+          "e": "`git switch -c` crea y cambia. `git merge` une ramas y `git remote add` enlaza un remoto; ninguna crea una rama y cambia a ella."
+        },
+        {
+          "p": "¿Qué es una pull request?",
+          "o": [
+            "Una copia de seguridad del repositorio en otro servidor",
+            "Una orden que descarga los cambios del remoto sin revisarlos",
+            "Una propuesta para unir una rama con otra que alguien revisa antes de aceptarla",
+            "Un registro automático de todos los commits del equipo"
+          ],
+          "c": 2,
+          "e": "La revisión por otra persona detecta errores que el autor no ve. Por eso muchos equipos la exigen antes de fusionar."
+        },
+        {
+          "p": "¿Para qué sirve el archivo `.gitignore`?",
+          "o": [
+            "Para indicar a Git qué archivos no debe seguir",
+            "Para cifrar automáticamente los archivos del proyecto",
+            "Para eliminar del historial los secretos ya confirmados",
+            "Para enviar cada commit a un revisor automático"
+          ],
+          "c": 0,
+          "e": "Evita errores futuros, pero no protege nada que ya esté en el historial."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Commit",
+          "r": "Instantánea confirmada de los cambios, con autor, fecha, mensaje e identificador único."
+        },
+        {
+          "f": "git log --oneline",
+          "r": "Muestra una línea por commit con su identificador abreviado y su mensaje."
+        },
+        {
+          "f": "Rama",
+          "r": "Línea de trabajo independiente dentro del repositorio. La principal suele llamarse main."
+        },
+        {
+          "f": "origin",
+          "r": "Nombre habitual del remoto principal, la copia del repositorio en otro sitio."
+        },
+        {
+          "f": "Pull request",
+          "r": "Propuesta para unir una rama a otra, que otra persona revisa antes de fusionarla."
+        },
+        {
+          "f": ".gitignore",
+          "r": "Archivo que indica a Git qué archivos no debe seguir. No borra nada del historial."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Laboratorio de dos máquinas en red, reproducible en Git",
+    "descripcion": "Monta el laboratorio de dos máquinas en la red solo anfitrión, diagnostica tres fallos provocados y documenta el proceso en un repositorio Git que otra persona pueda seguir. Prueba de salida del nivel: diagnosticar tres fallos (DNS, puerto cerrado y firewall), encontrar un acceso en los registros y rehacer el laboratorio con tu propia guía.",
+    "criterios": [
+      "Las máquinas kali y ubuntu se ven entre sí en la red 192.168.56.0/24, y lo demuestras con ping y ip.",
+      "Diagnosticas tres fallos provocados (DNS, puerto cerrado y firewall) con la orden usada y la causa de cada uno.",
+      "Localizas en los registros un intento de acceso y lo describes con hora, origen y resultado.",
+      "Tu guía de laboratorio está en un repositorio Git con al menos tres commits con mensajes claros.",
+      "El repositorio no contiene claves, contraseñas ni archivos privados, y lo compruebas con git diff --staged antes de cada commit.",
+      "Otra persona puede rehacer el laboratorio siguiendo solo tu guía."
+    ]
+  }
+}

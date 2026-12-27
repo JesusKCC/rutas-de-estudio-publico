@@ -254,3 +254,23 @@ test('quiz de fase: se conserva al cargar; las copias antiguas valen y los ids a
   assert.deepEqual(L.limpiarEstado({ version: 1 }, HOY, null).estado.quizzesFase, {});
   assert.equal(L.limpiarEstado({ version: 1, quizzesFase: { f00: [{ ...intento, aciertos: 11 }] } }, HOY, null).ok, false);
 });
+
+test('temas compartidos: el origen y todos los que remiten a él forman un grupo', () => {
+  const curso = (id, lecciones) => ({ id, fases: [{ modulos: [{ id: 'f00-m1', lecciones }] }] });
+  const g = L.gruposCompartidos([
+    curso('a', [{ id: 'f00-m1-l1' }]),
+    curso('b', [{ id: 'f00-m1-l2', igual: 'a:f00-m1-l1' }]),
+    curso('c', [{ id: 'f00-m1-l3', igual: 'a:f00-m1-l1' }]),
+    curso('d', [{ id: 'f00-m1-l1' }])
+  ]);
+  assert.deepEqual([...g.keys()], ['a', 'b', 'c']);
+  assert.deepEqual(g.get('b').lecciones.get('f00-m1-l2'), [{ curso: 'a', id: 'f00-m1-l1' }, { curso: 'c', id: 'f00-m1-l3' }]);
+
+  // Lo hecho en el tercero se ve en los que remiten al mismo origen, con su fecha y sin sesiones
+  const c = vacio();
+  L.marcarTerminada(c, 'f00-m1-l3', 45, HOY, 9);
+  const b = vacio();
+  assert.ok(L.completar(b, g.get('b'), id => (id === 'c' ? c : null)));
+  assert.deepEqual(b.lecciones['f00-m1-l2'], { pasos: [], nota: '', hecha: HOY, ts: 9 });
+  assert.equal(b.sesiones.length, 0);
+});

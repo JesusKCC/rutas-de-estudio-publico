@@ -1,0 +1,1293 @@
+{
+  "id": "f02",
+  "numero": 2,
+  "titulo": "Cómo se rompe una app web",
+  "resumen": "Sabrás reconocer, demostrar en laboratorio y corregir los fallos web principales, usando el OWASP Top 10:2025 como mapa.",
+  "modulos": [
+    {
+      "id": "f02-m1",
+      "titulo": "Método y proxy",
+      "lecciones": [
+        {
+          "id": "f02-m1-l1",
+          "titulo": "El OWASP Top 10:2025 como mapa",
+          "minutos": 40,
+          "objetivo": "Al terminar podrás usar el OWASP Top 10:2025 como mapa de riesgos para priorizar revisiones defensivas y validar controles en el servidor.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué es y qué no es el OWASP Top 10:2025"
+            },
+            {
+              "t": "p",
+              "x": "**OWASP** (Proyecto Abierto de Seguridad de Aplicaciones Web) mantiene el **OWASP Top 10:2025**, una guía de consenso que agrupa las familias de riesgos más frecuentes en aplicaciones web. No sustituye una metodología completa de auditoría, sino que aporta un mapa común para priorizar defensas en desarrollo y pruebas."
+            },
+            {
+              "t": "p",
+              "x": "Tratarlo como mapa evita dos errores frecuentes: revisar rutas al azar sin criterio o creer que cubrir una lista resumida garantiza seguridad absoluta. Durante este curso usarás esta referencia para estructurar cada comprobación en tu aplicación `tareas` en `127.0.0.1:5000` y en los laboratorios locales de `kali`."
+            },
+            {
+              "t": "h",
+              "x": "Las diez categorías"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Código",
+                "Nombre oficial y traducción",
+                "Ejemplo",
+                "Control principal"
+              ],
+              "filas": [
+                [
+                  "A01",
+                  "Broken Access Control (control de acceso roto; incluye SSRF)",
+                  "Leer la tarea de otra cuenta",
+                  "Verificar permisos en el servidor"
+                ],
+                [
+                  "A02",
+                  "Security Misconfiguration (configuración de seguridad incorrecta)",
+                  "Flask en modo depuración",
+                  "Configuración segura y repetible"
+                ],
+                [
+                  "A03",
+                  "Software Supply Chain Failures (fallos en la cadena de suministro)",
+                  "Dependencia vulnerable",
+                  "Inventariar, fijar y actualizar"
+                ],
+                [
+                  "A04",
+                  "Cryptographic Failures (fallos criptográficos)",
+                  "Contraseñas en claro",
+                  "Cifrado vigente y hash lento"
+                ],
+                [
+                  "A05",
+                  "Injection (inyección)",
+                  "SQL armado con texto",
+                  "Consultas parametrizadas y codificar la salida"
+                ],
+                [
+                  "A06",
+                  "Insecure Design (diseño inseguro)",
+                  "Saltarse un paso del flujo",
+                  "Modelar amenazas y validar reglas"
+                ],
+                [
+                  "A07",
+                  "Authentication Failures (fallos de autenticación)",
+                  "Intentos ilimitados",
+                  "Límites y segundo factor"
+                ],
+                [
+                  "A08",
+                  "Software or Data Integrity Failures (fallos de integridad)",
+                  "Cargar un `pickle` ajeno",
+                  "Verificar origen y usar datos simples"
+                ],
+                [
+                  "A09",
+                  "Security Logging and Alerting Failures (fallos de registro y alertas)",
+                  "Accesos fallidos sin rastro",
+                  "Registrar y alertar"
+                ],
+                [
+                  "A10",
+                  "Mishandling of Exceptional Conditions (mal manejo de condiciones excepcionales)",
+                  "Un error que concede acceso",
+                  "Fallar cerrado"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En una **API** (Interfaz de Programación de Aplicaciones) como la de `tareas`, un error clásico consiste en ocultar botones en el navegador sin comprobar permisos en el servidor. Si la consulta **SQL** (Lenguaje de Consulta Estructurado) no verifica quién es el dueño del registro, cualquier usuario autenticado puede consultar datos ajenos cambiando el identificador en la petición."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, abort, jsonify, session\n\napp = Flask(__name__)\n\ndef abrir_bd():\n    conn = sqlite3.connect(\"tareas.db\")\n    conn.row_factory = sqlite3.Row\n    return conn\n\n# Vulnerable: no comprueba si la tarea pertenece al usuario actual\n@app.get(\"/api/inseguro/tareas/<int:tarea_id>\")\ndef ver_tarea_vulnerable(tarea_id):\n    with abrir_bd() as conn:\n        fila = conn.execute(\n            \"SELECT id, titulo FROM tareas WHERE id = ?\", (tarea_id,)\n        ).fetchone()\n    if fila is None:\n        abort(404)\n    return jsonify(dict(fila))\n\n# Corregido: filtra por el usuario autenticado en la sesión\n@app.get(\"/api/tareas/<int:tarea_id>\")\ndef ver_tarea_segura(tarea_id):\n    usuario_id = session.get(\"usuario_id\")\n    if not usuario_id:\n        abort(401)\n    with abrir_bd() as conn:\n        fila = conn.execute(\n            \"SELECT id, titulo FROM tareas WHERE id = ? AND usuario_id = ?\",\n            (tarea_id, usuario_id),\n        ).fetchone()\n    if fila is None:\n        abort(404)\n    return jsonify(dict(fila))"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Define primero el alcance: qué rutas, roles y datos sensibles protege la aplicación.",
+                "Ordena tus comprobaciones por categoría antes de ejecutar herramientas automáticas.",
+                "Documenta siempre la causa raíz, el rastro observable en registros y la corrección en el código."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La causa de este fallo es delegar la autorización al cliente. En detección, los registros del servidor reflejan peticiones repetidas con distintos identificadores y respuestas `401`, `403` o `404`; la corrección consiste en validar sesión y propiedad en cada consulta."
+            },
+            {
+              "t": "aviso",
+              "x": "Usa este mapa solo contra tu aplicación `tareas` en `127.0.0.1:5000` o entornos locales autorizados. Probar controles en sitios ajenos sin permiso escrito es ilegal."
+            }
+          ],
+          "practica": {
+            "titulo": "Mapear los controles críticos de tu app tareas",
+            "pasos": [
+              "Arranca tu aplicación `tareas` en `127.0.0.1:5000` dentro de tu máquina virtual `ubuntu` o `kali`.",
+              "Anota las rutas principales de tu aplicación y asigna a cada una al menos una categoría del Top 10, con su código.",
+              "Revisa el código de una ruta de consulta en Flask y comprueba si verifica `session` y propiedad del registro en SQL.",
+              "Anota en tu cuaderno qué control ya existe y qué rutas requieren corrección en los módulos siguientes."
+            ],
+            "comprobacion": "Tienes una tabla breve con las rutas de `tareas`, sus categorías (A01 a A10) y al menos una verificación real sobre tu código Flask."
+          },
+          "recursos": [
+            "owasp-top10-2025",
+            "owasp-wstg",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f02-m1-l2",
+          "igual": "cyber:f06-m1-l3"
+        },
+        {
+          "id": "f02-m1-l3",
+          "titulo": "Juice Shop, ZAP y tu cuaderno de hallazgos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás usar OWASP ZAP junto con OWASP Juice Shop en tu laboratorio local y documentar cada hallazgo de forma reproducible.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "OWASP Juice Shop y ZAP en tu laboratorio"
+            },
+            {
+              "t": "p",
+              "x": "**OWASP Juice Shop** es una aplicación web vulnerable creada por **OWASP** (Proyecto Abierto de Seguridad de Aplicaciones Web) para practicar defensa en un entorno controlado. En `kali` se inicia con `juice-shop-start` y escucha únicamente en `127.0.0.1:42000`, aislada de la red externa."
+            },
+            {
+              "t": "p",
+              "x": "**OWASP ZAP** (Zed Attack Proxy) es un proxy de intercepción de código abierto que complementa a Burp Suite. Puede no venir instalado en Kali: se instala con el paquete `zaproxy`, conectando el adaptador NAT solo para eso. Como ambos suelen escuchar por defecto en `127.0.0.1:8080`, cierra uno antes de abrir el otro o cambia el puerto local para evitar conflictos."
+            },
+            {
+              "t": "p",
+              "x": "Al navegar por Juice Shop con el navegador integrado de ZAP, el proxy registra cada petición **HTTP** (Protocolo de Transferencia de Hipertexto) y construye el mapa de rutas de la aplicación. Sus alertas pasivas revisan cabeceras y respuestas sin alterar el tráfico, lo que permite detectar debilidades de configuración de forma segura."
+            },
+            {
+              "t": "h",
+              "x": "Evitar respuestas con errores verbosos"
+            },
+            {
+              "t": "p",
+              "x": "Un problema habitual al revisar respuestas en el proxy son los errores internos que exponen trazas o mensajes de la base de datos en formato **JSON** (Notación de Objetos de JavaScript). Mostrar excepciones crudas revela detalles de la arquitectura; la defensa consiste en registrar el fallo internamente y responder de forma genérica."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import logging\nimport sqlite3\nfrom flask import Flask, jsonify\n\napp = Flask(__name__)\n\n# Vulnerable: devuelve el detalle interno de SQLite al cliente\n@app.get(\"/api/inseguro/estado\")\ndef estado_vulnerable():\n    try:\n        with sqlite3.connect(\"tareas.db\") as conn:\n            conn.execute(\"SELECT 1 FROM tabla_inexistente\")\n    except sqlite3.Error as exc:\n        return jsonify({\"error\": str(exc)}), 500\n    return jsonify({\"ok\": True})\n\n# Corregido: registra el error en el servidor y devuelve mensaje genérico\n@app.get(\"/api/estado\")\ndef estado_seguro():\n    try:\n        with sqlite3.connect(\"tareas.db\") as conn:\n            conn.execute(\"SELECT 1 FROM tabla_inexistente\")\n    except sqlite3.Error:\n        logging.exception(\"Fallo interno al consultar la base de datos\")\n        return jsonify({\"error\": \"Error interno del servidor\"}), 500\n    return jsonify({\"ok\": True})"
+            },
+            {
+              "t": "h",
+              "x": "Tu cuaderno de hallazgos"
+            },
+            {
+              "t": "p",
+              "x": "Sin un registro ordenado olvidarás qué comprobaste y cómo validar la solución. Mantén un cuaderno en texto plano o Markdown por cada aplicación evaluada con estos cuatro campos esenciales."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Campo",
+                "Qué debes anotar"
+              ],
+              "filas": [
+                [
+                  "Título y ubicación",
+                  "Nombre claro del problema y ruta afectada en el laboratorio"
+                ],
+                [
+                  "Causa raíz",
+                  "Por qué ocurre el fallo en el diseño o en el código"
+                ],
+                [
+                  "Evidencia reproducible",
+                  "Petición y respuesta mínimas capturadas en el proxy"
+                ],
+                [
+                  "Corrección y verificación",
+                  "Cambio defensivo aplicado y prueba que confirma el cierre"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La inspección pasiva en ZAP no modifica la aplicación, mientras que reenviar peticiones manipuladas genera ráfagas de códigos `400` o `500` visibles en los registros del servidor. Anotar evidencia mínima reduce falsos positivos y acelera el cierre del fallo."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta ZAP y guarda capturas únicamente sobre `127.0.0.1`, la red aislada `192.168.56.0/24` o laboratorios autorizados. Analizar sitios reales sin permiso escrito incumple la ley."
+            }
+          ],
+          "practica": {
+            "titulo": "Explorar Juice Shop con ZAP y registrar tu primer hallazgo",
+            "pasos": [
+              "Si `kali` no tiene ZAP, conecta el adaptador NAT, ejecuta `sudo apt update && sudo apt install zaproxy` y desconéctalo al terminar.",
+              "Asegúrate de que Burp Suite esté cerrado y arranca Juice Shop en `kali` con `juice-shop-start`.",
+              "Abre OWASP ZAP, verifica que el proxy local esté activo y lanza su navegador integrado hacia `127.0.0.1:42000`.",
+              "Recorre dos pantallas de Juice Shop y revisa el árbol de rutas y una alerta pasiva generada por ZAP sin lanzar ataques activos.",
+              "Documenta esa observación en un archivo local usando los cuatro campos del cuaderno de hallazgos y detén el entorno con `juice-shop-stop`."
+            ],
+            "comprobacion": "Tienes el historial de rutas capturado en ZAP y una ficha completa en tu cuaderno con causa, evidencia mínima y propuesta defensiva."
+          },
+          "recursos": [
+            "juice-shop",
+            "zap",
+            "owasp-wstg"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Tu app acepta la dirección de una imagen y el servidor la descarga sin validar el destino (SSRF). ¿En qué categoría del OWASP Top 10:2025 se incluye?",
+          "o": [
+            "A05 Injection, porque la dirección es texto escrito por el usuario",
+            "A01 Broken Access Control, que en esta edición incluye SSRF",
+            "A10 Mishandling of Exceptional Conditions, porque la descarga puede fallar",
+            "A03 Software Supply Chain Failures, porque el archivo viene de fuera"
+          ],
+          "c": 1,
+          "e": "En la edición 2025, SSRF forma parte de A01: el servidor accede a recursos que quien pide no debería alcanzar."
+        },
+        {
+          "p": "En Burp Suite Community, ¿qué herramienta permite modificar una petición capturada y reenviarla varias veces sin pausar toda la navegación?",
+          "o": [
+            "Proxy > Intercept configurado en modo de bloqueo continuo para todas las pestañas",
+            "El instalador automático de certificados del sistema operativo anfitrión Windows",
+            "Proxy > HTTP history, que impide editar parámetros antes de consultar el servidor",
+            "Repeater, al enviar la petición capturada con Ctrl+R para probar cambios"
+          ],
+          "c": 3,
+          "e": "Repeater recibe una petición desde el historial para modificar parámetros o cabeceras y reenviarla al servidor."
+        },
+        {
+          "p": "¿Por qué se recomienda usar el navegador integrado de Burp Suite para probar DVWA o Juice Shop en Kali?",
+          "o": [
+            "Porque Firefox omite enviar tráfico de 127.0.0.1 al proxy por defecto",
+            "Porque permite desactivar el cifrado de la red local y exponer puertos a internet",
+            "Porque corrige de forma automática las consultas SQL vulnerables de la aplicación",
+            "Porque elimina los códigos 400, 403 y 500 de los registros del servidor objetivo"
+          ],
+          "c": 0,
+          "e": "Firefox no envía direcciones locales como `127.0.0.1` al proxy sin cambiar su configuración, mientras que el navegador integrado sí lo hace."
+        },
+        {
+          "p": "Si vas a usar OWASP ZAP en Kali después de trabajar con Burp Suite, ¿qué precaución básica debes tomar con el puerto local?",
+          "o": [
+            "Exponer el puerto 42000 en la interfaz pública para recibir tráfico desde internet",
+            "Desinstalar Burp Suite antes de iniciar Juice Shop en la dirección local 127.0.0.1",
+            "Cerrar uno o cambiar el puerto para no chocar en 127.0.0.1:8080",
+            "Activar el adaptador NAT permanente para que ZAP capture tráfico de otros equipos"
+          ],
+          "c": 2,
+          "e": "Burp Suite y ZAP suelen escuchar en `127.0.0.1:8080`, así que debes cerrar uno o configurar un puerto local distinto."
+        },
+        {
+          "p": "¿Cuál es la práctica defensiva correcta cuando ocurre un error interno de SQLite en una ruta de Flask?",
+          "o": [
+            "Enviar la traza completa de la excepción en formato JSON para facilitar la depuración",
+            "Registrar el detalle en el servidor y devolver un mensaje genérico",
+            "Ocultar el fallo devolviendo código 200 con la estructura interna de la tabla usada",
+            "Confiar en que el navegador del cliente filtre los detalles técnicos de la respuesta"
+          ],
+          "c": 1,
+          "e": "Registrar la excepción en el servidor y responder con un mensaje genérico evita filtrar detalles internos al cliente."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Para qué sirve el OWASP Top 10:2025 en una revisión defensiva?",
+          "r": "Como mapa de referencia de las familias de riesgos web más frecuentes para priorizar controles en el servidor y ordenar las pruebas."
+        },
+        {
+          "f": "¿Por qué no basta ocultar un botón o campo en el navegador para proteger un recurso?",
+          "r": "Porque la petición puede modificarse antes de llegar al servidor; la sesión y la propiedad deben verificarse siempre en el código del servidor."
+        },
+        {
+          "f": "¿Qué diferencia hay entre Proxy > Intercept y Repeater en Burp Suite?",
+          "r": "Intercept pausa cada petición en vivo al navegar, mientras que Repeater permite editar y reenviar una petición capturada las veces necesarias."
+        },
+        {
+          "f": "¿Cómo compruebas en Kali que Burp Suite está escuchando en el puerto 8080?",
+          "r": "Ejecutando `ss -tlnp | grep 8080` para verificar los puertos TCP abiertos localmente y el proceso dueño."
+        },
+        {
+          "f": "¿Qué aporta el análisis pasivo de OWASP ZAP al navegar por Juice Shop?",
+          "r": "Inspecciona peticiones y respuestas sin alterar el tráfico para detectar cabeceras o configuraciones débiles de forma segura."
+        },
+        {
+          "f": "¿Qué cuatro campos esenciales debe incluir cada ficha de tu cuaderno de hallazgos?",
+          "r": "Título y ubicación, causa raíz, evidencia mínima reproducible y corrección defensiva con su verificación."
+        },
+        {
+          "f": "¿Qué categorías del OWASP Top 10:2025 son A01, A03 y A10?",
+          "r": "A01 control de acceso roto (incluye SSRF), A03 fallos en la cadena de suministro de software y A10 mal manejo de condiciones excepcionales."
+        }
+      ]
+    },
+    {
+      "id": "f02-m2",
+      "igual": "cyber:f06-m2"
+    },
+    {
+      "id": "f02-m3",
+      "titulo": "Control de acceso",
+      "lecciones": [
+        {
+          "id": "f02-m3-l1",
+          "igual": "cyber:f05-m3-l2"
+        },
+        {
+          "id": "f02-m3-l2",
+          "igual": "cyber:f06-m3-l1"
+        },
+        {
+          "id": "f02-m3-l3",
+          "igual": "cyber:f06-m3-l2"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué diferencia principal existe entre la autenticación y la autorización?",
+          "o": [
+            "La autenticación cifra los datos de la sesión y la autorización almacena las claves en disco.",
+            "La autenticación confirma tu identidad y la autorización valida tus permisos.",
+            "La autenticación aplica únicamente en redes locales y la autorización en servicios web públicos.",
+            "La autenticación concede acceso completo al servidor y la autorización audita los registros."
+          ],
+          "c": 1,
+          "e": "Autenticarse demuestra quién eres, mientras que autorizar determina qué acciones o recursos tienes permitidos."
+        },
+        {
+          "p": "¿Qué modelo asigna permisos según condiciones del usuario y del contexto, como el horario?",
+          "o": [
+            "DAC (Control de Acceso Discrecional), definido por cada propietario del archivo.",
+            "RBAC (Control de Acceso Basado en Roles), limitado a permisos fijos por cargo.",
+            "Separación de funciones, que divide tareas críticas entre distintas cuentas.",
+            "ABAC (Control de Acceso Basado en Atributos), que evalúa reglas contextuales."
+          ],
+          "c": 3,
+          "e": "ABAC evalúa atributos del usuario y del entorno, como el horario laboral, para conceder o denegar el acceso."
+        },
+        {
+          "p": "Si un cliente cambia el identificador de una factura en una petición y accede a la de otro usuario, ¿cómo debe corregirlo el servidor?",
+          "o": [
+            "Validando en el servidor que la factura pertenece al usuario de la sesión.",
+            "Ocultando el botón de descarga en la interfaz para evitar cambios manuales.",
+            "Sustituyendo los números por un UUID (identificador único universal) sin más controles.",
+            "Restringiendo la lectura de facturas únicamente al navegador del cliente actual."
+          ],
+          "c": 0,
+          "e": "El servidor siempre debe comprobar la propiedad del recurso frente a la sesión activa; ocultar controles o usar identificadores aleatorios no sustituye esa validación."
+        },
+        {
+          "p": "¿Qué mecanismo defensivo frena principalmente una falsificación de petición en sitios cruzados (CSRF)?",
+          "o": [
+            "Bloquear el acceso saliente del servidor web hacia direcciones IP de red privada.",
+            "Exigir permisos de archivo estrictos al propietario dentro del sistema operativo.",
+            "Usar un token anti-CSRF impredecible junto con `SameSite` en las cookies.",
+            "Comprobar que el identificador del objeto exista antes de mostrar una respuesta."
+          ],
+          "c": 2,
+          "e": "Los tokens anti-CSRF y el atributo `SameSite` evitan que sitios externos abusen del envío automático de cookies del navegador."
+        },
+        {
+          "p": "¿Cuál es el origen de la petición abusada en una falsificación de petición del lado del servidor (SSRF)?",
+          "o": [
+            "El navegador de la víctima que envía cookies guardadas automáticamente hacia un formulario.",
+            "El propio servidor vulnerable al consultar destinos suministrados sin validar.",
+            "Una cuenta sin privilegios que modifica las reglas de `sudo` en la máquina local.",
+            "Un usuario que altera un parámetro de consulta para leer el pedido de otro cliente."
+          ],
+          "c": 1,
+          "e": "En SSRF es el servidor quien realiza la petición no deseada, por lo que conviene aplicar una lista blanca de destinos y bloquear rangos privados."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué establece el principio de **mínimo privilegio**?",
+          "r": "Cada usuario, cuenta de servicio o programa debe recibir únicamente los permisos indispensables para su tarea y durante el tiempo necesario."
+        },
+        {
+          "f": "¿Por qué debe editarse la configuración de `sudo` con `visudo`?",
+          "r": "Porque `visudo` valida la sintaxis antes de guardar los cambios y evita errores que bloqueen el acceso administrativo."
+        },
+        {
+          "f": "¿En qué se diferencian la **escalada horizontal** y la **escalada vertical**?",
+          "r": "La escalada horizontal accede a recursos de otro usuario del mismo nivel; la vertical invoca funciones reservadas a un rol superior."
+        },
+        {
+          "f": "¿Sustituye un **UUID** (identificador único universal) a la validación de permisos frente a **IDOR** (referencia directa insegura a objeto)?",
+          "r": "No. Dificulta adivinar identificadores, pero el servidor siempre debe verificar que el recurso pertenece al usuario de la sesión activa."
+        },
+        {
+          "f": "¿Qué diferencia clave separa **CSRF** (falsificación de petición en sitios cruzados) de **SSRF** (falsificación de petición del lado del servidor)?",
+          "r": "En CSRF la petición parte del navegador de la víctima con sus cookies; en SSRF la envía el propio servidor hacia recursos internos o no autorizados."
+        },
+        {
+          "f": "¿Cuál es la defensa principal frente a **SSRF**?",
+          "r": "Validar los destinos en el servidor mediante una lista blanca de dominios aprobados y bloquear el acceso a rangos de direcciones privadas."
+        }
+      ]
+    },
+    {
+      "id": "f02-m4",
+      "titulo": "Identidad y sesiones",
+      "lecciones": [
+        {
+          "id": "f02-m4-l1",
+          "igual": "cyber:f05-m3-l3"
+        },
+        {
+          "id": "f02-m4-l2",
+          "titulo": "Fallos de inicio de sesión y recuperación",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar fallos habituales en el inicio de sesión y la recuperación de cuentas, detectarlos en registros y corregirlos en Flask.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Cómo fallan el acceso y la recuperación"
+            },
+            {
+              "t": "p",
+              "x": "Los fallos de identificación y autenticación figuran entre los riesgos principales de **OWASP** (Open Worldwide Application Security Project). En una aplicación web, el formulario de acceso y el flujo de recuperación de contraseña actúan como puertas de entrada equivalentes: si el restablecimiento es débil, anula una contraseña robusta."
+            },
+            {
+              "t": "p",
+              "x": "Los errores más comunes surgen al devolver mensajes distintos según si la cuenta existe o no (**enumeración de usuarios**), no limitar intentos repetidos y generar enlaces de recuperación predecibles o sin caducidad."
+            },
+            {
+              "t": "h",
+              "x": "Riesgos frecuentes, causa y defensa"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo",
+                "Causa principal",
+                "Detección y corrección"
+              ],
+              "filas": [
+                [
+                  "Enumeración de usuarios",
+                  "Mensajes o códigos **HTTP** (protocolo de transferencia de hipertexto) distintos si la cuenta existe",
+                  "Comparar respuestas y tiempos; devolver siempre un mensaje genérico"
+                ],
+                [
+                  "Sin límite de intentos",
+                  "El servidor procesa ráfagas de fallos sin frenar",
+                  "Alertar por picos de errores en registros; limitar intentos y activar **MFA** (autenticación multifactor)"
+                ],
+                [
+                  "Enlace de recuperación débil",
+                  "Token predecible, sin caducidad o reutilizable",
+                  "Revisar su generación y ciclo de vida; usar aleatoriedad criptográfica, caducidad corta y un solo uso"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Otro fallo habitual al enviar correos de restablecimiento consiste en construir la dirección del enlace leyendo la cabecera `Host` de la petición entrante. Si confías en esa cabecera sin validación, el enlace puede apuntar a un dominio no autorizado; configura siempre un dominio fijo del servidor, como `tareas.lab`."
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo en Flask: vulnerable frente a seguro"
+            },
+            {
+              "t": "p",
+              "x": "La recuperación necesita saber adónde escribir y guardar los tokens. Añade la columna y la tabla a tu base:"
+            },
+            {
+              "t": "code",
+              "lang": "sql",
+              "x": "ALTER TABLE usuarios ADD COLUMN email TEXT;\nCREATE TABLE reset_tokens (\n    usuario_id INTEGER NOT NULL REFERENCES usuarios(id),\n    token_hash TEXT PRIMARY KEY,\n    expira INTEGER NOT NULL,\n    usado INTEGER NOT NULL DEFAULT 0\n);"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import hashlib\nimport secrets\nimport time\nfrom flask import Flask, jsonify\nfrom werkzeug.security import check_password_hash, generate_password_hash\n\napp = Flask(__name__)\nHASH_FICTICIO = generate_password_hash(secrets.token_urlsafe(32))\n\n# Vulnerable: revela si la cuenta existe y crea un token predecible\ndef login_vulnerable(usuario, clave):\n    if not usuario:\n        return jsonify({\"error\": \"El usuario no existe\"}), 404\n    if not check_password_hash(usuario[\"clave_hash\"], clave):\n        return jsonify({\"error\": \"Contraseña incorrecta\"}), 401\n    return jsonify({\"estado\": \"ok\"}), 200\n\ndef token_vulnerable(usuario_id):\n    return f\"reset-{usuario_id}-{int(time.time())}\"\n\n# Seguro: siempre calcula un hash y responde igual ante cualquier fallo\ndef login_seguro(usuario, clave):\n    guardado = usuario[\"clave_hash\"] if usuario else HASH_FICTICIO\n    coincide = check_password_hash(guardado, clave)\n    if not usuario or not coincide:\n        return jsonify({\"error\": \"Credenciales no válidas\"}), 401\n    return jsonify({\"estado\": \"ok\"}), 200\n\ndef resumen(token):\n    return hashlib.sha256(token.encode()).hexdigest()\n\ndef crear_token_seguro(conn, usuario_id):\n    token = secrets.token_urlsafe(32)\n    with conn:\n        conn.execute(\n            \"INSERT INTO reset_tokens (usuario_id, token_hash, expira) VALUES (?, ?, ?)\",\n            (usuario_id, resumen(token), int(time.time()) + 900),\n        )\n    return token\n\ndef consumir_token(conn, token, clave_nueva):\n    with conn:\n        filas = conn.execute(\n            \"UPDATE reset_tokens SET usado = 1 \"\n            \"WHERE token_hash = ? AND usado = 0 AND expira > ? RETURNING usuario_id\",\n            (resumen(token), int(time.time())),\n        ).fetchall()\n        if not filas:\n            return False\n        conn.execute(\n            \"UPDATE usuarios SET clave_hash = ? WHERE id = ?\",\n            (generate_password_hash(clave_nueva), filas[0][0]),\n        )\n    return True"
+            },
+            {
+              "t": "p",
+              "x": "`login_seguro` compara siempre contra un hash, real o ficticio: así una cuenta inexistente tarda lo mismo que una clave errónea y el tiempo no la delata. El token solo viaja al usuario; la base guarda su resumen **SHA-256**, así una copia filtrada no sirve para restablecer claves. `consumir_token` comprueba caducidad y marca el uso en una sola sentencia atómica."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Aplica límites de intentos por cuenta y origen, y habilita **MFA** en cuentas con privilegios.",
+                "Invalida las sesiones activas del usuario en cuanto complete un restablecimiento de contraseña.",
+                "Registra cada fallo de acceso y solicitud de recuperación sin escribir jamás contraseñas ni tokens en los registros."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza estas comprobaciones únicamente en tu app `tareas` en `127.0.0.1:5000` o en entornos autorizados como **OWASP Juice Shop** y **Web Security Academy** dentro de tu laboratorio."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar y endurecer el acceso en tareas",
+            "pasos": [
+              "Arranca tu aplicación `tareas` en `127.0.0.1:5000` dentro de la máquina `ubuntu`.",
+              "Envía dos intentos fallidos de acceso desde el navegador: uno con un usuario inexistente y otro con un usuario registrado y clave errónea.",
+              "Compara el código de estado y el texto de respuesta en las herramientas de desarrollo para verificar si existe enumeración de usuarios.",
+              "Aplica `login_seguro`, crea la tabla `reset_tokens` y sustituye cualquier token simple por `crear_token_seguro` y `consumir_token`.",
+              "Repite las pruebas y comprueba en los registros que los fallos quedan anotados sin exponer datos sensibles."
+            ],
+            "comprobacion": "Ambos intentos fallidos devuelven el mismo estado 401 con mensaje genérico, y un token caducado o ya usado queda rechazado."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "nist-800-63b",
+            "portswigger-labs"
+          ]
+        },
+        {
+          "id": "f02-m4-l3",
+          "titulo": "Fallos de sesión y JWT",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diagnosticar fallos en cookies de sesión y fichas JWT, explicar su detección y aplicar controles seguros en Flask.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Gestión insegura de sesiones y cookies"
+            },
+            {
+              "t": "p",
+              "x": "Como **HTTP** no guarda estado entre peticiones, las aplicaciones mantienen tu identidad mediante cookies de sesión en el servidor o fichas **JWT** (JSON Web Token, ficha web en formato JSON). Si la cookie carece de banderas de protección, puede quedar expuesta en canales sin cifrar o mediante guiones del navegador."
+            },
+            {
+              "t": "p",
+              "x": "Otro riesgo clásico es la **fijación de sesión**: si la aplicación conserva el mismo identificador antes y después de iniciar sesión, un identificador conocido previamente podría reutilizarse. También es grave no invalidar la sesión en el servidor al cerrarla."
+            },
+            {
+              "t": "h",
+              "x": "Fallos frecuentes en cookies y JWT"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo",
+                "Causa principal",
+                "Detección y corrección"
+              ],
+              "filas": [
+                [
+                  "Cookie sin banderas",
+                  "Falta `HttpOnly`, `Secure` o `SameSite` en `Set-Cookie`",
+                  "Inspeccionar cabeceras en el navegador; activar las tres banderas en Flask"
+                ],
+                [
+                  "Fijación o cierre incompleto",
+                  "No limpiar el estado al autenticar ni revocar al salir",
+                  "Verificar si el identificador cambia tras entrar; usar `session.clear()` al entrar y salir"
+                ],
+                [
+                  "Validación débil de JWT",
+                  "Confiar en el algoritmo de la cabecera o omitir la firma y `exp`",
+                  "Revisar el verificador; fijar el algoritmo en servidor y validar firma y caducidad"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Un **JWT** consta de cabecera, cuerpo y firma separados por puntos. El cuerpo solo está codificado en Base64URL, no cifrado, por lo que nunca debes guardar secretos dentro. Al validarlo, impón en el servidor un algoritmo concreto como **HMAC** (código de autenticación de mensajes basado en resumen) con SHA-256 (`HS256`) y comprueba siempre la firma y el campo `exp`."
+            },
+            {
+              "t": "h",
+              "x": "Código en Flask: sesiones y verificación de JWT"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import base64\nimport hashlib\nimport hmac\nimport json\nimport os\nimport time\nfrom flask import Flask, session\n\napp = Flask(__name__)\napp.config.update(\n    SECRET_KEY=os.environ[\"TAREAS_CLAVE\"],  # clave larga y aleatoria\n    SESSION_COOKIE_HTTPONLY=True,\n    SESSION_COOKIE_SAMESITE=\"Lax\",\n    SESSION_COOKIE_SECURE=True,  # Requiere HTTPS en despliegue\n)\n\n# Vulnerable: confía en el cuerpo del JWT sin comprobar firma ni caducidad\ndef leer_jwt_vulnerable(token):\n    cuerpo = token.split(\".\")[1]\n    cuerpo += \"=\" * (-len(cuerpo) % 4)\n    return json.loads(base64.urlsafe_b64decode(cuerpo))\n\n# Seguro: exige HS256, verifica firma en tiempo constante y valida exp\ndef verificar_jwt_seguro(token, clave_secreta):\n    partes = token.split(\".\")\n    if len(partes) != 3:\n        raise ValueError(\"Formato no válido\")\n    cab_b64, cuerpo_b64, firma_b64 = partes\n    cab = json.loads(base64.urlsafe_b64decode(cab_b64 + \"=\" * (-len(cab_b64) % 4)))\n    if cab.get(\"alg\") != \"HS256\":\n        raise ValueError(\"Algoritmo no permitido\")\n    esperada = hmac.new(\n        clave_secreta.encode(), f\"{cab_b64}.{cuerpo_b64}\".encode(), hashlib.sha256\n    ).digest()\n    esperada_b64 = base64.urlsafe_b64encode(esperada).rstrip(b\"=\").decode()\n    if not hmac.compare_digest(firma_b64, esperada_b64):\n        raise ValueError(\"Firma no válida\")\n    datos = json.loads(base64.urlsafe_b64decode(cuerpo_b64 + \"=\" * (-len(cuerpo_b64) % 4)))\n    if datos.get(\"exp\", 0) < int(time.time()):\n        raise ValueError(\"Ficha caducada\")\n    return datos\n\ndef iniciar_sesion_segura(usuario_id, rol):\n    session.clear()\n    session[\"usuario_id\"] = usuario_id\n    session[\"rol\"] = rol"
+            },
+            {
+              "t": "p",
+              "x": "Fíjate en la diferencia: `leer_jwt_vulnerable` acepta cualquier rol presente en el cuerpo sin validar su origen. En cambio, `verificar_jwt_seguro` exige `HS256`, recalcula la firma en el servidor con `hmac.compare_digest` y descarta fichas vencidas. Además, `iniciar_sesion_segura` limpia la sesión previa antes de asignar la identidad."
+            },
+            {
+              "t": "nota",
+              "x": "En pruebas locales por HTTP en `127.0.0.1:5000`, `SESSION_COOKIE_SECURE=True` impide que el navegador reenvíe la cookie; actívala siempre en producción con **HTTPS** (HTTP seguro sobre **TLS**, seguridad de la capa de transporte)."
+            },
+            {
+              "t": "aviso",
+              "x": "Inspecciona únicamente cookies y fichas de tu app `tareas` o de laboratorios locales como **DVWA** (`127.0.0.1:42001`) y **Juice Shop** (`127.0.0.1:42000`). Nunca manipules sesiones en sitios externos."
+            }
+          ],
+          "practica": {
+            "titulo": "Revisar cookies de sesión y validación JWT en tareas",
+            "pasos": [
+              "Inicia sesión en `tareas` en `127.0.0.1:5000` y abre las herramientas de desarrollo en la pestaña de red y almacenamiento.",
+              "Inspecciona la cabecera `Set-Cookie` y comprueba si incluye `HttpOnly` y `SameSite`.",
+              "Cierra sesión y verifica que las rutas protegidas ya no aceptan el acceso anterior.",
+              "Revisa el código de validación de tu **API** (interfaz de programación de aplicaciones) para confirmar que fija el algoritmo, valida la firma y exige `exp`.",
+              "Ejecuta una prueba con `pytest` que verifique el rechazo de una ficha con firma alterada o caducada."
+            ],
+            "comprobacion": "Las cookies muestran `HttpOnly` y `SameSite`, el cierre de sesión bloquea rutas privadas y `pytest` confirma que los JWT inválidos son rechazados."
+          },
+          "recursos": [
+            "jwt-rfc",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Según los criterios de NIST SP 800-63B-4 vistos en el módulo, ¿qué práctica recomienda una política moderna de contraseñas?",
+          "o": [
+            "Exigir cambiar la contraseña cada noventa días aunque no existan indicios de filtración.",
+            "Obligar a incluir siempre mayúsculas, números y símbolos, prohibiendo el pegado desde gestores.",
+            "Priorizar la longitud, permitir gestores y bloquear claves comunes o filtradas.",
+            "Almacenar preguntas secretas personales como sustituto principal de la autenticación multifactor."
+          ],
+          "c": 2,
+          "e": "NIST prioriza claves largas (15 caracteres solas u 8 con MFA), permite gestores y sustituye los cambios periódicos por listas de bloqueo."
+        },
+        {
+          "p": "En los registros aparecen pocos intentos fallidos repartidos en decenas de cuentas usando una misma clave habitual. ¿Qué ataque refleja?",
+          "o": [
+            "Pulverización de contraseñas.",
+            "Fuerza bruta intensiva dirigida contra un único usuario administrativo.",
+            "Relleno de credenciales con pares distintos robados de otra filtración.",
+            "Fijación de sesión mediante reutilización de identificadores de cookies."
+          ],
+          "c": 0,
+          "e": "La pulverización prueba una clave común contra muchas cuentas para evadir los bloqueos por usuario."
+        },
+        {
+          "p": "Al fallar el inicio de sesión en Flask, ¿qué comportamiento evita la enumeración de usuarios?",
+          "o": [
+            "Responder 404 cuando el usuario no está registrado y 401 cuando la clave falla.",
+            "Mostrar un aviso indicando si la cuenta existe pero lleva varios meses inactiva.",
+            "Redirigir automáticamente a la página de registro solo cuando el usuario no existe.",
+            "Devolver el mismo código y mensaje genérico en ambos casos."
+          ],
+          "c": 3,
+          "e": "Un mensaje y estado uniformes impiden distinguir si una cuenta está registrada en la aplicación."
+        },
+        {
+          "p": "¿Cómo debes generar y gestionar un token de recuperación de contraseña en una app web?",
+          "o": [
+            "Combinar el identificador numérico del usuario con la hora actual en segundos.",
+            "Generarlo con aleatoriedad criptográfica, caducidad breve y un solo uso.",
+            "Mantener el mismo enlace válido durante varios meses para facilitar el acceso al usuario.",
+            "Construir el enlace usando directamente la cabecera Host enviada en la petición HTTP."
+          ],
+          "c": 1,
+          "e": "Usar `secrets.token_urlsafe(32)`, limitar su vigencia e invalidarlo tras su primer uso impide predecir o reutilizar el enlace."
+        },
+        {
+          "p": "Al validar un JWT recibido en el servidor, ¿cuál es el control imprescindible antes de confiar en sus datos?",
+          "o": [
+            "Confiar en el algoritmo que indica la cabecera del cliente para mantener compatibilidad.",
+            "Decodificar el cuerpo en Base64URL y comprobar únicamente que contiene el rol esperado.",
+            "Verificar la firma con un algoritmo fijo en el servidor y comprobar `exp`.",
+            "Guardar la contraseña del usuario dentro del cuerpo del JWT para volver a validarla."
+          ],
+          "c": 2,
+          "e": "El servidor debe fijar el algoritmo permitido, comprobar la firma criptográfica y rechazar fichas caducadas."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Diferencia entre relleno de credenciales y pulverización de contraseñas",
+          "r": "El relleno reutiliza pares usuario-clave filtrados de otros sitios; la pulverización prueba una clave común contra muchas cuentas para evadir bloqueos."
+        },
+        {
+          "f": "¿Por qué una passkey supera a una contraseña tradicional?",
+          "r": "Usa un par de claves criptográficas ligado al dominio del servicio, por lo que no hay secreto reutilizable ni susceptible de escribirse en un sitio falso."
+        },
+        {
+          "f": "¿Qué es la enumeración de usuarios en un inicio de sesión?",
+          "r": "La fuga de información que permite averiguar qué cuentas existen observando diferencias en mensajes de error, códigos de estado o tiempos de respuesta."
+        },
+        {
+          "f": "Tres requisitos de un token seguro de recuperación de clave",
+          "r": "Generado con aleatoriedad criptográfica (`secrets`), caducidad corta e invalidación inmediata tras su primer uso."
+        },
+        {
+          "f": "Función de las banderas `HttpOnly`, `Secure` y `SameSite` en cookies de sesión",
+          "r": "`HttpOnly` impide la lectura desde JavaScript, `Secure` exige transporte cifrado HTTPS y `SameSite` restringe su envío en peticiones entre sitios."
+        },
+        {
+          "f": "¿Por qué nunca debes guardar secretos dentro del cuerpo de un JWT firmado?",
+          "r": "Porque la firma garantiza integridad pero no confidencialidad: el cuerpo solo está codificado en Base64URL y cualquiera puede leerlo."
+        }
+      ]
+    },
+    {
+      "id": "f02-m5",
+      "titulo": "Configuración, criptografía y suministro",
+      "lecciones": [
+        {
+          "id": "f02-m5-l1",
+          "igual": "cyber:f06-m3-l3"
+        },
+        {
+          "id": "f02-m5-l2",
+          "titulo": "Fallos criptográficos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar fallos criptográficos habituales en aplicaciones web, comprender su impacto sobre los datos sensibles y aplicar medidas seguras en Python.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué son los fallos criptográficos"
+            },
+            {
+              "t": "p",
+              "x": "Los fallos criptográficos ocupan la categoría **A04** en el **OWASP** (Open Worldwide Application Security Project, proyecto abierto mundial de seguridad de aplicaciones) Top 10 de 2025. Ocurren cuando una aplicación protege mal datos sensibles en tránsito o en reposo, ya sea por omitir el cifrado, usar algoritmos obsoletos o gestionar mal las claves."
+            },
+            {
+              "t": "p",
+              "x": "Un error frecuente es almacenar contraseñas en texto plano o con funciones rápidas como **MD5** (Message-Digest Algorithm 5, algoritmo de resumen de mensaje 5) sin sal aleatoria. Como estas funciones se diseñaron para velocidad, un atacante con una copia de la base de datos prueba millones de claves por segundo. Otro fallo común es generar identificadores o tokens con `random`, cuya secuencia es predecible."
+            },
+            {
+              "t": "h",
+              "x": "Riesgos habituales, detección y corrección"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo criptográfico",
+                "Causa principal",
+                "Detección y corrección"
+              ],
+              "filas": [
+                [
+                  "Hash rápido sin sal",
+                  "Uso de MD5 o SHA-1 para contraseñas",
+                  "Revisar el código y migrar a `scrypt` o Argon2 con sal única"
+                ],
+                [
+                  "Aleatoriedad predecible",
+                  "Uso del módulo `random` para tokens",
+                  "Auditar generadores y sustituir por el módulo `secrets`"
+                ],
+                [
+                  "Datos en claro en red",
+                  "Tráfico sin **TLS** (Transport Layer Security, seguridad de la capa de transporte)",
+                  "Comprobar cabeceras y exigir **HTTPS** (Hypertext Transfer Protocol Secure, protocolo seguro de transferencia de hipertexto)"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo en la app tareas: contraseñas y tokens"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import hashlib, hmac, os, random, secrets\n\n# Vulnerable: hash rapido sin sal y token predecible\ndef guardar_clave_insegura(clave: str) -> str:\n    return hashlib.md5(clave.encode()).hexdigest()\n\ndef token_inseguro() -> str:\n    return str(random.randint(100000, 999999))\n\n# Seguro: scrypt con sal aleatoria, comparacion constante y secrets\ndef guardar_clave_segura(clave: str) -> tuple[bytes, bytes]:\n    sal = os.urandom(16)\n    derivada = hashlib.scrypt(clave.encode(), salt=sal, n=16384, r=8, p=1)\n    return sal, derivada\n\ndef verificar_clave(clave: str, sal: bytes, esperada: bytes) -> bool:\n    actual = hashlib.scrypt(clave.encode(), salt=sal, n=16384, r=8, p=1)\n    return hmac.compare_digest(actual, esperada)\n\ndef token_seguro() -> str:\n    return secrets.token_urlsafe(32)"
+            },
+            {
+              "t": "p",
+              "x": "En la versión corregida, `hashlib.scrypt` exige tiempo y memoria para dificultar intentos masivos, mientras que la sal única de `os.urandom` impide reutilizar tablas precalculadas. Además, `hmac.compare_digest` compara en tiempo constante usando el enfoque de **HMAC** (Hash-based Message Authentication Code, código de autenticación de mensajes basado en hash) y `secrets.token_urlsafe` aporta entropía criptográfica."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "No inventes algoritmos propios; usa librerías estándar mantenidas y actualizadas.",
+                "Guarda las claves secretas en variables de entorno o gestores dedicados, nunca escritas en el código fuente.",
+                "Clasifica los datos de tu aplicación para cifrar lo necesario y evitar almacenar secretos que no requieras."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En revisiones defensivas, busca llamadas a `md5`, `sha1` o `random` cerca de contraseñas, sesiones o enlaces de recuperación, y verifica que las copias de la base de datos no guarden texto plano."
+            },
+            {
+              "t": "aviso",
+              "x": "Prueba la detección y corrección de fallos criptográficos únicamente sobre tu aplicación `tareas` en `127.0.0.1:5000` o en entornos de laboratorio autorizados como Juice Shop dentro de tu red aislada."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar y reforzar el almacenamiento de claves en tareas",
+            "pasos": [
+              "Arranca la aplicación `tareas` en tu máquina `ubuntu` o `kali` en `127.0.0.1:5000` y abre su repositorio local.",
+              "Revisa cómo se guardan las contraseñas en la base de datos SQLite y comprueba si existe algún uso de `md5`, `sha1` o `random` en funciones de autenticación o tokens.",
+              "Crea un archivo de prueba en Python 3.12 con las funciones `guardar_clave_segura`, `verificar_clave` y `token_seguro` mostradas en la lección.",
+              "Ejecuta el script dos veces con la misma contraseña de prueba y observa que la sal aleatoria produce dos resúmenes distintos, aunque ambos validan correctamente.",
+              "Si tu app `tareas` aún usa un hash rápido o un token predecible, sustitúyelo por la versión con `hashlib.scrypt` y `secrets.token_urlsafe` y repite las pruebas de inicio de sesión."
+            ],
+            "comprobacion": "Al ejecutar la prueba dos veces con la misma contraseña se generan sales y resúmenes diferentes, `verificar_clave` devuelve `True` solo con la clave correcta y `tareas` autentica sin errores."
+          },
+          "recursos": [
+            "owasp-top10-2025",
+            "owasp-cheatsheets",
+            "mozilla-tls"
+          ]
+        },
+        {
+          "id": "f02-m5-l3",
+          "titulo": "Cadena de suministro e integridad",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás identificar riesgos en la cadena de suministro de software y fallos de integridad de datos, y aplicar verificaciones básicas en tus proyectos.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Más allá de tu propio código"
+            },
+            {
+              "t": "p",
+              "x": "Una aplicación moderna se apoya en librerías externas, imágenes de contenedores y procesos de **CI/CD** (Continuous Integration and Continuous Delivery, integración y entrega continuas). En el OWASP Top 10 de 2025, los riesgos de terceros y del proceso de construcción se agrupan en **A03** (Fallos en la cadena de suministro de software), mientras que aceptar código o datos sin comprobar su origen ni alteración entra en **A08** (Fallos de integridad de software o datos)."
+            },
+            {
+              "t": "p",
+              "x": "Estos problemas surgen al instalar paquetes con nombres casi idénticos a librerías populares, dejar versiones sin fijar o cargar guiones desde una **CDN** (Content Delivery Network, red de distribución de contenidos) externa sin validar su huella. También aparecen al procesar actualizaciones o estructuras serializadas sin verificar su integridad, lo que permite que datos manipulados alteren el comportamiento de la aplicación."
+            },
+            {
+              "t": "h",
+              "x": "Fallos frecuentes, detección y defensa"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo",
+                "Causa habitual",
+                "Detección y corrección"
+              ],
+              "filas": [
+                [
+                  "Paquete malicioso o alterado",
+                  "Dependencias sin versión fija ni archivo de bloqueo",
+                  "Auditar dependencias y fijar versiones exactas con hashes"
+                ],
+                [
+                  "Script externo modificado",
+                  "Etiqueta `<script>` sin **SRI** (Subresource Integrity, integridad de subrecursos)",
+                  "Inspeccionar el HTML y añadir el atributo `integrity`"
+                ],
+                [
+                  "Datos serializados inseguros",
+                  "Uso de formatos ejecutables como `pickle` con entrada externa",
+                  "Revisar el código y usar **JSON** (JavaScript Object Notation, notación de objetos de JavaScript) con validación"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Ejemplo en la app tareas: validar integridad y formato"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import hashlib, hmac, json, pickle\n\n# Vulnerable: deserializa bytes externos sin verificar origen ni formato\ndef cargar_config_insegura(datos: bytes) -> dict:\n    return pickle.loads(datos)\n\n# Seguro: comprueba huella SHA-256 y analiza solo JSON\ndef cargar_config_segura(datos: bytes, huella_esperada: str) -> dict:\n    huella_actual = hashlib.sha256(datos).hexdigest()\n    if not hmac.compare_digest(huella_actual, huella_esperada):\n        raise ValueError(\"Integridad no valida\")\n    return json.loads(datos.decode(\"utf-8\"))"
+            },
+            {
+              "t": "p",
+              "x": "El código seguro evita `pickle` porque puede reconstruir objetos arbitrarios al leer datos no confiables. En su lugar, calcula un resumen **SHA-256** (Secure Hash Algorithm 256, algoritmo de resumen seguro de 256 bits), lo compara en tiempo constante con la huella esperada y procesa únicamente texto estructurado en JSON."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Fija versiones exactas en `requirements.txt` o en archivos de bloqueo como `package-lock.json` antes de desplegar.",
+                "Verifica el nombre exacto de cada librería y su origen antes de instalarla para evitar errores tipográficos aprovechados por paquetes falsos.",
+                "Añade comprobaciones automáticas de dependencias y revisión de cambios antes de integrar código en producción."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección continua combina auditorías de paquetes como `npm audit` o consultas a bases de avisos como **OSV** (Open Source Vulnerabilities, vulnerabilidades de código abierto) con el control de cambios en archivos de bloqueo."
+            },
+            {
+              "t": "aviso",
+              "x": "No descargues ni pruebes paquetes sospechosos reales. Realiza las pruebas de integridad y verificación de huellas únicamente con archivos creados por ti dentro de tus máquinas virtuales del laboratorio."
+            }
+          ],
+          "practica": {
+            "titulo": "Verificar dependencias y huellas SHA-256 en el laboratorio",
+            "pasos": [
+              "En tu VM `ubuntu` o `kali`, abre la carpeta del proyecto `tareas` y revisa `requirements.txt` para comprobar si las librerías tienen versiones fijas.",
+              "Crea un archivo de configuración de prueba `config.json` con contenido sencillo como `{\"entorno\": \"laboratorio\"}`.",
+              "Calcula su huella SHA-256 con Python 3.12 o con `sha256sum config.json` y anota el valor obtenido.",
+              "Ejecuta `cargar_config_segura` pasándole los bytes de `config.json` y la huella anotada para confirmar que carga correctamente.",
+              "Modifica un solo carácter en `config.json` sin cambiar la huella esperada, vuelve a ejecutar la función y comprueba que rechaza el archivo con `ValueError`."
+            ],
+            "comprobacion": "La función acepta `config.json` cuando la huella SHA-256 coincide y lanza `ValueError` inmediatamente tras alterar un solo carácter del archivo."
+          },
+          "recursos": [
+            "owasp-top10-2025",
+            "npm-audit",
+            "osv"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué indica el principio de fallar de forma segura ante un error en la comprobación de permisos?",
+          "o": [
+            "Mostrar la traza completa del error para facilitar el diagnóstico en producción.",
+            "Denegar el acceso por defecto cuando falla la validación de permisos.",
+            "Permitir el paso temporalmente y registrar el fallo para revisarlo después.",
+            "Desactivar CORS hasta que el servicio responda."
+          ],
+          "c": 1,
+          "e": "Si una comprobación de seguridad produce una excepción, la aplicación debe denegar la acción para evitar accesos no autorizados y ocultar detalles internos."
+        },
+        {
+          "p": "¿Por qué conviene ejecutar `npm audit --omit=dev` y revisar avisos con código CVE en un proyecto?",
+          "o": [
+            "Para cifrar contraseñas en SQLite.",
+            "Para generar listados públicos de directorios y archivos de respaldo en producción.",
+            "Para detectar librerías con vulnerabilidades conocidas y priorizar parches.",
+            "Para corregir errores de sintaxis antes de desplegar la aplicación."
+          ],
+          "c": 2,
+          "e": "Revisar dependencias con herramientas de auditoría y bases de avisos permite identificar componentes vulnerables antes de que alguien aproveche un fallo ya documentado."
+        },
+        {
+          "p": "¿Cuál es la mejora principal de usar `hashlib.scrypt` con sal aleatoria frente a `hashlib.md5` para contraseñas?",
+          "o": [
+            "Dificulta la fuerza bruta y evita reutilizar tablas precalculadas.",
+            "Permite descifrar la contraseña original cuando el usuario olvida sus credenciales.",
+            "Evita necesitar HTTPS al enviar formularios web.",
+            "Acelera el cálculo del resumen para consumir menos memoria en el servidor."
+          ],
+          "c": 0,
+          "e": "Las funciones lentas con coste de memoria y una sal única por usuario frenan los intentos masivos sobre copias filtradas de la base de datos."
+        },
+        {
+          "p": "Al generar un token de recuperación de cuenta en Python 3.12, ¿qué módulo debes utilizar?",
+          "o": [
+            "El módulo `random`, pensado para generar secuencias rápidas aunque predecibles.",
+            "El módulo `json` para codificar claves.",
+            "El módulo `pickle` para empaquetar bytes en sesión.",
+            "El módulo `secrets`, que aporta entropía criptográfica segura."
+          ],
+          "c": 3,
+          "e": "El módulo `secrets` usa fuentes criptográficamente seguras del sistema operativo, evitando que un atacante prediga tokens generados con `random`."
+        },
+        {
+          "p": "¿Qué medida protege mejor a una aplicación web frente a la modificación de un script externo cargado desde una CDN?",
+          "o": [
+            "Habilitar el listado de directorios en el servidor web.",
+            "Procesar el código externo con `pickle.loads` antes de enviarlo al cliente.",
+            "Añadir el atributo `integrity` mediante SRI con la huella esperada.",
+            "Usar rangos abiertos de versiones en el archivo de bloqueo para actualizar sin revisión."
+          ],
+          "c": 2,
+          "e": "La integridad de subrecursos (SRI) permite al navegador comprobar la huella criptográfica del archivo externo y bloquearlo si ha sido alterado."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué riesgo implica dejar el modo de depuración o el listado de directorios activos en producción?",
+          "r": "Exponen trazas internas, versiones del software y archivos olvidados o de respaldo que facilitan encontrar otros fallos."
+        },
+        {
+          "f": "¿Qué diferencia hay entre **A02** y **A03** en el OWASP Top 10 de 2025?",
+          "r": "A02 cubre configuraciones inseguras como cuentas predeterminadas o CORS abierto; A03 abarca la cadena de suministro, incluidas dependencias vulnerables y su proceso de construcción."
+        },
+        {
+          "f": "¿Por qué no debe usarse `random` ni **MD5** para tokens de sesión o contraseñas?",
+          "r": "`random` genera valores predecibles y MD5 es demasiado rápido y carece de sal; deben usarse `secrets` para tokens y funciones lentas como `hashlib.scrypt` con sal única para contraseñas."
+        },
+        {
+          "f": "¿Para qué sirve `hmac.compare_digest` al verificar resúmenes o huellas?",
+          "r": "Compara dos valores en tiempo constante, evitando filtrar información por diferencias en el tiempo de respuesta."
+        },
+        {
+          "f": "¿Qué función cumple fijar versiones en archivos de bloqueo y comprobar huellas **SHA-256**?",
+          "r": "Asegura que el proyecto instala exactamente las dependencias y archivos verificados, reduciendo el riesgo de cambios no autorizados en la cadena de suministro."
+        },
+        {
+          "f": "¿Por qué debe preferirse **JSON** frente a `pickle` al recibir datos externos en Python?",
+          "r": "`pickle` puede reconstruir objetos arbitrarios al deserializar datos no confiables, mientras que JSON solo interpreta estructuras de datos pasivas que pueden validarse."
+        }
+      ]
+    },
+    {
+      "id": "f02-m6",
+      "titulo": "Diseño, registros y errores",
+      "lecciones": [
+        {
+          "id": "f02-m6-l1",
+          "titulo": "Diseño inseguro",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás diferenciar un fallo de diseño de uno de implementación, detectar supuestos débiles en una aplicación web y corregirlos con reglas en el servidor.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué es el diseño inseguro"
+            },
+            {
+              "t": "p",
+              "x": "El **diseño inseguro**, una categoría central del **OWASP** (Open Worldwide Application Security Project) Top 10:2025, aparece cuando una aplicación carece de controles de seguridad desde la definición de sus flujos. Incluso si el código está escrito sin errores de sintaxis, un diseño que confía ciegamente en el cliente permite abusar de la lógica de la aplicación."
+            },
+            {
+              "t": "p",
+              "x": "Un fallo de implementación se corrige cambiando una función concreta, como usar consultas parametrizadas. En cambio, un fallo de diseño requiere replantear qué decisiones toma el servidor, qué límites existen por cuenta y qué pasos obligatorios debe cumplir cada operación antes de modificar datos."
+            },
+            {
+              "t": "h",
+              "x": "Causa, ejemplo en la app tareas y corrección"
+            },
+            {
+              "t": "p",
+              "x": "En la aplicación `tareas` sobre `127.0.0.1:5000`, un error frecuente de diseño consiste en aceptar directamente el estado final enviado por el navegador sin comprobar el estado actual en **SQLite**. Este ejemplo usa una columna extra: `ALTER TABLE tareas ADD COLUMN estado TEXT NOT NULL DEFAULT 'pendiente';`. Si una tarea pasa de pendiente a aprobada sin completar pasos previos, falla la regla de negocio por ausencia de validación en el servidor."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, abort, jsonify, request, session\n\napp = Flask(__name__)\nTRANSICIONES_VALIDAS = {\"pendiente\": {\"en_progreso\"}, \"en_progreso\": {\"hecha\"}}\n\n# Vulnerable: acepta cualquier estado enviado por el cliente\n@app.post(\"/api/tareas/<int:tarea_id>/estado_inseguro\")\ndef cambiar_estado_inseguro(tarea_id: int):\n    nuevo = (request.get_json(silent=True) or {}).get(\"estado\", \"\")\n    with sqlite3.connect(\"tareas.db\") as conn:\n        conn.execute(\"UPDATE tareas SET estado = ? WHERE id = ?\", (nuevo, tarea_id))\n    return jsonify({\"estado\": nuevo}), 200\n\n# Seguro: sesion, dueno y transicion permitida en el servidor\n@app.post(\"/api/tareas/<int:tarea_id>/estado\")\ndef cambiar_estado_seguro(tarea_id: int):\n    uid = session.get(\"usuario_id\")\n    if uid is None:\n        abort(401)\n    nuevo = (request.get_json(silent=True) or {}).get(\"estado\")\n    with sqlite3.connect(\"tareas.db\") as conn:\n        fila = conn.execute(\n            \"SELECT estado FROM tareas WHERE id = ? AND usuario_id = ?\", (tarea_id, uid)\n        ).fetchone()\n        if not fila:\n            abort(404)\n        if not isinstance(nuevo, str) or nuevo not in TRANSICIONES_VALIDAS.get(fila[0], set()):\n            return jsonify({\"error\": \"Transicion no permitida\"}), 400\n        cur = conn.execute(\n            \"UPDATE tareas SET estado = ? WHERE id = ? AND usuario_id = ? AND estado = ?\",\n            (nuevo, tarea_id, uid, fila[0]),\n        )\n    if cur.rowcount != 1:\n        abort(409)\n    return jsonify({\"estado\": nuevo}), 200"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo de diseño",
+                "Señal de detección",
+                "Corrección en el servidor"
+              ],
+              "filas": [
+                [
+                  "Confiar en estados del cliente",
+                  "Saltos de estado inusuales en registros",
+                  "Validar transiciones permitidas antes de guardar"
+                ],
+                [
+                  "Falta de límites de uso",
+                  "Picos repetitivos de creación por cuenta",
+                  "Aplicar cuotas y límites de frecuencia"
+                ],
+                [
+                  "Flujo de recuperación débil",
+                  "Múltiples intentos seguidos sobre una cuenta",
+                  "Usar tókenes temporales de un solo uso"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Define las reglas críticas de negocio y los límites por rol antes de programar cada ruta de la **API** (Application Programming Interface, interfaz de programación de aplicaciones).",
+                "Valida siempre en el servidor tanto la secuencia de estados como la pertenencia del recurso, sin depender de botones ocultos en el navegador.",
+                "Añade pruebas automáticas con `pytest` que comprueben casos de abuso, como saltos de estado o peticiones repetidas."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección combina revisión temprana de flujos críticos con alertas sobre eventos de negocio anómalos en los registros, como cambios de estado rechazados repetidamente."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica estas comprobaciones solo en tu app `tareas` en `127.0.0.1:5000` o en laboratorios locales autorizados como **OWASP Juice Shop** en `kali`."
+            }
+          ],
+          "practica": {
+            "titulo": "Proteger las transiciones de estado en tareas",
+            "pasos": [
+              "Abre el código de `tareas` en la máquina virtual `ubuntu` y localiza la ruta que actualiza el estado de una tarea.",
+              "Define un mapa de transiciones válidas en el servidor y devuelve código **HTTP** (Hypertext Transfer Protocol) `400` cuando la transición no corresponda.",
+              "Escribe una prueba en `pytest` que intente cambiar una tarea directamente de `pendiente` a `hecha` en `127.0.0.1:5000`.",
+              "Registra en el servidor los intentos rechazados indicando el identificador de tarea y el estado solicitado."
+            ],
+            "comprobacion": "La prueba con `pytest` recibe código `400`, el estado en SQLite permanece sin cambios y el intento queda anotado en el registro de la app."
+          },
+          "recursos": [
+            "owasp-top10-2025",
+            "threat-modeling",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f02-m6-l2",
+          "igual": "cyber:f07-m1-l1"
+        },
+        {
+          "id": "f02-m6-l3",
+          "titulo": "Condiciones excepcionales mal gestionadas",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás identificar fallos de gestión de errores que filtran detalles internos o dejan controles abiertos y aplicar manejo seguro con fallo cerrado en Flask.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Riesgos de una mala gestión de errores"
+            },
+            {
+              "t": "p",
+              "x": "Las **condiciones excepcionales mal gestionadas**, categoría destacada del **OWASP** (Open Worldwide Application Security Project) Top 10:2025, ocurren cuando la aplicación no controla adecuadamente entradas imprevistas, fallos de red o errores de base de datos. En lugar de detener la operación de forma segura, el sistema reacciona de manera impredecible."
+            },
+            {
+              "t": "p",
+              "x": "Este problema genera dos riesgos principales. Primero, la **fuga de información técnica**, cuando el servidor devuelve trazas de pila, rutas locales o errores de **SQL** (Structured Query Language, lenguaje de consulta estructurado). Segundo, el **fallo abierto**, cuando una excepción interrumpe una validación y el código continúa permitiendo el acceso por error."
+            },
+            {
+              "t": "h",
+              "x": "Causa, ejemplo en Flask y corrección"
+            },
+            {
+              "t": "p",
+              "x": "En Flask suele deberse a ejecutar el servidor con `debug=True` fuera de desarrollo o a capturar excepciones devolviendo valores permisivos. La defensa consiste en aplicar **fallo cerrado**: ante cualquier error inesperado en una comprobación, se deniega la operación, se envía un aviso genérico en **JSON** (JavaScript Object Notation) y se guarda el detalle solo en el registro del servidor."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, jsonify\n\napp = Flask(__name__)\n\n# Vulnerable: fallo abierto ante errores de SQLite\ndef es_propietario_inseguro(usuario_id: int, tarea_id: int) -> bool:\n    try:\n        with sqlite3.connect(\"tareas.db\") as conn:\n            fila = conn.execute(\"SELECT usuario_id FROM tareas WHERE id = ?\", (tarea_id,)).fetchone()\n        return bool(fila and fila[0] == usuario_id)\n    except sqlite3.Error:\n        return True\n\n# Seguro: fallo cerrado y detalle solo en el registro interno\ndef es_propietario_seguro(usuario_id: int, tarea_id: int) -> bool:\n    try:\n        with sqlite3.connect(\"tareas.db\") as conn:\n            fila = conn.execute(\"SELECT usuario_id FROM tareas WHERE id = ?\", (tarea_id,)).fetchone()\n        return bool(fila and fila[0] == usuario_id)\n    except sqlite3.Error:\n        app.logger.exception(\"Error verificando tarea_id=%s\", tarea_id)\n        return False\n\n@app.errorhandler(500)\ndef error_interno(err):\n    app.logger.exception(\"Error interno no controlado: %s\", err)\n    return jsonify({\"error\": \"No se pudo completar la solicitud\"}), 500"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Comportamiento inseguro",
+                "Impacto principal",
+                "Práctica segura"
+              ],
+              "filas": [
+                [
+                  "Activar `debug=True` en despliegue",
+                  "Expone trazas y consola de depuración",
+                  "Mantener `debug=False` por defecto"
+                ],
+                [
+                  "Devolver excepciones de SQLite al cliente",
+                  "Revela tablas, columnas y rutas locales",
+                  "Responder con mensaje genérico y código `500`"
+                ],
+                [
+                  "Permitir acceso dentro de un bloque `except`",
+                  "Omitir controles de autorización",
+                  "Aplicar fallo cerrado devolviendo denegación"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Configura manejadores globales de errores en Flask para uniformar las respuestas **HTTP** (Hypertext Transfer Protocol) `400`, `403`, `404` y `500`.",
+                "Registra la excepción con contexto suficiente para diagnosticar el fallo, evitando anotar contraseñas, claves o tókenes de sesión.",
+                "Verifica que las transacciones fallidas se reviertan y liberen conexiones para no dejar estados a medias."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Para detectar fallos de gestión de errores, inspecciona respuestas `500` en tus pruebas locales en busca de rutas de archivos o textos de `sqlite3` y simula caídas de conexión en `pytest`."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta estas pruebas únicamente en tu instancia local de `tareas` en `127.0.0.1:5000` o en entornos de práctica autorizados; nunca fuerces errores en sistemas de terceros."
+            }
+          ],
+          "practica": {
+            "titulo": "Configurar fallo cerrado y respuestas genéricas en tareas",
+            "pasos": [
+              "Comprueba en tu app `tareas` en `ubuntu` que el arranque habitual utiliza `debug=False`.",
+              "Añade un manejador `@app.errorhandler(500)` que registre el detalle técnico con `app.logger.exception` y devuelva un JSON genérico.",
+              "Revisa tus funciones de autorización con bloques `try/except` y asegúrate de que devuelvan `False` ante un error de base de datos.",
+              "Ejecuta una prueba con `pytest` que simule un error controlado de `sqlite3` y comprueba que la respuesta HTTP no revela rutas ni nombres de tablas."
+            ],
+            "comprobacion": "Ante el fallo simulado en `pytest`, el cliente recibe código `500` con un mensaje genérico, la verificación niega el acceso y el error completo queda en el registro del servidor."
+          },
+          "recursos": [
+            "owasp-top10-2025",
+            "flask-docs",
+            "pytest"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué diferencia principal existe entre un fallo de diseño inseguro y uno de implementación?",
+          "o": [
+            "El de diseño solo aparece en bases de datos SQLite y nunca en aplicaciones web modernas.",
+            "El de diseño nace de controles ausentes en el flujo, incluso con código bien escrito.",
+            "El de diseño se soluciona únicamente actualizando la versión del servidor o del navegador.",
+            "El de diseño ocurre solo cuando se olvidan comillas o puntos y coma en un archivo fuente."
+          ],
+          "c": 1,
+          "e": "El diseño inseguro proviene de supuestos o reglas ausentes en la arquitectura del flujo, no solo de un error puntual al programar."
+        },
+        {
+          "p": "¿Por qué conviene sincronizar relojes con NTP y guardar registros en horario UTC?",
+          "o": [
+            "Porque impide por completo que cualquier usuario inicie sesión por SSH desde la red local.",
+            "Porque reduce a la mitad el tamaño en disco de archivos como `/var/log/auth.log` en Linux.",
+            "Para correlacionar eventos entre máquinas con una referencia temporal común.",
+            "Para cifrar automáticamente las contraseñas y los tókenes guardados en el archivo de logs."
+          ],
+          "c": 2,
+          "e": "Mantener una referencia horaria uniforme en UTC permite reconstruir la secuencia de eventos entre varios equipos."
+        },
+        {
+          "p": "¿Qué dato nunca debe guardarse en los registros de una aplicación o sistema?",
+          "o": [
+            "Contraseñas en texto claro, claves privadas o tókenes de sesión.",
+            "La fecha y la hora exacta en formato UTC del intento fallido de acceso.",
+            "La dirección IP de origen y el nombre del servicio que rechazó la conexión.",
+            "Los eventos de cambio de privilegios o de alta de nuevas cuentas administrativas."
+          ],
+          "c": 0,
+          "e": "Almacenar secretos en los registros expone credenciales sensibles y convierte una herramienta defensiva en un riesgo."
+        },
+        {
+          "p": "¿Qué significa aplicar el principio de fallo cerrado ante una excepción en una comprobación de permisos?",
+          "o": [
+            "Mostrar al usuario toda la traza de pila de Python para que reporte el error con precisión.",
+            "Permitir temporalmente la operación solicitada mientras se reinicia la base de datos local.",
+            "Ignorar cualquier excepción con un bloque vacío para evitar que la petición devuelva error.",
+            "Denegar el acceso por defecto cuando falla la verificación."
+          ],
+          "c": 3,
+          "e": "El fallo cerrado garantiza que un error inesperado nunca otorgue acceso ni omita un control de seguridad."
+        },
+        {
+          "p": "¿Cómo debe responder una aplicación Flask ante un error interno inesperado en producción?",
+          "o": [
+            "Con un aviso genérico al cliente y el detalle técnico solo en el registro del servidor.",
+            "Activando el modo de depuración interactivo para inspeccionar variables desde el navegador.",
+            "Devolviendo el texto completo de la excepción de `sqlite3` junto con la ruta del archivo.",
+            "Guardando la traza completa dentro de una cookie visible para facilitar el diagnóstico web."
+          ],
+          "c": 0,
+          "e": "Separar la respuesta genérica del registro técnico evita filtrar información interna sin perder capacidad de diagnóstico."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué caracteriza a un fallo de diseño inseguro?",
+          "r": "La ausencia de controles o reglas de seguridad desde la definición del flujo; arreglar solo la implementación no resuelve el problema."
+        },
+        {
+          "f": "¿Cómo se evita que un cliente salte pasos en un flujo de negocio?",
+          "r": "Validando en el servidor el estado actual, las transiciones permitidas y los límites de uso antes de guardar cambios."
+        },
+        {
+          "f": "¿Cuáles son las cuatro áreas prioritarias para registrar en un sistema?",
+          "r": "Autenticación y accesos, cambios de cuentas y privilegios, procesos y servicios, y tráfico de red."
+        },
+        {
+          "f": "¿Dónde se revisan los accesos SSH y el uso de `sudo` en la VM `ubuntu`?",
+          "r": "En `/var/log/auth.log`, usando marcas de tiempo sincronizadas en UTC y sin registrar secretos."
+        },
+        {
+          "f": "¿Cuál es el riesgo de dejar `debug=True` o devolver excepciones al cliente en Flask?",
+          "r": "Filtra trazas de pila, rutas internas y mensajes de base de datos que revelan la estructura interna de la aplicación."
+        },
+        {
+          "f": "¿Qué diferencia hay entre fallo abierto y fallo cerrado?",
+          "r": "El fallo abierto permite continuar ante un error inesperado; el fallo cerrado deniega la operación por defecto y registra el incidente."
+        }
+      ]
+    },
+    {
+      "id": "f02-m7",
+      "igual": "cyber:f06-m4"
+    }
+  ],
+  "proyecto": {
+    "titulo": "Audita y corrige tu app del nivel 1",
+    "descripcion": "Revisa tu gestor de tareas con un proxy y tu cuaderno de hallazgos, corrige lo que encuentres y demuestra cada corrección con pruebas. Prueba de salida del nivel: 40 laboratorios Apprentice sin ver soluciones y 8 de 10 fallas halladas en una app de práctica.",
+    "criterios": [
+      "Cada hallazgo tiene causa, pasos para reproducirlo, impacto y corrección.",
+      "Revisaste la app contra las diez categorías del OWASP Top 10:2025 y anotaste qué no aplica.",
+      "Cada corrección tiene una prueba que falla antes y pasa después.",
+      "Resolviste 40 laboratorios Apprentice sin ver soluciones y los registraste.",
+      "Hallaste 8 de 10 fallas en una app de práctica.",
+      "Todas las pruebas ofensivas se hicieron en tu app o en laboratorios autorizados."
+    ]
+  }
+}

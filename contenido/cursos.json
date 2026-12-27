@@ -21,6 +21,17 @@
       "dir": "ingles",
       "recursos": "ingles/recursos.json",
       "modulos": [3, 3, 4, 4, 4, 6, 4, 5, 4, 3, 3]
+    },
+    {
+      "id": "appsec",
+      "titulo": "Seguridad de Apps",
+      "subtitulo": "Seguridad de aplicaciones web, de cero a experto",
+      "descripcion": "Aprende cómo se construye una app web, cómo se rompe y cómo se protege, hasta revisar apps reales, vender el servicio y especializarte en apps con IA. Los temas que ya terminaste en otro curso cuentan aquí.",
+      "icono": "lupa",
+      "clave": "appsec.v1",
+      "dir": "appsec",
+      "recursos": "appsec/recursos.json",
+      "modulos": [7, 7, 7, 8, 9, 5]
     }
   ]
 }

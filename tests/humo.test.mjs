@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { resolver } from '../scripts/validar.mjs';
 
 const leer = ruta => readFileSync(new URL('../' + ruta, import.meta.url), 'utf8');
 const html = leer('index.html');
@@ -70,7 +71,23 @@ function flotantes({ rechaza = false } = {}) {
 }
 
 /* ---------- Arranque ---------- */
-function ejemplar({ pip } = {}) {
+// Dos cursos que remiten a cyber: un módulo entero (f00-m2) y una lección suelta (f00-m1-l3)
+function cursosQueRemiten(cyber) {
+  const base = cyber.fases[0];
+  return ['remite', 'tercero'].map(id => {
+    const [propio] = base.modulos;
+    const fase = { ...base, modulos: [
+      { id: 'f00-m1', igual: 'cyber:f00-m2' },
+      { ...propio, id: 'f00-m2', lecciones: [{ id: 'f00-m2-l1', igual: 'cyber:f00-m1-l3' },
+        ...[2, 3].map(n => ({ ...propio.lecciones[n - 1], id: `f00-m2-l${n}` }))] }
+    ] };
+    const r = resolver(fase, id, () => base);
+    assert.deepEqual(r.errores, []);
+    return { ...cyber, id, titulo: 'Curso ' + id, clave: id + '.v1', fases: [r.fase] };
+  });
+}
+
+function ejemplar({ pip, remiten } = {}) {
   const temporizadores = new Map();
   const descargas = [];
   let siguiente = 1;
@@ -78,7 +95,7 @@ function ejemplar({ pip } = {}) {
   const almacen = {};
   Object.defineProperties(almacen, {
     getItem: { value: k => (Object.hasOwn(almacen, k) ? almacen[k] : null) },
-    setItem: { value: (k, v) => { almacen[k] = String(v); } },
+    setItem: { configurable: true, value: (k, v) => { almacen[k] = String(v); } },
     removeItem: { value: k => { delete almacen[k]; } }
   });
 
@@ -130,6 +147,8 @@ function ejemplar({ pip } = {}) {
       copia.fases[0].modulos[0].lecciones[0].contenido.push(
         { t: 'ejemplos', x: [{ en: 'I am a **student**.', es: 'Soy estudiante.' }, { en: 'Zebra crossing', es: 'Paso de peatones' }] });
       cursos.push(copia);
+      // Se copia a través de JSON para que los objetos sean del contexto de la app
+      if (remiten) cursos.push(...JSON.parse(JSON.stringify(cursosQueRemiten(cursos[0]))));
       for (const g of guiones.slice(1)) g.runInContext(ventana);
       return app;
     },
@@ -452,4 +471,170 @@ test('sin ventana flotante disponible, o rechazada, el cronómetro sigue', async
   assert.ok(app.$('alertas').textContent.includes('No se pudo abrir la ventana flotante'));
   assert.equal(app.$('crono').hidden, false);
   assert.equal(app.$('flotar').hidden, false);
+});
+
+/* ---------- Temas compartidos ---------- */
+const DIA = '2026-01-05';
+const datosDe = (app, clave) => JSON.parse(app.almacen[clave]);
+const guardado = extra => JSON.stringify({ version: 1, ...extra });
+const terminadas = (...ids) => guardado({ lecciones: Object.fromEntries(ids.map(id => [id, { pasos: [], nota: '', hecha: DIA, ts: 7 }])) });
+const compartida = (app, hash) => { app.ir(hash); return app.texto().includes('Terminada el'); };
+
+test('compartidos: el progreso previo aparece en el curso que remite, sin sumar minutos ni escribir', () => {
+  const app = ejemplar({ remiten: true });
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3', 'f00-m2-l1');
+  app.arrancar();
+  assert.ok(app.texto().includes('2 de 6 lecciones'));
+  assert.deepEqual(Object.keys(app.almacen), ['ciberruta.v1']);
+  assert.ok(compartida(app, '#/remite/leccion/f00-m1-l1'));
+  assert.ok(app.texto().includes('Tema compartido con Ciberruta, Seguridad de Apps y Curso tercero'));
+  assert.ok(app.texto().includes('es el de Ciberruta.'));
+  app.ir('#/remite/progreso');
+  assert.ok(app.texto().includes('2 lecciones terminadas de 6 · 0 min'));
+  app.ir('#/remite/ruta');
+  assert.ok(app.texto().includes('compartida'));
+  app.ir('#/remite/leccion/f00-m2-l2');
+  assert.ok(!app.texto().includes('Tema compartido'));
+  app.ir('#/cyber/leccion/f00-m1-l3');
+  assert.ok(app.texto().includes('Tema compartido') && !app.texto().includes('número de fase'));
+});
+
+test('compartidos: marcar y desmarcar en ambos sentidos, creando el curso que no tenía datos', () => {
+  const app = ejemplar({ remiten: true }).arrancar('#/remite/leccion/f00-m2-l1');
+  app.pulsar('Marcar como terminada');
+  for (const clave of ['ciberruta.v1', 'tercero.v1']) {
+    const otro = datosDe(app, clave);
+    assert.equal(otro.config.configurado, false);
+    assert.equal(otro.sesiones.length, 0);
+  }
+  assert.ok(datosDe(app, 'ciberruta.v1').lecciones['f00-m1-l3'].hecha);
+  assert.ok(datosDe(app, 'tercero.v1').lecciones['f00-m2-l1'].hecha);
+  assert.equal(datosDe(app, 'remite.v1').sesiones.length, 1);
+  assert.equal(app.almacen['prueba.v1'], undefined);
+
+  app.ir('#/cyber/leccion/f00-m1-l3');
+  app.pulsar('Desmarcar');
+  for (const [clave, id] of [['ciberruta.v1', 'f00-m1-l3'], ['remite.v1', 'f00-m2-l1'], ['tercero.v1', 'f00-m2-l1']])
+    assert.equal(datosDe(app, clave).lecciones[id].hecha, undefined, clave);
+  assert.equal(datosDe(app, 'remite.v1').sesiones.length, 0);
+  assert.ok(!compartida(app, '#/remite/leccion/f00-m2-l1'));
+});
+
+test('compartidos: desmarcar lo completado al leer, y sin temas compartidos no se toca otro curso', () => {
+  const app = ejemplar({ remiten: true });
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3');
+  app.arrancar('#/remite/leccion/f00-m2-l1');
+  app.pulsar('Desmarcar');
+  assert.equal(datosDe(app, 'ciberruta.v1').lecciones['f00-m1-l3'].hecha, undefined);
+
+  const antes = { ...app.almacen };
+  app.ir('#/remite/leccion/f00-m2-l2');
+  app.pulsar('Marcar como terminada');
+  assert.equal(app.almacen['ciberruta.v1'], antes['ciberruta.v1']);
+  assert.equal(app.almacen['tercero.v1'], antes['tercero.v1']);
+});
+
+test('compartidos: un curso dañado o de una versión futura no se modifica', () => {
+  for (const malo of ['{roto', guardado({ version: 99 })]) {
+    const app = ejemplar({ remiten: true });
+    app.almacen['ciberruta.v1'] = malo;
+    app.arrancar('#/remite/leccion/f00-m2-l1');
+    app.pulsar('Marcar como terminada');
+    app.pulsar('Desmarcar');
+    app.pulsar('Marcar como terminada');
+    assert.equal(app.almacen['ciberruta.v1'], malo);
+    assert.ok(datosDe(app, 'tercero.v1').lecciones['f00-m2-l1'].hecha);
+  }
+});
+
+test('compartidos: lo que no se pudo guardar en otro curso se conserva en memoria', () => {
+  const app = ejemplar({ remiten: true }).arrancar('#/remite/leccion/f00-m2-l1');
+  const real = app.almacen.setItem;
+  Object.defineProperty(app.almacen, 'setItem', { configurable: true, value: (k, v) => { if (k === 'ciberruta.v1') throw new Error('lleno'); real(k, v); } });
+  app.pulsar('Marcar como terminada');
+  assert.equal(app.almacen['ciberruta.v1'], undefined);
+  assert.ok(compartida(app, '#/cyber/leccion/f00-m1-l3'));
+});
+
+test('compartidos: quiz y tarjetas de un módulo entero, y la otra pestaña se actualiza', () => {
+  const app = ejemplar({ remiten: true });
+  app.almacen['ciberruta.v1'] = guardado({
+    lecciones: { 'f00-m2-l1': { hecha: DIA, ts: 1 } },
+    quizzes: { 'f00-m2': [{ fecha: DIA, aciertos: 4, total: 5, ts: 1 }] }
+  });
+  app.arrancar('#/remite/ruta');
+  assert.ok(app.texto().includes('Quiz: 4 de 5'));
+
+  app.ir('#/remite/repaso');
+  app.pulsar('Mostrar respuesta (espacio)');
+  app.pulsar('Acerté (2)');
+  const [clave] = Object.keys(datosDe(app, 'remite.v1').tarjetas);
+  assert.equal(clave, 'f00-m1#0');
+  assert.equal(datosDe(app, 'ciberruta.v1').tarjetas['f00-m2#0'].caja, 2);
+  assert.deepEqual(datosDe(app, 'ciberruta.v1').repasos, {});
+
+  app.almacen['remite.v1'] = guardado({ lecciones: { 'f00-m1-l2': { hecha: DIA, ts: 2 } } });
+  app.ir('#/remite/leccion/f00-m1-l2');
+  app.otraPestana('remite.v1');
+  assert.ok(app.texto().includes('Terminada el'));
+});
+
+test('compartidos: borrar no quita lo logrado en otros cursos y lo compartido vuelve', () => {
+  const app = ejemplar({ remiten: true });
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l1', 'f00-m1-l3');
+  app.arrancar('#/cyber/ajustes');
+  app.pulsar('Borrar todos mis datos');
+  assert.ok(app.$('dialogo').textContent.includes('volverán a aparecer'));
+  app.pulsar('Borrar todo', app.$('dialogo'));
+  assert.ok(datosDe(app, 'remite.v1').lecciones['f00-m2-l1'].hecha);
+  assert.ok(compartida(app, '#/cyber/leccion/f00-m1-l3'));
+  assert.ok(!compartida(app, '#/cyber/leccion/f00-m1-l1'));
+  app.ir('#/prueba/ajustes');
+  assert.ok(!app.texto().includes('volverán a aparecer'));
+});
+
+test('compartidos: importar marca en los demás y no desmarca', async () => {
+  const app = ejemplar({ remiten: true });
+  app.almacen['ciberruta.v1'] = terminadas('f00-m2-l1');
+  app.arrancar('#/remite/ajustes');
+  const texto = JSON.stringify({ curso: 'remite', ...JSON.parse(terminadas('f00-m2-l1')) });
+  const campo = app.$('archivo');
+  campo.files = [{ size: texto.length, text: async () => texto }];
+  campo.emitir('change');
+  await asentar();
+  app.pulsar('Reemplazar', app.$('dialogo'));
+  assert.ok(datosDe(app, 'ciberruta.v1').lecciones['f00-m1-l3'].hecha);
+  assert.ok(datosDe(app, 'ciberruta.v1').lecciones['f00-m2-l1'].hecha);
+  assert.ok(datosDe(app, 'remite.v1').lecciones['f00-m1-l1'].hecha);
+});
+
+test('cargar: referencias de temas compartidos resueltas y rechazadas', () => {
+  const leccion = id => ({ id, titulo: id });
+  const origen = { modulos: [
+    { id: 'f00-m1', titulo: 'uno', lecciones: [1, 2, 3].map(n => leccion(`f00-m1-l${n}`)) },
+    { id: 'f00-m2', igual: 'x:f00-m1' }
+  ] };
+  const leer = curso => (curso === 'o' ? origen : undefined);
+  const de = (...modulos) => resolver({ modulos }, 'yo', leer);
+
+  const bien = de({ id: 'f00-m4', igual: 'o:f00-m1' });
+  assert.deepEqual(bien.errores, []);
+  assert.deepEqual([...bien.origenes], ['o']);
+  assert.equal(bien.fase.modulos[0].igual, 'o:f00-m1');
+  assert.deepEqual(bien.fase.modulos[0].lecciones[1], { id: 'f00-m4-l2', titulo: 'f00-m1-l2', igual: 'o:f00-m1-l2' });
+
+  const suelta = igual => ({ id: 'f00-m1', lecciones: [{ id: 'f00-m1-l1', igual }] });
+  const casos = [
+    [suelta('o:f00'), 'formato incorrecto'],
+    [suelta('o:f00-m1'), 'tipo equivocado'],
+    [{ id: 'f00-m1', igual: 'o:f00-m1-l1' }, 'tipo equivocado'],
+    [suelta('nada:f00-m1-l1'), 'no existe el curso'],
+    [suelta('o:f00-m9-l1'), 'no existe ese id'],
+    [suelta('o:f00-m2-l1'), 'a su vez'],
+    [{ id: 'f00-m1', igual: 'o:f00-m2' }, 'a su vez'],
+    [suelta('yo:f00-m1-l1'), 'mismo curso'],
+    [{ id: 'f00-m1', igual: 'o:f00-m1', titulo: 'propio' }, 'sobra titulo']
+  ];
+  for (const [modulo, error] of casos) assert.ok(de(modulo).errores[0]?.includes(error), `${error}: ${de(modulo).errores}`);
+  assert.ok(de({ id: 'f00-m1', igual: 'o:f00-m1' }, suelta('o:f00-m1-l2')).errores[0].includes('ya se usa en f00-m1-l2'));
 });

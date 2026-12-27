@@ -109,6 +109,109 @@
     estado.sesiones = estado.sesiones.filter(s => !(s.leccion === id && s.origen === 'auto'));
   }
 
+  /* ---------- Temas compartidos entre cursos ---------- */
+  const copiar = v => JSON.parse(JSON.stringify(v));
+  const igualQue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // Por curso: { lecciones, modulos }, cada uno un Map de id propio -> [{ curso, id }] equivalentes
+  function gruposCompartidos(cursos) {
+    const todos = [];
+    for (const c of cursos) for (const f of c.fases) for (const m of f.modulos) {
+      todos.push({ tipo: 'modulos', curso: c.id, x: m });
+      for (const l of m.lecciones) todos.push({ tipo: 'lecciones', curso: c.id, x: l });
+    }
+    const existentes = new Set(todos.map(t => `${t.curso}:${t.x.id}`));
+    const grupos = new Map(); // tipo y origen -> miembros
+    for (const { tipo, curso, x } of todos) {
+      if (!x.igual) continue;
+      const clave = `${tipo} ${x.igual}`;
+      if (!grupos.has(clave)) {
+        const [de, id] = x.igual.split(':');
+        grupos.set(clave, { tipo, miembros: existentes.has(x.igual) ? [{ curso: de, id }] : [] });
+      }
+      grupos.get(clave).miembros.push({ curso, id: x.id });
+    }
+    const porCurso = new Map();
+    for (const { tipo, miembros } of grupos.values()) {
+      if (miembros.length < 2) continue;
+      for (const yo of miembros) {
+        if (!porCurso.has(yo.curso)) porCurso.set(yo.curso, { lecciones: new Map(), modulos: new Map() });
+        porCurso.get(yo.curso)[tipo].set(yo.id, miembros.filter(m => m !== yo));
+      }
+    }
+    return porCurso;
+  }
+
+  // Trae a "estado" lo logrado en otros cursos, sin sumar sesiones. estadoDe(curso) puede dar null.
+  function completar(estado, propios, estadoDe) {
+    let cambiado = false;
+    for (const [id, otros] of propios.lecciones) {
+      if (hecha(estado, id)) continue;
+      for (const o of otros) {
+        const suya = estadoDe(o.curso)?.lecciones[o.id];
+        if (!suya?.hecha) continue;
+        Object.assign(registro(estado, id), { hecha: suya.hecha, ts: suya.ts });
+        cambiado = true;
+        break;
+      }
+    }
+    // Quiz y tarjetas de un módulo compartido: solo se rellena lo que aquí falta
+    const rellenar = (seccion, clave, valor) => {
+      if (valor === undefined || estado[seccion][clave] !== undefined) return;
+      estado[seccion][clave] = copiar(valor);
+      cambiado = true;
+    };
+    for (const [id, otros] of propios.modulos) for (const o of otros) {
+      const suyo = estadoDe(o.curso);
+      if (!suyo) continue;
+      rellenar('quizzes', id, suyo.quizzes[o.id]);
+      for (const k of Object.keys(suyo.tarjetas))
+        if (k.startsWith(o.id + '#')) rellenar('tarjetas', id + k.slice(o.id.length), suyo.tarjetas[k]);
+    }
+    return cambiado;
+  }
+
+  // Lo compartido de un estado, para saber qué cambió
+  function fotoCompartida(estado, propios) {
+    const foto = new Map();
+    const anotar = (tipo, seccion, id, sufijo, v) => foto.set(`${seccion} ${id}${sufijo}`, { tipo, seccion, id, sufijo, v: copiar(v) });
+    for (const id of propios.lecciones.keys())
+      if (hecha(estado, id)) anotar('lecciones', 'lecciones', id, '', { hecha: estado.lecciones[id].hecha, ts: estado.lecciones[id].ts });
+    for (const id of propios.modulos.keys()) {
+      if (estado.quizzes[id]) anotar('modulos', 'quizzes', id, '', estado.quizzes[id]);
+      for (const k of Object.keys(estado.tarjetas))
+        if (k.startsWith(id + '#')) anotar('modulos', 'tarjetas', id, k.slice(id.length), estado.tarjetas[k]);
+    }
+    return foto;
+  }
+
+  // Cambios entre dos fotos, repartidos por curso destino. Sin "v" es una lección desmarcada.
+  function cambiosCompartidos(antes, despues, propios) {
+    const cambios = [...despues].filter(([k, x]) => !antes.has(k) || !igualQue(antes.get(k).v, x.v)).map(([, x]) => x);
+    for (const [k, x] of antes) if (!despues.has(k) && x.seccion === 'lecciones') cambios.push({ ...x, v: undefined });
+    const porCurso = new Map();
+    for (const c of cambios) for (const o of propios[c.tipo].get(c.id)) {
+      if (!porCurso.has(o.curso)) porCurso.set(o.curso, []);
+      porCurso.get(o.curso).push({ ...c, id: o.id });
+    }
+    return porCurso;
+  }
+
+  function aplicarCambios(estado, cambios) {
+    let cambiado = false;
+    for (const { seccion, id, sufijo, v } of cambios) {
+      if (seccion === 'lecciones') {
+        if (Boolean(v) === hecha(estado, id)) continue;
+        if (v) Object.assign(registro(estado, id), v); else desmarcar(estado, id);
+      } else {
+        if (igualQue(estado[seccion][id + sufijo], v)) continue;
+        estado[seccion][id + sufijo] = copiar(v);
+      }
+      cambiado = true;
+    }
+    return cambiado;
+  }
+
   /* ---------- Repaso espaciado (Leitner) ---------- */
   function calificar(tarjeta, acierto, hoy) {
     const caja = acierto ? Math.min(INTERVALOS.length, (tarjeta ? tarjeta.caja : 1) + 1) : 1;
@@ -322,6 +425,7 @@
     listarLecciones, hecha, siguienteLeccion, calendario,
     diasEstudiados, racha, minutosPorSemana, duracion,
     minutosCrono, registro, marcarTerminada, desmarcar,
+    gruposCompartidos, completar, fotoCompartida, cambiosCompartidos, aplicarCambios,
     calificar, tocaRepasar, tarjetasActivas,
     barajar, preguntasDeFase,
     normalizar, coincide, extracto, tramos, urlSegura,

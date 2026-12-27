@@ -40,6 +40,7 @@
   const sesiones = new Map(); // id de curso -> lo que había en memoria al salir de él
   const apartados = new Set(); // datos dañados que ya se copiaron aparte
   let pendienteDeRepintar = false; // cambió otra pestaña mientras se escribía
+  let compartidos = new Map(); // id de curso -> temas que comparte con otros
   const claveDanada = () => A.curso.clave + '.danado';
 
   function alerta(texto, tipo) {
@@ -94,14 +95,72 @@
     }
   }
 
+  /* ---------- Temas compartidos ---------- */
+  // El estado de un curso que no es el activo; null si no se puede leer ni, por tanto, tocar
+  function ajeno(id) {
+    const s = sesiones.get(id);
+    if (s && s.sinGuardar) return { estado: s.estado, bloqueado: s.bloqueado, sesion: s };
+    try {
+      const crudo = localStorage.getItem(A.cursos.find(c => c.id === id).clave);
+      if (crudo === null) return { estado: L.estadoInicial(hoy()), nuevo: true };
+      const r = L.limpiarEstado(JSON.parse(crudo), hoy(), null);
+      return r.ok ? { estado: r.estado } : null;
+    } catch { return null; }
+  }
+
+  // Lee cada curso una sola vez
+  function lector() {
+    const leidos = new Map();
+    return id => {
+      if (!leidos.has(id)) leidos.set(id, ajeno(id)?.estado ?? null);
+      return leidos.get(id);
+    };
+  }
+
+  function compartir() {
+    const propios = compartidos.get(A.curso.id);
+    if (propios) L.completar(estado, propios, lector());
+  }
+
+  // "cambio" devuelve si tocó algo; "crear" guarda el estado inicial aunque no haya tocado nada
+  function escribirEn(id, cambio, crear) {
+    const d = ajeno(id);
+    if (!d || d.bloqueado) return;
+    if (!cambio(d.estado) && !(crear && d.nuevo)) return;
+    try {
+      localStorage.setItem(A.cursos.find(c => c.id === id).clave, JSON.stringify(d.estado));
+      if (d.sesion) d.sesion.sinGuardar = false;
+    } catch {
+      sesiones.set(id, { estado: d.estado, bloqueado: false, sinGuardar: true });
+      alerta('No se pudo guardar. Exporta una copia desde Ajustes antes de cerrar.', 'guardar');
+    }
+  }
+
+  // Se crea el curso aunque solo se desmarque: su pestaña abierta tiene que enterarse
+  function propagar(antes, propios) {
+    for (const [id, cambios] of L.cambiosCompartidos(antes, L.fotoCompartida(estado, propios), propios))
+      escribirEn(id, e => L.aplicarCambios(e, cambios), true);
+  }
+
+  // Antes de reemplazar el estado, lo logrado aquí queda a salvo en los demás cursos
+  function entregar(propios) {
+    const ids = new Set([...propios.lecciones.values(), ...propios.modulos.values()].flat().map(o => o.curso));
+    for (const id of ids)
+      escribirEn(id, e => L.completar(e, compartidos.get(id), de => (de === A.curso.id ? estado : null)));
+  }
+
   // Siempre se parte de lo último guardado, para no pisar lo hecho en otra pestaña
   function mutar(cambio) {
     if (!bloqueado && !sinGuardar) {
       const r = leer();
       if (r && r.estado) estado = r.estado;
     }
+    const propios = compartidos.get(A.curso.id);
+    compartir();
+    const antes = propios && L.fotoCompartida(estado, propios);
     const resultado = cambio(estado);
-    guardar();
+    guardar(); // primero el propio: la otra pestaña completa leyendo este
+    if (propios && !bloqueado) propagar(antes, propios);
     return resultado;
   }
 
@@ -132,6 +191,7 @@
     ({ estado, bloqueado, sinGuardar } = (curso && sesiones.get(curso.id)) ||
       { estado: L.estadoInicial(hoy()), bloqueado: !curso, sinGuardar: false });
     if (curso && !sinGuardar) cargarEstado();
+    if (curso) compartir();
   }
 
   // Avance de cualquier curso, para la pantalla de inicio. Solo lee.
@@ -147,6 +207,8 @@
         if (r.ok) datos = r.estado; else ilegible = true;
       }
     } catch { ilegible = true; }
+    const propios = compartidos.get(curso.id);
+    if (propios && !ilegible) L.completar(datos || (datos = L.estadoInicial(hoy())), propios, lector());
     return {
       total: ids.lecciones.size,
       hechas: datos ? Object.values(datos.lecciones).filter(l => l.hecha).length : 0,
@@ -422,7 +484,23 @@
     iniciarCrono, detenerCrono, sincronizarFlotante, ruta, pintar, resumenDe, claveDanada, href: (destino = '') => enCurso(destino),
     repintar: () => pintar(false),
     estado: () => estado,
-    reemplazarEstado(nuevo) { pendientes.forEach(p => clearTimeout(p.t)); pendientes.clear(); estado = nuevo; bloqueado = false; guardar(); }
+    compartidoCon: id => compartidos.get(A.curso.id)?.lecciones.get(id)?.map(o => A.cursos.find(c => c.id === o.curso).titulo) ?? [],
+    tieneCompartidos: () => compartidos.has(A.curso.id),
+    // Importar y borrar: nunca desmarcan en otros cursos
+    reemplazarEstado(nuevo) {
+      pendientes.forEach(p => clearTimeout(p.t));
+      pendientes.clear();
+      const propios = compartidos.get(A.curso.id);
+      if (propios) entregar(propios);
+      estado = nuevo;
+      bloqueado = false;
+      const traido = propios && L.fotoCompartida(estado, propios);
+      compartir();
+      guardar();
+      // Lo que trae la copia se lleva a los demás; lo que solo se completó aquí ya está allí
+      if (propios) for (const [id, cambios] of L.cambiosCompartidos(new Map(), traido, propios))
+        escribirEn(id, e => L.aplicarCambios(e, cambios));
+    }
   });
 
   A.arrancar = function () {
@@ -433,6 +511,7 @@
       return;
     }
     A.cursos = cursos;
+    compartidos = L.gruposCompartidos(cursos);
 
     vistaPrevia = null;
     pintar(true);
@@ -449,6 +528,7 @@
       if (r && r.estado) estado = r.estado;
       else if (!r) estado = L.estadoInicial(hoy());
       else return;
+      compartir();
       pintarCrono();
       if (editando() || $('dialogo').open) pendienteDeRepintar = true; else pintar(false);
     });

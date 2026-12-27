@@ -1,0 +1,1585 @@
+{
+  "id": "f01",
+  "numero": 1,
+  "titulo": "Cómo se construye una app web",
+  "resumen": "Sabrás construir una app web con inicio de sesión, roles y base de datos, leer sus peticiones en el navegador y probarla con pruebas automáticas.",
+  "modulos": [
+    {
+      "id": "f01-m1",
+      "titulo": "HTTP y el navegador",
+      "lecciones": [
+        {
+          "id": "f01-m1-l1",
+          "igual": "cyber:f06-m1-l1"
+        },
+        {
+          "id": "f01-m1-l2",
+          "igual": "cyber:f06-m1-l2"
+        },
+        {
+          "id": "f01-m1-l3",
+          "titulo": "Las herramientas de desarrollo del navegador",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás abrir las herramientas de desarrollo, localizar una petición HTTP concreta y explicar su método, su estado y sus cabeceras.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Cuando pulsas F12, o Ctrl+Mayús+I en Windows y Linux, se abre el panel de herramientas de desarrollo del navegador. Es el microscopio de esta ruta: muestra lo que la página pide al servidor, lo que recibe y lo que hace con ello. Funciona igual en los navegadores basados en Chromium y en Firefox, aunque los nombres de algunas pestañas cambian un poco."
+            },
+            {
+              "t": "h",
+              "x": "La pestaña Red"
+            },
+            {
+              "t": "p",
+              "x": "**Red** (Network) lista cada petición que hace la página: el método, la ruta, el estado, el tipo de contenido, el tamaño y el tiempo de respuesta. Al pulsar sobre una petición aparecen sus cabeceras, las cookies que envió, el cuerpo que se envió y el que llegó. Si recargas la página con la pestaña abierta verás todas las peticiones desde el principio."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Pestaña",
+                "Para qué sirve en seguridad"
+              ],
+              "filas": [
+                [
+                  "Red (Network)",
+                  "Ver peticiones, cabeceras, cookies y respuestas"
+                ],
+                [
+                  "Consola (Console)",
+                  "Ver errores de JavaScript y ejecutar código de prueba"
+                ],
+                [
+                  "Elementos (Elements)",
+                  "Ver el HTML que el navegador tiene en memoria"
+                ],
+                [
+                  "Aplicación (Application)",
+                  "Ver cookies y datos guardados en el almacenamiento local"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Qué mirar en cada petición"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Método y ruta**: `POST /api/sesion` envía datos para crear algo o iniciar sesión; `GET` solo pide datos.",
+                "**Código de estado**: `200` es correcto, `302` es una redirección, `401` indica que falta identificarse y `403` que no tienes permiso.",
+                "**Cabeceras de respuesta**: `Set-Cookie` crea una cookie; `Content-Type` dice qué tipo de datos llega.",
+                "**Cuerpo**: en una API suele ser JSON; en una web clásica, HTML."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Así puede verse un inicio de sesión en texto plano. El ejemplo es ilustrativo: la ruta y los nombres cambian en cada aplicación. Fíjate en que la respuesta crea la cookie con atributos que protegen su uso:"
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "POST /login HTTP/1.1\nHost: 127.0.0.1:42000\nContent-Type: application/json\n\n{\"email\": \"prueba@example.com\", \"password\": \"clave-falsa\"}\n\nHTTP/1.1 200 OK\nContent-Type: application/json\nSet-Cookie: token=eyJ...; HttpOnly; Path=/; SameSite=Lax"
+            },
+            {
+              "t": "p",
+              "x": "La cookie aparece en las cabeceras de la respuesta. En las siguientes peticiones, el navegador la devuelve automáticamente en la cabecera `Cookie`, sin que el código de la página intervenga."
+            },
+            {
+              "t": "h",
+              "x": "La consola para probar peticiones"
+            },
+            {
+              "t": "p",
+              "x": "La consola permite lanzar una petición a mano y ver el resultado. Con OWASP Juice Shop abierto en `127.0.0.1:42000`, escribe esto en la consola de su página:"
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "const respuesta = await fetch(\"/\");\nconsole.log(respuesta.status, respuesta.headers.get(\"content-type\"));"
+            },
+            {
+              "t": "nota",
+              "x": "Marca la opción de conservar registros (Preserve log) en la pestaña Red. Sin ella, la lista se borra cada vez que la página redirige y pierdes la petición que buscas."
+            },
+            {
+              "t": "aviso",
+              "x": "Analiza solo peticiones de tu propia aplicación o de tu laboratorio. Las cookies y cabeceras de otras personas contienen datos suyos, y verlos sin permiso es un problema legal y ético."
+            },
+            {
+              "t": "p",
+              "x": "Más adelante construirás tu propia app de tareas y analizarás sus peticiones del mismo modo. Esta pestaña es la que más usarás en el resto del curso. Cuando una página se comporta raro, no adivines: abre Red, repite la acción y lee la petición exacta."
+            }
+          ],
+          "practica": {
+            "titulo": "Seis peticiones en OWASP Juice Shop",
+            "pasos": [
+              "Comprueba que Juice Shop responde en 127.0.0.1:42000. Si no está instalado en Kali, instala el paquete `juice-shop` y arráncalo según su documentación.",
+              "Abre sus herramientas de desarrollo en la pestaña Red y activa la opción de conservar registros.",
+              "Recarga la página principal y anota el método, la ruta y el estado de las primeras peticiones.",
+              "Abre el formulario de inicio de sesión, envía datos ficticios y anota la petición resultante y su código de estado.",
+              "Busca una cabecera Set-Cookie o Cookie en alguna respuesta, si la hay, y explica qué guarda.",
+              "Completa seis peticiones anotadas con método, ruta, estado y una cabecera relevante."
+            ],
+            "comprobacion": "Tienes seis peticiones anotadas con método, ruta, estado y cabecera, y sabes explicar cuál devuelve un código distinto de 200 y por qué."
+          },
+          "recursos": [
+            "devtools",
+            "juice-shop"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué código de estado indica que la petición no está autenticada?",
+          "o": [
+            "200 OK",
+            "401 Unauthorized",
+            "404 Not Found",
+            "500 Internal Server Error"
+          ],
+          "c": 1,
+          "e": "El 401 pide identificarse. El 403 significa que el servidor sabe quién eres y aun así no te deja hacerlo."
+        },
+        {
+          "p": "¿Qué cabecera de respuesta usa el servidor para crear una cookie?",
+          "o": [
+            "Cookie",
+            "Content-Type",
+            "Set-Cookie",
+            "Host"
+          ],
+          "c": 2,
+          "e": "La cabecera `Cookie` la envía el navegador en cada petición. `Set-Cookie` la crea el servidor en su respuesta."
+        },
+        {
+          "p": "¿Qué atributo de una cookie impide que JavaScript la lea?",
+          "o": [
+            "HttpOnly",
+            "Secure",
+            "SameSite",
+            "Path"
+          ],
+          "c": 0,
+          "e": "`HttpOnly` oculta la cookie al código de la página. `Secure` exige HTTPS y `SameSite` limita el envío entre sitios."
+        },
+        {
+          "p": "¿Qué pestaña muestra las peticiones con su método, su código de estado y sus cabeceras?",
+          "o": [
+            "Elementos",
+            "Consola",
+            "Aplicación",
+            "Red"
+          ],
+          "c": 3,
+          "e": "La pestaña Red registra cada petición. Elementos muestra el HTML y Consola, los mensajes de ejecución."
+        },
+        {
+          "p": "Según la política del mismo origen, ¿cuándo se consideran dos URL del mismo origen?",
+          "o": [
+            "Cuando tienen la misma ruta de archivo",
+            "Cuando coinciden esquema, dominio y puerto",
+            "Cuando pertenecen a la misma empresa",
+            "Cuando se abren con el mismo navegador"
+          ],
+          "c": 1,
+          "e": "Los tres elementos deben coincidir. Si cambia el esquema, el dominio o el puerto, ya son orígenes distintos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Método HTTP",
+          "r": "Indica qué quiere hacer la petición: GET para leer, POST para enviar datos, PATCH para cambiar parte de un recurso."
+        },
+        {
+          "f": "Código 401",
+          "r": "Respuesta que indica que la petición no está autenticada. Hay que iniciar sesión antes."
+        },
+        {
+          "f": "Set-Cookie",
+          "r": "Cabecera con la que el servidor crea una cookie en el navegador."
+        },
+        {
+          "f": "HttpOnly",
+          "r": "Atributo de cookie que impide leerla desde JavaScript."
+        },
+        {
+          "f": "Política del mismo origen",
+          "r": "Regla del navegador que limita la lectura de respuestas entre orígenes distintos."
+        },
+        {
+          "f": "Pestaña Red",
+          "r": "Lista de peticiones de la página, con método, estado, cabeceras y cuerpo."
+        }
+      ]
+    },
+    {
+      "id": "f01-m2",
+      "titulo": "HTML y JavaScript",
+      "lecciones": [
+        {
+          "id": "f01-m2-l1",
+          "titulo": "HTML y formularios",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás escribir un formulario HTML con etiquetas accesibles y explicar la diferencia entre GET y POST para los datos que envía.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**HTML** (HyperText Markup Language) es el lenguaje que describe la estructura de una página: títulos, párrafos, listas, enlaces y formularios. No decide cómo se ve, ni qué pasa al pulsar un botón. Eso lo hacen el CSS y el JavaScript, que verás más adelante."
+            },
+            {
+              "t": "p",
+              "x": "Un elemento se escribe con una etiqueta de apertura y otra de cierre, y puede tener atributos. Una página mínima tiene esta forma:"
+            },
+            {
+              "t": "code",
+              "lang": "html",
+              "x": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Tareas</title>\n  </head>\n  <body>\n    <form action=\"/registro\" method=\"post\">\n      <label for=\"nombre\">Nombre</label>\n      <input id=\"nombre\" name=\"nombre\" type=\"text\" required>\n      <label for=\"clave\">Clave</label>\n      <input id=\"clave\" name=\"clave\" type=\"password\" required>\n      <button type=\"submit\">Crear cuenta</button>\n    </form>\n  </body>\n</html>"
+            },
+            {
+              "t": "h",
+              "x": "Qué hace cada parte del formulario"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**action** indica a qué dirección se envían los datos. Es la ruta del servidor que los recibe.",
+                "**method** indica cómo se envían: `get` o `post`.",
+                "**name** es la clave con la que el servidor encontrará el valor. Sin `name`, el dato no viaja.",
+                "**label for** asocia la etiqueta con el campo. Un lector de pantalla anuncia «Clave» al situarse en el campo, y un clic en la etiqueta enfoca el campo.",
+                "**type=\"password\"** oculta los caracteres mientras se escriben. No cifra nada: el valor viaja igual."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "GET frente a POST"
+            },
+            {
+              "t": "p",
+              "x": "Con `method=\"get\"`, los datos se añaden a la URL. Un formulario de búsqueda puede enviar `/buscar?texto=pan` sin problema. Con `method=\"post\"`, los datos viajan en el cuerpo de la petición, fuera de la URL:"
+            },
+            {
+              "t": "code",
+              "lang": "http",
+              "x": "POST /registro HTTP/1.1\nHost: 127.0.0.1:5000\nContent-Type: application/x-www-form-urlencoded\n\nnombre=ana&clave=clave-segura-1"
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca envíes una contraseña con `method=\"get\"`. La URL queda en el historial del navegador, en el registro del servidor y, a veces, en cabeceras de referencia que llegan a otros sitios."
+            },
+            {
+              "t": "p",
+              "x": "Las peticiones de la lección sobre fetch usarán JSON en lugar de este formato de formulario clásico. El HTML de los campos, las etiquetas y los atributos son los mismos; cambia cómo se envían los datos, algo que verás en la lección sobre fetch."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Elemento",
+                "Función",
+                "Dato de seguridad"
+              ],
+              "filas": [
+                [
+                  "form",
+                  "Agrupa los campos y define el envío",
+                  "Usa post para datos sensibles"
+                ],
+                [
+                  "input name",
+                  "Nombre del dato en la petición",
+                  "Sin name no se envía nada"
+                ],
+                [
+                  "label",
+                  "Etiqueta asociada al campo",
+                  "Mejora el uso con lector de pantalla"
+                ],
+                [
+                  "required",
+                  "Pide al navegador que el campo no esté vacío",
+                  "Es una ayuda: el servidor debe validar igual"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La validación del navegador es cómoda, pero cualquiera puede enviar peticiones sin pasar por tu formulario. Toda comprobación importante debe repetirse en el servidor."
+            },
+            {
+              "t": "p",
+              "x": "Un formulario bien hecho no es solo bonito: es el primer punto donde la aplicación recibe datos de alguien que quizá quiere romperla. Por eso conviene leerlo con ojos de seguridad desde el principio."
+            }
+          ],
+          "practica": {
+            "titulo": "Un formulario que se envía con POST",
+            "pasos": [
+              "Crea una carpeta `prueba-html` y dentro un archivo `index.html` con el código de la lección.",
+              "Añade un segundo campo de tipo `email` con su etiqueta y un atributo `name`.",
+              "Abre el archivo en el navegador, rellena el formulario y pulsa el botón. Como no hay servidor, la petición fallará, pero la URL y el método siguen siendo visibles.",
+              "Cambia `method=\"post\"` por `method=\"get\"`, repite el envío y compara la URL resultante."
+            ],
+            "comprobacion": "Sabes decir qué datos aparecen en la URL con GET y cuáles no aparecen con POST, y por qué la contraseña no debe ir en GET."
+          },
+          "recursos": [
+            "mdn",
+            "owasp-top10-2025"
+          ]
+        },
+        {
+          "id": "f01-m2-l2",
+          "titulo": "JavaScript esencial",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás declarar variables, escribir funciones, transformar listas con filter y map, y validar datos antes de usarlos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**JavaScript** es el lenguaje que ejecuta el navegador y también Node.js en el servidor. Lo usarás para validar datos, pintar la página y hablar con la API. Esta lección cubre lo mínimo para leer el código de la app sin perderte."
+            },
+            {
+              "t": "h",
+              "x": "Variables: const y let"
+            },
+            {
+              "t": "p",
+              "x": "`const` declara un valor que no se reasigna. `let` declara uno que sí puede cambiar. Evita `var` en código nuevo: su alcance es confuso y provoca errores difíciles de rastrear. Por defecto, usa `const` y cambia a `let` solo cuando haga falta."
+            },
+            {
+              "t": "h",
+              "x": "Listas y objetos"
+            },
+            {
+              "t": "p",
+              "x": "Una tarea es un **objeto**: un conjunto de pares clave-valor. Una lista de tareas es un **array**. Los métodos `filter` y `map` crean listas nuevas sin modificar la original, lo que evita efectos colaterales difíciles de depurar."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "const tareas = [\n  { id: 1, titulo: \"Leer sobre HTTP\", hecha: true },\n  { id: 2, titulo: \"Probar el formulario\", hecha: false },\n];\nconst pendientes = tareas.filter((t) => !t.hecha);\nconsole.log(pendientes.map((t) => t.titulo.toUpperCase()));\nconsole.log(\"Quedan \" + pendientes.length + \" tarea(s)\");"
+            },
+            {
+              "t": "h",
+              "x": "Funciones y validación"
+            },
+            {
+              "t": "p",
+              "x": "La validación de datos es una función pequeña que devuelve el valor limpio o lanza un error. Así el resto del programa no tiene que preguntarse si el dato es válido."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "function validarTitulo(texto) {\n  const limpio = String(texto ?? \"\").trim();\n  if (limpio.length === 0) {\n    throw new Error(\"El título no puede estar vacío\");\n  }\n  return limpio;\n}\ntry {\n  validarTitulo(\"   \");\n} catch (error) {\n  console.log(\"Error:\", error.message);\n}"
+            },
+            {
+              "t": "p",
+              "x": "`String(texto ?? \"\")` convierte cualquier valor en texto, y si llega `null` o `undefined`, usa la cadena vacía. `trim()` quita los espacios sobrantes. El operador `===` compara valor y tipo; úsalo siempre en lugar de `==`, que convierte tipos y produce resultados sorprendentes."
+            },
+            {
+              "t": "h",
+              "x": "JSON: leer y escribir datos"
+            },
+            {
+              "t": "p",
+              "x": "**JSON** (JavaScript Object Notation) es el formato de texto con el que la app intercambia datos. `JSON.stringify` convierte un objeto en texto y `JSON.parse` lo convierte de nuevo. Usa siempre `JSON.parse` con datos externos. Nunca uses `eval` para leerlos: ejecutaría cualquier código que llegue dentro del texto."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "const texto = '{\"titulo\":\"Estudiar\",\"hecha\":true}';\nconst tarea = JSON.parse(texto);\nconsole.log(tarea.hecha === true, JSON.stringify({ ...tarea, hecha: false }));"
+            },
+            {
+              "t": "aviso",
+              "x": "Un error frecuente es confiar en que el dato tiene la forma que esperas. Antes de usarlo, comprueba tipo y contenido. Un campo que debería ser texto puede llegar como número, como lista o como objeto."
+            },
+            {
+              "t": "nota",
+              "x": "Las plantillas con comillas invertidas permiten insertar valores en el texto, como en `Quedan ${n} tarea(s)`. No las uses para construir consultas SQL ni HTML con datos del usuario: lo veremos en las lecciones de bases de datos y de DOM."
+            },
+            {
+              "t": "p",
+              "x": "Practica leyendo código en lugar de copiarlo. Cada línea de los ejemplos anteriores debe poder explicarse con una frase."
+            }
+          ],
+          "practica": {
+            "titulo": "Validar y transformar tareas en Node.js",
+            "pasos": [
+              "Crea un archivo `tareas.mjs` y copia los ejemplos de esta lección en él.",
+              "Ejecútalo con `node tareas.mjs` y comprueba que la salida coincide con lo que esperabas.",
+              "Cambia la función `validarTitulo` para que rechace textos de más de 100 caracteres, y prueba con uno que los supere.",
+              "Escribe una línea que convierta un texto JSON con un campo `hecha` de tipo texto en un valor booleano y explica qué debería pasar."
+            ],
+            "comprobacion": "El programa muestra los títulos pendientes en mayúsculas, rechaza un título vacío y rechaza el texto demasiado largo."
+          },
+          "recursos": [
+            "mdn",
+            "nodejs-docs"
+          ]
+        },
+        {
+          "id": "f01-m2-l3",
+          "titulo": "DOM, eventos y llamadas a una API con fetch",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás leer y cambiar el DOM de una página sin riesgo de inyección, responder a un formulario y pedir datos a un servidor con fetch.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El **DOM** (Document Object Model) es la representación que el navegador hace del HTML: un árbol de nodos que JavaScript puede leer y modificar. Un **evento** es un aviso del navegador, como un clic o el envío de un formulario, y `addEventListener` reacciona a él. **fetch** hace peticiones HTTP desde el código de la página. Para practicar sin depender de nada externo, escribirás un servidor mínimo con Node.js."
+            },
+            {
+              "t": "h",
+              "x": "Un servidor mínimo para practicar"
+            },
+            {
+              "t": "p",
+              "x": "El servidor usa solo módulos incluidos en Node.js, sin instalar paquetes. Tiene tres piezas: una lista de datos en memoria, una respuesta para `GET /datos`, otra para `POST /datos`, y el envío de los archivos de la carpeta `publico`."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "import { createServer } from \"node:http\";\nimport { readFile } from \"node:fs/promises\";\nimport { extname, resolve, sep } from \"node:path\";\n\nconst RAIZ = resolve(\"publico\");\nconst datos = [{ id: 1, titulo: \"Leer sobre el DOM\", hecha: false }];\nconst TIPOS = {\n  \".html\": \"text/html; charset=utf-8\",\n  \".js\": \"text/javascript; charset=utf-8\",\n};\n\nconst servidor = createServer(async (peticion, respuesta) => {\n  const url = new URL(peticion.url, \"http://127.0.0.1\");\n\n  if (url.pathname === \"/datos\" && peticion.method === \"GET\") {\n    respuesta.writeHead(200, { \"Content-Type\": \"application/json; charset=utf-8\" });\n    return respuesta.end(JSON.stringify(datos));\n  }\n\n  if (url.pathname === \"/datos\" && peticion.method === \"POST\") {\n    let cuerpo = \"\";\n    for await (const trozo of peticion) {\n      cuerpo += trozo;\n    }\n    let titulo;\n    try {\n      titulo = String(JSON.parse(cuerpo).titulo ?? \"\").trim();\n    } catch {\n      titulo = \"\";\n    }\n    if (!titulo) {\n      respuesta.writeHead(400);\n      return respuesta.end();\n    }\n    const nueva = { id: datos.length + 1, titulo, hecha: false };\n    datos.push(nueva);\n    respuesta.writeHead(201, { \"Content-Type\": \"application/json; charset=utf-8\" });\n    return respuesta.end(JSON.stringify(nueva));\n  }\n\n  const ruta = url.pathname === \"/\" ? \"/index.html\" : url.pathname;\n  const archivo = resolve(RAIZ, \".\" + ruta);\n  if (!archivo.startsWith(RAIZ + sep)) {\n    respuesta.writeHead(403);\n    return respuesta.end();\n  }\n  try {\n    const contenido = await readFile(archivo);\n    respuesta.writeHead(200, { \"Content-Type\": TIPOS[extname(archivo)] ?? \"application/octet-stream\" });\n    respuesta.end(contenido);\n  } catch {\n    respuesta.writeHead(404);\n    respuesta.end();\n  }\n});\n\nservidor.listen(3000, \"127.0.0.1\");"
+            },
+            {
+              "t": "p",
+              "x": "Los datos viven en memoria: al parar el servidor se pierden, y eso es intencionado en un laboratorio. `JSON.parse` va dentro de un `try` porque un cuerpo mal formado no debe tumbar el servidor. La comprobación de `startsWith` es imprescindible: sin ella, una ruta como `/..%2fservidor.mjs` podría intentar leer archivos fuera de `publico`. Ese fallo se llama **recorrido de directorios** y aparece en muchos servidores reales."
+            },
+            {
+              "t": "h",
+              "x": "La página"
+            },
+            {
+              "t": "code",
+              "lang": "html",
+              "x": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Lista de datos</title>\n  </head>\n  <body>\n    <form id=\"formulario\">\n      <label for=\"titulo\">Título</label>\n      <input id=\"titulo\" name=\"titulo\" type=\"text\" required>\n      <button type=\"submit\">Añadir</button>\n    </form>\n    <ul id=\"lista\"></ul>\n    <script src=\"app.js\"></script>\n  </body>\n</html>"
+            },
+            {
+              "t": "h",
+              "x": "Buscar, escuchar y pintar"
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "const lista = document.querySelector(\"#lista\");\nconst formulario = document.querySelector(\"#formulario\");\nconst campo = document.querySelector(\"#titulo\");\n\nfunction pintarTarea(tarea) {\n  const elemento = document.createElement(\"li\");\n  elemento.textContent = tarea.titulo;\n  if (tarea.hecha) {\n    elemento.classList.add(\"hecha\");\n  }\n  lista.appendChild(elemento);\n}\n\nasync function cargarTareas() {\n  const respuesta = await fetch(\"/datos\");\n  if (!respuesta.ok) {\n    return;\n  }\n  lista.replaceChildren();\n  for (const tarea of await respuesta.json()) {\n    pintarTarea(tarea);\n  }\n}\n\nformulario.addEventListener(\"submit\", async (evento) => {\n  evento.preventDefault();\n  const respuesta = await fetch(\"/datos\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ titulo: campo.value }),\n  });\n  if (respuesta.status === 201) {\n    campo.value = \"\";\n    await cargarTareas();\n  }\n});\n\ncargarTareas();"
+            },
+            {
+              "t": "p",
+              "x": "`querySelector` busca el primer elemento que coincide con un selector CSS. `preventDefault` evita que el formulario recargue la página. `await` espera la respuesta sin bloquear la página, y `respuesta.ok` es verdadero para códigos entre 200 y 299. `textContent` escribe el texto tal cual, y ese detalle decide la seguridad, como verás ahora."
+            },
+            {
+              "t": "h",
+              "x": "Por qué textContent y no innerHTML"
+            },
+            {
+              "t": "p",
+              "x": "Escribir HTML con `innerHTML` parece más cómodo, pero el navegador interpreta todo lo que haya dentro del texto. Este código es vulnerable y no debes usarlo; sirve para compararlo con la versión segura:"
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "// Vulnerable: el título se interpreta como HTML\nlista.innerHTML += \"<li>\" + tarea.titulo + \"</li>\";\n\n// Seguro: el título se trata siempre como texto\nconst elemento = document.createElement(\"li\");\nelemento.textContent = tarea.titulo;"
+            },
+            {
+              "t": "p",
+              "x": "Si alguien añade un título como `<img src=x onerror=\"...\">`, la versión vulnerable deja que el navegador ejecute ese código dentro de la página de todas las personas que vean la lista. A eso se le llama **XSS** (Cross-Site Scripting). La versión segura muestra el mismo texto como texto inofensivo."
+            },
+            {
+              "t": "aviso",
+              "x": "Un formulario que no confirma el resultado puede confundir al usuario. Comprueba siempre el código de estado de la respuesta y muestra el motivo cuando falle."
+            }
+          ],
+          "practica": {
+            "titulo": "Una página que lista y añade datos",
+            "pasos": [
+              "Crea una carpeta `lista-datos` con el archivo `servidor.mjs` y una subcarpeta `publico` que contenga `index.html` y `app.js`.",
+              "Ejecuta `node servidor.mjs` y abre 127.0.0.1:3000 en el navegador.",
+              "Añade un título y comprueba que aparece en la lista sin recargar la página.",
+              "Abre las herramientas de desarrollo en la pestaña Red, repite el envío y localiza la petición POST con código 201.",
+              "Escribe como título `<b>prueba</b>` y comprueba que se muestra con las etiquetas visibles, sin formato en negrita."
+            ],
+            "comprobacion": "Los datos nuevos aparecen sin recargar la página, la petición POST devuelve 201, y el título con etiquetas se muestra como texto."
+          },
+          "recursos": [
+            "mdn",
+            "owasp-top10-2025"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué atributo de un formulario indica la dirección del servidor que recibe los datos?",
+          "o": [
+            "name",
+            "method",
+            "action",
+            "label"
+          ],
+          "c": 2,
+          "e": "`action` es la ruta que recibe los datos. `name` identifica cada dato y `method` indica GET o POST."
+        },
+        {
+          "p": "¿Dónde viajan los datos de un formulario enviado con POST?",
+          "o": [
+            "En el cuerpo de la petición",
+            "En la cabecera Host",
+            "En el nombre del archivo HTML",
+            "En la URL, separados por guiones"
+          ],
+          "c": 0,
+          "e": "Por eso POST es el método habitual para contraseñas. Con GET, los datos quedan en la URL y se registran en el historial."
+        },
+        {
+          "p": "¿Qué hace el método `filter` de un array?",
+          "o": [
+            "Modifica el array original eliminando elementos sin avisar",
+            "Devuelve un array nuevo con los elementos válidos",
+            "Convierte cada elemento en texto JSON",
+            "Ordena el array alfabéticamente"
+          ],
+          "c": 1,
+          "e": "Devuelve un array nuevo y deja el original intacto. Así evitas efectos colaterales difíciles de seguir."
+        },
+        {
+          "p": "¿Por qué es más seguro `textContent` que `innerHTML` para mostrar un título de tarea?",
+          "o": [
+            "Porque es más rápido en cualquier navegador",
+            "Porque el texto no se interpreta como HTML ni se ejecuta",
+            "Porque guarda el título en la cookie de sesión",
+            "Porque evita que el usuario escriba más de cien caracteres"
+          ],
+          "c": 1,
+          "e": "Con `innerHTML`, un título con etiquetas puede ejecutar código en la página de otras personas. Con `textContent`, se muestra como texto."
+        },
+        {
+          "p": "¿Qué debe incluir una petición POST con datos en JSON para que el servidor los lea como JSON?",
+          "o": [
+            "La cabecera Content-Type con application/json",
+            "Un nombre de archivo que termine en .json",
+            "Una cookie con el atributo HttpOnly",
+            "El método GET y los datos en la URL, separados por &"
+          ],
+          "c": 0,
+          "e": "La cabecera `Content-Type` dice al servidor qué formato tiene el cuerpo. Sin ella, el servidor no sabe que el cuerpo es JSON."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "HTML",
+          "r": "Lenguaje que describe la estructura de una página: títulos, listas, enlaces y formularios."
+        },
+        {
+          "f": "Atributo name",
+          "r": "Nombre con el que un campo de formulario viaja en la petición. Sin él, el dato no se envía."
+        },
+        {
+          "f": "GET y POST",
+          "r": "GET pide datos y los muestra en la URL. POST envía datos en el cuerpo de la petición."
+        },
+        {
+          "f": "const y let",
+          "r": "Declaran variables. const no se reasigna y let sí. Usa const por defecto."
+        },
+        {
+          "f": "JSON.parse",
+          "r": "Convierte texto JSON en objetos. Nunca uses eval con datos externos."
+        },
+        {
+          "f": "XSS",
+          "r": "Ataque en el que el navegador ejecuta código inyectado en una página. Se evita tratando los datos como texto."
+        }
+      ]
+    },
+    {
+      "id": "f01-m3",
+      "igual": "cyber:f04-m2"
+    },
+    {
+      "id": "f01-m4",
+      "titulo": "APIs y servidor",
+      "lecciones": [
+        {
+          "id": "f01-m4-l1",
+          "igual": "cyber:f04-m3-l2"
+        },
+        {
+          "id": "f01-m4-l2",
+          "titulo": "Un servidor con Flask y una API REST",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás escribir una API REST con Flask que lea y envíe JSON, y explicar qué código de estado devuelve en cada caso.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **API** (interfaz de programación de aplicaciones) es un conjunto de rutas a las que otro programa puede pedir datos o enviarles cambios. **REST** es una forma habitual de diseñarlas: cada recurso, como una tarea, tiene una ruta, y el método HTTP indica la acción. `GET` lee, `POST` crea, `PATCH` cambia una parte y `DELETE` borra."
+            },
+            {
+              "t": "p",
+              "x": "**Flask** es una biblioteca de Python para crear servidores web con pocas líneas. Su pieza central es el decorador `@app.get` o `@app.post`, que asocia una función a una ruta y un método."
+            },
+            {
+              "t": "h",
+              "x": "Una primera API en memoria"
+            },
+            {
+              "t": "p",
+              "x": "Esta versión guarda las tareas en una lista de Python. Es suficiente para entender las rutas y los códigos de estado. Cuando el servidor se reinicie, la lista volverá a su estado inicial; en la lección de bases de datos la sustituiremos por SQLite."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, jsonify, request\n\napp = Flask(__name__)\ntareas = [{\"id\": 1, \"titulo\": \"Leer sobre HTTP\", \"hecha\": False}]\nsiguiente_id = 2\n\n\ndef leer_json():\n    datos = request.get_json(silent=True)\n    return datos if isinstance(datos, dict) else {}\n\n\n@app.get(\"/api/tareas\")\ndef listar_tareas():\n    return jsonify(tareas)\n\n\n@app.post(\"/api/tareas\")\ndef crear_tarea():\n    global siguiente_id\n    datos = leer_json()\n    titulo = str(datos.get(\"titulo\", \"\")).strip()\n    if not titulo:\n        return jsonify({\"error\": \"El título no puede estar vacío\"}), 400\n    tarea = {\"id\": siguiente_id, \"titulo\": titulo, \"hecha\": False}\n    siguiente_id += 1\n    tareas.append(tarea)\n    return jsonify(tarea), 201\n\n\n@app.patch(\"/api/tareas/<int:tarea_id>\")\ndef actualizar_tarea(tarea_id):\n    datos = leer_json()\n    if not isinstance(datos.get(\"hecha\"), bool):\n        return jsonify({\"error\": \"El campo hecha debe ser true o false\"}), 400\n    for tarea in tareas:\n        if tarea[\"id\"] == tarea_id:\n            tarea[\"hecha\"] = datos[\"hecha\"]\n            return jsonify(tarea)\n    return jsonify({\"error\": \"No encontrada\"}), 404\n\n\n@app.delete(\"/api/tareas/<int:tarea_id>\")\ndef borrar_tarea(tarea_id):\n    for indice, tarea in enumerate(tareas):\n        if tarea[\"id\"] == tarea_id:\n            del tareas[indice]\n            return \"\", 204\n    return jsonify({\"error\": \"No encontrada\"}), 404\n\n\nif __name__ == \"__main__\":\n    app.run(host=\"127.0.0.1\", port=5000)"
+            },
+            {
+              "t": "p",
+              "x": "`get_json(silent=True)` devuelve `None` si el cuerpo no es JSON válido, en lugar de lanzar un error que tumbe la petición. Pero el cuerpo también puede ser JSON válido sin ser un objeto: una lista o un texto. Por eso `leer_json()` comprueba que el resultado sea un diccionario y, si no lo es, devuelve un diccionario vacío. Sin esa comprobación, `datos.get` fallaría con un error 500."
+            },
+            {
+              "t": "h",
+              "x": "Los códigos que devuelve cada ruta"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Situación",
+                "Código",
+                "Por qué"
+              ],
+              "filas": [
+                [
+                  "Tarea creada",
+                  "201 Created",
+                  "Se ha creado un recurso nuevo"
+                ],
+                [
+                  "Lista o cambio correcto",
+                  "200 OK",
+                  "La petición se ha completado"
+                ],
+                [
+                  "Borrado correcto",
+                  "204 No Content",
+                  "Se ha borrado y no hay cuerpo que devolver"
+                ],
+                [
+                  "Datos no válidos",
+                  "400 Bad Request",
+                  "El cliente debe corregir la petición"
+                ],
+                [
+                  "Tarea inexistente",
+                  "404 Not Found",
+                  "No hay ningún recurso con ese identificador"
+                ]
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Validar el campo `hecha` es importante. Si aceptaras cualquier valor, el texto `\"false\"` sería verdadero en Python, y la tarea se marcaría como hecha sin querer. Por eso exigimos un booleano real."
+            },
+            {
+              "t": "p",
+              "x": "Las rutas de esta API no comprueban todavía quién hace la petición. Cualquiera que llegue a la dirección puede borrar tareas. Ese problema, el control de acceso, es el centro de las lecciones de sesiones y roles."
+            },
+            {
+              "t": "nota",
+              "x": "Ejecuta el servidor con `python app.py` solo en 127.0.0.1. Nunca cambies el host a `0.0.0.0` sin saber quién puede llegar a ese puerto desde su red."
+            }
+          ],
+          "practica": {
+            "titulo": "Probar la API con peticiones controladas",
+            "pasos": [
+              "Crea una carpeta `api-memoria` con el archivo `app.py` de la lección y un entorno virtual con Flask instalado.",
+              "Arranca el servidor con `python app.py` y deja la terminal abierta.",
+              "En otra terminal, envía una tarea nueva con `curl -X POST -H \"Content-Type: application/json\" -d '{\"titulo\": \"Probar la API\"}' 127.0.0.1:5000/api/tareas` y comprueba que devuelve 201.",
+              "Envía una petición PATCH con el campo `hecha` escrito como texto y comprueba que devuelve 400.",
+              "Pide una tarea que no existe, por ejemplo la número 99, y comprueba que devuelve 404."
+            ],
+            "comprobacion": "Cada respuesta coincide con la tabla de códigos y sabes explicar por qué el PATCH con texto se rechaza."
+          },
+          "recursos": [
+            "flask-docs",
+            "owasp-api"
+          ]
+        },
+        {
+          "id": "f01-m4-l3",
+          "titulo": "Node.js, npm y apps de una sola página",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás crear un proyecto Node.js con package.json, explicar qué son package-lock.json y node_modules, y decir qué llega al navegador en una aplicación de una sola página.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**Node.js** ejecuta JavaScript fuera del navegador: sirve para escribir servidores, herramientas y scripts. **npm** (Node Package Manager) instala bibliotecas de otras personas y ejecuta tareas del proyecto. Una **SPA** (aplicación de una sola página) es una web que carga una página HTML y después pide datos y pinta las pantallas con JavaScript, sin recargar la página entera."
+            },
+            {
+              "t": "h",
+              "x": "package.json: la ficha del proyecto"
+            },
+            {
+              "t": "p",
+              "x": "Cada proyecto Node tiene un archivo `package.json` que describe el nombre, la versión, las dependencias y los comandos disponibles:"
+            },
+            {
+              "t": "code",
+              "lang": "json",
+              "x": "{\n  \"name\": \"tareas-spa\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node servidor.mjs\"\n  }\n}"
+            },
+            {
+              "t": "p",
+              "x": "`\"private\": true` evita publicar el proyecto por error en el registro público de npm. `\"type\": \"module\"` indica que los archivos `.js` usan `import` y `export`. En `scripts`, `npm start` ejecuta la orden de `start`, que aquí es `node servidor.mjs`."
+            },
+            {
+              "t": "h",
+              "x": "package-lock.json y node_modules"
+            },
+            {
+              "t": "p",
+              "x": "Cuando instalas dependencias, npm crea **node_modules**, la carpeta con todo el código instalado, y **package-lock.json**, que guarda la versión exacta de cada paquete, incluidas las dependencias de tus dependencias, con una huella de integridad. Así dos personas instalan exactamente el mismo código. Ese archivo debe ir en el control de versiones; la carpeta `node_modules` no."
+            },
+            {
+              "t": "aviso",
+              "x": "Tu `package-lock.json` y tu `node_modules` son parte del proyecto, pero no del navegador. Revisa con `npm audit` las dependencias antes de publicar; esa herramienta busca vulnerabilidades conocidas en las versiones que tienes instaladas."
+            },
+            {
+              "t": "h",
+              "x": "Un servidor que entrega la SPA y una API"
+            },
+            {
+              "t": "p",
+              "x": "El servidor siguiente hace dos cosas: entrega los archivos de la carpeta `publico` y responde a `/api/tareas` con JSON. Usa solo módulos de Node.js."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "import { createServer } from \"node:http\";\nimport { readFile } from \"node:fs/promises\";\nimport { extname, resolve, sep } from \"node:path\";\n\nconst RAIZ = resolve(\"publico\");\nconst tareas = [{ id: 1, titulo: \"Leer sobre SPA\", hecha: false }];\nconst TIPOS = {\n  \".html\": \"text/html; charset=utf-8\",\n  \".js\": \"text/javascript; charset=utf-8\",\n  \".css\": \"text/css; charset=utf-8\",\n};\n\ncreateServer(async (peticion, respuesta) => {\n  const url = new URL(peticion.url, \"http://127.0.0.1\");\n  if (url.pathname === \"/api/tareas\") {\n    respuesta.writeHead(200, { \"Content-Type\": \"application/json; charset=utf-8\" });\n    return respuesta.end(JSON.stringify(tareas));\n  }\n  const ruta = url.pathname === \"/\" ? \"/index.html\" : url.pathname;\n  const archivo = resolve(RAIZ, \".\" + ruta);\n  if (!archivo.startsWith(RAIZ + sep)) {\n    respuesta.writeHead(403);\n    return respuesta.end();\n  }\n  try {\n    const contenido = await readFile(archivo);\n    respuesta.writeHead(200, { \"Content-Type\": TIPOS[extname(archivo)] ?? \"application/octet-stream\" });\n    respuesta.end(contenido);\n  } catch {\n    respuesta.writeHead(404);\n    respuesta.end();\n  }\n}).listen(3000, \"127.0.0.1\");"
+            },
+            {
+              "t": "p",
+              "x": "La comprobación de `startsWith` impide el **recorrido de directorios**: sin ella, una ruta con `..` podría leer el propio código del servidor o archivos del sistema. Es el mismo fallo que verás en la revisión de código de los niveles avanzados."
+            },
+            {
+              "t": "h",
+              "x": "Qué llega al navegador"
+            },
+            {
+              "t": "p",
+              "x": "En una SPA real, el navegador recibe lo que el servidor entrega: el HTML de la página, el JavaScript, el CSS, las imágenes y los datos JSON de la API. No recibe `node_modules`, ni el código del servidor, ni el `package-lock.json`, ni los ficheros `.env`."
+            },
+            {
+              "t": "aviso",
+              "x": "Todo lo que va en el JavaScript del navegador puede leerlo cualquiera que abra las herramientas de desarrollo. Nunca pongas claves secretas, contraseñas ni tokens de administración en el código de la SPA."
+            },
+            {
+              "t": "p",
+              "x": "Si usas una herramienta de empaquetado, `npm run build` genera una carpeta con los archivos estáticos listos para publicar. Lo que se publica es esa carpeta, no el proyecto completo."
+            }
+          ],
+          "practica": {
+            "titulo": "Un proyecto Node con una SPA mínima",
+            "pasos": [
+              "Crea una carpeta `tareas-spa` con `package.json` como en la lección y el archivo `servidor.mjs`.",
+              "Crea una subcarpeta `publico` con un `index.html` que cargue un `app.js` que pida `/api/tareas` y muestre los títulos.",
+              "Ejecuta `npm install` y revisa que aparecen `package-lock.json` y, si hay dependencias, `node_modules`.",
+              "Arranca con `npm start` y abre 127.0.0.1:3000 en el navegador.",
+              "En las herramientas de desarrollo, revisa qué archivos pidió el navegador y confirma que ninguno es `servidor.mjs`."
+            ],
+            "comprobacion": "La página muestra la tarea de ejemplo, la pestaña Red solo muestra HTML, JavaScript y JSON, y sabes explicar qué archivos crea npm y cuál debe ir en Git."
+          },
+          "recursos": [
+            "nodejs-docs",
+            "npm-audit"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué código de estado devuelve una API REST cuando crea un recurso con éxito?",
+          "o": [
+            "200 OK",
+            "201 Created",
+            "204 No Content",
+            "302 Found"
+          ],
+          "c": 1,
+          "e": "201 indica que se ha creado un recurso nuevo. 204 se usa cuando el borrado sale bien y no hay cuerpo que devolver."
+        },
+        {
+          "p": "¿Qué devuelve `request.get_json(silent=True)` si el cuerpo no es JSON válido?",
+          "o": [
+            "Un error que detiene el servidor por completo",
+            "None, sin lanzar ningún error",
+            "El cuerpo tal cual, sin validar, para guardarlo en la base de datos",
+            "Siempre el código 201 para indicar que todo ha ido bien"
+          ],
+          "c": 1,
+          "e": "Con `silent=True` devuelve `None` y no interrumpe la petición. Después, `leer_json()` comprueba que el resultado sea un diccionario."
+        },
+        {
+          "p": "¿Qué campo de `package.json` indica que los archivos usan `import` y `export`?",
+          "o": [
+            "\"private\": true",
+            "\"scripts\"",
+            "\"version\": \"1.0.0\"",
+            "\"type\": \"module\""
+          ],
+          "c": 3,
+          "e": "`\"type\": \"module\"` activa los módulos ES. `\"private\"` impide publicar el paquete por error."
+        },
+        {
+          "p": "¿Qué guarda `package-lock.json`?",
+          "o": [
+            "Las contraseñas de los usuarios de la aplicación",
+            "Las versiones exactas de todas las dependencias instaladas, incluidas las indirectas",
+            "Las rutas de la API y sus códigos de estado",
+            "El código JavaScript que se envía al navegador"
+          ],
+          "c": 1,
+          "e": "Así todas las instalaciones usan exactamente el mismo código. Va en el control de versiones; `node_modules` no."
+        },
+        {
+          "p": "¿Qué parte de una SPA llega al navegador?",
+          "o": [
+            "La carpeta node_modules completa",
+            "El código del servidor con sus claves internas",
+            "El HTML, el JavaScript y el CSS que el servidor entrega, junto con los datos JSON",
+            "El archivo package-lock.json como si fuera ejecutable"
+          ],
+          "c": 2,
+          "e": "El navegador recibe lo que el servidor entrega. Por eso no debe haber secretos en el JavaScript de la SPA."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "API REST",
+          "r": "Conjunto de rutas por recurso en las que el método HTTP indica la acción: leer, crear, cambiar o borrar."
+        },
+        {
+          "f": "Código 201",
+          "r": "Respuesta que indica que se ha creado un recurso nuevo con éxito."
+        },
+        {
+          "f": "get_json(silent=True)",
+          "r": "Lee el cuerpo JSON de la petición y devuelve None si no es válido, sin lanzar un error."
+        },
+        {
+          "f": "\"type\": \"module\"",
+          "r": "Campo de package.json que activa los módulos ES con import y export en Node.js."
+        },
+        {
+          "f": "package-lock.json",
+          "r": "Archivo que fija la versión exacta de cada dependencia. Va en el control de versiones."
+        },
+        {
+          "f": "SPA",
+          "r": "Aplicación web de una sola página que pide datos y pinta las pantallas con JavaScript."
+        }
+      ]
+    },
+    {
+      "id": "f01-m5",
+      "titulo": "Bases de datos",
+      "lecciones": [
+        {
+          "id": "f01-m5-l1",
+          "igual": "cyber:f01-m3-l3"
+        },
+        {
+          "id": "f01-m5-l2",
+          "titulo": "Relaciones, claves y JOIN",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás explicar una relación uno a muchos con clave primaria y clave foránea, y leer una consulta JOIN que une tablas.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En una base de datos bien diseñada, cada dato aparece una sola vez. Un usuario tiene un nombre que se guarda en la tabla `usuarios`, y sus tareas se guardan en la tabla `tareas`, que apunta al usuario con un número. Así, si cambia el nombre, se actualiza en un único sitio."
+            },
+            {
+              "t": "h",
+              "x": "El esquema de la app de tareas"
+            },
+            {
+              "t": "p",
+              "x": "Este es el esquema que usa la app de tareas. Tiene dos tablas: `usuarios` y `tareas`. El esquema vive en `db.py` y se crea al arrancar la aplicación. La app completa está en la carpeta `laboratorio/tareas` de esta plataforma, y es la que ampliarás en el nivel 1. Para llevarla a tu VM `ubuntu`, copia la carpeta desde una terminal del anfitrión con `scp -r laboratorio/tareas usuario@192.168.56.102:`/`, ajustando el usuario y la IP de tu red solo de anfitrión."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "ESQUEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS usuarios (\n    id INTEGER PRIMARY KEY,\n    nombre TEXT NOT NULL UNIQUE,\n    clave_hash TEXT NOT NULL,\n    rol TEXT NOT NULL DEFAULT 'usuario' CHECK (rol IN ('usuario', 'admin'))\n);\nCREATE TABLE IF NOT EXISTS tareas (\n    id INTEGER PRIMARY KEY,\n    usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,\n    titulo TEXT NOT NULL,\n    hecha INTEGER NOT NULL DEFAULT 0 CHECK (hecha IN (0, 1))\n);\n\"\"\""
+            },
+            {
+              "t": "p",
+              "x": "Cada tabla tiene una **clave primaria** (`id`), que identifica cada fila sin repetirse. La columna `usuario_id` de `tareas` es una **clave foránea**: solo puede contener un `id` que exista en `usuarios`. Esa es la relación uno a muchos: un usuario tiene muchas tareas, y cada tarea pertenece a un solo usuario."
+            },
+            {
+              "t": "h",
+              "x": "Probar la relación en SQLite"
+            },
+            {
+              "t": "p",
+              "x": "El siguiente programa crea el esquema en memoria, inserta datos de ejemplo y pide las tareas junto con el nombre de su dueño. Los hashes de contraseña son textos de relleno, porque aquí solo interesa la estructura."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom db import ESQUEMA\n\nconexion = sqlite3.connect(\":memory:\")\nconexion.execute(\"PRAGMA foreign_keys = ON\")\nconexion.executescript(ESQUEMA)\nconexion.execute(\"INSERT INTO usuarios (nombre, clave_hash) VALUES ('ana', 'relleno-1'), ('beto', 'relleno-2')\")\nconexion.execute(\"INSERT INTO tareas (usuario_id, titulo) VALUES (1, 'Leer HTTP'), (1, 'Probar SQL'), (2, 'Revisar cabeceras')\")\n\nconsulta = \"\"\"\nSELECT u.nombre, t.titulo\nFROM tareas t\nJOIN usuarios u ON u.id = t.usuario_id\nORDER BY t.id\n\"\"\"\nfor fila in conexion.execute(consulta):\n    print(fila)\n\ntry:\n    conexion.execute(\"INSERT INTO tareas (usuario_id, titulo) VALUES (99, 'Huérfana')\")\nexcept sqlite3.IntegrityError as error:\n    print(\"Rechazado:\", error)"
+            },
+            {
+              "t": "p",
+              "x": "`JOIN ... ON` une cada fila de `tareas` con la fila de `usuarios` cuyo `id` coincide con `usuario_id`. Las dos tablas se leen como una sola. El alias `t` y `u` evita escribir el nombre completo de cada tabla en cada columna."
+            },
+            {
+              "t": "aviso",
+              "x": "Sin `PRAGMA foreign_keys = ON`, SQLite no comprueba las claves foráneas por defecto. Si no lo activas, puedes acabar con tareas que apuntan a usuarios que no existen."
+            },
+            {
+              "t": "h",
+              "x": "Qué consulta hace la app"
+            },
+            {
+              "t": "p",
+              "x": "Esta es la consulta real de la ruta que lista las tareas. Un usuario normal recibe solo sus filas; un administrador recibe todas, con el nombre de su dueño gracias al mismo `JOIN`:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "    @app.get(\"/api/tareas\")\n    @requiere_sesion\n    def listar_tareas():\n        usuario = usuario_actual()\n        db = get_db()\n        if usuario[\"rol\"] == \"admin\":\n            filas = db.execute(\n                \"SELECT t.id, t.titulo, t.hecha, u.nombre AS usuario \"\n                \"FROM tareas t JOIN usuarios u ON u.id = t.usuario_id ORDER BY t.id\"\n            ).fetchall()\n        else:\n            filas = db.execute(\n                \"SELECT id, titulo, hecha FROM tareas WHERE usuario_id = ? ORDER BY id\",\n                (usuario[\"id\"],),\n            ).fetchall()\n        return jsonify([dict(f) for f in filas])"
+            },
+            {
+              "t": "nota",
+              "x": "Observa que la condición `usuario_id = ?` usa un marcador de posición. Los valores nunca se pegan dentro del texto SQL; lo veremos en detalle en la siguiente lección."
+            },
+            {
+              "t": "p",
+              "x": "Cuando diseñes una tabla nueva, pregúntate qué columna la relaciona con otra y si esa relación debe existir siempre. Eso decide si necesitas una clave foránea."
+            }
+          ],
+          "practica": {
+            "titulo": "Relacionar usuarios y tareas",
+            "pasos": [
+              "En la carpeta del proyecto, crea un archivo `ejemplo_join.py` con el programa de la lección y ejecútalo con `python ejemplo_join.py`.",
+              "Comprueba que la salida muestra las tres tareas con su dueño, y que la última inserción se rechaza.",
+              "Añade un usuario `carla` sin tareas y repite la consulta. Explica por qué no aparece.",
+              "Cambia la consulta para contar cuántas tareas tiene cada usuario, usando `GROUP BY`."
+            ],
+            "comprobacion": "La consulta devuelve las tareas con su dueño, la inserción huérfana falla con un error de integridad, y sabes explicar por qué carla no aparece en el JOIN."
+          },
+          "recursos": [
+            "sqlite-docs",
+            "postgres-rls"
+          ]
+        },
+        {
+          "id": "f01-m5-l3",
+          "titulo": "Permisos, transacciones y conexión desde la app",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás agrupar cambios en una transacción que se confirma o se revierte, explicar cómo controla SQLite el acceso y abrir la conexión desde la app sin filtrarla.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **transacción** agrupa varias operaciones que deben tener éxito todas o ninguna. Si creas un usuario y sus tareas, y la última tarea falla, no quieres dejar un usuario a medias. La transacción permite deshacer todo el bloque."
+            },
+            {
+              "t": "h",
+              "x": "Confirmar o revertir"
+            },
+            {
+              "t": "p",
+              "x": "En Python, el objeto de conexión de `sqlite3` funciona como un gestor de contexto: al salir de un bloque `with` sin error confirma los cambios, y si ocurre una excepción los revierte."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom db import ESQUEMA\n\nconexion = sqlite3.connect(\":memory:\")\nconexion.execute(\"PRAGMA foreign_keys = ON\")\nconexion.executescript(ESQUEMA)\nconexion.execute(\"INSERT INTO usuarios (nombre, clave_hash) VALUES ('ana', 'relleno-1')\")\nconexion.commit()\n\ntry:\n    with conexion:\n        conexion.execute(\"INSERT INTO tareas (usuario_id, titulo) VALUES (1, 'Primera')\")\n        conexion.execute(\"INSERT INTO tareas (usuario_id, titulo) VALUES (99, 'Huérfana')\")\nexcept sqlite3.IntegrityError as error:\n    print(\"Revertido:\", error)\n\nprint(conexion.execute(\"SELECT COUNT(*) FROM tareas\").fetchone()[0])"
+            },
+            {
+              "t": "p",
+              "x": "La primera tarea desaparece del todo: la segunda inserción viola la clave foránea, la excepción sale del bloque y SQLite deshace los cambios pendientes. El último `print` muestra cero, no uno."
+            },
+            {
+              "t": "h",
+              "x": "Permisos: quién puede tocar la base de datos"
+            },
+            {
+              "t": "p",
+              "x": "SQLite no tiene usuarios ni roles dentro de la base de datos. Quien puede leer o escribir el archivo `tareas.db` puede consultar todo. El control de acceso lo dan los permisos del sistema operativo sobre ese archivo, y la aplicación debe ejecutarse con una cuenta que tenga solo lo necesario. Otros motores, como PostgreSQL, sí tienen usuarios y permisos dentro del propio servidor."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca ejecutes la aplicación con un usuario administrador del sistema solo porque sea más cómodo. Si la aplicación se ve comprometida, el atacante hereda esos permisos sobre todo lo que la cuenta pueda tocar."
+            },
+            {
+              "t": "h",
+              "x": "La conexión desde la app"
+            },
+            {
+              "t": "p",
+              "x": "Abrir una conexión cuesta tiempo y no debe quedar abierta sin control. La app de tareas guarda la conexión en `g`, un almacén que Flask crea para cada petición, y la cierra al terminar la petición. Este es el archivo completo:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\nfrom flask import current_app, g\n\nESQUEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS usuarios (\n    id INTEGER PRIMARY KEY,\n    nombre TEXT NOT NULL UNIQUE,\n    clave_hash TEXT NOT NULL,\n    rol TEXT NOT NULL DEFAULT 'usuario' CHECK (rol IN ('usuario', 'admin'))\n);\nCREATE TABLE IF NOT EXISTS tareas (\n    id INTEGER PRIMARY KEY,\n    usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,\n    titulo TEXT NOT NULL,\n    hecha INTEGER NOT NULL DEFAULT 0 CHECK (hecha IN (0, 1))\n);\n\"\"\"\n\n\ndef crear_esquema(ruta):\n    conexion = sqlite3.connect(ruta)\n    try:\n        conexion.executescript(ESQUEMA)\n        conexion.commit()\n    finally:\n        conexion.close()\n\n\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(current_app.config[\"BASE_DATOS\"])\n        g.db.row_factory = sqlite3.Row\n        g.db.execute(\"PRAGMA foreign_keys = ON\")\n    return g.db\n\n\ndef cerrar_db(_error=None):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()"
+            },
+            {
+              "t": "p",
+              "x": "`get_db` abre la conexión la primera vez que se necesita en la petición y la reutiliza después. `row_factory = sqlite3.Row` permite leer las columnas por nombre. `cerrar_db` se registra como función de cierre, así que la conexión se cierra aunque la petición falle."
+            },
+            {
+              "t": "nota",
+              "x": "La app llama a `db.commit()` tras cada escritura. Sin ese paso, los cambios no se guardan de forma permanente y desaparecen al cerrar la conexión."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar que una transacción revierte",
+            "pasos": [
+              "Ejecuta el programa de la lección y confirma que el último número es cero.",
+              "Cambia la segunda inserción por una válida, con `usuario_id` igual a 1, y repite la ejecución. Explica qué cambia en el resultado.",
+              "Quita la línea `PRAGMA foreign_keys = ON` y repite la prueba con el usuario 99. Anota qué pasa y por qué es peligroso.",
+              "Lee el archivo `db.py` y localiza dónde se cierra la conexión."
+            ],
+            "comprobacion": "Sabes explicar cuándo se confirma o se revierte un bloque with, y dónde se cierra la conexión en la app."
+          },
+          "recursos": [
+            "sqlite-docs",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué cláusula une dos tablas comparando una clave?",
+          "o": [
+            "WHERE",
+            "JOIN ... ON",
+            "GROUP BY",
+            "LIMIT"
+          ],
+          "c": 1,
+          "e": "`JOIN ... ON` une filas de dos tablas cuando la condición de `ON` se cumple. `WHERE` filtra filas de una sola tabla."
+        },
+        {
+          "p": "¿Qué hace `PRAGMA foreign_keys = ON` en SQLite?",
+          "o": [
+            "Cifra la base de datos completa",
+            "Activa la comprobación de claves foráneas",
+            "Borra automáticamente las filas huérfanas",
+            "Obliga a usar contraseñas en cada consulta"
+          ],
+          "c": 1,
+          "e": "Sin esa orden, SQLite no comprueba que `usuario_id` exista en `usuarios`. Por eso conviene activarla siempre."
+        },
+        {
+          "p": "En un bloque `with conexion:` de sqlite3, ¿qué pasa si ocurre una excepción dentro?",
+          "o": [
+            "Se revierten los cambios del bloque",
+            "Se confirman los cambios igualmente",
+            "Se borra la base de datos",
+            "Los cambios se guardan en un archivo temporal"
+          ],
+          "c": 0,
+          "e": "Una excepción dentro del bloque provoca un rollback, así que la base queda como estaba antes del bloque."
+        },
+        {
+          "p": "¿Quién controla el acceso a una base SQLite?",
+          "o": [
+            "Solo la aplicación, con usuarios guardados dentro de la base",
+            "Los permisos del archivo en el sistema operativo",
+            "Un servidor central que valida cada consulta con contraseñas",
+            "El navegador del usuario, mediante cookies de acceso"
+          ],
+          "c": 1,
+          "e": "SQLite es un archivo. Quien puede leerlo o escribirlo puede consultarlo. Los usuarios dentro de la base solo existen en motores como PostgreSQL."
+        },
+        {
+          "p": "¿Cómo debe pasar la app los datos del usuario a una consulta SQL?",
+          "o": [
+            "Concatenándolos en el texto SQL",
+            "Guardándolos sin validar",
+            "Convirtiéndolos en mayúsculas antes de consultar",
+            "Pasándolos como parámetros con ?"
+          ],
+          "c": 3,
+          "e": "El marcador `?` separa la estructura de la consulta de sus datos. Así el texto del usuario nunca se interpreta como SQL."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "JOIN",
+          "r": "Une filas de dos tablas cuando se cumple la condición de ON, por ejemplo una clave foránea con su clave primaria."
+        },
+        {
+          "f": "Clave foránea",
+          "r": "Columna que apunta a la clave primaria de otra tabla. Solo admite valores que existan en ella."
+        },
+        {
+          "f": "PRAGMA foreign_keys",
+          "r": "Orden de SQLite que activa la comprobación de claves foráneas en la conexión."
+        },
+        {
+          "f": "Transacción",
+          "r": "Grupo de operaciones que se confirman juntas o se revierten juntas."
+        },
+        {
+          "f": "Rollback",
+          "r": "Deshacer los cambios pendientes de una transacción, por ejemplo tras una excepción."
+        },
+        {
+          "f": "Parámetro ?",
+          "r": "Marcador de una consulta que recibe un valor separado del texto SQL. Evita la inyección."
+        }
+      ]
+    },
+    {
+      "id": "f01-m6",
+      "titulo": "Autenticación",
+      "lecciones": [
+        {
+          "id": "f01-m6-l1",
+          "igual": "cyber:f05-m3-l1"
+        },
+        {
+          "id": "f01-m6-l2",
+          "igual": "cyber:f05-m2-l2"
+        },
+        {
+          "id": "f01-m6-l3",
+          "titulo": "Sesiones, JWT y roles",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás explicar cómo mantiene la app de tareas la sesión, por qué comprueba el rol en la base de datos y cómo se verifica la firma de un JWT.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La contraseña se pide una vez, pero el servidor debe recordar en cada petición quién eres. Hay dos formas habituales: una **sesión** guardada en el servidor y un **token** que el cliente envía en cada petición, como un **JWT** (JSON Web Token). La app de tareas usa la sesión de Flask, que se guarda en una cookie firmada."
+            },
+            {
+              "t": "h",
+              "x": "Iniciar sesión"
+            },
+            {
+              "t": "p",
+              "x": "Esta es la ruta de inicio de sesión. Recibe `nombre` y `clave`, comprueba el hash de la contraseña y, si coincide, guarda en la sesión el identificador y el rol:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "    @app.post(\"/api/sesion\")\n    def iniciar_sesion():\n        datos = leer_json()\n        fila = get_db().execute(\n            \"SELECT id, clave_hash, rol FROM usuarios WHERE nombre = ?\",\n            (str(datos.get(\"nombre\", \"\")),),\n        ).fetchone()\n        if fila is None or not check_password_hash(fila[\"clave_hash\"], str(datos.get(\"clave\", \"\"))):\n            return jsonify({\"error\": \"Usuario o clave incorrectos\"}), 401\n        session.clear()\n        session[\"usuario_id\"] = fila[\"id\"]\n        session[\"rol\"] = fila[\"rol\"]\n        return jsonify({\"ok\": True})"
+            },
+            {
+              "t": "p",
+              "x": "`check_password_hash` compara la clave recibida con el hash guardado sin conocer la clave original. El mensaje de error es el mismo si falla el nombre o la clave, para no revelar qué usuarios existen."
+            },
+            {
+              "t": "h",
+              "x": "Cookie firmada, no cifrada"
+            },
+            {
+              "t": "p",
+              "x": "La cookie de sesión de Flask está firmada con `SECRET_KEY`: si alguien la modifica, el servidor la rechaza. Pero no está cifrada. Quien tenga la cookie puede leer su contenido, así que nunca guardes en la sesión secretos como contraseñas. Guarda solo lo necesario para identificar al usuario."
+            },
+            {
+              "t": "h",
+              "x": "Comprobar el rol en cada petición"
+            },
+            {
+              "t": "p",
+              "x": "El rol que aparece en la sesión es un dato copiado en el momento del inicio de sesión. La app vuelve a leer el rol de la base de datos en cada petición protegida. Así, si un administrador quita el rol a alguien, el cambio surte efecto de inmediato; con un rol guardado solo en la cookie, la persona conservaría sus privilegios hasta que la sesión caduque:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def usuario_actual():\n    if \"usuario\" not in g:\n        uid = session.get(\"usuario_id\")\n        g.usuario = None\n        if uid is not None:\n            g.usuario = get_db().execute(\n                \"SELECT id, nombre, rol FROM usuarios WHERE id = ?\", (uid,)\n            ).fetchone()\n    return g.usuario\n\n\ndef requiere_sesion(vista):\n    @wraps(vista)\n    def envoltorio(*args, **kwargs):\n        if usuario_actual() is None:\n            return jsonify({\"error\": \"Inicia sesión\"}), 401\n        return vista(*args, **kwargs)\n    return envoltorio\n\n\ndef requiere_administrador(vista):\n    @wraps(vista)\n    def envoltorio(*args, **kwargs):\n        usuario = usuario_actual()\n        if usuario is None:\n            return jsonify({\"error\": \"Inicia sesión\"}), 401\n        if usuario[\"rol\"] != \"admin\":\n            return jsonify({\"error\": \"Se necesita el rol admin\"}), 403\n        return vista(*args, **kwargs)\n    return envoltorio"
+            },
+            {
+              "t": "h",
+              "x": "Qué es un JWT y cómo se verifica"
+            },
+            {
+              "t": "p",
+              "x": "Un JWT tiene tres partes separadas por puntos: cabecera, carga útil y firma, todas en base64url. La carga es legible por cualquiera. La firma demuestra que el contenido no cambió, pero solo si quien verifica conoce la clave. El siguiente programa crea un token, lo verifica y muestra qué pasa si alguien cambia el rol:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import base64, hashlib, hmac, json\n\ndef b64url(datos: bytes) -> str:\n    return base64.urlsafe_b64encode(datos).rstrip(b\"=\").decode()\n\ndef b64url_decode(texto: str) -> bytes:\n    return base64.urlsafe_b64decode(texto + \"=\" * (-len(texto) % 4))\n\nsecreto = b\"clave-de-ejemplo-solo-para-la-leccion\"\ncabecera = b64url(json.dumps({\"alg\": \"HS256\", \"typ\": \"JWT\"}).encode())\ncarga = b64url(json.dumps({\"sub\": \"ana\", \"rol\": \"usuario\"}).encode())\nfirma = b64url(hmac.new(secreto, f\"{cabecera}.{carga}\".encode(), hashlib.sha256).digest())\ntoken = f\"{cabecera}.{carga}.{firma}\"\n\ndef verificar(token):\n    cab, car, fir = token.split(\".\")\n    esperada = b64url(hmac.new(secreto, f\"{cab}.{car}\".encode(), hashlib.sha256).digest())\n    if not hmac.compare_digest(esperada, fir):\n        raise ValueError(\"firma no válida\")\n    return json.loads(b64url_decode(car))\n\nprint(verificar(token))\ncab, car, fir = token.split(\".\")\nfalso = b64url(json.dumps({\"sub\": \"ana\", \"rol\": \"admin\"}).encode())\ntry:\n    verificar(f\"{cab}.{falso}.{fir}\")\nexcept ValueError as error:\n    print(\"Rechazado:\", error)"
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca aceptes un JWT sin verificar su firma y su algoritmo. Las buenas prácticas, resumidas en la RFC 8725, exigen fijar el algoritmo esperado en el servidor; aceptar lo que diga la cabecera ha provocado fallos reales."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar roles y firmas",
+            "pasos": [
+              "Ejecuta el programa de firma de la lección y comprueba que el primer resultado muestra el rol usuario.",
+              "Cambia la clave secreta en la función de creación del token y ejecuta solo la verificación. Explica por qué falla.",
+              "En la app de tareas, crea un administrador con `flask --app \"app:crear_app\" crear-admin` y comprueba que `/api/admin/usuarios` responde solo con sesión de administrador.",
+              "Borra la cookie de sesión en las herramientas de desarrollo y repite una petición protegida. Anota el código que recibes."
+            ],
+            "comprobacion": "Sabes explicar por qué el rol se lee de la base de datos, qué protege la firma de un JWT y qué no protege."
+          },
+          "recursos": [
+            "jwt-rfc",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué garantiza una sal distinta por cuenta en el almacenamiento de contraseñas?",
+          "o": [
+            "Hashes distintos para claves iguales",
+            "Que la clave nunca pueda cambiarse",
+            "Que la sesión no caduque nunca",
+            "Que el hash se pueda invertir fácilmente"
+          ],
+          "c": 0,
+          "e": "La sal evita que contraseñas iguales produzcan el mismo hash, y frena los ataques con tablas precalculadas."
+        },
+        {
+          "p": "¿Qué tipo de factor es un código temporal generado por una app?",
+          "o": [
+            "Algo que sabes",
+            "Algo que tienes",
+            "Algo que eres",
+            "Algo que hiciste ayer"
+          ],
+          "c": 1,
+          "e": "El código depende del dispositivo que tienes, así que es posesión. La contraseña es conocimiento y la huella dactilar es biometría."
+        },
+        {
+          "p": "¿Qué protege la firma de un JWT?",
+          "o": [
+            "Que nadie pueda leer su contenido, ni siquiera el servidor",
+            "Que el navegador lo guarde",
+            "Que nadie cambie el contenido sin la clave",
+            "Que el token no caduque"
+          ],
+          "c": 2,
+          "e": "La firma garantiza integridad, no confidencialidad. La carga útil sigue siendo legible para quien tenga el token."
+        },
+        {
+          "p": "¿Qué contiene la cookie de sesión firmada de Flask?",
+          "o": [
+            "Solo un identificador aleatorio que el servidor guarda en su base de datos, sin nada más",
+            "Una copia completa de la base de datos",
+            "La contraseña en claro del usuario",
+            "Datos firmados, legibles pero no modificables"
+          ],
+          "c": 3,
+          "e": "Firmada no significa cifrada: el cliente puede leerla, así que no guardes secretos ahí."
+        },
+        {
+          "p": "¿Dónde comprueba la app de tareas el rol de un usuario en cada petición protegida?",
+          "o": [
+            "En la base de datos, consultando la fila del usuario",
+            "Solo en la cookie, porque la firma garantiza que es fiable",
+            "En la URL de la petición",
+            "En el navegador, con JavaScript"
+          ],
+          "c": 0,
+          "e": "Así un cambio de rol surte efecto de inmediato. Confiar en la cookie dejaría los privilegios vivos hasta que caduque la sesión."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Sal",
+          "r": "Valor aleatorio único por cuenta que se añade a la contraseña antes de calcular su hash."
+        },
+        {
+          "f": "Factor de posesión",
+          "r": "Prueba de autenticación basada en algo que tienes, como un teléfono o una llave."
+        },
+        {
+          "f": "Firma de un JWT",
+          "r": "Comprueba que el contenido no cambió. No oculta la carga útil, que es legible."
+        },
+        {
+          "f": "Cookie de sesión",
+          "r": "Cookie que guarda datos de sesión firmados con SECRET_KEY. Es legible, así que no guardes secretos."
+        },
+        {
+          "f": "Rol en la base de datos",
+          "r": "El rol se vuelve a leer en cada petición para que los cambios surtan efecto de inmediato."
+        },
+        {
+          "f": "check_password_hash",
+          "r": "Compara una clave con su hash guardado sin conocer la clave original."
+        }
+      ]
+    },
+    {
+      "id": "f01-m7",
+      "titulo": "Tu app completa",
+      "lecciones": [
+        {
+          "id": "f01-m7-l1",
+          "titulo": "Estructura, entorno y configuración",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás organizar el proyecto tareas, crear su entorno virtual, configurar la clave secreta por variable de entorno y excluir de Git los archivos que no deben subir.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Todo el código de este nivel sale de la carpeta `laboratorio/tareas` de la plataforma: `app.py`, `db.py`, `requirements.txt`, `.gitignore`, `tests/test_api.py` y `README.md`. Esa carpeta es la fuente. Tu copia en la VM `ubuntu` es la que vas a entender y ampliar, con pruebas para cada cambio. Copia la carpeta completa con `scp -r laboratorio/tareas usuario@192.168.56.102:`/` y no escribas el código de cero. Una app que funciona en tu equipo todavía no está lista. Hace falta una estructura clara, un entorno que otra persona pueda recrear, una configuración sin secretos en el código y reglas para no subir archivos privados al repositorio."
+            },
+            {
+              "t": "h",
+              "x": "Estructura del proyecto"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "tareas/\n  app.py            rutas, sesiones y comandos de la app\n  db.py             conexión y esquema de SQLite\n  requirements.txt  dependencias del proyecto\n  .gitignore        archivos que Git no debe seguir\n  README.md         cómo arrancarla y probarla\n  tests/\n    test_api.py     pruebas automáticas con pytest"
+            },
+            {
+              "t": "h",
+              "x": "Entorno virtual y dependencias"
+            },
+            {
+              "t": "p",
+              "x": "Un **entorno virtual** es una carpeta con su propia copia de Python y sus bibliotecas, separada de otros proyectos. Con el entorno activado en Linux o macOS:"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "cd tareas\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt"
+            },
+            {
+              "t": "p",
+              "x": "En Windows, la activación se hace con `.venv\\Scripts\\activate`. El archivo `requirements.txt` lista las dependencias directas con versiones fijadas, `Flask==3.1.3` y `pytest==9.2.0`, las que se comprobaron al preparar la guía. Cuando termines, `pip freeze > requirements.txt` guarda las versiones instaladas para repetir el entorno con exactitud."
+            },
+            {
+              "t": "h",
+              "x": "Configuración sin secretos en el código"
+            },
+            {
+              "t": "p",
+              "x": "La clave con la que Flask firma las cookies no debe escribirse en el código. La app la lee de la variable de entorno `TAREAS_CLAVE` y, si no existe, genera una aleatoria al arrancar. Así las sesiones se pierden al reiniciar, algo aceptable en el laboratorio que conviene conocer."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def crear_app(configuracion=None):\n    app = Flask(__name__)\n    app.config.update(\n        BASE_DATOS=str(RAIZ / \"tareas.db\"),\n        SECRET_KEY=os.environ.get(\"TAREAS_CLAVE\") or secrets.token_hex(32),\n        SESSION_COOKIE_HTTPONLY=True,\n        SESSION_COOKIE_SAMESITE=\"Lax\",\n    )"
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca subas a Git archivos con claves, contraseñas o bases de datos con datos reales. Una vez confirmados, quedan en el historial aunque los borres después."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": ".venv/\n__pycache__/\n.pytest_cache/\ntareas.db"
+            },
+            {
+              "t": "p",
+              "x": "Cada línea es un patrón. `.venv/` es el entorno, que cada persona recrea con `requirements.txt`, y `tareas.db` contiene datos de usuarios que no deben salir del equipo. Si añades un fichero de configuración con claves, incluye también `.env`."
+            },
+            {
+              "t": "p",
+              "x": "Flask puede arrancar la app con la factoría `crear_app`. Con el entorno activado, la primera orden lanza el servidor en 127.0.0.1 y el puerto 5000; la segunda crea el primer administrador pidiendo la clave sin mostrarla, para que no quede en el historial de la terminal. Si Flask no encuentra la factoría, revisa que estás en la carpeta del proyecto con el entorno activado."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Arrancar la app\nflask --app \"app:crear_app\" run --port 5000\n\n# Crear el primer administrador (pide la clave)\nflask --app \"app:crear_app\" crear-admin ana"
+            }
+          ],
+          "practica": {
+            "titulo": "Preparar el proyecto tareas en limpio",
+            "pasos": [
+              "Crea una copia nueva de la carpeta `tareas` en otro lugar, sin `.venv` ni `tareas.db`, para simular un equipo distinto.",
+              "Crea el entorno virtual e instala las dependencias desde `requirements.txt`.",
+              "Arranca la app con el comando de la lección y comprueba que responde en 127.0.0.1:5000.",
+              "Crea un administrador de prueba con `crear-admin` y comprueba que la base `tareas.db` aparece en la carpeta.",
+              "Crea el `.gitignore` de la lección y comprueba que `git status` no muestra `.venv` ni `tareas.db` como archivos nuevos."
+            ],
+            "comprobacion": "La copia limpia arranca con los mismos comandos, responde en el puerto 5000, y Git ignora el entorno y la base de datos."
+          },
+          "recursos": [
+            "flask-docs",
+            "github-docs"
+          ]
+        },
+        {
+          "id": "f01-m7-l2",
+          "titulo": "Inicio de sesión con dos roles y pruebas",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás escribir y leer pruebas con pytest que comprueban el inicio de sesión, los dos roles y el aislamiento entre usuarios.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una prueba automática ejecuta la app con datos controlados y comprueba que la respuesta es la esperada. Así, cuando cambies código, sabes en segundos si rompiste algo. En seguridad, las pruebas de autorización son las que más valen: demuestran que un usuario no puede hacer lo que no debe."
+            },
+            {
+              "t": "h",
+              "x": "Qué prueba la app de tareas"
+            },
+            {
+              "t": "p",
+              "x": "El archivo `tests/test_api.py` crea la app con una base de datos temporal para cada prueba. Estas son las comprobaciones de los dos roles y del aislamiento entre usuarios:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def test_usuario_no_toca_tareas_ajenas(cliente):\n    registrar(cliente, \"ana\")\n    registrar(cliente, \"beto\")\n    entrar(cliente, \"ana\")\n    tarea = cliente.post(\"/api/tareas\", json={\"titulo\": \"Privada\"}).get_json()\n    cliente.post(\"/api/cierre\")\n    entrar(cliente, \"beto\")\n    assert cliente.get(\"/api/tareas\").get_json() == []\n    assert cliente.patch(f\"/api/tareas/{tarea['id']}\", json={\"hecha\": True}).status_code == 404\n    assert cliente.delete(f\"/api/tareas/{tarea['id']}\").status_code == 404"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def test_usuario_no_entra_en_rutas_de_administracion(cliente):\n    registrar(cliente, \"ana\")\n    entrar(cliente, \"ana\")\n    assert cliente.get(\"/api/admin/usuarios\").status_code == 403"
+            },
+            {
+              "t": "p",
+              "x": "La primera prueba inicia sesión con dos usuarios distintos y comprueba que el segundo no ve ni cambia las tareas del primero. Responde 404, no 403, para no revelar que la tarea existe. La segunda comprueba que un usuario normal recibe 403 en una ruta de administración."
+            },
+            {
+              "t": "p",
+              "x": "Cada prueba crea su propia base de datos temporal, así que una prueba no deja datos que alteren la siguiente. Por eso el orden de ejecución no debe importar, y si una prueba depende de otra, es señal de que algo está mal diseñado."
+            },
+            {
+              "t": "h",
+              "x": "Ejecutar las pruebas"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "python -m pytest -v"
+            },
+            {
+              "t": "p",
+              "x": "Cada línea de la salida es una prueba. `PASSED` significa que se cumplió; `FAILED` muestra la línea exacta que falló y los valores de cada lado de la comparación. Lee siempre el primer error completo antes de cambiar nada."
+            },
+            {
+              "t": "aviso",
+              "x": "Una prueba que pasa no demuestra que la app sea segura. Solo demuestra lo que esa prueba comprueba. Piensa en qué caso no has probado: un usuario que ha cerrado sesión, una tarea con texto extraño o un rol inventado."
+            },
+            {
+              "t": "h",
+              "x": "Qué añadir después"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Un caso con sesión cerrada: después de `/api/cierre`, la lista de tareas debe responder 401.",
+                "Un título con texto peligroso, como una comilla o una instrucción SQL, que debe guardarse como texto.",
+                "Un cambio de rol: un administrador convertido en usuario debe perder el acceso de inmediato."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Escribe la prueba antes que el código cuando puedas. Así confirmas que la prueba falla por el motivo correcto y que luego pasa por el motivo correcto."
+            }
+          ],
+          "practica": {
+            "titulo": "Ampliar las pruebas de la app",
+            "pasos": [
+              "Ejecuta `python -m pytest -v` y confirma que todas las pruebas pasan.",
+              "Escribe una prueba que compruebe que después de cerrar sesión la lista de tareas responde 401.",
+              "Escribe una prueba que cree una tarea con el título `x'); DROP TABLE tareas; --` y compruebe que la tarea se guarda con ese texto.",
+              "Provoca a propósito un fallo, por ejemplo cambiando un 403 por un 200 en la ruta de administración, y lee el mensaje de error. Después deshaz el cambio."
+            ],
+            "comprobacion": "Tienes al menos tres pruebas nuevas en verde, y sabes leer un FAILED hasta encontrar la línea que falló."
+          },
+          "recursos": [
+            "pytest",
+            "owasp-top10-2025"
+          ]
+        },
+        {
+          "id": "f01-m7-l3",
+          "igual": "cyber:f09-m3-l1"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué comando crea el entorno virtual de la app?",
+          "o": [
+            "pip install flask --user en el sistema",
+            "python3 -m venv .venv",
+            "flask run",
+            "git init"
+          ],
+          "c": 1,
+          "e": "`python3 -m venv .venv` crea la carpeta del entorno. `pip install` instala dentro de él una vez activado."
+        },
+        {
+          "p": "¿Qué debe incluir el archivo `.gitignore` del proyecto?",
+          "o": [
+            "app.py",
+            "requirements.txt y la carpeta tests/",
+            ".venv/ y tareas.db",
+            "tests/"
+          ],
+          "c": 2,
+          "e": "El entorno se recrea con requirements.txt y la base de datos contiene datos privados. El código sí se versiona."
+        },
+        {
+          "p": "¿Qué comprueba la prueba de aislamiento entre usuarios?",
+          "o": [
+            "Que la contraseña se guarda en claro en la base de datos",
+            "Que el servidor arranca en el puerto 80",
+            "Que Flask está instalado",
+            "Que otro usuario no ve ni toca tus tareas"
+          ],
+          "c": 3,
+          "e": "Comprueba que un usuario no ve ni modifica las tareas de otro, algo que las pruebas de funcionamiento básico no cubren."
+        },
+        {
+          "p": "Según la lección de Docker, ¿qué riesgo tiene ejecutar un contenedor como root?",
+          "o": [
+            "Ninguno, el contenedor está aislado del todo y sin excepciones",
+            "Hace más lenta la red del equipo",
+            "Un fallo puede dar más privilegios de los necesarios",
+            "Impide ejecutar pytest dentro del contenedor"
+          ],
+          "c": 2,
+          "e": "El aislamiento de un contenedor no es absoluto. Ejecutar como root amplía el daño si alguien logra salir de la aplicación."
+        },
+        {
+          "p": "¿Qué orden crea el primer administrador de la app de tareas?",
+          "o": [
+            "flask --app \"app:crear_app\" crear-admin NOMBRE",
+            "pip freeze admin",
+            "python app.py --crear-admin NOMBRE --clave secreta",
+            "sudo ufw allow admin"
+          ],
+          "c": 0,
+          "e": "El comando `crear-admin` pide la clave sin mostrarla. Los demás son órdenes reales de otras herramientas, pero no crean administradores."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Entorno virtual",
+          "r": "Carpeta con su propia copia de Python y sus bibliotecas, separada de otros proyectos."
+        },
+        {
+          "f": "requirements.txt",
+          "r": "Lista de dependencias del proyecto. Con pip install -r se recrea el entorno."
+        },
+        {
+          "f": "Variable de entorno",
+          "r": "Valor de configuración que se pasa al programa sin escribirlo en el código, como TAREAS_CLAVE."
+        },
+        {
+          "f": ".gitignore",
+          "r": "Archivo con patrones que Git no debe seguir, como el entorno o la base de datos."
+        },
+        {
+          "f": "pytest",
+          "r": "Herramienta de pruebas automáticas de Python. Ejecuta test_ funciones y muestra cuáles fallan."
+        },
+        {
+          "f": "Contenedor como root",
+          "r": "Riesgo de dar al contenedor más privilegios de los necesarios; conviene usar un usuario sin privilegios."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Gestor de tareas ampliado con pruebas",
+    "descripcion": "Parte de la carpeta laboratorio/tareas de la plataforma, entiéndela, añade una interfaz web o una función nueva y cubre el cambio con pruebas. Prueba de salida del nivel: app con inicio de sesión, dos roles y dos tablas relacionadas, y explicar seis peticiones en las herramientas del navegador.",
+    "criterios": [
+      "La app arranca con el comando del README en Linux o en Windows y responde solo en 127.0.0.1.",
+      "Las tablas usuarios y tareas están relacionadas por clave foránea, con PRAGMA foreign_keys activado.",
+      "Las contraseñas se guardan solo como hash con werkzeug.security, y ningún secreto está escrito en el código.",
+      "Un usuario no ve ni cambia tareas ajenas, y el rol usuario recibe 403 en las rutas de administración.",
+      "Tu función nueva o interfaz tiene al menos dos pruebas con pytest que fallan antes del cambio y pasan después.",
+      "Explicas seis peticiones de tu app en las herramientas del navegador, con método, ruta, estado y una cabecera."
+    ]
+  }
+}

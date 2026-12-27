@@ -7,8 +7,8 @@
   const { $, h, rico, anunciar, plural, fechaCorta, hoy, barra, mutar, diferir, dialogo } = A;
   const V = A.vistas;
   const deCurso = A.href; // todo enlace interno lleva el curso activo
-  const ICONOS = { escudo: '\u{1F6E1}\uFE0F', charla: '\u{1F4AC}' };
-  const EJEMPLO_BUSQUEDA = { cyber: 'puertos', ingles: 'saludos' };
+  const ICONOS = { escudo: '\u{1F6E1}\uFE0F', charla: '\u{1F4AC}', lupa: '\u{1F50D}' };
+  const EJEMPLO_BUSQUEDA = { cyber: 'puertos', ingles: 'saludos', appsec: 'inyección' };
   const DIAS = [[1, 'Lun'], [2, 'Mar'], [3, 'Mié'], [4, 'Jue'], [5, 'Vie'], [6, 'Sáb'], [0, 'Dom']];
 
   const vista = (clase, ...hijos) => h('div', { class: 'vista ' + clase }, hijos);
@@ -35,7 +35,7 @@
 
   /* ---------- Inicio: selector de cursos ---------- */
   V.inicio = () => vista('inicio', h('h1', null, 'Rutas de estudio'),
-    h('p', null, 'Elige un curso. Cada uno guarda su progreso, sus notas y sus ajustes por separado.'),
+    h('p', null, 'Elige un curso. Cada uno guarda sus notas, sus minutos y sus ajustes por separado; los temas compartidos que termines cuentan en todos.'),
     h('ul', { class: 'cursos' }, A.cursos.map(c => {
       const r = A.resumenDe(c);
       const avance = `${r.hechas} de ${plural(r.total, 'lección', 'lecciones')}`;
@@ -166,10 +166,11 @@
         for (const l of m.lecciones) {
           const ok = L.hecha(e, l.id);
           const es = actual && actual.id === l.id;
+          const marca = A.compartidoCon(l.id).length ? ' · compartida' : '';
           nodos.push(h('li', { class: clases('parada', ok, ok, es) },
             h('a', { href: deCurso('leccion/' + l.id), 'aria-current': es ? 'step' : null }, l.titulo),
-            h('span', { class: 'menor' }, ok ? `Terminada el ${fechaCorta(e.lecciones[l.id].hecha)}`
-              : [es ? 'Siguiente · ' : '', `${l.minutos} min`, cal.fechas[l.id] ? ` · ${fechaCorta(cal.fechas[l.id])}` : ''])));
+            h('span', { class: 'menor' }, ok ? `Terminada el ${fechaCorta(e.lecciones[l.id].hecha)}${marca}`
+              : [es ? 'Siguiente · ' : '', `${l.minutos} min`, marca, cal.fechas[l.id] ? ` · ${fechaCorta(cal.fechas[l.id])}` : ''])));
         }
       }
       const deFase = e.quizzesFase[f.id] || [];
@@ -276,6 +277,8 @@
     const terminada = Boolean(reg.hecha);
     const cal = previstas();
     const crono = L.minutosCrono(e, id);
+    const otros = A.compartidoCon(id);
+    const origen = otros.length && leccion.igual && A.cursos.find(c => c.id === leccion.igual.split(':')[0]);
 
     let controlCrono;
     if (!e.crono) controlCrono = boton('Iniciar cronómetro', () => { A.iniciarCrono(id); A.repintar(); }, 'secundario', { id: 'iniciar-crono' });
@@ -311,6 +314,9 @@
       h('h1', null, leccion.titulo),
       h('p', { class: 'objetivo' }, rico(leccion.objetivo)),
       h('p', { class: 'menor' }, `${leccion.minutos} minutos` + (terminada ? ' · terminada' : cal.fechas[id] ? ` · prevista para el ${fechaCorta(cal.fechas[id])}` : '')),
+      otros.length ? h('p', { class: 'menor' }, `Tema compartido con ${new Intl.ListFormat('es').format(otros)}: al terminarlo aquí también se marca allí.`,
+        // El texto viene del otro curso y sus números de fase son los de allí
+        origen ? ` Si el texto menciona un número de fase, es el de ${origen.titulo}.` : null) : null,
       h('div', { class: 'acciones' }, controlCrono),
       leccion.imagen && infografia(leccion, leccion.titulo),
       resumenTema(modulo),
@@ -666,6 +672,7 @@
     let danadas = [];
     try { danadas = Object.keys(localStorage).filter(k => k.startsWith(A.claveDanada() + '.')); } catch { /* sin acceso */ }
     const curso = A.curso;
+    const vuelven = A.tieneCompartidos() ? ' Los temas compartidos que estén terminados en otro curso volverán a aparecer aquí.' : '';
 
     return vista('lectura', h('h1', null, 'Ajustes'),
       h('section', null, h('h2', null, 'Plan semanal'), formPlan(() => A.repintar())),
@@ -680,9 +687,9 @@
         danadas.length ? h('div', { class: 'acciones' }, boton('Descargar datos dañados apartados', () =>
           descargar(`${curso.id}-danado-${hoy()}.txt`, danadas.map(k => localStorage.getItem(k)).join('\n')))) : null),
       h('section', null, h('h2', null, 'Borrar todo'),
-        h('p', null, `Elimina el progreso, las notas y los ajustes de «${curso.titulo}» en este navegador. Los demás cursos no se tocan. No se puede deshacer.`),
+        h('p', null, `Elimina el progreso, las notas y los ajustes de «${curso.titulo}» en este navegador. El progreso de los demás cursos se conserva.${vuelven} No se puede deshacer.`),
         boton('Borrar todos mis datos', () => dialogo(`¿Borrar tus datos de «${curso.titulo}»?`,
-          h('p', null, 'Se perderán el progreso, las notas y el repaso. Exporta una copia antes si los quieres conservar.'), [
+          h('p', null, 'Se perderán el progreso, las notas y el repaso. Exporta una copia antes si los quieres conservar.' + vuelven), [
             { texto: 'Borrar todo', clase: 'peligro', al: () => {
               try { danadas.forEach(k => localStorage.removeItem(k)); } catch { /* sin acceso */ }
               A.reemplazarEstado(L.estadoInicial(hoy()));

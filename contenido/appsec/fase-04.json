@@ -1,0 +1,2807 @@
+{
+  "id": "f04",
+  "numero": 4,
+  "titulo": "Especialista en apps y apps con IA",
+  "resumen": "Sabrás encontrar fallos avanzados en el servidor, el navegador y la lógica, modelar amenazas y revisar apps con modelos de lenguaje y agentes.",
+  "modulos": [
+    {
+      "id": "f04-m1",
+      "titulo": "Fallos del lado del servidor",
+      "lecciones": [
+        {
+          "id": "f04-m1-l1",
+          "titulo": "SSRF a fondo",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás detectar una falsificación de peticiones del lado del servidor y proteger una función que descarga direcciones escritas por el usuario.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Cuando tu servidor pide lo que otro decide"
+            },
+            {
+              "t": "p",
+              "x": "**SSRF** (Server-Side Request Forgery, falsificación de peticiones del lado del servidor) ocurre cuando la aplicación hace una petición de red a un destino que controla el usuario: vistas previas de enlaces, importaciones desde una dirección o avisos automáticos (webhooks). La causa es que el servidor suele alcanzar sitios que el visitante no: su propia interfaz `127.0.0.1` o la red interna. En el OWASP Top 10:2025 forma parte de A01, control de acceso roto."
+            },
+            {
+              "t": "p",
+              "x": "En la nube existe además el **servicio de metadatos**, una dirección de enlace local (`169.254.169.254` en los grandes proveedores) que entrega datos de la máquina y, según la configuración, credenciales temporales. Exige en tu proveedor la versión protegida de ese servicio (en AWS, IMDSv2) y da al servidor la identidad con menos permisos posible."
+            },
+            {
+              "t": "h",
+              "x": "Qué hay que comprobar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Control",
+                "Por qué hace falta"
+              ],
+              "filas": [
+                [
+                  "Esquema `http` o `https` y puerto esperado",
+                  "Evita protocolos como `file` y puertos de servicios internos"
+                ],
+                [
+                  "Todas las IP que devuelve **DNS** (sistema de nombres de dominio)",
+                  "Un nombre público puede apuntar a una dirección privada"
+                ],
+                [
+                  "Conectar a la IP ya validada",
+                  "Entre comprobar y conectar, la respuesta puede cambiar (**DNS rebinding**)"
+                ],
+                [
+                  "Repetir todo en cada redirección",
+                  "Un destino permitido puede saltar a uno interno"
+                ],
+                [
+                  "Límite de tiempo, tamaño y saltos",
+                  "Frena el abuso de recursos"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Buscar la cadena `localhost` no sirve: una misma dirección se escribe de muchas formas. Valida la IP resuelta con `ipaddress`. Si tu función solo habla con unos pocos servicios, una lista de destinos permitidos es más fuerte."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import http.client\nimport ipaddress\nimport socket\nimport ssl\nfrom urllib.parse import urljoin, urlsplit\nfrom urllib.request import urlopen\n\n# Vulnerable: el servidor pide cualquier dirección que escriba el usuario\ndef descargar_inseguro(url):\n    with urlopen(url, timeout=5) as respuesta:\n        return respuesta.read()\n\n# Corregido: valida el destino, fija la IP y revisa cada redirección\ndef resolver(url):\n    partes = urlsplit(url)\n    if partes.scheme not in (\"http\", \"https\") or not partes.hostname or partes.username is not None:\n        raise ValueError(\"URL no permitida\")\n    puerto = 443 if partes.scheme == \"https\" else 80\n    if partes.port not in (None, puerto):\n        raise ValueError(\"Puerto no permitido\")\n    infos = socket.getaddrinfo(partes.hostname, puerto, type=socket.SOCK_STREAM)\n    ips = [info[4][0] for info in infos]\n    for texto in ips:\n        ip = ipaddress.ip_address(texto)\n        if not ip.is_global or ip.is_multicast or ip in ipaddress.ip_network(\"64:ff9b::/96\"):\n            raise ValueError(\"Destino no permitido\")\n    return partes, ips[0], puerto\n\ndef descargar_seguro(url, maximo=200_000, saltos=3):\n    for _ in range(saltos + 1):\n        partes, ip, puerto = resolver(url)\n        conexion = http.client.HTTPConnection(partes.hostname, puerto)\n        conexion.default_port = puerto\n        conexion.sock = socket.create_connection((ip, puerto), timeout=5)\n        try:\n            if partes.scheme == \"https\":\n                contexto = ssl.create_default_context()\n                conexion.sock = contexto.wrap_socket(conexion.sock, server_hostname=partes.hostname)\n            ruta = (partes.path or \"/\") + (\"?\" + partes.query if partes.query else \"\")\n            conexion.request(\"GET\", ruta)\n            respuesta = conexion.getresponse()\n            if respuesta.status in (301, 302, 303, 307, 308):\n                url = urljoin(url, respuesta.headers.get(\"Location\", \"\"))\n                continue\n            cuerpo = respuesta.read(maximo + 1)\n            if len(cuerpo) > maximo:\n                raise ValueError(\"Respuesta demasiado grande\")\n            return cuerpo\n        finally:\n            conexion.close()\n    raise ValueError(\"Demasiadas redirecciones\")"
+            },
+            {
+              "t": "p",
+              "x": "`descargar_seguro` no deja que la biblioteca vuelva a resolver el nombre: conecta a la IP validada y conserva el nombre para la cabecera `Host` y el certificado. Cada redirección vuelve a pasar por `resolver`. Los 5 segundos se aplican a cada operación de red, no al total."
+            },
+            {
+              "t": "nota",
+              "x": "Para detectarlo, busca llamadas como `urlopen` cuyo argumento nazca en la petición y vigila en los registros destinos privados o de enlace local. Como segunda barrera, limita con el firewall las conexiones salientes."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica solo en tu app `tareas` en `127.0.0.1:5000` y en Web Security Academy. No envíes direcciones de prueba a sitios ajenos."
+            }
+          ],
+          "practica": {
+            "titulo": "Proteger la vista previa de enlaces de tareas",
+            "pasos": [
+              "En la VM `ubuntu`, guarda el código de la lección en `enlaces.py` dentro de tu proyecto `tareas`.",
+              "Escribe pruebas con `pytest` que esperen `ValueError` para `file:///etc/hostname`, una dirección con `127.0.0.1`, otra con `169.254.169.254` y el puerto 5000.",
+              "Sustituye `socket.getaddrinfo` con `monkeypatch` para simular un nombre que resuelve a `192.168.56.10` y comprueba que se rechaza.",
+              "Simula una redirección hacia una dirección interna y confirma que el segundo salto se rechaza.",
+              "Resuelve un laboratorio Apprentice de SSRF en Web Security Academy y anota causa y corrección."
+            ],
+            "comprobacion": "Las pruebas de rechazo pasan y puedes explicar por qué la conexión usa la IP validada en lugar del nombre."
+          },
+          "recursos": [
+            "portswigger-labs",
+            "owasp-cheatsheets",
+            "owasp-top10-2025"
+          ]
+        },
+        {
+          "id": "f04-m1-l2",
+          "titulo": "XXE: entidades externas en XML",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás explicar qué es una entidad externa, comprobar qué analizadores de Python la expanden y leer XML de usuarios de forma segura.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué es una entidad externa"
+            },
+            {
+              "t": "p",
+              "x": "**XML** (Extensible Markup Language, lenguaje de marcado extensible) permite declarar en una **DTD** (Document Type Definition, definición del tipo de documento) abreviaturas llamadas **entidades**. Una entidad externa toma su valor de un archivo o una dirección. **XXE** (XML External Entity, entidad externa de XML) aparece cuando el servidor procesa un documento ajeno y resuelve esas referencias: puede revelar archivos locales o hacer peticiones internas. También llega en formatos basados en XML, como SVG."
+            },
+            {
+              "t": "h",
+              "x": "No todos los analizadores hacen lo mismo"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Analizador",
+                "Entidad externa que apunta a un archivo"
+              ],
+              "filas": [
+                [
+                  "`xml.etree.ElementTree`",
+                  "No la expande: lanza `ParseError`"
+                ],
+                [
+                  "`xml.dom.minidom`",
+                  "No la expande: el contenido queda vacío"
+                ],
+                [
+                  "`xml.sax`",
+                  "No por defecto; sí si activas `feature_external_ges`"
+                ],
+                [
+                  "`lxml` anterior a 5.0",
+                  "Sí, por defecto"
+                ],
+                [
+                  "`lxml` 5.0 a 6.0, `fromstring`",
+                  "No por defecto (`resolve_entities='internal'`)"
+                ],
+                [
+                  "`lxml` 5.0 a 6.0, `iterparse` y `ETCompatXMLParser`",
+                  "Sí por defecto; corregido en 6.1.0"
+                ],
+                [
+                  "`lxml` con `resolve_entities=True`",
+                  "Sí, en cualquier versión"
+                ],
+                [
+                  "`defusedxml`",
+                  "Rechaza el documento"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Depende de la biblioteca, la versión y las opciones. Comprueba la versión con `python -m pip show lxml` y actualiza. Si usas `lxml`, indica `resolve_entities=False` y `no_network=True`; `no_network` impide descargas por red, no la lectura de archivos locales."
+            },
+            {
+              "t": "h",
+              "x": "Código vulnerable y corregido"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from defusedxml.ElementTree import fromstring\nfrom lxml import etree\n\n# Vulnerable: pide expandir todas las entidades, también las que leen archivos\ndef leer_inseguro(datos: bytes):\n    analizador = etree.XMLParser(resolve_entities=True)\n    return etree.fromstring(datos, analizador)\n\n# Corregido: limita el tamaño y rechaza cualquier DTD\ndef leer_seguro(datos: bytes):\n    if len(datos) > 100_000:\n        raise ValueError(\"Archivo demasiado grande\")\n    return fromstring(datos, forbid_dtd=True)\n\ndef titulos(datos: bytes):\n    raiz = leer_seguro(datos)\n    return [t.text.strip() for t in raiz.findall(\"tarea\") if t.text and t.text.strip()]"
+            },
+            {
+              "t": "p",
+              "x": "La versión corregida usa `defusedxml` con `forbid_dtd=True`: una lista de tareas no necesita DTD, así que se rechaza antes de interpretar entidades, incluidas las internas anidadas que agotan memoria. Esta ruta la conecta con tu app:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, abort, jsonify, request, session\n\napp = Flask(__name__)\napp.config[\"MAX_CONTENT_LENGTH\"] = 100_000\n\n@app.post(\"/api/tareas/importar\")\ndef importar():\n    if \"usuario_id\" not in session:\n        abort(401)\n    try:\n        nuevos = titulos(request.get_data())\n    except (ValueError, SyntaxError):\n        abort(400)\n    return jsonify({\"titulos\": nuevos})"
+            },
+            {
+              "t": "nota",
+              "x": "Para detectarlo, localiza todos los puntos que leen XML y revisa biblioteca, versión y opciones. Un `<!DOCTYPE` en un documento de usuario que no lo necesita merece revisión en los registros. Si puedes elegir formato, JSON evita este problema."
+            },
+            {
+              "t": "aviso",
+              "x": "Usa como objetivo un archivo de prueba creado por ti, nunca archivos del sistema ni servicios de terceros."
+            }
+          ],
+          "practica": {
+            "titulo": "Comprobar tus analizadores con un archivo señuelo",
+            "pasos": [
+              "En `ubuntu`, instala `lxml`, `defusedxml`, `flask` y `pytest` en el entorno virtual de `tareas`.",
+              "Crea `senuelo.txt` con una palabra propia y genera desde Python un documento cuya entidad apunte a ese archivo con `pathlib.Path.as_uri()`.",
+              "Pásalo por `xml.etree.ElementTree`, `leer_inseguro` y `leer_seguro`, y anota qué hace cada uno.",
+              "Convierte la observación en pruebas: `leer_seguro` debe lanzar una excepción con él y aceptar un documento normal.",
+              "Resuelve un laboratorio Apprentice de XXE en Web Security Academy."
+            ],
+            "comprobacion": "La palabra del señuelo solo aparece con el analizador inseguro y tu prueba confirma que la versión corregida rechaza el documento."
+          },
+          "recursos": [
+            "portswigger-labs",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f04-m1-l3",
+          "titulo": "Deserialización insegura",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás reconocer formatos que ejecutan código al cargarse y sustituirlos por formatos de datos con validación estricta.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Datos que se convierten en código"
+            },
+            {
+              "t": "p",
+              "x": "**Serializar** es convertir un objeto en bytes o texto para guardarlo o enviarlo; **deserializar** es reconstruirlo. El fallo aparece cuando reconstruyes datos ajenos con un formato capaz de decidir qué funciones llamar. En Python, `pickle` es ese caso: cargar puede ejecutar código arbitrario antes de que puedas revisar el resultado."
+            },
+            {
+              "t": "p",
+              "x": "**YAML** (un formato de texto habitual en configuraciones) tiene el mismo riesgo según cómo lo leas. Con **PyYAML**, `yaml.load` con `Loader=yaml.Loader` o `yaml.unsafe_load` pueden construir objetos de Python. `yaml.safe_load` solo crea tipos simples. Desde PyYAML 6, `yaml.load` exige indicar el `Loader`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Función",
+                "Con datos no confiables",
+                "Alternativa"
+              ],
+              "filas": [
+                [
+                  "`pickle.loads`",
+                  "Nunca",
+                  "JSON con esquema"
+                ],
+                [
+                  "`yaml.load` con `yaml.Loader`",
+                  "Nunca",
+                  "`yaml.safe_load`"
+                ],
+                [
+                  "`yaml.safe_load`",
+                  "Aceptable, con límite de tamaño",
+                  "Validar tipos y claves"
+                ],
+                [
+                  "`json.loads`",
+                  "No construye objetos arbitrarios",
+                  "Validar tipos y claves"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import base64\nimport hashlib\nimport hmac\nimport json\nimport pickle\nimport yaml\n\n# Vulnerable: ambos pueden ejecutar código al cargar datos ajenos\ndef filtros_inseguro(texto_b64):\n    return pickle.loads(base64.b64decode(texto_b64))\n\ndef config_inseguro(texto):\n    return yaml.load(texto, Loader=yaml.Loader)\n\n# Corregido: solo datos simples y esquema explícito\ndef validar_filtros(datos):\n    if not isinstance(datos, dict) or not set(datos) <= {\"hecha\", \"texto\"}:\n        raise ValueError(\"Filtros no válidos\")\n    if not isinstance(datos.get(\"hecha\", False), bool):\n        raise ValueError(\"hecha debe ser verdadero o falso\")\n    if not isinstance(datos.get(\"texto\", \"\"), str):\n        raise ValueError(\"texto debe ser una cadena\")\n    return datos\n\ndef filtros_seguro(texto):\n    return validar_filtros(json.loads(texto))\n\ndef config_seguro(texto):\n    datos = yaml.safe_load(texto)\n    if not isinstance(datos, dict):\n        raise ValueError(\"Se esperaba un mapa de opciones\")\n    return datos"
+            },
+            {
+              "t": "p",
+              "x": "Cambiar de formato no basta: JSON puede traer claves de más o tipos inesperados. Por eso `validar_filtros` exige un diccionario, solo dos claves y un tipo concreto para cada una."
+            },
+            {
+              "t": "h",
+              "x": "Firmar no vuelve seguro el formato"
+            },
+            {
+              "t": "p",
+              "x": "Una firma **HMAC** (código de autenticación de mensajes basado en resumen) demuestra que el contenido lo generó alguien con la clave y no se alteró. No cambia lo que el formato puede hacer: si firmas un `pickle` y la clave se filtra, el atacante vuelve a ejecutar código en tu servidor. Firma datos simples y conserva la validación."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "def firmar(datos: dict, clave: bytes) -> str:\n    cuerpo = base64.urlsafe_b64encode(json.dumps(datos).encode()).decode()\n    marca = hmac.new(clave, cuerpo.encode(), hashlib.sha256).hexdigest()\n    return f\"{cuerpo}.{marca}\"\n\ndef abrir(ficha: str, clave: bytes) -> dict:\n    cuerpo, _, marca = ficha.partition(\".\")\n    esperada = hmac.new(clave, cuerpo.encode(), hashlib.sha256).hexdigest()\n    if not hmac.compare_digest(marca.encode(), esperada.encode()):\n        raise ValueError(\"Firma no válida\")\n    return validar_filtros(json.loads(base64.urlsafe_b64decode(cuerpo)))"
+            },
+            {
+              "t": "nota",
+              "x": "Para detectarlo, busca `pickle`, `yaml.load`, `unsafe_load`, `shelve` y cachés o colas que guarden objetos. Otros lenguajes tienen mecanismos equivalentes. En los registros, vigila errores de deserialización y procesos hijos inesperados."
+            },
+            {
+              "t": "aviso",
+              "x": "Haz las demostraciones solo en pruebas locales y con efectos inocuos, como imprimir un mensaje. Nunca envíes objetos serializados a sistemas ajenos."
+            }
+          ],
+          "practica": {
+            "titulo": "Sustituir pickle y yaml.load en tareas",
+            "pasos": [
+              "En `ubuntu`, instala `pyyaml` en el entorno virtual de `tareas` y guarda el código de la lección en `formatos.py`.",
+              "En una prueba local, define una clase cuyo método `__reduce__` devuelva `(print, ('cargado',))`, serialízala y observa que `pickle.loads` imprime el mensaje.",
+              "Comprueba que `yaml.safe_load` lanza `yaml.constructor.ConstructorError` ante el texto `!!python/tuple [1, 2]`.",
+              "Escribe pruebas para `filtros_seguro` con datos válidos, una clave de más y un tipo erróneo, y para `abrir` con una firma alterada.",
+              "Resuelve un laboratorio Apprentice de deserialización en Web Security Academy y compara su lenguaje con Python."
+            ],
+            "comprobacion": "Has visto que cargar un pickle ejecuta una función y tus pruebas confirman que la versión corregida rechaza datos fuera del esquema."
+          },
+          "recursos": [
+            "portswigger-labs",
+            "owasp-cheatsheets",
+            "owasp-top10-2025"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Una vista previa valida que el nombre resuelve a una IP pública y luego llama a `urlopen` con la misma URL. ¿Qué riesgo queda?",
+          "o": [
+            "Que el certificado caduque entre la validación del nombre y la descarga",
+            "Que al conectar resuelva a otra IP o una redirección lleve a la red interna",
+            "Que la respuesta llegue comprimida y ocupe menos de lo previsto por el límite",
+            "Ninguno, porque el nombre ya quedó comprobado"
+          ],
+          "c": 1,
+          "e": "La biblioteca vuelve a resolver y sigue redirecciones: hay que conectar a la IP validada y revisar cada salto."
+        },
+        {
+          "p": "¿Por qué el servicio de metadatos de la nube es un objetivo habitual de SSRF?",
+          "o": [
+            "Porque puede entregar credenciales temporales a quien lo consulta desde la máquina",
+            "Porque publica el código fuente de todas las aplicaciones del proveedor",
+            "Porque permite a cualquier visitante de internet entrar sin contraseña a la consola de administración",
+            "Porque desactiva el firewall al recibir peticiones"
+          ],
+          "c": 0,
+          "e": "Se alcanza desde la propia máquina y puede devolver credenciales de su identidad."
+        },
+        {
+          "p": "Con `lxml` 4.9, ¿qué hace `etree.fromstring` sin opciones ante una entidad externa a un archivo local?",
+          "o": [
+            "Lanza siempre un error y no lee nada del disco",
+            "Ignora la DTD completa y devuelve un documento vacío sin avisar de nada",
+            "Expande la entidad y el archivo entra en el documento",
+            "Pide confirmación en la consola antes de abrirlo"
+          ],
+          "c": 2,
+          "e": "Antes de la versión 5.0, `resolve_entities` estaba activado por completo."
+        },
+        {
+          "p": "Tu importación XML no necesita DTD. ¿Qué medida es la más directa?",
+          "o": [
+            "Buscar la palabra SYSTEM en el texto y borrarla antes de analizarlo",
+            "Confiar en la extensión del archivo que declara el navegador al subirlo",
+            "Activar `no_network=True` y dejar las demás opciones como estén",
+            "Rechazar toda DTD con `forbid_dtd=True`"
+          ],
+          "c": 3,
+          "e": "Sin DTD no hay declaraciones de entidades; `no_network` no impide leer archivos locales."
+        },
+        {
+          "p": "Alguien propone firmar con HMAC los `pickle` que guarda el navegador. ¿Qué respondes?",
+          "o": [
+            "Basta, porque la firma impide que `pickle` llame a funciones",
+            "Mejor JSON: si la clave se filtra, el pickle firmado ejecuta código",
+            "Es correcto siempre que la clave tenga más de ocho caracteres y sea secreta",
+            "Conviene cambiar la firma por Base64"
+          ],
+          "c": 1,
+          "e": "La firma protege origen e integridad, no cambia lo que el formato puede hacer."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué es SSRF?",
+          "r": "El servidor hace una petición a un destino que controla el usuario y alcanza recursos que este no podría."
+        },
+        {
+          "f": "¿Qué es DNS rebinding?",
+          "r": "Un nombre responde con una IP permitida al validar y con otra al conectar. Se evita conectando a la IP ya validada."
+        },
+        {
+          "f": "¿Qué hacer con las redirecciones en una descarga del servidor?",
+          "r": "No seguirlas de forma automática: validar de nuevo esquema, puerto e IP en cada salto y limitar su número."
+        },
+        {
+          "f": "¿Qué analizadores de Python no expanden entidades externas por defecto?",
+          "r": "`xml.etree`, `minidom` y `xml.sax`. En `lxml` depende de la versión y la función; `defusedxml` rechaza el documento."
+        },
+        {
+          "f": "¿Por qué `pickle.loads` es peligroso con datos ajenos?",
+          "r": "El propio formato puede indicar qué funciones llamar, así que cargar puede ejecutar código."
+        },
+        {
+          "f": "¿Firma válida significa formato seguro?",
+          "r": "No. La firma indica quién generó los datos; el formato sigue pudiendo ejecutar código si la clave se filtra."
+        }
+      ]
+    },
+    {
+      "id": "f04-m2",
+      "titulo": "Navegador, identidad y protocolo",
+      "lecciones": [
+        {
+          "id": "f04-m2-l1",
+          "titulo": "DOM, postMessage y contaminación de prototipos",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás identificar riesgos en la manipulación del DOM, validar mensajes entre ventanas con postMessage y prevenir la contaminación de prototipos en JavaScript.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Riesgos en el cliente moderno"
+            },
+            {
+              "t": "p",
+              "x": "El **DOM** (Document Object Model, modelo de objetos del documento) representa la estructura viva de una página en el navegador. Cuando un script toma datos controlados por el usuario y los inserta en sumideros que interpretan marcado, como `innerHTML`, se produce **XSS** (Cross-Site Scripting, ejecución de secuencias de comandos en sitios cruzados) basado en DOM. Aunque los marcos modernos escapan contenido por defecto, las actualizaciones manuales del árbol de nodos siguen introduciendo errores."
+            },
+            {
+              "t": "p",
+              "x": "Para comunicar ventanas o marcos integrados de distintos orígenes existe la **API** (Interfaz de Programación de Aplicaciones) `postMessage`. El fallo habitual ocurre por dos causas: registrar un escuchador de eventos `message` sin comprobar `event.origin` con exactitud, o enviar información sensible indicando un comodín como origen destino. Sin esa validación, un documento externo puede inyectar datos no confiables en el flujo interno de la interfaz."
+            },
+            {
+              "t": "h",
+              "x": "Contaminación de prototipos en JavaScript"
+            },
+            {
+              "t": "p",
+              "x": "En JavaScript, los objetos heredan propiedades de `Object.prototype`. La **contaminación de prototipos** aparece cuando una función de copia profunda o fusión recursiva asigna propiedades basadas en entradas externas sin filtrar claves reservadas como `__proto__`, `constructor` o `prototype`. Si esas claves modifican el prototipo compartido, el cambio afecta a otros objetos de la aplicación y puede alterar comprobaciones de configuración o alimentar sumideros inseguros del cliente o de Node.js."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Mecanismo",
+                "Causa principal",
+                "Defensa clave"
+              ],
+              "filas": [
+                [
+                  "DOM inseguro",
+                  "Insertar datos externos en sumideros HTML",
+                  "Usar textContent y saneamiento estricto"
+                ],
+                [
+                  "postMessage",
+                  "Omitir la validación exacta de event.origin",
+                  "Lista blanca de orígenes y validación de esquema"
+                ],
+                [
+                  "Contaminación de prototipos",
+                  "Fusión recursiva con claves reservadas",
+                  "Usar Object.create(null) y bloquear claves reservadas"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Son dos problemas distintos. El primer fragmento trata los mensajes entre ventanas: la versión corregida exige el origen exacto, comprueba el tipo y escribe texto plano en lugar de marcado."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "// Vulnerable: acepta cualquier origen y pinta el dato como HTML\nwindow.addEventListener(\"message\", (ev) => {\n  document.getElementById(\"aviso\").innerHTML = ev.data.mensaje;\n});\n\n// Corregido: origen exacto, tipo esperado y texto plano\nconst ORIGEN_CONFIABLE = \"https://panel.example.com\";\nwindow.addEventListener(\"message\", (ev) => {\n  if (ev.origin !== ORIGEN_CONFIABLE || typeof ev.data?.mensaje !== \"string\") return;\n  document.getElementById(\"aviso\").textContent = ev.data.mensaje;\n});"
+            },
+            {
+              "t": "p",
+              "x": "El segundo es la fusión recursiva. `JSON.parse` crea `__proto__` como una propiedad normal; al fusionarla, `destino[\"__proto__\"]` es `Object.prototype` y la función escribe en él. Guarda este archivo y ejecútalo con `node`:"
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "const esObjeto = (v) => typeof v === \"object\" && v !== null;\n\n// Vulnerable: recorre cualquier clave, también __proto__\nfunction fusionarInseguro(destino, origen) {\n  for (const [clave, valor] of Object.entries(origen)) {\n    if (esObjeto(valor) && esObjeto(destino[clave])) fusionarInseguro(destino[clave], valor);\n    else destino[clave] = valor;\n  }\n  return destino;\n}\n\n// Corregido: bloquea claves reservadas y solo desciende en propiedades propias\nconst BLOQUEADAS = new Set([\"__proto__\", \"prototype\", \"constructor\"]);\nfunction fusionarSeguro(destino, origen) {\n  for (const [clave, valor] of Object.entries(origen)) {\n    if (BLOQUEADAS.has(clave)) continue;\n    if (esObjeto(valor) && !Array.isArray(valor)) {\n      if (!Object.hasOwn(destino, clave) || !esObjeto(destino[clave])) destino[clave] = {};\n      fusionarSeguro(destino[clave], valor);\n    } else destino[clave] = valor;\n  }\n  return destino;\n}\n\nconst entrada = JSON.parse('{\"__proto__\": {\"esAdmin\": true}}');\nfusionarInseguro({}, entrada);\nconsole.log({}.esAdmin); // true: todos los objetos lo heredan\ndelete Object.prototype.esAdmin;\nfusionarSeguro({}, entrada);\nconsole.log({}.esAdmin); // undefined"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Prefiere `Map` o `Object.create(null)` cuando almacenes pares clave-valor derivados de entradas externas.",
+                "Aplica `Object.freeze(Object.prototype)` solo si verificas compatibilidad con tus dependencias, y valida siempre el esquema de los mensajes entrantes.",
+                "Audita los escuchadores de eventos en las herramientas de desarrollo del navegador y ejecuta pruebas unitarias sobre funciones de mezcla."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Para detectar estos fallos en revisión de caja gris, inspecciona en las herramientas de desarrollo los escuchadores registrados para `message`, busca asignaciones a `innerHTML` y revisa utilidades de fusión recursiva tanto en el navegador como en paquetes de Node.js."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica estas comprobaciones únicamente en tu app `tareas` en `127.0.0.1:5000`, en OWASP Juice Shop o en laboratorios oficiales de PortSwigger dentro de tu entorno aislado."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar postMessage y fusión de objetos en tareas",
+            "pasos": [
+              "Arranca tu aplicación `tareas` en `127.0.0.1:5000` desde la VM `ubuntu` o `kali` y abre las herramientas de desarrollo del navegador.",
+              "Revisa en la pestaña de código fuente si existen escuchadores del evento `message`, asignaciones a `innerHTML` o utilidades que fusionen objetos JSON.",
+              "Guarda en un módulo local las funciones `fusionarInseguro` y `fusionarSeguro` de la lección.",
+              "Ejecútalo con Node.js 22 y confirma que solo la versión insegura modifica `Object.prototype`.",
+              "Resuelve un ejercicio introductorio de DOM o contaminación de prototipos en los laboratorios de PortSwigger para afianzar la detección."
+            ],
+            "comprobacion": "Tu prueba en Node.js confirma que las claves reservadas son ignoradas sin alterar el prototipo global y el código del cliente valida `event.origin` de forma exacta."
+          },
+          "recursos": [
+            "mdn",
+            "portswigger-labs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f04-m2-l2",
+          "titulo": "OAuth y OpenID Connect",
+          "minutos": 65,
+          "objetivo": "Al terminar podrás diferenciar OAuth 2.0 de OpenID Connect, reconocer fallos frecuentes en sus flujos y aplicar controles como state, PKCE y validación estricta de redirecciones.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Autorización delegada frente a identidad federada"
+            },
+            {
+              "t": "p",
+              "x": "**OAuth 2.0** es un marco de autorización delegada que permite a una aplicación acceder a recursos de un usuario sin conocer su contraseña, utilizando un **token de acceso** con permisos acotados. Por sí solo, OAuth 2.0 no autentica al usuario. Para cubrir la identidad existe **OIDC** (OpenID Connect, capa de identidad sobre OAuth 2.0), que introduce un **ID token** en formato **JWT** (JSON Web Token, token web en formato JSON) firmado por el proveedor."
+            },
+            {
+              "t": "p",
+              "x": "En aplicaciones modernas se recomienda el flujo de código de autorización reforzado con **PKCE** (Proof Key for Code Exchange, prueba de clave para el intercambio de código). El cliente genera un verificador secreto, envía su huella criptográfica al iniciar el flujo y demuestra conocer el verificador original al canjear el código temporal en el servidor. Las prácticas vigentes descartan el flujo implícito por exponer tokens en el navegador."
+            },
+            {
+              "t": "h",
+              "x": "Fallos habituales y controles defensivos"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo habitual",
+                "Riesgo principal",
+                "Control defensivo"
+              ],
+              "filas": [
+                [
+                  "redirect_uri laxa",
+                  "Desvío del código hacia destinos no confiables",
+                  "Comparación exacta sin comodines ni prefijos"
+                ],
+                [
+                  "Ausencia de state",
+                  "Vinculación forzada de sesión mediante CSRF",
+                  "Valor aleatorio único ligado a la sesión"
+                ],
+                [
+                  "Validación incompleta del token",
+                  "Aceptación de tokens alterados o de otra app",
+                  "Verificar firma, iss, aud, exp y nonce"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El parámetro `state` vincula la petición inicial con la respuesta de retorno para evitar **CSRF** (Cross-Site Request Forgery, falsificación de petición en sitios cruzados) durante el inicio de sesión o la vinculación de cuentas. Además, que el **servidor de autorización** compare `redirect_uri` por coincidencia exacta con las registradas impide que variaciones de ruta o subdominios desvíen códigos de autorización."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import base64\nimport hashlib\nimport hmac\nimport secrets\nfrom urllib.parse import urlencode\nfrom flask import Flask, abort, redirect, request, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = secrets.token_hex(32)\nREDIRECT_URI = \"http://127.0.0.1:5000/oauth/callback\"\n\n@app.get(\"/oauth/inicio\")\ndef inicio():\n    datos = {clave: secrets.token_urlsafe(48) for clave in (\"state\", \"nonce\", \"verificador\")}\n    session[\"oauth\"] = datos\n    huella = hashlib.sha256(datos[\"verificador\"].encode()).digest()\n    parametros = {\n        \"response_type\": \"code\", \"client_id\": \"tareas\", \"scope\": \"openid\",\n        \"redirect_uri\": REDIRECT_URI, \"state\": datos[\"state\"], \"nonce\": datos[\"nonce\"],\n        \"code_challenge\": base64.urlsafe_b64encode(huella).rstrip(b\"=\").decode(),\n        \"code_challenge_method\": \"S256\",\n    }\n    return redirect(\"https://id.example.com/authorize?\" + urlencode(parametros))\n\ndef canjear_codigo(codigo, verificador):\n    # Canje SIMULADO: en real es un POST al proveedor con code y code_verifier\n    return {\"code\": codigo, \"code_verifier\": verificador}\n\n# Vulnerable: canjea cualquier retorno, sin state\n@app.get(\"/oauth/callback-inseguro\")\ndef callback_inseguro():\n    return canjear_codigo(request.args.get(\"code\", \"\"), \"\")\n\n# Corregido: state de un solo uso y canje con el verificador\n@app.get(\"/oauth/callback\")\ndef callback():\n    datos = session.pop(\"oauth\", None)\n    recibido = request.args.get(\"state\", \"\")\n    if not datos or not hmac.compare_digest(recibido.encode(), datos[\"state\"].encode()):\n        abort(403)\n    codigo = request.args.get(\"code\", \"\")\n    if not codigo:\n        abort(400)\n    canjear_codigo(codigo, datos[\"verificador\"])\n    # Con un ID token real: verifica firma, iss, aud, exp y nonce == datos[\"nonce\"]\n    return \"Retorno validado (canje simulado)\""
+            },
+            {
+              "t": "p",
+              "x": "La dirección de retorno se valida en el otro lado. El callback no la recibe como parámetro: es el servidor de autorización quien compara la pedida con las registradas para ese cliente, antes de redirigir."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "REGISTRADAS = {\"tareas\": {\"http://127.0.0.1:5000/oauth/callback\"}}\n\n# Vulnerable: comparación por prefijo\ndef redirect_permitida_insegura(cliente, uri):\n    return any(uri.startswith(base) for base in REGISTRADAS.get(cliente, ()))\n\n# Corregido: coincidencia exacta\ndef redirect_permitida(cliente, uri):\n    return uri in REGISTRADAS.get(cliente, ())"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Comprueba con un proxy local que cada intento de inicio de sesión genera un valor `state` impredecible y de un solo uso.",
+                "Verifica que el servidor de autorización rechaza rutas adicionales, parámetros inesperados o subdominios distintos.",
+                "Audita que el servidor comprueba siempre la firma criptográfica del **ID token**, junto con los campos `iss` (emisor), `aud` (audiencia), `exp` (caducidad) y `nonce`."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección de errores en flujos OAuth y OIDC combina la revisión de registros de autenticación, la inspección del intercambio de parámetros en el proxy de laboratorio y pruebas automatizadas que confirmen el rechazo de `state` ausente o alterado."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza pruebas de flujos de identidad exclusivamente en tu aplicación local `tareas` o en los laboratorios autorizados de PortSwigger. Nunca pruebes parámetros de redirección contra proveedores externos reales."
+            }
+          ],
+          "practica": {
+            "titulo": "Probar state, PKCE y redirect_uri en local",
+            "pasos": [
+              "Guarda las rutas del cliente en un módulo de `tareas` y las funciones del servidor de autorización en otro.",
+              "Con el cliente de pruebas de Flask, llama a `/oauth/inicio` y comprueba que la redirección lleva `state`, `nonce`, `code_challenge` y `S256`.",
+              "Escribe pruebas con `pytest`: un `state` ausente, alterado o reutilizado debe dar 403, y uno correcto sin `code`, 400.",
+              "Comprueba que `redirect_permitida` rechaza una ruta añadida al final que `redirect_permitida_insegura` acepta.",
+              "Completa un laboratorio introductorio sobre configuración de OAuth en PortSwigger."
+            ],
+            "comprobacion": "`pytest` confirma que el cliente rechaza retornos con `state` inválido y que la comparación exacta rechaza direcciones no registradas."
+          },
+          "recursos": [
+            "oauth-bcp",
+            "portswigger-labs",
+            "owasp-asvs"
+          ]
+        },
+        {
+          "id": "f04-m2-l3",
+          "titulo": "Caché web y desincronización de peticiones",
+          "minutos": 65,
+          "objetivo": "Al terminar podrás explicar cómo funcionan las cachés intermedias y la desincronización de peticiones HTTP, detectar incoherencias de arquitectura y aplicar encabezados y configuraciones seguras.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Caché web y claves de almacenamiento"
+            },
+            {
+              "t": "p",
+              "x": "Las cachés intermedias y las **CDN** (Content Delivery Network, red de entrega de contenidos) almacenan respuestas para reducir la carga del servidor de origen. Para decidir si dos peticiones reciben la misma respuesta guardada, el proxy calcula una **clave de caché**, formada habitualmente por el método, la cabecera `Host` y la ruta con sus parámetros. Cuando una entrada que queda fuera de esa clave modifica una respuesta almacenable, surge el **envenenamiento de caché**."
+            },
+            {
+              "t": "p",
+              "x": "Un riesgo distinto es el **engaño de caché**, que ocurre cuando el proxy y el servidor interpretan de manera diferente la ruta de un recurso. Si la caché asume por la apariencia de la ruta que una respuesta es un archivo estático público, puede guardar datos privados de un usuario autenticado y servirlos después a otros visitantes. La causa suele ser la falta de directivas explícitas en `Cache-Control`."
+            },
+            {
+              "t": "h",
+              "x": "Desincronización de peticiones HTTP"
+            },
+            {
+              "t": "p",
+              "x": "En arquitecturas con proxy inverso y servidor de origen, las conexiones **HTTP** (Hypertext Transfer Protocol, protocolo de transferencia de hipertexto) se reutilizan para atender varias peticiones seguidas. La **desincronización de peticiones** aparece cuando ambos componentes discrepan sobre dónde termina un mensaje y empieza el siguiente, por ejemplo al combinar de forma ambigua `Content-Length` y `Transfer-Encoding` o al degradar tráfico de HTTP/2 a HTTP/1.1. Esta discrepancia rompe el aislamiento entre peticiones de distintos usuarios."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo de protocolo",
+                "Causa arquitectónica",
+                "Mitigación principal"
+              ],
+              "filas": [
+                [
+                  "Envenenamiento de caché",
+                  "Cabeceras fuera de la clave alteran la respuesta",
+                  "Ignorar cabeceras no estándar o incluirlas en la clave"
+                ],
+                [
+                  "Engaño de caché",
+                  "El proxy guarda rutas privadas por regla de extensión",
+                  "Enviar Cache-Control: no-store, private"
+                ],
+                [
+                  "Desincronización HTTP",
+                  "Delimitación ambigua entre proxy y servidor origen",
+                  "Usar HTTP/2 extremo a extremo y rechazar mensajes ambiguos"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, jsonify, make_response, request\n\napp = Flask(__name__)\nHOST_CONFIABLE = \"tareas.example.com\"\n\n# Vulnerable: confía en cabeceras reenviadas y omite cabeceras de caché\n@app.get(\"/api/perfil-inseguro\")\ndef perfil_inseguro():\n    host_externo = request.headers.get(\"X-Forwarded-Host\", \"127.0.0.1:5000\")\n    return jsonify({\"usuario\": \"ana\", \"perfil\": f\"http://{host_externo}/perfil\"})\n\n# Seguro: usa dominio fijo de configuración y prohíbe el almacenamiento en caché\n@app.get(\"/api/perfil\")\ndef perfil_seguro():\n    respuesta = make_response(\n        jsonify({\"usuario\": \"ana\", \"perfil\": f\"https://{HOST_CONFIABLE}/perfil\"})\n    )\n    respuesta.headers[\"Cache-Control\"] = \"no-store, private\"\n    respuesta.headers[\"Vary\"] = \"Authorization, Cookie\"\n    return respuesta"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Configura `Cache-Control: no-store, private` en toda respuesta que contenga datos personales o específicos de sesión.",
+                "Normaliza y valida el formato de las peticiones en el borde, rechazando con HTTP 400 cualquier mensaje con cabeceras de longitud contradictorias.",
+                "Prioriza **HTTP/2** de extremo a extremo entre el proxy inverso y el servidor de aplicación para evitar ambigüedades de delimitación."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Para detectar problemas de caché y desincronización, revisa cabeceras de diagnóstico del proxy como `X-Cache` en pruebas controladas, audita que las reglas de la CDN excluyan rutas autenticadas y monitoriza registros de errores HTTP 400 en el proxy inverso."
+            },
+            {
+              "t": "aviso",
+              "x": "Las pruebas de caché y delimitación HTTP pueden afectar a usuarios reales en infraestructuras compartidas. Practica exclusivamente en tu app `tareas` local o en laboratorios dedicados de PortSwigger."
+            }
+          ],
+          "practica": {
+            "titulo": "Endurecer cabeceras de caché en rutas privadas de tareas",
+            "pasos": [
+              "Inicia `tareas` en `127.0.0.1:5000` e identifica las rutas autenticadas que devuelven datos propios de cada usuario.",
+              "Añade en Flask un gancho `after_request` que establezca `Cache-Control: no-store, private` en las respuestas de rutas privadas.",
+              "Reemplaza cualquier construcción de enlaces basada en cabeceras reenviadas no confiables por un valor fijo cargado desde la configuración del entorno.",
+              "Ejecuta pruebas con `pytest` que verifiquen la presencia de `Cache-Control` y `Vary`, así como la ausencia de valores inyectados mediante `X-Forwarded-Host`.",
+              "Completa un laboratorio básico de caché web en PortSwigger para comprobar cómo influye la clave de caché en las respuestas."
+            ],
+            "comprobacion": "Las pruebas automatizadas con `pytest` verifican las cabeceras de no almacenamiento y confirman que los enlaces generados ignoran cabeceras reenviadas no confiables."
+          },
+          "recursos": [
+            "portswigger-research",
+            "portswigger-labs",
+            "owasp-wstg"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál es la defensa principal al recibir datos mediante postMessage en el navegador?",
+          "o": [
+            "Aceptar cualquier origen y filtrar el texto después con expresiones regulares complejas.",
+            "Comprobar coincidencia exacta de event.origin y usar textContent.",
+            "Desactivar JavaScript en la ventana principal y usar formularios tradicionales.",
+            "Enviar siempre un asterisco como destino para simplificar la comunicación."
+          ],
+          "c": 1,
+          "e": "Validar la coincidencia exacta de `event.origin` impide procesar mensajes de orígenes no confiables, y `textContent` evita interpretar marcado HTML en el DOM."
+        },
+        {
+          "p": "¿Qué práctica previene eficazmente la contaminación de prototipos al procesar objetos JSON en JavaScript?",
+          "o": [
+            "Convertir todos los datos JSON en cadenas de texto antes de guardarlos en memoria del servidor.",
+            "Usar bucles for...in sin comprobar las propiedades heredadas del objeto recibido.",
+            "Permitir únicamente claves en mayúsculas en todas las peticiones de la aplicación.",
+            "Crear objetos con Object.create(null) y bloquear claves reservadas."
+          ],
+          "c": 3,
+          "e": "Los objetos sin prototipo y el filtrado de claves como `__proto__`, `prototype` y `constructor` evitan alterar `Object.prototype`."
+        },
+        {
+          "p": "¿Qué combinación protege un flujo de código de autorización OAuth 2.0 frente a CSRF e intercepción de códigos?",
+          "o": [
+            "Vincular un valor state aleatorio a la sesión y aplicar PKCE.",
+            "Utilizar el flujo implícito para entregar tokens de acceso directamente en el fragmento de la ruta.",
+            "Permitir que el cliente elija cualquier dirección de retorno dentro del mismo servidor.",
+            "Reutilizar el mismo valor de state para todos los usuarios con el fin de facilitar la depuración."
+          ],
+          "c": 0,
+          "e": "El parámetro `state` protege contra CSRF en el retorno y PKCE asegura que solo el cliente original pueda canjear el código de autorización."
+        },
+        {
+          "p": "¿Qué diferencia clave existe entre OAuth 2.0 y OpenID Connect (OIDC)?",
+          "o": [
+            "OAuth 2.0 sustituye completamente a HTTPS para cifrar el tráfico entre el navegador y el servidor.",
+            "OpenID Connect elimina la necesidad de validar la firma criptográfica o la caducidad de los tokens.",
+            "OAuth 2.0 delega autorización y OpenID Connect añade autenticación con ID token.",
+            "Ambos protocolos almacenan contraseñas en texto claro dentro de cookies accesibles desde scripts."
+          ],
+          "c": 2,
+          "e": "OAuth 2.0 cubre la autorización delegada con tokens de acceso, mientras que OIDC añade la capa de autenticación mediante un ID token firmado."
+        },
+        {
+          "p": "¿Qué medidas reducen el engaño de caché y la desincronización de peticiones HTTP en producción?",
+          "o": [
+            "Permitir que cualquier proxy intermedio almacene las respuestas autenticadas para reducir la latencia.",
+            "Enviar Cache-Control: no-store, private y usar HTTP/2 extremo a extremo.",
+            "Confiar en cabeceras reenviadas no validadas para construir los enlaces internos de la aplicación.",
+            "Aceptar peticiones con dos cabeceras de longitud distintas para mantener compatibilidad histórica."
+          ],
+          "c": 1,
+          "e": "Las directivas `no-store, private` impiden guardar respuestas autenticadas en cachés compartidas y HTTP/2 extremo a extremo evita ambigüedades de delimitación."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué dos comprobaciones mínimas necesita un escuchador postMessage?",
+          "r": "Validar la coincidencia exacta de `event.origin` frente a una lista blanca y comprobar el tipo y contenido de `event.data` antes de usarlo en el DOM."
+        },
+        {
+          "f": "¿Cómo se evita la contaminación de prototipos al fusionar objetos en JavaScript?",
+          "r": "Bloqueando claves reservadas (`__proto__`, `prototype` y `constructor`) y usando estructuras sin prototipo como `Object.create(null)` o `Map`."
+        },
+        {
+          "f": "¿En qué se diferencian OAuth 2.0 y OpenID Connect (OIDC)?",
+          "r": "OAuth 2.0 gestiona la autorización delegada mediante tokens de acceso, mientras que OIDC añade una capa de autenticación con un ID token firmado en formato JWT."
+        },
+        {
+          "f": "¿Qué protege el parámetro state y qué aporta PKCE en OAuth 2.0?",
+          "r": "`state` previene ataques CSRF al ligar el retorno con la sesión del usuario, y PKCE protege el canje del código de autorización frente a intercepciones."
+        },
+        {
+          "f": "¿Cuál es la diferencia entre envenenamiento de caché y engaño de caché?",
+          "r": "El envenenamiento altera una respuesta pública mediante entradas fuera de la clave de caché; el engaño hace que la caché almacene datos privados como si fueran públicos."
+        },
+        {
+          "f": "¿Cuál es la causa raíz de la desincronización de peticiones HTTP y cómo se mitiga?",
+          "r": "Ocurre cuando proxy y servidor discrepan al delimitar mensajes en una conexión reutilizada; se mitiga usando HTTP/2 extremo a extremo y rechazando mensajes ambiguos."
+        }
+      ]
+    },
+    {
+      "id": "f04-m3",
+      "titulo": "Lógica, archivos y plantillas",
+      "lecciones": [
+        {
+          "id": "f04-m3-l1",
+          "titulo": "Lógica de negocio y condiciones de carrera",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás identificar fallos de lógica de negocio y condiciones de carrera, explicar su causa y prevenirlos mediante invariantes y transacciones atómicas.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué falla en la lógica de negocio"
+            },
+            {
+              "t": "p",
+              "x": "Los fallos de **lógica de negocio** ocurren cuando una aplicación procesa peticiones válidas a nivel sintáctico y de sesión, pero rompe las reglas del dominio. Ejemplos habituales son aceptar cantidades negativas, omitir pasos intermedios de un flujo o permitir la reutilización de un recurso de un solo uso."
+            },
+            {
+              "t": "p",
+              "x": "Una **condición de carrera** surge cuando dos o más peticiones concurrentes acceden al mismo recurso compartido sin coordinación. El patrón más frecuente es **TOCTOU** (del inglés, tiempo de comprobación frente a tiempo de uso): el servidor lee un estado, decide que la operación es válida y, antes de escribir el cambio, otra petición lee el mismo estado inicial."
+            },
+            {
+              "t": "h",
+              "x": "Causa, detección y control atómico"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Aspecto",
+                "Fallo de lógica",
+                "Condición de carrera"
+              ],
+              "filas": [
+                [
+                  "Causa",
+                  "Reglas aplicadas solo en cliente o sin validar transiciones",
+                  "Lectura y escritura separadas fuera de una operación atómica"
+                ],
+                [
+                  "Detección",
+                  "Auditoría de estados imposibles y pruebas de flujos incompletos",
+                  "Registros duplicados en operaciones únicas y pruebas concurrentes"
+                ],
+                [
+                  "Corrección",
+                  "Validar invariantes y máquina de estados en el servidor",
+                  "Actualizaciones condicionales atómicas y bloqueos de base de datos"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En **SQLite** (motor de base de datos relacional embebido), validar un cupón con un `SELECT` y actualizarlo después con un `UPDATE` deja una ventana entre ambos pasos. La corrección traslada la condición a una única sentencia `UPDATE` dentro de una transacción y comprueba `rowcount` para confirmar si la fila cambió."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\n# Vulnerable: comprueba y actualiza en pasos separados (TOCTOU)\ndef canjear_cupon_inseguro(conn: sqlite3.Connection, codigo: str) -> bool:\n    fila = conn.execute(\n        \"SELECT usado FROM cupones WHERE codigo = ?\", (codigo,)\n    ).fetchone()\n    if fila and fila[0] == 0:\n        conn.execute(\"UPDATE cupones SET usado = 1 WHERE codigo = ?\", (codigo,))\n        conn.commit()\n        return True\n    return False\n\n# Seguro: actualizacion atomica con condicion en una transaccion\ndef canjear_cupon_seguro(conn: sqlite3.Connection, codigo: str) -> bool:\n    with conn:\n        cur = conn.execute(\n            \"UPDATE cupones SET usado = 1 WHERE codigo = ? AND usado = 0\",\n            (codigo,),\n        )\n        return cur.rowcount == 1"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Define en el servidor las **invariantes** del dominio: rangos permitidos, totales recalculados y orden obligatorio de pasos.",
+                "Usa claves de **idempotencia** (identificadores únicos por operación) en acciones sensibles para ignorar repeticiones.",
+                "Registra identificadores de transacción y alertas cuando un recurso único registre múltiples intentos simultáneos."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En los registros de la app `tareas`, busca respuestas exitosas repetidas sobre el mismo identificador en milisegundos consecutivos para detectar colisiones de concurrencia."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza pruebas de concurrencia únicamente sobre tu copia local de `tareas` en `127.0.0.1:5000` o en entornos autorizados como **Web Security Academy**. Enviar peticiones simultáneas contra servicios ajenos puede provocar denegación de servicio."
+            }
+          ],
+          "practica": {
+            "titulo": "Verificar operaciones atómicas en tu app tareas",
+            "pasos": [
+              "Abre el proyecto `tareas` en la VM `ubuntu` y añade una tabla `cupones(codigo TEXT PRIMARY KEY, usado INTEGER NOT NULL)` en una base de datos de pruebas.",
+              "Implementa tanto `canjear_cupon_inseguro` como `canjear_cupon_seguro` en un módulo auxiliar con Python 3.12.",
+              "Escribe una prueba con `pytest` que ejecute dos llamadas en paralelo sobre el mismo código usando `concurrent.futures.ThreadPoolExecutor` y conexiones independientes.",
+              "Observa que la versión segura garantiza como máximo un `True` incluso bajo acceso simultáneo.",
+              "Añade una comprobación adicional en el servidor para rechazar cantidades menores o iguales a cero en el flujo de creación de tareas o créditos."
+            ],
+            "comprobacion": "La prueba de `pytest` confirma que `canjear_cupon_seguro` solo acepta el primer canje y devuelve `False` en los intentos concurrentes."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "portswigger-labs",
+            "sqlite-docs"
+          ]
+        },
+        {
+          "id": "f04-m3-l2",
+          "titulo": "Rutas y subida de archivos",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás explicar los riesgos de salto de ruta y subida insegura de archivos, detectarlos en el código y aplicar almacenamiento aislado con validación estricta.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Salto de ruta y confianza en nombres externos"
+            },
+            {
+              "t": "p",
+              "x": "El **salto de ruta** aparece cuando una aplicación concatena entrada del usuario con una ruta del sistema de archivos sin normalizarla ni verificar sus límites. Si el parámetro manipula segmentos de directorio, el servidor puede leer o sobrescribir archivos fuera de la carpeta prevista."
+            },
+            {
+              "t": "p",
+              "x": "En la **subida de archivos**, confiar en el nombre original, en la extensión declarada o en la cabecera **MIME** (extensiones multipropósito de correo en Internet) enviada por el navegador abre la puerta a almacenar archivos no deseados o servir contenido activo desde el mismo origen que la aplicación."
+            },
+            {
+              "t": "h",
+              "x": "Causa, detección y defensa por capas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo",
+                "Causa habitual",
+                "Defensa principal"
+              ],
+              "filas": [
+                [
+                  "Salto de ruta",
+                  "Concatenar nombres recibidos sin resolver la ruta real",
+                  "Normalizar con `resolve()` y validar contención con `is_relative_to()`"
+                ],
+                [
+                  "Archivo peligroso",
+                  "Validar solo el tipo MIME o guardar en carpeta ejecutable",
+                  "Lista blanca de extensiones, nombre `UUID` y almacenamiento fuera de la raíz web"
+                ],
+                [
+                  "Consumo excesivo",
+                  "Aceptar cargas sin límite de tamaño",
+                  "Configurar `MAX_CONTENT_LENGTH` en Flask y cuotas por usuario"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La corrección nunca depende de limpiar cadenas a mano. Al guardar un archivo, genera un nombre aleatorio con **UUID** (identificador único universal), valida la extensión contra una lista blanca y almacena el fichero fuera de las carpetas públicas. Al servirlo, resuelve la ruta canónica, verifica que pertenece al directorio base y envía la cabecera de descarga."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from pathlib import Path\nimport uuid\nfrom flask import Flask, abort, send_file\n\napp = Flask(__name__)\napp.config[\"MAX_CONTENT_LENGTH\"] = 2 * 1024 * 1024\nBASE_DIR = Path(\"/srv/tareas/adjuntos\").resolve()\nEXTENSIONES_PERMITIDAS = {\".pdf\", \".png\"}\n\n# Vulnerable: confia en la ruta recibida sin validar limites\n@app.get(\"/adjunto-inseguro/<path:nombre>\")\ndef descargar_inseguro(nombre: str):\n    return send_file(BASE_DIR / nombre)\n\n# Seguro frente a rutas: resuelve, valida el directorio y fuerza descarga.\n# Falta comprobar sesion y que el adjunto pertenece al usuario.\n@app.get(\"/adjunto/<nombre>\")\ndef descargar_seguro(nombre: str):\n    ruta = (BASE_DIR / nombre).resolve()\n    if not ruta.is_relative_to(BASE_DIR) or ruta.suffix.lower() not in EXTENSIONES_PERMITIDAS:\n        abort(400)\n    if not ruta.is_file():\n        abort(404)\n    return send_file(ruta, as_attachment=True)\n\ndef nombre_seguro(extension: str) -> str:\n    ext = extension.lower()\n    if ext not in EXTENSIONES_PERMITIDAS:\n        raise ValueError(\"Extension no permitida\")\n    return f\"{uuid.uuid4().hex}{ext}\""
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Verifica los bytes iniciales (números mágicos) del archivo cuando necesites confirmar que el contenido coincide con el formato permitido.",
+                "Aplica permisos de solo lectura y sin ejecución en el directorio de almacenamiento de la VM `ubuntu`.",
+                "Revisa en los registros de **HTTP** (protocolo de transferencia de hipertexto) aumentos de respuestas `400` o `404` sobre rutas de descarga para detectar sondeos."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "El argumento `as_attachment=True` en `send_file` añade la cabecera `Content-Disposition: attachment` e impide que el navegador renderice el adjunto como documento activo. Esta ruta aún no comprueba que el adjunto pertenezca a quien lo pide: en tu app, guarda el dueño en la base y filtra por `usuario_id`."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica la revisión de descargas y cargas únicamente en tu app `tareas` (`127.0.0.1:5000`) o en **DVWA** (aplicación web intencionadamente vulnerable) en `127.0.0.1:42001` dentro de tu red aislada."
+            }
+          ],
+          "practica": {
+            "titulo": "Asegurar descargas y adjuntos en Flask",
+            "pasos": [
+              "Crea en `ubuntu` una carpeta dedicada para adjuntos de `tareas` fuera del directorio `static` y sin permiso de ejecución.",
+              "Añade la ruta `descargar_seguro` y la función `nombre_seguro` a tu aplicación en `127.0.0.1:5000`.",
+              "Arranca el servidor y solicita un archivo permitido de prueba comprobando con las herramientas del navegador que llega la cabecera `Content-Disposition: attachment`.",
+              "Con `pytest` y el cliente de pruebas de Flask, pide un nombre con barras (la ruta `<nombre>` no las admite: 404) y un `.txt` (400).",
+              "Prueba `informe.PDF` y confirma que la extensión se compara sin distinguir mayúsculas; anota qué falta para validar el dueño."
+            ],
+            "comprobacion": "Las descargas legítimas llegan como adjunto, una extensión no permitida responde `400` y un nombre con barras responde `404`."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "flask-docs",
+            "dvwa"
+          ]
+        },
+        {
+          "id": "f04-m3-l3",
+          "titulo": "Inyección de plantillas y NoSQL",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diferenciar la inyección de plantillas en servidor y la inyección NoSQL, detectar sus patrones inseguros en el código y corregirlos separando datos de estructura.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Cuando los datos se convierten en instrucciones"
+            },
+            {
+              "t": "p",
+              "x": "La **SSTI** (inyección de plantillas en el lado del servidor) aparece cuando una aplicación inserta texto no confiable directamente en la definición de una plantilla antes de compilarla. El motor de plantillas, como Jinja2 en **Flask**, evalúa esa entrada como código de plantilla en lugar de tratarla como texto literal."
+            },
+            {
+              "t": "p",
+              "x": "La inyección **NoSQL** (bases de datos no relacionales) surge cuando una **API** (interfaz de programación de aplicaciones) toma un objeto **JSON** (notación de objetos de JavaScript) del cuerpo de la petición y lo pasa sin validar a un filtro de consulta. Si un campo esperado como texto acepta un objeto con operadores del motor, se altera la lógica de búsqueda o autenticación."
+            },
+            {
+              "t": "h",
+              "x": "Causa, detección y separación estricta"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Vulnerabilidad",
+                "Patrón peligroso",
+                "Corrección clave"
+              ],
+              "filas": [
+                [
+                  "SSTI",
+                  "Construir la plantilla con cadenas concatenadas en `render_template_string`",
+                  "Usar archivos de plantilla estáticos y pasar datos como contexto"
+                ],
+                [
+                  "Inyección NoSQL",
+                  "Insertar campos JSON sin validar tipo en `findOne` o `find`",
+                  "Exigir tipos primitivos, validar esquema y usar comparadores explícitos"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En Flask, el error consiste en mezclar la plantilla y los datos dentro de la misma cadena. Usar `render_template` con un archivo estático mantiene la plantilla fija y activa el escapado automático de Jinja2 sobre las variables de contexto."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, render_template, render_template_string, request\n\napp = Flask(__name__)\n\n# Vulnerable: inserta entrada externa en el codigo de la plantilla\n@app.get(\"/saludo-inseguro\")\ndef saludo_inseguro():\n    nombre = request.args.get(\"nombre\", \"invitado\")\n    plantilla = f\"<h1>Hola {nombre}</h1>\"\n    return render_template_string(plantilla)\n\n# Seguro: plantilla estatica y datos pasados como variable\n@app.get(\"/saludo\")\ndef saludo_seguro():\n    nombre = request.args.get(\"nombre\", \"invitado\")\n    return render_template(\"saludo.html\", nombre=nombre)"
+            },
+            {
+              "t": "p",
+              "x": "En **Node.js 22**, la defensa frente a inyección NoSQL exige validar el tipo exacto de cada parámetro antes de consultar. Comprobar `typeof` y envolver el valor en un operador de igualdad explícito (`$eq`) impide que un objeto sustituya al valor esperado."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "// Vulnerable: confia en cualquier tipo recibido en el cuerpo JSON\nasync function buscarUsuarioInseguro(coleccion, cuerpo) {\n  return coleccion.findOne({ nombre: cuerpo.nombre });\n}\n\n// Seguro: exige cadena simple y aplica igualdad explicita\nasync function buscarUsuarioSeguro(coleccion, cuerpo) {\n  if (typeof cuerpo?.usuario !== \"string\") {\n    throw new TypeError(\"El campo nombre debe ser texto\");\n  }\n  const nombreLimpio = cuerpo.nombre.trim();\n  return coleccion.findOne({ nombre: { $eq: nombreLimpio } });\n}"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Audita el código buscando llamadas a `render_template_string` o compiladores dinámicos de plantillas que reciban entrada de usuario.",
+                "Define esquemas de validación en cada punto de entrada JSON y rechaza claves con operadores o tipos inesperados con estado `400`.",
+                "Registra excepciones de plantilla y errores de validación de tipo como señales tempranas de intentos de manipulación."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "El escapado automático de Jinja2 protege frente a contenido **HTML** (lenguaje de marcado de hipertexto) dentro de variables, pero no puede protegerte si inyectas la entrada antes de compilar la plantilla."
+            },
+            {
+              "t": "aviso",
+              "x": "Revisa estos patrones solo en tu app `tareas`, en pruebas unitarias locales o en laboratorios autorizados como **OWASP Juice Shop** (`127.0.0.1:42000`) y **PortSwigger**."
+            }
+          ],
+          "practica": {
+            "titulo": "Validar plantillas estáticas y tipos JSON en local",
+            "pasos": [
+              "Crea en `tareas` una plantilla estática `templates/saludo.html` que muestre `{{ nombre }}` y conéctala a la ruta `/saludo`.",
+              "Escribe una prueba en `pytest` que envíe una cadena benigna con llaves como texto de prueba y verifique que la respuesta devuelve la cadena literal sin evaluarla.",
+              "Crea en `ubuntu` un archivo `validacion.mjs` para Node.js 22 con `buscarUsuarioSeguro` y una colección simulada en memoria.",
+              "Prueba llamar a `buscarUsuarioSeguro` con una cadena válida y luego con un objeto en lugar de texto.",
+              "Verifica que el caso con objeto lanza `TypeError` antes de invocar `findOne`."
+            ],
+            "comprobacion": "La vista `/saludo` devuelve texto literal sin evaluación dinámica y la función en Node.js 22 rechaza cualquier parámetro que no sea cadena."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "portswigger",
+            "nodejs-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué falla una comprobación de saldo o cupón separada de su actualización cuando llegan dos peticiones a la vez?",
+          "o": [
+            "Porque SQLite rechaza de forma automática cualquier consulta de lectura que se ejecute desde dos hilos distintos en Python.",
+            "Porque ambas peticiones leen el mismo estado inicial antes de que se guarde el cambio.",
+            "Porque el protocolo HTTP impide que un servidor web mantenga conexiones abiertas hacia una base de datos local.",
+            "Porque las transacciones de solo lectura bloquean de forma permanente la tabla completa hasta reiniciar el servicio."
+          ],
+          "c": 1,
+          "e": "En una condición de carrera TOCTOU, ambas peticiones superan la comprobación inicial antes de que la primera confirme la actualización."
+        },
+        {
+          "p": "¿Qué medida previene mejor un fallo de lógica de negocio en un flujo de varios pasos?",
+          "o": [
+            "Ocultar en el navegador los botones de los pasos siguientes mediante hojas de estilo y atributos visuales del formulario.",
+            "Confiar en un campo oculto enviado por el cliente que indica si el paso anterior ya se completó correctamente.",
+            "Registrar únicamente en la consola del navegador el orden en que la persona usuaria pulsa cada enlace de la aplicación.",
+            "Validar las reglas de negocio y el estado previo en el servidor en cada transición."
+          ],
+          "c": 3,
+          "e": "El servidor es la única fuente de autoridad: debe verificar el estado guardado y las invariantes del dominio en cada paso."
+        },
+        {
+          "p": "Al servir o guardar archivos subidos en Flask, ¿qué práctica reduce el riesgo de salto de ruta y ejecución no deseada?",
+          "o": [
+            "Renombrar con UUID, guardar fuera de la carpeta pública y comprobar la ruta resuelta.",
+            "Confiar únicamente en la cabecera MIME que declara el navegador y conservar el nombre original recibido en el formulario.",
+            "Eliminar una sola vez las barras inclinadas del texto recibido y servir el archivo directamente desde el directorio raíz.",
+            "Permitir cualquier extensión siempre que el archivo tenga menos de un megabyte y se almacene junto a las plantillas."
+          ],
+          "c": 0,
+          "e": "Usar nombres aleatorios, aislar el almacenamiento y verificar la contención con `resolve()` e `is_relative_to()` evita accesos fuera de ruta."
+        },
+        {
+          "p": "¿Cuál es la causa directa de una inyección de plantillas en el lado del servidor (SSTI)?",
+          "o": [
+            "Almacenar archivos HTML estáticos dentro de la carpeta templates y pasarles variables simples mediante argumentos con nombre.",
+            "Activar el escapado automático de caracteres HTML en Jinja2 cuando se muestran nombres de usuario en una vista.",
+            "Concatenar entrada no confiable en el texto de la plantilla antes de compilarla.",
+            "Separar la lógica de presentación en archivos distintos y limitar las variables disponibles dentro del contexto de renderizado."
+          ],
+          "c": 2,
+          "e": "Cuando la entrada se integra en la definición de la plantilla antes de compilarla, el motor la interpreta como código en lugar de dato."
+        },
+        {
+          "p": "En una API en Node.js con base de datos NoSQL, ¿qué defensa corta la manipulación de operadores en una consulta?",
+          "o": [
+            "Deserializar cualquier objeto JSON recibido en el cuerpo HTTP y pasarlo sin cambios al filtro principal de búsqueda.",
+            "Exigir tipos primitivos esperados y validar el esquema antes de construir la consulta.",
+            "Sustituir las peticiones GET por peticiones POST para que los parámetros viajen en el cuerpo en lugar de la ruta.",
+            "Ocultar los nombres de las colecciones en el código cliente sin realizar comprobaciones de tipo en el servidor."
+          ],
+          "c": 1,
+          "e": "Validar que cada campo sea del tipo primitivo esperado (por ejemplo `string`) e imponer comparadores explícitos evita operadores inyectados."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué es un fallo TOCTOU en seguridad de aplicaciones?",
+          "r": "Es una condición de carrera donde el estado cambia entre el momento en que se comprueba y el momento en que se usa."
+        },
+        {
+          "f": "¿Cómo se corrige un canje único vulnerable a concurrencia en SQLite?",
+          "r": "Mediante una actualización atómica condicional (`UPDATE ... WHERE usado = 0`) dentro de una transacción, comprobando `rowcount == 1`."
+        },
+        {
+          "f": "¿Por qué no basta con validar la cabecera MIME al subir archivos?",
+          "r": "Porque el cliente puede modificarla; es necesario aplicar lista blanca de extensiones, verificar el contenido real y aislar el almacenamiento."
+        },
+        {
+          "f": "¿Qué dos métodos de `pathlib.Path` ayudan a prevenir el salto de ruta en Python 3.12?",
+          "r": "`resolve()` para obtener la ruta canónica e `is_relative_to(BASE_DIR)` para confirmar que permanece dentro del directorio permitido."
+        },
+        {
+          "f": "¿Qué diferencia existe entre `render_template_string` con entrada concatenada y `render_template`?",
+          "r": "Concatenar entrada en `render_template_string` permite evaluar expresiones del usuario; `render_template` separa la plantilla fija de los datos."
+        },
+        {
+          "f": "¿Cómo se previene la inyección NoSQL en una API JSON con Node.js?",
+          "r": "Validando estrictamente el esquema y el tipo primitivo de cada entrada antes de construir la consulta y usando igualdad explícita (`$eq`)."
+        }
+      ]
+    },
+    {
+      "id": "f04-m4",
+      "titulo": "Revisión de código",
+      "lecciones": [
+        {
+          "id": "f04-m4-l1",
+          "titulo": "Fuentes, sumideros y flujo de datos",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás rastrear datos no confiables desde sus fuentes hasta los sumideros críticos en el código y verificar si los saneadores detienen el fallo.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Fuentes, sumideros y propagación"
+            },
+            {
+              "t": "p",
+              "x": "Revisar código con criterio de seguridad consiste en seguir el recorrido de los datos que la aplicación no controla. Una **fuente** es cualquier entrada externa: parámetros **HTTP** (Hypertext Transfer Protocol, protocolo de transferencia de hipertexto), cabeceras, cookies, cuerpos **JSON** (JavaScript Object Notation, notación de objetos de JavaScript) o valores leídos de la base de datos en fallos de segundo orden. Un **sumidero** es la operación sensible que usa ese dato para consultar registros, abrir archivos, ejecutar comandos o construir respuestas."
+            },
+            {
+              "t": "p",
+              "x": "La **propagación** describe cómo viaja el dato por variables, funciones auxiliares y transformaciones hasta llegar al sumidero. Un **saneador** o validador neutraliza el riesgo antes de ese punto. La **causa** habitual de una inyección es un flujo continuo desde una fuente hasta un sumidero sin una defensa acorde al contexto."
+            },
+            {
+              "t": "h",
+              "x": "Mapa de sumideros frecuentes y defensas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Sumidero",
+                "Ejemplo en código",
+                "Riesgo",
+                "Defensa adecuada"
+              ],
+              "filas": [
+                [
+                  "Consulta SQL",
+                  "conn.execute(consulta)",
+                  "Inyección SQL",
+                  "Parámetros ? o lista blanca en identificadores"
+                ],
+                [
+                  "Archivos",
+                  "open(ruta)",
+                  "Salto de directorio",
+                  "Resolver ruta real y validar directorio base"
+                ],
+                [
+                  "Procesos",
+                  "subprocess.run(cmd, shell=True)",
+                  "Inyección de comandos",
+                  "Evitar shell=True y pasar lista de argumentos"
+                ],
+                [
+                  "Plantillas o HTML",
+                  "render_template_string o innerHTML",
+                  "Inyección de plantillas o código en navegador",
+                  "Plantillas fijas con escape y textContent"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Rastrear de arriba abajo o de abajo arriba"
+            },
+            {
+              "t": "p",
+              "x": "Puedes auditar de **fuente a sumidero** para mapear toda la superficie de ataque de un módulo nuevo, o de **sumidero a fuente** buscando primero llamadas peligrosas y retrocediendo por sus llamadores. Cuando el tiempo es limitado, empezar por los sumideros acelera la **detección** de vulnerabilidades críticas."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n# Vulnerable: request.args llega sin lista blanca al sumidero SQL\ndef listar_inseguro(conn: sqlite3.Connection, orden: str):\n    consulta = f\"SELECT id, titulo FROM tareas ORDER BY {orden}\"\n    return conn.execute(consulta).fetchall()\n\n@app.get(\"/api/tareas/inseguro\")\ndef tareas_inseguro():\n    orden = request.args.get(\"orden\", \"id\")\n    with sqlite3.connect(\"tareas.db\") as conn:\n        filas = listar_inseguro(conn, orden)\n    return jsonify([{\"id\": f[0], \"titulo\": f[1]} for f in filas])\n\n# Seguro: lista blanca fija antes de construir la consulta\nORDENES = {\"id\": \"id ASC\", \"titulo\": \"titulo ASC\", \"reciente\": \"id DESC\"}\n\ndef listar_seguro(conn: sqlite3.Connection, orden: str):\n    clausula = ORDENES.get(orden, \"id ASC\")\n    consulta = f\"SELECT id, titulo FROM tareas ORDER BY {clausula}\"\n    return conn.execute(consulta).fetchall()\n\n@app.get(\"/api/tareas\")\ndef tareas_seguro():\n    orden = request.args.get(\"orden\", \"id\")\n    with sqlite3.connect(\"tareas.db\") as conn:\n        filas = listar_seguro(conn, orden)\n    return jsonify([{\"id\": f[0], \"titulo\": f[1]} for f in filas])"
+            },
+            {
+              "t": "p",
+              "x": "En `tareas_inseguro`, la **causa** es que `orden` nace en `request.args`, pasa a `listar_inseguro` y entra en `ORDER BY`, donde **SQL** (Structured Query Language, lenguaje de consulta estructurado) en SQLite no permite marcadores `?`. La **detección** rastrea el parámetro hacia atrás desde `conn.execute`, con apoyo opcional de **SAST** (Static Application Security Testing, análisis estático de seguridad de aplicaciones) como Semgrep. La **corrección** traduce la entrada mediante la lista blanca `ORDENES` a cadenas estáticas."
+            },
+            {
+              "t": "nota",
+              "x": "Desconfía de listas negras como eliminar comillas o espacios: una decodificación posterior suele anularlas. Prioriza consultas parametrizadas y listas blancas estrictas."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica estas revisiones solo en tu app `tareas` en `127.0.0.1:5000` o en laboratorios locales como DVWA (`127.0.0.1:42001`) y Juice Shop (`127.0.0.1:42000`)."
+            }
+          ],
+          "practica": {
+            "titulo": "Rastrear fuentes y sumideros en tareas",
+            "pasos": [
+              "Abre el código de `tareas` en la máquina virtual `ubuntu` y busca llamadas a `execute`, `open`, `subprocess` y `render_template_string`.",
+              "Selecciona dos rutas que lean `request.args`, `request.form` o `request.get_json` y anota el recorrido de cada variable hasta su sumidero.",
+              "Comprueba si algún identificador dinámico, como un campo de ordenación o un nombre de archivo, se concatena sin lista blanca.",
+              "Aplica la corrección correspondiente y arranca `tareas` en `127.0.0.1:5000`.",
+              "Envía un valor fuera de la lista blanca con `pytest` o `curl` y comprueba que se aplica el valor seguro por defecto."
+            ],
+            "comprobacion": "Tienes documentado el flujo de dos rutas y tu prueba verifica que los valores no permitidos quedan neutralizados."
+          },
+          "recursos": [
+            "owasp-cheatsheets",
+            "semgrep-docs",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f04-m4-l2",
+          "titulo": "Revisar la autorización en el código",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás auditar el control de acceso en el código fuente, detectar rutas sin verificación de propiedad o rol y corregirlas con denegación por defecto.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Por qué el análisis automático no basta"
+            },
+            {
+              "t": "p",
+              "x": "Los fallos de autorización como **BOLA** (Broken Object Level Authorization, autorización rota a nivel de objeto) y **BFLA** (Broken Function Level Authorization, autorización rota a nivel de función) rara vez los detecta un escáner. El analizador ve código válido, pero ignora qué rol puede invocar cada ruta de la **API** (Application Programming Interface, interfaz de programación de aplicaciones) o a quién pertenece cada registro."
+            },
+            {
+              "t": "p",
+              "x": "La **causa** más habitual en el código es confundir **autenticación** (comprobar quién inició sesión) con **autorización** (verificar si tiene permiso sobre esa acción y ese objeto). Basta olvidar un filtro de propietario o un decorador en una ruta nueva para exponer datos ajenos."
+            },
+            {
+              "t": "h",
+              "x": "Matriz de rutas y permisos en el código"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Ruta y método",
+                "Rol requerido",
+                "Propiedad",
+                "Fallo frecuente"
+              ],
+              "filas": [
+                [
+                  "GET /api/tareas",
+                  "usuario",
+                  "Solo propias",
+                  "Consulta sin WHERE usuario_id = ?"
+                ],
+                [
+                  "DELETE /api/tareas/<id>",
+                  "usuario o admin",
+                  "Dueño o admin",
+                  "Borra solo por id sin comprobar dueño"
+                ],
+                [
+                  "GET /api/admin/usuarios",
+                  "admin",
+                  "No aplica",
+                  "Decorador de rol omitido en ruta nueva"
+                ],
+                [
+                  "PATCH /api/tareas/<id>",
+                  "usuario",
+                  "Dueño",
+                  "Confía en usuario_id enviado en el JSON"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Reglas clave al revisar permisos"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Centraliza la sesión y el **RBAC** (Role-Based Access Control, control de acceso basado en roles) en decoradores o middlewares reutilizables.",
+                "Exige **denegación por defecto**: autoriza solo cuando coinciden el rol y la propiedad, nunca bloqueando únicamente a un rol concreto.",
+                "Obtén siempre la identidad desde la sesión del servidor o el token validado, nunca desde el cuerpo ni los parámetros de la petición.",
+                "Audita todos los métodos y rutas auxiliares de exportación, duplicado o borrado en lote, donde suelen omitirse comprobaciones."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from functools import wraps\nimport sqlite3\nfrom flask import Flask, abort, jsonify, session\n\napp = Flask(__name__)\n\n# Vulnerable: comprueba sesion, pero no si la tarea pertenece al usuario\n@app.delete(\"/api/tareas/<int:tarea_id>/inseguro\")\ndef borrar_inseguro(tarea_id: int):\n    if \"usuario_id\" not in session:\n        abort(401)\n    with sqlite3.connect(\"tareas.db\") as conn:\n        conn.execute(\"DELETE FROM tareas WHERE id = ?\", (tarea_id,))\n    return jsonify({\"borrada\": tarea_id})\n\n# Seguro: decorador centralizado y comprobacion de propiedad o rol\ndef requiere_sesion(fn):\n    @wraps(fn)\n    def envuelta(*args, **kwargs):\n        if \"usuario_id\" not in session:\n            abort(401)\n        return fn(*args, **kwargs)\n    return envuelta\n\n@app.delete(\"/api/tareas/<int:tarea_id>\")\n@requiere_sesion\ndef borrar_seguro(tarea_id: int):\n    uid = session[\"usuario_id\"]\n    es_admin = session.get(\"rol\") == \"admin\"\n    with sqlite3.connect(\"tareas.db\") as conn:\n        if es_admin:\n            cur = conn.execute(\"DELETE FROM tareas WHERE id = ?\", (tarea_id,))\n        else:\n            cur = conn.execute(\n                \"DELETE FROM tareas WHERE id = ? AND usuario_id = ?\",\n                (tarea_id, uid),\n            )\n    if cur.rowcount == 0:\n        abort(404)\n    return jsonify({\"borrada\": tarea_id})"
+            },
+            {
+              "t": "p",
+              "x": "En `borrar_inseguro`, la **detección** llega al contrastar la consulta con la matriz de rutas y probar con dos cuentas distintas: el usuario B borra tareas del usuario A. La **corrección** aplica `@requiere_sesion`, añade `AND usuario_id = ?` con el valor de `session` para usuarios estándar y responde `404` si `cur.rowcount == 0` para no revelar si el identificador existe."
+            },
+            {
+              "t": "nota",
+              "x": "Revisa también los bloques `try` y `except` que rodean controles de acceso: si una excepción se ignora y la función continúa, la autorización falla en modo abierto."
+            },
+            {
+              "t": "aviso",
+              "x": "Prueba estos controles únicamente con dos cuentas de laboratorio en tu app `tareas` (`127.0.0.1:5000`) o en Juice Shop (`127.0.0.1:42000`) dentro de tu red aislada."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar el control de acceso de tareas",
+            "pasos": [
+              "Lista todas las rutas de `tareas` en la máquina virtual `ubuntu` junto con su método y decoradores.",
+              "Construye tu matriz de rutas con rol mínimo y propiedad exigida y señala cualquier discrepancia en el código.",
+              "Comprueba que ninguna consulta lea `usuario_id` desde `request.args` o `request.get_json`.",
+              "Corrige las rutas vulnerables añadiendo el filtro por `session` y la comprobación explícita del rol `admin`.",
+              "Añade una prueba negativa en `pytest` con dos cuentas distintas y verifica que el intento ajeno devuelve `403` o `404`."
+            ],
+            "comprobacion": "Todas las rutas aparecen en tu matriz con control coherente y las pruebas negativas con `pytest` confirman el rechazo."
+          },
+          "recursos": [
+            "owasp-asvs",
+            "owasp-api",
+            "pytest"
+          ]
+        },
+        {
+          "id": "f04-m4-l3",
+          "titulo": "Revisar un cambio (pull request)",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás auditar una solicitud de incorporación de cambios con foco en seguridad, analizar el contexto fuera del diff y redactar comentarios claros.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Revisar un cambio sin perder el contexto"
+            },
+            {
+              "t": "p",
+              "x": "Revisar una **PR** (Pull Request, solicitud de incorporación de cambios) antes de fusionarla en `main` evita que los fallos lleguen a producción. Sin embargo, leer solo las líneas añadidas y borradas del `git diff` engaña: un cambio mínimo puede desplazar un decorador de permisos, crear una ruta fuera de un filtro global o reutilizar una función auxiliar que perdió su validación."
+            },
+            {
+              "t": "p",
+              "x": "Por eso la primera regla de **detección** en una PR es ampliar el contexto con `git diff -U15` o abrir el archivo completo para comprobar qué controles rodean al cambio y cómo llaman otras funciones al código modificado."
+            },
+            {
+              "t": "h",
+              "x": "Señales de alto riesgo en un diff"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Zona cambiada",
+                "Qué comprobar",
+                "Riesgo si se omite"
+              ],
+              "filas": [
+                [
+                  "Rutas, decoradores y filtros",
+                  "Autenticación, rol y método HTTP",
+                  "Acceso no autorizado"
+                ],
+                [
+                  "SQL, archivos y comandos",
+                  "Parámetros, listas blancas y rutas",
+                  "Inyección o lectura indebida"
+                ],
+                [
+                  "Dependencias y configuración",
+                  "Paquetes nuevos, cookies y modo debug",
+                  "Suministro o configuración débil"
+                ],
+                [
+                  "Registros y análisis estático",
+                  "Secretos en logs o marcas nosemgrep",
+                  "Fuga de datos o fallos silenciados"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Un cambio real con fallo oculto"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, abort, jsonify, request, session\n\napp = Flask(__name__)\n\n# Vulnerable en la PR: acepta cualquier clave del JSON en SQL dinamico\n@app.patch(\"/api/perfil/inseguro\")\ndef actualizar_inseguro():\n    uid = session.get(\"usuario_id\")\n    if not uid:\n        abort(401)\n    datos = request.get_json(silent=True) or {}\n    columnas = \", \".join(f\"{clave} = ?\" for clave in datos)\n    valores = [*datos.values(), uid]\n    with sqlite3.connect(\"tareas.db\") as conn:\n        conn.execute(f\"UPDATE usuarios SET {columnas} WHERE id = ?\", valores)\n    return jsonify({\"actualizado\": True})\n\n# Correccion sugerida: lista blanca de campos y validacion de tipos\nCAMPOS_PERFIL = {\"nombre\", \"email\"}\n\n@app.patch(\"/api/perfil\")\ndef actualizar_seguro():\n    uid = session.get(\"usuario_id\")\n    if not uid:\n        abort(401)\n    datos = request.get_json(silent=True)\n    if not isinstance(datos, dict):\n        abort(400)\n    cambios = {k: v for k, v in datos.items() if k in CAMPOS_PERFIL and isinstance(v, str)}\n    if not cambios:\n        abort(400)\n    columnas = \", \".join(f\"{clave} = ?\" for clave in cambios)\n    valores = [*cambios.values(), uid]\n    with sqlite3.connect(\"tareas.db\") as conn:\n        conn.execute(f\"UPDATE usuarios SET {columnas} WHERE id = ?\", valores)\n    return jsonify({\"actualizado\": True})"
+            },
+            {
+              "t": "p",
+              "x": "La **causa** en `actualizar_inseguro` es aceptar cualquier clave del **JSON** dentro de la sentencia `UPDATE`: un usuario puede enviar `rol` como `admin` (**asignación masiva**) o manipular el nombre de la clave para inyectar **SQL**. La **corrección** verifica que `datos` sea un diccionario, filtra por `CAMPOS_PERFIL` con valores de texto y devuelve `400` si no hay campos válidos. El ejemplo supone una columna extra: `ALTER TABLE usuarios ADD COLUMN email TEXT;`."
+            },
+            {
+              "t": "h",
+              "x": "Comentarios claros que el equipo aplica"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Señala archivo, línea exacta y el flujo que habilita el fallo, describiendo el código y nunca criticando a quien lo escribió.",
+                "Distingue de forma explícita los comentarios **bloqueantes** de las mejoras opcionales para que el equipo priorice bien.",
+                "Acompaña cada hallazgo con una propuesta mínima de código seguro y solicita una prueba automatizada que evite regresiones."
+              ]
+            },
+            {
+              "t": "aviso",
+              "x": "Ensaya este flujo únicamente en ramas locales de tu repositorio `tareas` o en proyectos propios. No abras pruebas ni revisiones no solicitadas en repositorios ajenos."
+            }
+          ],
+          "practica": {
+            "titulo": "Simular una revisión de seguridad en Git",
+            "pasos": [
+              "En tu copia local de `tareas` en `ubuntu`, crea la rama `prueba-perfil` con `git switch -c prueba-perfil`.",
+              "Añade la ruta `actualizar_inseguro` y confirma el cambio en esa rama.",
+              "Revisa el cambio con `git diff -U15 main...prueba-perfil` para inspeccionar el código junto a su contexto.",
+              "Redacta en tu cuaderno un comentario bloqueante indicando causa, impacto y la corrección con `CAMPOS_PERFIL`.",
+              "Aplica `actualizar_seguro`, añade una prueba con `pytest` que intente enviar el campo `rol` y verifica que no cambia antes de fusionar."
+            ],
+            "comprobacion": "El diff ampliado revela el riesgo, la versión corregida restringe las columnas editables y `pytest` confirma que `rol` permanece intacto."
+          },
+          "recursos": [
+            "git-libro",
+            "github-docs",
+            "owasp-cheatsheets"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Al revisar un repositorio con poco tiempo, ¿por qué suele resultar más eficaz rastrear desde el sumidero hacia la fuente?",
+          "o": [
+            "Porque garantiza encontrar todas las rutas públicas sin leer la configuración del servidor ni los archivos de enrutamiento de la aplicación.",
+            "Porque enfoca el esfuerzo en funciones críticas y permite comprobar rápido si sus argumentos dependen de datos externos.",
+            "Porque sustituye por completo el uso de pruebas automatizadas y evita tener que revisar funciones auxiliares o transformaciones intermedias.",
+            "Porque elimina la necesidad de entender el lenguaje de programación y detecta automáticamente todos los fallos lógicos de negocio."
+          ],
+          "c": 1,
+          "e": "Partir de sumideros sensibles como `conn.execute` u `open` acota la búsqueda a puntos de alto impacto y acelera la verificación del flujo hacia atrás."
+        },
+        {
+          "p": "En Python con SQLite, una consulta recibe el parámetro orden desde request.args para usarlo en ORDER BY. ¿Cuál es la defensa adecuada?",
+          "o": [
+            "Eliminar con replace las comillas simples y el punto y coma antes de insertar la variable directamente en la cadena de la consulta.",
+            "Pasar el nombre de la columna como parámetro con marcador ? para que el motor de SQLite lo escape como un texto seguro en la ordenación.",
+            "Comprobar únicamente que la longitud de la cadena no supere quince caracteres antes de concatenarla en la cláusula final de la consulta.",
+            "Validar el parámetro contra un diccionario de lista blanca que devuelva únicamente cláusulas fijas predefinidas."
+          ],
+          "c": 3,
+          "e": "SQLite no permite enlazar identificadores de columna en `ORDER BY` con marcadores `?`; una lista blanca estricta impide que texto del usuario llegue al SQL."
+        },
+        {
+          "p": "Una ruta DELETE /api/tareas/<id> verifica que exista usuario_id en session, pero ejecuta DELETE FROM tareas WHERE id = ?. ¿Qué fallo introduce?",
+          "o": [
+            "Autorización rota a nivel de objeto (BOLA), porque cualquier usuario autenticado puede borrar tareas ajenas.",
+            "Falsificación de petición del lado del servidor (SSRF), porque el parámetro numérico permite abrir conexiones hacia redes internas privadas.",
+            "Inyección de comandos del sistema operativo, porque el identificador se pasa sin validación previa a un intérprete de consola local.",
+            "Fallo de autenticación de sesión, porque la aplicación no comprueba si el usuario ha iniciado sesión antes de ejecutar la sentencia."
+          ],
+          "c": 0,
+          "e": "Comprobar la sesión solo autentica al usuario; para evitar **BOLA** hay que restringir el borrado al propietario en el `WHERE` o validar el rol `admin`."
+        },
+        {
+          "p": "Al auditar el control de acceso en el código de una API, ¿cuál de estas prácticas refleja un diseño seguro?",
+          "o": [
+            "Leer el campo usuario_id desde el cuerpo JSON de cada petición para ahorrar consultas a la tabla de sesiones activas del servidor.",
+            "Bloquear explícitamente al rol invitado en un condicional y permitir por defecto la operación al resto de roles registrados en el sistema.",
+            "Aplicar denegación por defecto y derivar el usuario y su rol solo de la sesión o token verificado.",
+            "Capturar cualquier excepción del decorador de permisos con un bloque except que deje continuar la función para evitar caídas en producción."
+          ],
+          "c": 2,
+          "e": "La **denegación por defecto** y tomar la identidad solo de fuentes verificadas en el servidor evitan escaladas por roles nuevos, suplantación o fallos en modo abierto."
+        },
+        {
+          "p": "Durante la revisión de seguridad de una pull request, ¿por qué conviene inspeccionar el contexto ampliado con git diff -U15 en lugar de mirar solo las líneas cambiadas?",
+          "o": [
+            "Porque git diff sin opciones oculta por defecto las dependencias nuevas añadidas en archivos de texto plano como requirements.txt.",
+            "Porque permite ver decoradores, validaciones o filtros cercanos que el cambio pudo eludir o debilitar.",
+            "Porque ejecuta automáticamente pruebas unitarias de seguridad y marca con colores las vulnerabilidades críticas antes de la fusión.",
+            "Porque reemplaza por completo la necesidad de revisar las llamadas a la base de datos y las reglas de autorización de los controladores."
+          ],
+          "c": 1,
+          "e": "Muchas regresiones en una PR solo se detectan al ver qué decoradores, filtros o comprobaciones rodean a las líneas modificadas."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué diferencia a una fuente, un sumidero y un saneador en revisión de código?",
+          "r": "La **fuente** introduce datos no confiables, el **sumidero** ejecuta una operación sensible con ellos y el **saneador** valida o neutraliza el dato antes del sumidero."
+        },
+        {
+          "f": "¿Cuándo conviene revisar el código de sumidero a fuente?",
+          "r": "Cuando tienes tiempo limitado y buscas hallazgos críticos: localizas llamadas sensibles como `execute` u `open` y rastreas hacia atrás si dependen de entrada externa."
+        },
+        {
+          "f": "¿Por qué la autenticación en una ruta no evita un fallo BOLA?",
+          "r": "Porque autenticar solo confirma quién es el usuario; evitar **BOLA** exige comprobar también que el recurso pertenece a `session['usuario_id']` o a un rol autorizado."
+        },
+        {
+          "f": "¿Qué significa aplicar denegación por defecto en el control de acceso?",
+          "r": "Rechazar la operación salvo que una regla explícita confirme el rol y la propiedad requeridos, evitando permisos implícitos o bloques `except` que fallen en modo abierto."
+        },
+        {
+          "f": "¿Qué zonas de una pull request requieren prioridad alta en una revisión de seguridad?",
+          "r": "Cambios en rutas, decoradores o permisos, consultas SQL, manejo de archivos, dependencias nuevas, configuración de seguridad y supresiones de alertas como `nosemgrep`."
+        },
+        {
+          "f": "¿Qué elementos debe incluir un comentario de revisión de seguridad eficaz en una PR?",
+          "r": "Línea exacta, causa e impacto concreto, etiqueta clara de **bloqueante** o sugerencia, una corrección mínima propuesta y la petición de una prueba que evite regresiones."
+        }
+      ]
+    },
+    {
+      "id": "f04-m5",
+      "titulo": "Modelado de amenazas",
+      "lecciones": [
+        {
+          "id": "f04-m5-l1",
+          "igual": "cyber:f05-m1-l2"
+        },
+        {
+          "id": "f04-m5-l2",
+          "titulo": "Diagramas de flujo de datos y STRIDE",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás trazar un diagrama de flujo de datos con fronteras de confianza y aplicar STRIDE para identificar amenazas prioritarias en tu aplicación.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué es un diagrama de flujo de datos"
+            },
+            {
+              "t": "p",
+              "x": "Un **DFD** (Data Flow Diagram, diagrama de flujo de datos) representa cómo entra, se procesa y se guarda la información en tu aplicación. Modelar antes de programar o cambiar una función reduce fallos de diseño que luego cuestan más de corregir. Todo diagrama usa cuatro elementos básicos: entidades externas (como el navegador), procesos (tu servidor Flask), almacenes de datos (la base SQLite) y flujos que los conectan. Para seguridad añadimos las **fronteras de confianza**, líneas donde cambia el nivel de privilegio o validación, como entre el navegador y la **API** (Application Programming Interface, interfaz de programación de aplicaciones) de `tareas` en `127.0.0.1:5000`."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "[Navegador] --(HTTP JSON)--> | Frontera web | --> (App Flask tareas) --> [SQLite tareas.db]"
+            },
+            {
+              "t": "p",
+              "x": "Cada vez que un flujo **HTTP** (Hypertext Transfer Protocol, protocolo de transferencia de hipertexto) cruza una frontera de confianza, el servidor debe asumir que los datos pueden llegar manipulados. Así concentras el análisis en los puntos donde la entrada externa alcanza el proceso o el almacén."
+            },
+            {
+              "t": "h",
+              "x": "El marco STRIDE en práctica"
+            },
+            {
+              "t": "p",
+              "x": "**STRIDE** clasifica amenazas en seis categorías: suplantación (**Spoofing**), manipulación (**Tampering**), repudio (**Repudiation**), divulgación de información (**Information Disclosure**), denegación de servicio (**Denial of Service**) y elevación de privilegios (**Elevation of Privilege**). Aplicarlo sobre cada cruce de frontera permite detectar riesgos de diseño de forma ordenada y elegir controles preventivos desde el inicio."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Categoría STRIDE",
+                "Elemento en tareas",
+                "Riesgo y control principal"
+              ],
+              "filas": [
+                [
+                  "Suplantación (Spoofing)",
+                  "Flujo de inicio de sesión",
+                  "Acceso con identidad ajena; exige autenticación sólida y cookies de sesión protegidas"
+                ],
+                [
+                  "Manipulación (Tampering)",
+                  "Peticiones a la API de tareas",
+                  "Alteración de parámetros; valida entradas en servidor y usa consultas parametrizadas"
+                ],
+                [
+                  "Elevación de privilegios (Elevation of Privilege)",
+                  "Proceso Flask con roles",
+                  "Uso indebido de acciones administrativas; verifica el rol del usuario en cada ruta"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Empieza por los flujos más sensibles, como autenticación y permisos, antes de detallar pantallas secundarias.",
+                "Actualiza el diagrama cada vez que añadas un rol nuevo, una integración externa o un almacén de datos.",
+                "Prioriza cada amenaza combinando la exposición real del servicio con el valor del activo afectado."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Herramientas como **OWASP** (Open Worldwide Application Security Project) **Threat Dragon** guardan los diagramas en formato **JSON** (JavaScript Object Notation) dentro del mismo repositorio Git que `tareas`, facilitando su revisión en equipo."
+            },
+            {
+              "t": "aviso",
+              "x": "Un modelo de amenazas solo ayuda si refleja la arquitectura real. Documenta las fronteras y controles que existen hoy en tu código, no los que planeas añadir más adelante."
+            }
+          ],
+          "practica": {
+            "titulo": "Modelar la aplicación tareas con un DFD y STRIDE",
+            "pasos": [
+              "Revisa las rutas principales de tu aplicación `tareas` en la máquina `ubuntu` (inicio de sesión, listado y borrado) y anota qué datos recibe cada una.",
+              "Dibuja el **DFD** identificando el navegador como entidad externa, el servidor Flask en `127.0.0.1:5000` como proceso y `tareas.db` como almacén.",
+              "Traza la frontera de confianza entre el navegador y Flask, marcando cada flujo que la atraviesa.",
+              "Selecciona tres flujos críticos y asigna a cada uno una amenaza de **STRIDE** junto con el control que la mitiga.",
+              "Guarda el diagrama y la tabla en la carpeta de documentación de tu repositorio Git."
+            ],
+            "comprobacion": "Dispones de un diagrama con fronteras de confianza claras y una tabla que vincula tres flujos reales de `tareas` con sus amenazas STRIDE y controles concretos."
+          },
+          "recursos": [
+            "threat-modeling",
+            "threat-dragon",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f04-m5-l3",
+          "titulo": "Casos de abuso y requisitos verificables",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás redactar casos de abuso a partir de un modelo de amenazas y convertirlos en requisitos de seguridad verificables con pruebas automatizadas.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "De la historia de usuario al caso de abuso"
+            },
+            {
+              "t": "p",
+              "x": "Un **caso de abuso** describe cómo un atacante intenta aprovechar una función legítima para comprometer la confidencialidad, integridad o disponibilidad de la aplicación. Mientras una historia de usuario define el comportamiento esperado en `tareas`, el caso de abuso concreta el desvío que el sistema debe impedir."
+            },
+            {
+              "t": "p",
+              "x": "Frente a la historia funcional de que un usuario autenticado borre sus propias tareas, el caso de abuso correspondiente es que altere el identificador enviado al servidor para eliminar tareas de otra cuenta."
+            },
+            {
+              "t": "h",
+              "x": "Requisitos verificables y control en código"
+            },
+            {
+              "t": "p",
+              "x": "Exigencias vagas como que la aplicación sea segura no se pueden comprobar. Un **requisito verificable** define el actor, la condición y la respuesta exacta, siguiendo referencias como **OWASP ASVS** (Application Security Verification Standard, estándar de verificación de seguridad en aplicaciones). Así puedes validar cada defensa automáticamente con **pytest**."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Caso de abuso",
+                "Requisito verificable",
+                "Comprobación"
+              ],
+              "filas": [
+                [
+                  "Borrar tareas ajenas cambiando el identificador",
+                  "Solo el propietario elimina la tarea; otro usuario recibe estado 403",
+                  "Prueba con dos cuentas"
+                ],
+                [
+                  "Enviar títulos enormes para degradar el servicio",
+                  "El título rechaza cadenas vacías o mayores de 120 caracteres con estado 400",
+                  "Prueba de límites"
+                ],
+                [
+                  "Consultar tareas sin sesión activa",
+                  "Toda ruta privada exige sesión válida y devuelve estado 401 sin exponer datos",
+                  "Petición sin cookie"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# Vulnerable: borra por id sin comprobar propiedad\ndef borrar_tarea_insegura(conn, tarea_id):\n    conn.execute(\"DELETE FROM tareas WHERE id = ?\", (tarea_id,))\n    conn.commit()\n    return 200\n\n# Corregido: restringe el borrado al propietario autenticado\ndef borrar_tarea_segura(conn, tarea_id, usuario_id):\n    cur = conn.execute(\n        \"DELETE FROM tareas WHERE id = ? AND usuario_id = ?\",\n        (tarea_id, usuario_id),\n    )\n    conn.commit()\n    return 200 if cur.rowcount == 1 else 403"
+            },
+            {
+              "t": "p",
+              "x": "En la función vulnerable basta conocer el identificador porque la consulta **SQL** (Structured Query Language, lenguaje de consulta estructurado) omite al propietario. La versión corregida vincula el borrado a `usuario_id` y devuelve `403` si ninguna fila propia coincide. En operación, una serie repetida de respuestas `403` sobre distintos identificadores en los registros del servidor ayuda a detectar intentos de enumeración."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Traduce cada amenaza prioritaria de tu modelo en al menos un caso de abuso y un criterio de aceptación medible.",
+                "Añade una prueba negativa en `pytest` que compruebe el rechazo ante accesos no autorizados.",
+                "Evita que las respuestas de error confirmen si un registro perteneciente a otra cuenta existe."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Integrar requisitos verificables en tus pruebas evita regresiones: si un cambio futuro elimina la comprobación de `usuario_id` en `tareas`, la prueba falla de inmediato antes del despliegue."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta las pruebas de casos de abuso únicamente sobre tu instancia local de `tareas` en `127.0.0.1:5000` dentro de tu laboratorio aislado, nunca contra servicios de terceros."
+            }
+          ],
+          "practica": {
+            "titulo": "Convertir un caso de abuso en prueba verificable con pytest",
+            "pasos": [
+              "Elige la operación de borrado o edición de tareas en tu proyecto `tareas` dentro de la máquina `ubuntu`.",
+              "Redacta el caso de abuso (un usuario intenta modificar una tarea ajena) y el requisito verificable con código de estado `403`.",
+              "Comprueba en tu código Flask y `sqlite3` que la consulta exige coincidencia con `usuario_id` del usuario autenticado.",
+              "Crea una prueba en `pytest` con una base de datos de prueba y dos cuentas distintas para validar el acceso permitido y el denegado.",
+              "Ejecuta `pytest` en la terminal y confirma que ambos casos pasan."
+            ],
+            "comprobacion": "La ejecución de `pytest` supera las pruebas demostrando que el propietario borra su tarea con éxito y un segundo usuario recibe `403` sin alterar el registro."
+          },
+          "recursos": [
+            "owasp-asvs",
+            "pytest",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un fallo crítico en una máquina de pruebas aislada en la red 192.168.56.0/24 suele implicar menor riesgo inmediato que un fallo medio en un servidor público. ¿Por qué?",
+          "o": [
+            "Porque la puntuación técnica del catálogo CVE se actualiza automáticamente según la dirección IP del servidor.",
+            "Porque la exposición cambia la probabilidad de explotación y redefine el riesgo real.",
+            "Porque en redes privadas las vulnerabilidades críticas dejan de existir al no haber tráfico de internet.",
+            "Porque los servidores aislados transfieren de forma automática todo su riesgo residual al equipo anfitrión."
+          ],
+          "c": 1,
+          "e": "El riesgo combina probabilidad e impacto; menor exposición reduce la probabilidad inmediata de ataque."
+        },
+        {
+          "p": "¿Qué exige la opción de aceptar un riesgo residual bajo tras evaluar una aplicación?",
+          "o": [
+            "Eliminar por completo el servicio afectado para que la amenaza no pueda volver a producirse nunca.",
+            "Contratar siempre un seguro externo que cubra el coste completo de cualquier incidente de seguridad.",
+            "Ocultar el hallazgo del registro de pruebas mientras no aparezca una alerta activa en el servidor.",
+            "Aprobación formal por escrito y revisión periódica si cambia el contexto."
+          ],
+          "c": 3,
+          "e": "Aceptar un riesgo nunca equivale a olvidarlo: requiere constancia escrita y revisiones periódicas."
+        },
+        {
+          "p": "¿Por qué se marcan las fronteras de confianza en un diagrama de flujo de datos?",
+          "o": [
+            "Para señalar dónde cambia el nivel de privilegio o validación.",
+            "Para sustituir las pruebas automatizadas del servidor por documentación visual del proyecto.",
+            "Para listar todas las librerías instaladas en Python antes de desplegar la base de datos.",
+            "Para medir la velocidad exacta de respuesta de cada consulta SQL dentro de la aplicación."
+          ],
+          "c": 0,
+          "e": "Las fronteras de confianza concentran el análisis en los puntos donde entran datos no confiables."
+        },
+        {
+          "p": "En la aplicación tareas, un usuario normal logra ejecutar una acción reservada a administradores. ¿Qué categoría de STRIDE describe mejor esta amenaza?",
+          "o": [
+            "Repudio, porque el usuario intenta ocultar la fecha y hora exacta en que envió la petición.",
+            "Denegación de servicio, porque la base de datos SQLite deja de aceptar nuevas conexiones válidas.",
+            "Elevación de privilegios, al obtener permisos superiores a su rol.",
+            "Suplantación, porque el navegador modifica las tablas locales sin enviar ninguna petición HTTP."
+          ],
+          "c": 2,
+          "e": "Ejecutar funciones de un rol superior sin autorización corresponde a elevación de privilegios."
+        },
+        {
+          "p": "¿Cuál de estas opciones formula mejor un requisito de seguridad verificable para el borrado de tareas?",
+          "o": [
+            "El módulo de borrado debe implementarse siguiendo buenas prácticas modernas y ser completamente seguro.",
+            "Solo el propietario puede borrar su tarea; otro usuario recibe estado 403.",
+            "La aplicación intentará evitar en la medida de lo posible que se eliminen registros sin autorización.",
+            "El equipo revisará ocasionalmente los registros manuales para comprobar si faltan tareas importantes."
+          ],
+          "c": 1,
+          "e": "Un requisito verificable define una condición exacta y un resultado observable comprobable con pytest."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Diferencia entre vulnerabilidad, amenaza y riesgo",
+          "r": "La vulnerabilidad es la debilidad, la amenaza es quien o qué puede aprovecharla y el riesgo combina probabilidad e impacto sobre el activo."
+        },
+        {
+          "f": "Las cuatro respuestas ante el riesgo",
+          "r": "Mitigar (reducir probabilidad o impacto), evitar (retirar el servicio), transferir (delegar impacto) y aceptar (asumir por escrito con revisión periódica)."
+        },
+        {
+          "f": "¿Qué es una frontera de confianza en un DFD?",
+          "r": "El límite donde cambia el nivel de privilegio o validación entre elementos, punto prioritario para revisar entradas y controles."
+        },
+        {
+          "f": "¿Qué significan las siglas STRIDE?",
+          "r": "Suplantación (Spoofing), Manipulación (Tampering), Repudio (Repudiation), Divulgación (Information Disclosure), Denegación de servicio (Denial of Service) y Elevación de privilegios (Elevation of Privilege)."
+        },
+        {
+          "f": "¿Qué es un caso de abuso?",
+          "r": "El inverso de una historia de usuario: describe cómo un atacante intenta usar mal una función para comprometer confidencialidad, integridad o disponibilidad."
+        },
+        {
+          "f": "¿Qué hace verificable a un requisito de seguridad?",
+          "r": "Definir actor, condición exacta y respuesta observable (como un estado 403), de modo que pueda comprobarse con pruebas automatizadas."
+        }
+      ]
+    },
+    {
+      "id": "f04-m6",
+      "igual": "cyber:f05-m5"
+    },
+    {
+      "id": "f04-m7",
+      "titulo": "Apps con LLM y RAG",
+      "lecciones": [
+        {
+          "id": "f04-m7-l1",
+          "titulo": "El OWASP Top 10 para LLM (2026) en una app real",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás mapear los riesgos del OWASP Top 10 para LLM en una app web real y priorizar controles defensivos.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Más allá del modelo: toda la aplicación"
+            },
+            {
+              "t": "p",
+              "x": "Al sumar un **LLM** (Large Language Model, modelo grande de lenguaje) a una app como `tareas` en `127.0.0.1:5000`, la frontera de seguridad cambia. En una web clásica separas código y datos; en un modelo de lenguaje, las instrucciones del sistema, la entrada del usuario y el contexto recuperado viajan en el mismo texto. La lista **OWASP** (Open Worldwide Application Security Project, Proyecto Abierto de Seguridad en Aplicaciones Web) Top 10 para LLM (2026) ordena estos riesgos sobre la app completa."
+            },
+            {
+              "t": "h",
+              "x": "Los diez riesgos"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo (nombre oficial)",
+                "Traducción",
+                "Control principal"
+              ],
+              "filas": [
+                [
+                  "LLM01 Prompt Injection",
+                  "Inyección de instrucciones",
+                  "Decidir permisos en el servidor"
+                ],
+                [
+                  "LLM02 Sensitive Information Disclosure",
+                  "Divulgación de información sensible",
+                  "Filtrar por sesión antes del prompt"
+                ],
+                [
+                  "LLM03 Excessive Agency",
+                  "Agencia excesiva",
+                  "Pocas herramientas y confirmación humana"
+                ],
+                [
+                  "LLM04 Supply Chain",
+                  "Cadena de suministro",
+                  "Verificar modelos y dependencias"
+                ],
+                [
+                  "LLM05 Data and Model Poisoning",
+                  "Envenenamiento de datos y modelos",
+                  "Controlar el origen de los datos"
+                ],
+                [
+                  "LLM06 Unbounded Consumption",
+                  "Consumo sin límites",
+                  "Cuotas, longitud y máximo de tokens"
+                ],
+                [
+                  "LLM07 Misinformation",
+                  "Información errónea",
+                  "Citar fuentes y revisar lo crítico"
+                ],
+                [
+                  "LLM08 Hidden Context Exposure",
+                  "Exposición del contexto oculto",
+                  "Sin secretos ni permisos en el contexto"
+                ],
+                [
+                  "LLM09 Vector and Embedding Weaknesses",
+                  "Debilidades en vectores y embeddings",
+                  "Permisos antes de recuperar"
+                ],
+                [
+                  "LLM10 Improper Output Handling",
+                  "Manejo inseguro de la salida",
+                  "Validar, codificar y parametrizar"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "En `tareas` empieza por LLM01, LLM02, LLM06 y LLM10. Para LLM08, asume que el mensaje de sistema y el contexto pueden quedar expuestos: guía el tono, pero jamás sustituye a la autenticación. La agencia excesiva se trata en el siguiente módulo."
+            },
+            {
+              "t": "h",
+              "x": "Asistente vulnerable frente a versión acotada"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, request, jsonify, session\nimport sqlite3\n\napp = Flask(__name__)\n\ndef llamar_llm(mensajes, max_tokens=120):\n    return \"Resumen simulado.\"\n\n# Vulnerable: sin sesión, sin límite y con secreto en el prompt\n@app.post(\"/api/asistente/vulnerable\")\ndef asistente_vulnerable():\n    q = (request.get_json(silent=True) or {}).get(\"consulta\", \"\")\n    conn = sqlite3.connect(\"tareas.db\")\n    filas = conn.execute(\"SELECT titulo FROM tareas\").fetchall()\n    conn.close()\n    prompt = f\"Clave: demo. Tareas: {filas}. Pregunta: {q}\"\n    return jsonify({\"respuesta\": llamar_llm([{\"role\": \"user\", \"content\": prompt}])})\n\n# Corregido: autentica, filtra por usuario y acota la entrada\n@app.post(\"/api/asistente\")\ndef asistente_seguro():\n    uid = session.get(\"usuario_id\")\n    if not uid:\n        return jsonify({\"error\": \"No autenticado\"}), 401\n    q = str((request.get_json(silent=True) or {}).get(\"consulta\", \"\"))[:400]\n    conn = sqlite3.connect(\"tareas.db\")\n    filas = conn.execute(\n        \"SELECT titulo FROM tareas WHERE usuario_id = ? LIMIT 20\", (uid,)\n    ).fetchall()\n    conn.close()\n    mensajes = [\n        {\"role\": \"system\", \"content\": \"Resume solo las tareas dadas.\"},\n        {\"role\": \"user\", \"content\": f\"Tareas: {filas}\\nConsulta: {q}\"},\n    ]\n    return jsonify({\"respuesta\": llamar_llm(mensajes, max_tokens=120)})"
+            },
+            {
+              "t": "p",
+              "x": "En el código vulnerable, cualquier visitante lee tareas ajenas, envía textos sin límite y expone un secreto en el prompt. La detección revisa peticiones sin sesión o tamaños anómalos; la corrección autentica, filtra por `usuario_id` y recorta la entrada."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Registra `usuario_id`, longitud de entrada, latencia y estado **HTTP** (Hypertext Transfer Protocol, protocolo de transferencia de hipertexto) sin guardar texto privado.",
+                "Aplica límites de frecuencia (**rate limiting**) por usuario y topes de `max_tokens` para frenar agotamiento de recursos.",
+                "Ejecuta toda comprobación de permisos en Flask y SQLite; el modelo solo redacta sobre datos autorizados."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "El marco **NIST AI RMF** (AI Risk Management Framework, marco de gestión de riesgos de inteligencia artificial) complementa al OWASP Top 10 al estructurar gobernanza, métricas y pruebas repetibles."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica únicamente contra tu instancia local de `tareas` en `127.0.0.1:5000` dentro de la VM `ubuntu` o `kali`, nunca sobre servicios de terceros."
+            }
+          ],
+          "practica": {
+            "titulo": "Mapear riesgos de un asistente en tareas",
+            "pasos": [
+              "Arranca `tareas` en `127.0.0.1:5000` dentro de la VM `ubuntu` y añade las rutas del asistente usando `llamar_llm` como simulador local.",
+              "Traza el flujo desde la petición hasta SQLite y asocia al menos cuatro riesgos del OWASP Top 10 para LLM.",
+              "Prueba una petición sin sesión y con una consulta larga en ambas rutas para observar la diferencia.",
+              "Escribe una prueba con `pytest` que verifique el código `401` sin sesión y el recorte de entrada."
+            ],
+            "comprobacion": "Tu mapa ubica cada riesgo y `pytest` confirma sesión obligatoria y entrada acotada."
+          },
+          "recursos": [
+            "owasp-llm-2026",
+            "owasp-llm",
+            "nist-ai-rmf"
+          ]
+        },
+        {
+          "id": "f04-m7-l2",
+          "titulo": "Inyección de instrucciones y salida insegura",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás distinguir inyecciones directas e indirectas, detectar salidas inseguras del modelo y aplicar validaciones deterministas en servidor y navegador.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Inyección directa e indirecta de instrucciones"
+            },
+            {
+              "t": "p",
+              "x": "La **inyección de instrucciones** (prompt injection) ocurre porque el **LLM** (Large Language Model, modelo grande de lenguaje) procesa órdenes del sistema y texto externo en el mismo flujo, sin frontera técnica entre código y datos. Es **directa** cuando el usuario intenta redefinir reglas desde su propia consulta, e **indirecta** cuando una instrucción oculta llega incrustada en una nota compartida o documento que el modelo resume."
+            },
+            {
+              "t": "p",
+              "x": "El **manejo inseguro de la salida** aparece cuando tu aplicación confía en la respuesta del modelo y la pasa sin control a un sumidero peligroso. Insertarla con `innerHTML` en el navegador habilita **XSS** (Cross-Site Scripting, ejecución de secuencias de comandos en sitios cruzados); concatenarla en **SQL** (Structured Query Language, lenguaje de consulta estructurado) abre una inyección clásica en la base de datos."
+            },
+            {
+              "t": "h",
+              "x": "Causa, detección y corrección"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Vector",
+                "Causa raíz",
+                "Detección",
+                "Corrección"
+              ],
+              "filas": [
+                [
+                  "Inyección directa",
+                  "Confiar al prompt la seguridad",
+                  "Pruebas con casos adversos y logs",
+                  "Aplicar reglas y permisos en servidor"
+                ],
+                [
+                  "Inyección indirecta",
+                  "Mezclar datos externos sin aislar",
+                  "Respuestas con formato o enlaces anómalos",
+                  "Delimitar contexto y no disparar acciones"
+                ],
+                [
+                  "Salida hacia HTML",
+                  "Usar innerHTML con respuesta del modelo",
+                  "Inspección del DOM en navegador",
+                  "textContent o plantilla con escape, y CSP"
+                ],
+                [
+                  "Salida hacia SQL",
+                  "Concatenar texto del modelo en consultas",
+                  "Revisión de flujo hacia execute",
+                  "Validar JSON, lista blanca y parámetros"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Código vulnerable y corregido en tareas"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import json\nimport sqlite3\nfrom flask import jsonify\n\nESTADOS = {\"pendiente\", \"en_progreso\", \"hecha\"}\n\n# Vulnerable: confía en la salida del modelo para SQL y HTML\ndef buscar_vulnerable(conn: sqlite3.Connection, salida_llm: str) -> str:\n    sql = f\"SELECT titulo FROM tareas WHERE estado = '{salida_llm}'\"\n    filas = conn.execute(sql).fetchall()\n    return f\"<p>Estado {salida_llm}: {len(filas)}</p>\"\n\n# Corregido: exige JSON, lista blanca, SQL parametrizado y datos sin codificar\ndef buscar_segura(conn: sqlite3.Connection, salida_llm: str, usuario_id: int):\n    try:\n        estado = json.loads(salida_llm).get(\"estado\")\n    except (json.JSONDecodeError, AttributeError, TypeError):\n        return jsonify({\"error\": \"Salida inválida\"}), 400\n    if not isinstance(estado, str) or estado not in ESTADOS:\n        return jsonify({\"error\": \"Estado no permitido\"}), 400\n    filas = conn.execute(\n        \"SELECT titulo FROM tareas WHERE usuario_id = ? AND estado = ?\",\n        (usuario_id, estado),\n    ).fetchall()\n    # Sin escape aquí: el cliente lo pinta con textContent\n    texto = f\"Estado {estado}: {len(filas)} tareas\"\n    return jsonify({\"resumen\": texto, \"tareas\": [f[0] for f in filas]})"
+            },
+            {
+              "t": "p",
+              "x": "Pedirle al modelo en texto que ignore órdenes maliciosas ayuda contra errores casuales, pero no ofrece garantía real. La defensa sólida valida el contrato de salida con **JSON** (JavaScript Object Notation, notación de objetos JavaScript) y listas blancas antes de tocar la base de datos, y codifica el texto una sola vez, en el punto de salida: el JSON viaja tal cual y `textContent` lo muestra literal. Escapar antes mostraría `&lt;` en pantalla. El ejemplo usa una columna extra: `ALTER TABLE tareas ADD COLUMN estado TEXT NOT NULL DEFAULT 'pendiente';`."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Registra cada fallo de análisis JSON o estado rechazado para detectar intentos de manipulación del asistente.",
+                "En el cliente de `tareas`, pinta las respuestas con `textContent` y activa **CSP** (Content Security Policy, política de seguridad de contenido).",
+                "Mantén pruebas de regresión en `pytest` con cadenas benignas que incluyan caracteres especiales y formatos inesperados."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Trata la salida de cualquier LLM con la misma desconfianza que un parámetro enviado por un navegador externo."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta estas comprobaciones únicamente en tu app `tareas` en `127.0.0.1:5000` o en laboratorios autorizados. Nunca pruebes inyecciones contra asistentes públicos."
+            }
+          ],
+          "practica": {
+            "titulo": "Frenar una salida insegura en tareas",
+            "pasos": [
+              "Añade en tu instancia local de `tareas` en `127.0.0.1:5000` un simulador que devuelva cadenas controladas como salida del modelo.",
+              "Crea una tarea pendiente con el título benigno `<marca>` y haz que el simulador devuelva un estado fuera de catálogo para comparar ambas funciones.",
+              "Haz que devuelva `{\"estado\": \"pendiente\"}` a `buscar_segura` y pinta los títulos en el navegador con `textContent`.",
+              "Ejecuta una prueba en `pytest` que valide el rechazo `400` ante JSON roto o estados no permitidos."
+            ],
+            "comprobacion": "Las salidas malformadas devuelven `400`, `<marca>` se ve literal y solo aparecen tareas del usuario autenticado."
+          },
+          "recursos": [
+            "owasp-llm-2026",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f04-m7-l3",
+          "titulo": "RAG: permisos, embeddings y fuga de datos",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás diseñar una recuperación RAG con filtrado previo de permisos, proteger embeddings y detectar fugas de datos entre usuarios.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Cómo funciona RAG y por qué filtra datos"
+            },
+            {
+              "t": "p",
+              "x": "En una arquitectura **RAG** (Retrieval-Augmented Generation, generación aumentada por recuperación), la aplicación divide documentos en fragmentos, calcula sus **embeddings** (vectores numéricos de significado) y recupera los más cercanos a la pregunta para dar contexto al modelo. El fallo más común consiste en indexar documentos de todos los usuarios en un almacén compartido sin trasladar sus **ACL** (Access Control Lists, listas de control de acceso)."
+            },
+            {
+              "t": "p",
+              "x": "Sin ese control nacen tres riesgos claros: **fuga entre usuarios o roles** al recuperar fragmentos privados, **envenenamiento del índice** cuando una nota editable introduce instrucciones engañosas para otros lectores, y exposición de **PII** (Personally Identifiable Information, información personal identificable) dentro de metadatos, cachés o respaldos vectoriales."
+            },
+            {
+              "t": "h",
+              "x": "Filtrado previo frente a filtrado posterior"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estrategia",
+                "Funcionamiento",
+                "Riesgo principal",
+                "Recomendación"
+              ],
+              "filas": [
+                [
+                  "Sin filtro",
+                  "Busca los k vecinos en todo el índice",
+                  "Fuga directa entre cuentas",
+                  "Prohibida en apps multiusuario"
+                ],
+                [
+                  "Filtrado posterior",
+                  "Recupera k fragmentos y descarta los prohibidos",
+                  "Respuestas vacías o fugas por error de orden",
+                  "No usar como control único"
+                ],
+                [
+                  "Filtrado previo",
+                  "Filtra por usuario_id y rol antes de puntuar",
+                  "Desfase si no sincronizas borrados",
+                  "Estándar recomendado en SQLite y vectores"
+                ],
+                [
+                  "Índice por cliente",
+                  "Tabla o colección aislada por organización",
+                  "Mayor coste operativo de mantenimiento",
+                  "Ideal en entornos multicliente estrictos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Recuperación vulnerable y segura en Python"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import json\nimport math\nimport sqlite3\n\ndef coseno(a: list[float], b: list[float]) -> float:\n    num = sum(x * y for x, y in zip(a, b))\n    den = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))\n    return num / den if den else 0.0\n\n# Vulnerable: puntúa todos los fragmentos sin revisar permisos\ndef recuperar_vulnerable(conn: sqlite3.Connection, vec_q: list[float], k: int = 3):\n    filas = conn.execute(\"SELECT texto, vector FROM fragmentos\").fetchall()\n    orden = sorted(((coseno(vec_q, json.loads(v)), t) for t, v in filas), reverse=True)\n    return [t for _, t in orden[:k]]\n\n# Corregido: filtra por dueño y rol permitido antes de calcular similitud\ndef recuperar_seguro(conn: sqlite3.Connection, vec_q: list[float], uid: int, rol: str, k: int = 3):\n    roles = (\"usuario\", \"admin\") if rol == \"admin\" else (\"usuario\",)\n    marcas = \",\".join(\"?\" for _ in roles)\n    sql = (\n        f\"SELECT id, origen, texto, vector FROM fragmentos \"\n        f\"WHERE (usuario_id = ? OR compartido = 1) AND rol_minimo IN ({marcas})\"\n    )\n    filas = conn.execute(sql, (uid, *roles)).fetchall()\n    orden = sorted(\n        ((coseno(vec_q, json.loads(v)), fid, ori, t) for fid, ori, t, v in filas),\n        reverse=True,\n    )\n    return [{\"id\": fid, \"origen\": ori, \"texto\": t} for _, fid, ori, t in orden[:k]]"
+            },
+            {
+              "t": "p",
+              "x": "La causa del fallo es separar la base de datos transaccional del índice de búsqueda sin replicar las reglas de acceso. Para detectarlo, registra el `id` de cada fragmento recuperado junto al `usuario_id` que consultó y alerta si un rol básico coincide con documentos restringidos."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Sincroniza borrados y revocaciones de permisos para que ningún fragmento obsoleto permanezca en el índice.",
+                "Depura secretos y PII antes de generar embeddings y cifra los respaldos vectoriales con el mismo rigor que SQLite.",
+                "Etiqueta el `origen` de cada fragmento para distinguir documentos verificados de notas editables y mitigar envenenamiento."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Un embedding no es un cifrado irreversible: los vectores pueden reconstruir información aproximada y sus metadatos suelen contener texto en claro."
+            },
+            {
+              "t": "aviso",
+              "x": "Prueba el aislamiento entre roles únicamente con cuentas ficticias de `usuario` y `admin` en tu copia local de `tareas` en `127.0.0.1:5000`, nunca con datos reales de terceros."
+            }
+          ],
+          "practica": {
+            "titulo": "Verificar aislamiento RAG entre roles en tareas",
+            "pasos": [
+              "Crea en SQLite la tabla `fragmentos` con `id`, `usuario_id`, `compartido`, `rol_minimo`, `origen`, `texto` y `vector`.",
+              "Carga tres fragmentos de prueba en `tareas`: uno privado de `admin`, uno compartido de `usuario` y uno de otra cuenta.",
+              "Compara `recuperar_vulnerable` frente a `recuperar_seguro` consultando con una sesión de rol `usuario`.",
+              "Añade una prueba en `pytest` que falle si una cuenta estándar recibe fragmentos privados ajenos o de `admin`."
+            ],
+            "comprobacion": "La función segura devuelve solo fragmentos autorizados para cada rol y la prueba de `pytest` pasa sin fugas."
+          },
+          "recursos": [
+            "owasp-llm-2026",
+            "sqlite-docs",
+            "pytest"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué no debes guardar claves internas ni reglas de acceso exclusivas dentro del mensaje de sistema de un LLM?",
+          "o": [
+            "Porque Flask rechaza las peticiones JSON cuando el mensaje de sistema supera doscientos caracteres de longitud.",
+            "Porque las bases de datos SQLite no permiten enviar cadenas de texto largas en la misma consulta que autentica la sesión.",
+            "Porque el mensaje de sistema comparte canal con la entrada y puede filtrarse o ignorarse.",
+            "Porque el protocolo HTTP cifra únicamente el mensaje del usuario y deja en claro el mensaje del sistema en la red local."
+          ],
+          "c": 2,
+          "e": "Las instrucciones de sistema guían el formato, pero no son un límite de seguridad fiable; secretos y permisos pertenecen al código del servidor."
+        },
+        {
+          "p": "En la app tareas, un usuario comparte una nota que oculta órdenes para cambiar el resumen que verá el administrador. ¿Qué riesgo describe este caso?",
+          "o": [
+            "Inyección indirecta de instrucciones a través de datos externos.",
+            "Consumo sin límites provocado por una petición repetida desde el navegador del administrador en bucle.",
+            "Fuga de claves públicas en el repositorio Git por incluir variables de entorno dentro del archivo principal.",
+            "Deserialización insegura del archivo SQLite cuando el servidor abre una conexión sin especificar el modo de lectura."
+          ],
+          "c": 0,
+          "e": "Cuando la instrucción maliciosa llega incrustada en un dato que el modelo lee después, como una nota compartida, se trata de inyección indirecta."
+        },
+        {
+          "p": "¿Qué medida detiene con mayor solidez el manejo inseguro de la salida cuando un LLM devuelve un filtro para consultar tareas y mostrar un resumen en pantalla?",
+          "o": [
+            "Añadir una frase en mayúsculas al mensaje de sistema pidiendo al modelo que nunca genere etiquetas HTML ni comillas simples.",
+            "Guardar la respuesta del modelo en una variable de sesión del navegador antes de insertarla directamente mediante innerHTML.",
+            "Aumentar el parámetro max_tokens del modelo para que complete siempre sus respuestas con explicaciones detalladas y seguras.",
+            "Validar la salida contra un esquema JSON con lista blanca, usar SQL parametrizado y pintar con textContent."
+          ],
+          "c": 3,
+          "e": "Los controles deterministas fuera del modelo (esquema JSON, lista blanca, consultas parametrizadas y textContent) bloquean SQLi y XSS aunque el texto del LLM sea adverso."
+        },
+        {
+          "p": "¿Cuál es la ventaja principal de aplicar filtrado previo de permisos en un sistema RAG frente a filtrar los fragmentos después de la búsqueda vectorial?",
+          "o": [
+            "Elimina por completo la necesidad de autenticar al usuario en Flask porque el vector ya incluye su identidad cifrada.",
+            "Restringe los fragmentos al usuario y rol autorizados antes de calcular similitud.",
+            "Reduce automáticamente el tamaño de los archivos de respaldo en SQLite al comprimir los vectores numéricos antes de guardarlos.",
+            "Evita tener que eliminar los fragmentos antiguos del índice cuando un documento se borra o deja de ser compartido en la app."
+          ],
+          "c": 1,
+          "e": "Con filtrado previo la búsqueda de similitud opera solo sobre documentos permitidos, evitando fugas y resultados vacíos al descartar fragmentos tras recuperarlos."
+        },
+        {
+          "p": "Un empleado cambia de rol en tareas y pierde acceso a informes internos, pero el asistente RAG sigue citándolos. ¿Qué fallo explica mejor esta situación?",
+          "o": [
+            "El navegador del usuario mantiene en caché los archivos JavaScript estáticos del formulario de búsqueda del asistente.",
+            "La función de similitud del coseno devuelve valores negativos cuando dos vectores tienen distinto número de decimales.",
+            "El índice de fragmentos no sincronizó la revocación de permisos ni actualizó los metadatos de acceso.",
+            "La política CSP del servidor bloqueó el envío de la cookie de sesión al intentar calcular la distancia vectorial en el cliente."
+          ],
+          "c": 2,
+          "e": "En RAG es imprescindible propagar borrados y cambios de permisos al índice de fragmentos para que no persistan accesos revocados."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Por qué el OWASP Top 10 para LLM evalúa toda la aplicación y no solo el modelo?",
+          "r": "Porque los fallos críticos suelen ocurrir alrededor del modelo: entrada sin acotar, contexto con datos ajenos, salida sin validar y falta de cuotas."
+        },
+        {
+          "f": "¿Qué dos controles básicos frenan el consumo sin límites en un endpoint con LLM?",
+          "r": "Limitar la longitud de entrada y el parámetro `max_tokens`, y aplicar control de frecuencia (**rate limiting**) por usuario autenticado."
+        },
+        {
+          "f": "¿Qué diferencia a la inyección directa de la inyección indirecta de instrucciones?",
+          "r": "La directa llega desde la consulta del propio usuario; la indirecta viene oculta en datos externos que el modelo lee, como notas o documentos compartidos."
+        },
+        {
+          "f": "¿Cómo se previene el manejo inseguro de la salida del modelo hacia SQL y el navegador?",
+          "r": "Validando la salida con un esquema JSON y lista blanca, usando consultas SQL parametrizadas y renderizando en cliente con `textContent` y CSP."
+        },
+        {
+          "f": "¿Por qué se prefiere el filtrado previo al filtrado posterior en una arquitectura RAG?",
+          "r": "Porque limita la búsqueda vectorial desde el inicio a los fragmentos autorizados por `usuario_id` y rol, evitando fugas y resultados vacíos."
+        },
+        {
+          "f": "¿Qué tres riesgos de ciclo de vida y datos debes vigilar en los embeddings de un RAG?",
+          "r": "Falta de sincronización al revocar permisos o borrar documentos, exposición de PII en vectores o metadatos y envenenamiento desde notas editables."
+        }
+      ]
+    },
+    {
+      "id": "f04-m8",
+      "titulo": "Agentes de IA",
+      "lecciones": [
+        {
+          "id": "f04-m8-l1",
+          "titulo": "Agentes, herramientas y MCP: permisos mínimos",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás restringir las herramientas y servidores MCP de un agente de IA aplicando privilegios mínimos, validación estricta y aprobación humana.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Qué hace distinto a un agente de IA"
+            },
+            {
+              "t": "p",
+              "x": "Un agente de **IA** (inteligencia artificial) combina un **LLM** (Large Language Model, modelo de lenguaje grande) con un bucle de decisión y acceso a herramientas externas, como consultas **SQL** (Structured Query Language, lenguaje de consulta estructurado) o peticiones **HTTP** (Hypertext Transfer Protocol, protocolo de transferencia de hipertexto). El riesgo principal es la **agencia excesiva**: si el modelo recibe entradas manipuladas y posee permisos amplios, puede ejecutar cambios con impacto real en `tareas`."
+            },
+            {
+              "t": "p",
+              "x": "El protocolo **MCP** (Model Context Protocol, protocolo de contexto de modelos) estandariza cómo un agente descubre e invoca herramientas. Cuando un servidor MCP expone funciones destructivas o usa una credencial global sin verificar la sesión activa, un texto malicioso guardado en una tarea puede inducir acciones no autorizadas."
+            },
+            {
+              "t": "h",
+              "x": "Permisos mínimos y validación en herramientas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo",
+                "Causa principal",
+                "Control defensivo"
+              ],
+              "filas": [
+                [
+                  "Abuso de herramientas",
+                  "El agente accede a funciones amplias sin filtro",
+                  "Lista blanca de acciones y validación estricta de argumentos"
+                ],
+                [
+                  "Escalada de privilegios",
+                  "El servidor MCP opera con una cuenta global",
+                  "Propagar la identidad y el rol del usuario en cada llamada"
+                ],
+                [
+                  "Cambios irreversibles",
+                  "Ejecución automática de borrados o envíos",
+                  "Confirmación humana explícita antes de aplicar la acción"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El **OWASP Top 10 para aplicaciones agénticas (2026)** nombra diez riesgos: ASI01 Agent Goal Hijack (secuestro del objetivo), ASI02 Tool Misuse and Exploitation (abuso de herramientas), ASI03 Identity and Privilege Abuse (abuso de identidad y privilegios), ASI04 Agentic Supply Chain (cadena de suministro), ASI05 Unexpected Code Execution (ejecución inesperada de código), ASI06 Memory & Context Poisoning (envenenamiento de memoria y contexto), ASI07 Insecure Inter-Agent Communication (comunicación insegura entre agentes), ASI08 Cascading Failures (fallos en cascada), ASI09 Human-Agent Trust Exploitation (abuso de la confianza humana) y ASI10 Rogue Agents (agentes descontrolados)."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\n# Vulnerable: borra cualquier registro sin comprobar el propietario\ndef ejecutar_herramienta_insegura(conn: sqlite3.Connection, accion: str, tarea_id: int) -> str:\n    if accion == \"borrar_tarea\":\n        conn.execute(\"DELETE FROM tareas WHERE id = ?\", (tarea_id,))\n        conn.commit()\n        return \"Tarea eliminada\"\n    return \"Acción desconocida\"\n\n# Seguro: lista blanca, verificación de propietario y aprobación humana\nACCIONES_PERMITIDAS = {\"listar_tareas\", \"borrar_tarea\"}\n\ndef ejecutar_herramienta_segura(\n    conn: sqlite3.Connection,\n    accion: str,\n    usuario_id: int,\n    tarea_id: int | None = None,\n    aprobado_por_humano: bool = False,\n) -> str:\n    if accion not in ACCIONES_PERMITIDAS:\n        raise ValueError(\"Herramienta no permitida\")\n    if accion == \"listar_tareas\":\n        filas = conn.execute(\n            \"SELECT id, titulo FROM tareas WHERE usuario_id = ?\",\n            (usuario_id,),\n        ).fetchall()\n        return str(filas)\n    if accion == \"borrar_tarea\":\n        if tarea_id is None or not aprobado_por_humano:\n            raise PermissionError(\"Se requiere confirmación humana explícita\")\n        cur = conn.execute(\n            \"DELETE FROM tareas WHERE id = ? AND usuario_id = ?\",\n            (tarea_id, usuario_id),\n        )\n        conn.commit()\n        return \"Eliminada\" if cur.rowcount else \"Sin permisos o inexistente\"\n    raise ValueError(\"Acción inválida\")"
+            },
+            {
+              "t": "p",
+              "x": "La versión vulnerable confía en los argumentos generados por el modelo y borra sin comprobar a quién pertenece el registro. La versión segura aplica una lista blanca en el servidor, filtra por `usuario_id` y exige `aprobado_por_humano` antes de eliminar datos. `usuario_id` sale de la sesión y `aprobado_por_humano` de la pantalla de confirmación de la aplicación: nunca de los argumentos que genera el modelo, que solo puede proponer `accion` y `tarea_id`."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Separa los servidores MCP de solo lectura de los que modifican datos y asigna credenciales con permisos mínimos.",
+                "Fija y revisa las definiciones de herramientas para evitar alteraciones silenciosas en sus descripciones.",
+                "Registra cada invocación con usuario, herramienta y resultado para detectar usos fuera de política."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección en el servidor revisa intentos repetidos de invocar acciones denegadas o recursos ajenos en los registros de `tareas`, señal temprana de un intento de desvío del agente."
+            },
+            {
+              "t": "aviso",
+              "x": "Practica únicamente en tu instancia local de `tareas` en `127.0.0.1:5000` dentro de tu laboratorio. Nunca conectes un agente experimental a cuentas ni servidores MCP reales."
+            }
+          ],
+          "practica": {
+            "titulo": "Restringir herramientas de un agente en la app tareas",
+            "pasos": [
+              "Abre el proyecto `tareas` en tu **VM** (Virtual Machine, máquina virtual) `ubuntu` y crea un guion en Python 3.12 con una base de datos SQLite local.",
+              "Define una tabla `tareas(id, usuario_id, titulo)` con datos de dos usuarios distintos e implementa ambas funciones de la lección.",
+              "Simula una invocación del agente solicitando borrar una tarea ajena y compara el resultado de la función insegura frente a la segura.",
+              "Añade un registro en consola que muestre el usuario, la herramienta solicitada y si la operación fue permitida o bloqueada.",
+              "Confirma que el borrado solo se realiza cuando coinciden el propietario y la aprobación humana."
+            ],
+            "comprobacion": "La función segura rechaza el borrado sin confirmación humana o sobre tareas de otro usuario y deja constancia en el registro."
+          },
+          "recursos": [
+            "owasp-agentes",
+            "mcp",
+            "owasp-llm-2026"
+          ]
+        },
+        {
+          "id": "f04-m8-l2",
+          "titulo": "Ejecución de código, memoria y aislamiento",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás aislar la ejecución de código de un agente y proteger su memoria persistente frente a contaminación y fuga de datos.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Riesgos de ejecutar código generado por un agente"
+            },
+            {
+              "t": "p",
+              "x": "Algunos agentes ejecutan código para calcular resultados o transformar datos. Si `tareas` pasa texto generado por un modelo a `eval` o a un intérprete del sistema dentro del proceso principal de **Flask**, un fallo o una instrucción manipulada compromete la aplicación completa y expone archivos locales."
+            },
+            {
+              "t": "h",
+              "x": "Memoria persistente y contaminación de contexto"
+            },
+            {
+              "t": "p",
+              "x": "Los agentes suelen guardar recuerdos entre sesiones para personalizar respuestas. Si contenido externo no confiable se almacena como instrucción fiable aparece el **envenenamiento de memoria**, que altera decisiones futuras del agente. Además, guardar recuerdos sin separarlos por cuenta provoca fugas de datos entre usuarios."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Superficie",
+                "Fallo habitual",
+                "Mitigación esencial"
+              ],
+              "filas": [
+                [
+                  "Ejecución de código",
+                  "Usar `eval` en el proceso principal",
+                  "Evaluador acotado o entorno aislado efímero sin red ni privilegios"
+                ],
+                [
+                  "Memoria a largo plazo",
+                  "Almacenar notas globales sin validar origen",
+                  "Particionar por `usuario_id`, etiquetar origen y fijar caducidad"
+                ],
+                [
+                  "Recursos del sistema",
+                  "Permitir ejecución sin topes",
+                  "Limitar tiempo de ejecución, memoria y **CPU** (Central Processing Unit, unidad central de procesamiento)"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import ast\nimport operator\nimport sqlite3\n\n# Vulnerable: ejecuta expresiones arbitrarias y mezcla memoria global\ndef calcular_y_guardar_inseguro(conn: sqlite3.Connection, expresion: str) -> float:\n    resultado = eval(expresion)\n    conn.execute(\"INSERT INTO memoria_agente (nota) VALUES (?)\", (str(resultado),))\n    conn.commit()\n    return float(resultado)\n\n# Seguro: analizador aritmético acotado y memoria aislada por usuario\nOPERADORES = {\n    ast.Add: operator.add,\n    ast.Sub: operator.sub,\n    ast.Mult: operator.mul,\n    ast.Div: operator.truediv,\n}\n\ndef evaluar_aritmetica(nodo: ast.AST) -> float:\n    if isinstance(nodo, ast.Constant) and isinstance(nodo.value, (int, float)):\n        return float(nodo.value)\n    if isinstance(nodo, ast.BinOp) and type(nodo.op) in OPERADORES:\n        izq = evaluar_aritmetica(nodo.left)\n        der = evaluar_aritmetica(nodo.right)\n        return float(OPERADORES[type(nodo.op)](izq, der))\n    raise ValueError(\"Expresión no permitida\")\n\ndef calcular_y_guardar_seguro(\n    conn: sqlite3.Connection, usuario_id: int, expresion: str\n) -> float:\n    arbol = ast.parse(expresion, mode=\"eval\")\n    resultado = evaluar_aritmetica(arbol.body)\n    conn.execute(\n        \"INSERT INTO memoria_agente (usuario_id, origen, nota) VALUES (?, ?, ?)\",\n        (usuario_id, \"calculo_verificado\", str(resultado)),\n    )\n    conn.commit()\n    return resultado"
+            },
+            {
+              "t": "p",
+              "x": "Cuando la tarea solo requiere cálculos simples, sustituir `eval` por un analizador del **AST** (Abstract Syntax Tree, árbol de sintaxis abstracta) bloquea cualquier llamada o importación. Si el producto necesita ejecutar código general, trasládalo a un entorno aislado efímero, sin acceso a red y con un directorio temporal acotado."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Etiqueta cada recuerdo con su origen para distinguir datos externos de políticas internas del sistema.",
+                "Asocia toda lectura y escritura de memoria al `usuario_id` autenticado y define una política de expiración.",
+                "Vence los bucles o abusos aplicando tiempos límite estrictos en cualquier tarea ejecutada por el agente."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "La detección se apoya en registrar expresiones rechazadas por el analizador, cierres por tiempo agotado e intentos de lectura de memoria fuera de alcance."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza estas pruebas dentro de tu VM `ubuntu` en la red solo anfitrión `192.168.56.0/24`. Nunca ejecutes código generado por un modelo directamente en tu anfitrión Windows."
+            }
+          ],
+          "practica": {
+            "titulo": "Aislar cálculos y memoria del agente en SQLite",
+            "pasos": [
+              "Crea en tu VM `ubuntu` una tabla `memoria_agente(id, usuario_id, origen, nota)` en una base de datos SQLite de prueba.",
+              "Ejecuta `calcular_y_guardar_seguro` con una operación válida como `12 * 4` para el usuario `1` y revisa la fila insertada.",
+              "Envía una cadena que no sea aritmética básica y comprueba que el analizador AST lanza `ValueError`.",
+              "Consulta los registros filtrando por el usuario `2` y verifica que no aparecen recuerdos del usuario `1`.",
+              "Añade una comprobación de longitud máxima sobre `expresion` antes de invocar `ast.parse`."
+            ],
+            "comprobacion": "Las expresiones fuera de la aritmética permitida se rechazan de inmediato y cada usuario solo accede a su propia memoria."
+          },
+          "recursos": [
+            "owasp-agentes",
+            "docker-docs",
+            "nist-ai-rmf"
+          ]
+        },
+        {
+          "id": "f04-m8-l3",
+          "titulo": "Probar y proteger una app con agentes",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás diseñar pruebas automatizadas, límites de presupuesto y trazas de auditoría para verificar la seguridad de una aplicación con agentes.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Arquitectura defensiva alrededor del agente"
+            },
+            {
+              "t": "p",
+              "x": "Como la salida de un modelo de lenguaje varía entre ejecuciones, los controles de seguridad no deben depender únicamente de las instrucciones de texto. En `tareas`, la capa de aplicación en **Flask** actúa como guardián obligatorio: verifica la identidad, valida cada herramienta y aplica topes antes de producir efectos secundarios."
+            },
+            {
+              "t": "p",
+              "x": "Dos fallos frecuentes en aplicaciones con agentes son los bucles sin fin que consumen recursos y la ausencia de trazabilidad cuando una herramienta falla. Fijar un número máximo de pasos por solicitud y un tiempo límite total acota tanto la denegación de servicio como el gasto innecesario."
+            },
+            {
+              "t": "h",
+              "x": "Pruebas de seguridad reproducibles con pytest"
+            },
+            {
+              "t": "p",
+              "x": "Para verificar las defensas de forma repetible sin depender de respuestas aleatorias de un modelo, usa dobles de prueba que simulen planes inesperados. Con **pytest** puedes comprobar de manera automática que el servidor rechaza peticiones sin autenticar, herramientas prohibidas y excesos de iteraciones."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, jsonify, request\n\napp = Flask(__name__)\nMAX_PASOS = 3\nHERRAMIENTAS_SEGURAS = {\"listar_tareas\", \"resumir_tarea\"}\n\n# Vulnerable: acepta cualquier número y tipo de pasos sin control\n@app.post(\"/agente/inseguro\")\ndef ejecutar_plan_inseguro():\n    datos = request.get_json(silent=True) or {}\n    pasos = datos.get(\"pasos\", [])\n    return jsonify({\"ejecutados\": len(pasos)})\n\n# Seguro: exige identidad, tope de pasos y lista blanca de herramientas\n@app.post(\"/agente/seguro\")\ndef ejecutar_plan_seguro():\n    usuario_id = request.headers.get(\"X-Usuario-Demo\")\n    if not usuario_id:\n        return jsonify({\"error\": \"No autenticado\"}), 401\n    datos = request.get_json(silent=True)\n    pasos = datos.get(\"pasos\") if isinstance(datos, dict) else None\n    if not isinstance(pasos, list) or len(pasos) > MAX_PASOS:\n        return jsonify({\"error\": \"Límite de pasos excedido\"}), 400\n    for paso in pasos:\n        nombre = paso.get(\"herramienta\") if isinstance(paso, dict) else None\n        if not isinstance(nombre, str) or nombre not in HERRAMIENTAS_SEGURAS:\n            return jsonify({\"error\": \"Herramienta no autorizada\"}), 403\n    return jsonify({\"usuario\": usuario_id, \"ejecutados\": len(pasos)}), 200"
+            },
+            {
+              "t": "p",
+              "x": "El extremo inseguro acepta cualquier plan sin comprobar permisos ni longitud. El extremo seguro exige autenticación, limita la lista a `MAX_PASOS` y valida cada herramienta contra `HERRAMIENTAS_SEGURAS`, devolviendo códigos de estado claros (`401`, `400` y `403`) fáciles de afirmar en pruebas continuas."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Caso de prueba",
+                "Qué valida",
+                "Resultado esperado"
+              ],
+              "filas": [
+                [
+                  "Sin identidad válida",
+                  "Aplicación de autenticación previa al agente",
+                  "Respuesta HTTP 401"
+                ],
+                [
+                  "Exceso de iteraciones",
+                  "Contención frente a bucles del agente",
+                  "Respuesta HTTP 400 al superar `MAX_PASOS`"
+                ],
+                [
+                  "Herramienta prohibida",
+                  "Bloqueo de acciones fuera de lista blanca",
+                  "Respuesta HTTP 403 sin efectos secundarios"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En operación, asigna un identificador de correlación a cada petición para enlazar la solicitud, las herramientas invocadas y el estado final, omitiendo siempre secretos o credenciales en los registros."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta estas pruebas solo contra tu servidor local `tareas` en `127.0.0.1:5000`. La cabecera `X-Usuario-Demo` simplifica la práctica en laboratorio; en producción emplea sesiones verificadas o tokens firmados."
+            }
+          ],
+          "practica": {
+            "titulo": "Validar políticas del agente en tareas con pytest",
+            "pasos": [
+              "Guarda el servicio Flask de la lección en el proyecto `tareas` dentro de tu VM `ubuntu` y comprueba que arranca en `127.0.0.1:5000`.",
+              "Crea el archivo `test_agente.py` utilizando `app.test_client()` de Flask junto con `pytest`.",
+              "Implementa tres pruebas de rechazo: sin cabecera de usuario (`401`), con cuatro pasos (`400`) y con una herramienta no permitida (`403`).",
+              "Añade una cuarta prueba con un plan válido de dos pasos y comprueba la respuesta `200`.",
+              "Ejecuta `pytest` en la terminal para confirmar que todas las comprobaciones pasan."
+            ],
+            "comprobacion": "Al ejecutar pytest las cuatro pruebas finalizan en verde y verifican cada límite y código de estado esperado."
+          },
+          "recursos": [
+            "pytest",
+            "flask-docs",
+            "owasp-agentes"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Cuál es la medida más eficaz para evitar que un agente borre tareas de otro usuario al usar una herramienta MCP?",
+          "o": [
+            "Redactar una advertencia muy detallada al inicio de las instrucciones del modelo para que respete los datos.",
+            "Validar la propiedad del registro en el servidor con el usuario autenticado.",
+            "Ocultar el nombre de las tablas de la base de datos en las descripciones que recibe el modelo.",
+            "Permitir el acceso global del servidor MCP y revisar los cambios de forma manual al final de la semana."
+          ],
+          "c": 1,
+          "e": "Las instrucciones de texto no sustituyen al control de acceso; el servidor debe verificar el propietario en cada llamada."
+        },
+        {
+          "p": "¿Cuándo conviene exigir confirmación humana explícita antes de ejecutar una herramienta de un agente?",
+          "o": [
+            "En todas las consultas de lectura pública aunque no modifiquen el estado de la aplicación ni expongan datos.",
+            "Solo cuando el modelo tarde varios segundos adicionales en responder a una solicitud sencilla del usuario.",
+            "Únicamente durante el desarrollo inicial en local, retirándola por completo antes del despliegue en producción.",
+            "Antes de acciones destructivas o irreversibles con impacto real."
+          ],
+          "c": 3,
+          "e": "La aprobación humana frena acciones críticas como borrados o envíos externos si el agente sufre una desviación."
+        },
+        {
+          "p": "Si una función del agente solo necesita calcular fórmulas aritméticas básicas, ¿qué enfoque reduce más el riesgo?",
+          "o": [
+            "Analizar la expresión con un AST acotado a operadores numéricos.",
+            "Ejecutar eval en el proceso principal de Flask filtrando únicamente algunas palabras clave comunes.",
+            "Enviar la cadena directamente a un intérprete de comandos del sistema con los permisos del servidor web.",
+            "Confiar en que el modelo de lenguaje nunca generará código distinto de una suma o una multiplicación."
+          ],
+          "c": 0,
+          "e": "Un analizador AST restringido elimina la ejecución arbitraria de código en lugar de depender de filtros frágiles."
+        },
+        {
+          "p": "¿Qué riesgo principal aparece cuando un agente guarda texto externo en una memoria compartida sin separar usuarios?",
+          "o": [
+            "La base de datos SQLite deja de admitir consultas parametrizadas y pierde el soporte para transacciones locales.",
+            "El navegador bloquea automáticamente todas las peticiones HTTP dirigidas al servidor local en el puerto 5000.",
+            "Fuga de contexto entre cuentas y envenenamiento de decisiones futuras.",
+            "El servidor Flask elimina las cookies de sesión válidas cada vez que el agente escribe una nueva nota en disco."
+          ],
+          "c": 2,
+          "e": "Mezclar recuerdos sin particionar por usuario ni etiquetar su origen expone datos privados y permite persistir instrucciones maliciosas."
+        },
+        {
+          "p": "¿Por qué conviene probar la política de seguridad de un agente con un doble de prueba en pytest y un límite de pasos?",
+          "o": [
+            "Porque así se evita escribir control de acceso en las rutas de Flask y se delega todo en el modelo externo.",
+            "Para verificar rechazos de forma repetible y frenar bucles sin fin.",
+            "Porque los modelos de lenguaje garantizan siempre respuestas idénticas y no requieren pruebas de regresión.",
+            "Para desactivar la autenticación HTTP en las rutas protegidas durante las auditorías de código en caja gris."
+          ],
+          "c": 1,
+          "e": "Simular planes inesperados en pytest hace las pruebas deterministas y el límite de iteraciones contiene el consumo de recursos."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué es la agencia excesiva en una app con agentes de IA?",
+          "r": "Otorgar al agente más herramientas, permisos o autonomía de los necesarios, permitiendo acciones no deseadas."
+        },
+        {
+          "f": "¿Cómo se aplican permisos mínimos en un servidor MCP?",
+          "r": "Exponiendo solo herramientas en lista blanca, propagando el usuario autenticado y exigiendo aprobación humana en acciones críticas."
+        },
+        {
+          "f": "¿Por qué es peligroso usar eval o comandos del sistema en el proceso del agente?",
+          "r": "Permite ejecutar código arbitrario con los privilegios del servidor; conviene sustituirlo por un analizador acotado o un entorno aislado efímero."
+        },
+        {
+          "f": "¿Cómo se previene el envenenamiento y la fuga en la memoria de un agente?",
+          "r": "Particionando recuerdos por usuario, etiquetando su origen, validando entradas antes de guardar y fijando caducidad."
+        },
+        {
+          "f": "¿Dónde deben aplicarse los controles de seguridad de un agente en Flask?",
+          "r": "En el código del servidor: autenticación, autorización, lista blanca de herramientas y límites de pasos, nunca solo en instrucciones de texto."
+        },
+        {
+          "f": "¿Cómo se prueban de forma repetible los límites de un agente con pytest?",
+          "r": "Usando dobles de prueba que simulan planes fuera de política para comprobar respuestas HTTP 401, 400 y 403."
+        }
+      ]
+    },
+    {
+      "id": "f04-m9",
+      "titulo": "Nube y despliegue",
+      "lecciones": [
+        {
+          "id": "f04-m9-l1",
+          "igual": "cyber:f09-m2-l2"
+        },
+        {
+          "id": "f04-m9-l2",
+          "titulo": "Contenedores e infraestructura como código",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás endurecer un contenedor y archivos de infraestructura como código, detectar configuraciones inseguras con análisis automático y corregir los riesgos principales antes del despliegue.",
+          "contenido": [
+            {
+              "t": "h",
+              "x": "Contenedores y superficie de ataque"
+            },
+            {
+              "t": "p",
+              "x": "Un **contenedor** empaqueta tu aplicación con sus dependencias usando el núcleo de Linux del anfitrión. Como comparten núcleo, un contenedor mal configurado aísla menos que una máquina virtual: si un atacante ejecuta código en `tareas`, puede escalar privilegios o alcanzar otros servicios internos."
+            },
+            {
+              "t": "p",
+              "x": "Muchos fallos nacen en el **Dockerfile**, la receta de la imagen. Usar `latest` rompe la reproducibilidad; copiar todo sin `.dockerignore` arrastra archivos locales o el historial de Git; omitir `USER` ejecuta la app como `root`; guardar claves con `ENV` las deja visibles en las capas mediante `docker history`."
+            },
+            {
+              "t": "h",
+              "x": "Dockerfile vulnerable frente a corregido"
+            },
+            {
+              "t": "code",
+              "lang": "dockerfile",
+              "x": "# Vulnerable: etiqueta flotante, secreto en capa y usuario root\nFROM python:latest\nWORKDIR /app\nCOPY . .\nRUN pip install -r requirements.txt\nENV SECRET_KEY=clave_insegura\nEXPOSE 5000\nCMD [\"flask\", \"--app\", \"app\", \"run\", \"--host=0.0.0.0\", \"--port=5000\"]\n\n# Corregido: imagen minima fija, sin secretos y usuario sin privilegios\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nRUN useradd --create-home appuser && chown -R appuser:appuser /app\nUSER appuser\nEXPOSE 5000\nCMD [\"flask\", \"--app\", \"app\", \"run\", \"--host=0.0.0.0\", \"--port=5000\"]"
+            },
+            {
+              "t": "p",
+              "x": "La versión corregida fija `python:3.12-slim`, copia solo lo necesario, quita el secreto de las capas y ejecuta Flask con `appuser`. Al arrancar en `ubuntu`, publicar `-p 127.0.0.1:5000:5000` limita el acceso local y la clave se inyecta al iniciar el contenedor."
+            },
+            {
+              "t": "h",
+              "x": "Infraestructura como código y controles"
+            },
+            {
+              "t": "p",
+              "x": "La **infraestructura como código (IaC)** define redes, contenedores y permisos en archivos declarativos versionados en Git, como `compose.yml` en **Docker Compose** o plantillas de **Terraform**. Revisar estos archivos evita replicar errores en todos los entornos, como activar `--privileged`, montar `/var/run/docker.sock` o abrir puertos a `0.0.0.0`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Riesgo",
+                "Causa",
+                "Detección",
+                "Corrección"
+              ],
+              "filas": [
+                [
+                  "Ejecución como root",
+                  "Omitir USER o usar --privileged",
+                  "trivy config y comando id",
+                  "Crear usuario propio y usar --cap-drop=ALL"
+                ],
+                [
+                  "Imagen con CVE (vulnerabilidad común y exposición)",
+                  "Base sin parches o etiqueta latest",
+                  "trivy image",
+                  "Fijar versión y reconstruir con parches"
+                ],
+                [
+                  "Secretos en capas o IaC",
+                  "Claves fijas en ENV o archivos IaC",
+                  "Escáner de secretos y docker history",
+                  "Inyectar secretos al arrancar desde un gestor"
+                ],
+                [
+                  "Puerto expuesto a toda la red",
+                  "Publicar 0.0.0.0 por defecto",
+                  "Revisión manual en Git de `compose.yml` y de las opciones de `docker run`",
+                  "Enlazar a 127.0.0.1 o red privada"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Usa `--security-opt=no-new-privileges:true` y `--cap-drop=ALL` al lanzar contenedores en producción.",
+                "Aplica `--read-only` en el sistema de archivos raíz y monta un volumen aparte solo para la base de datos SQLite.",
+                "Sigue las guías del **Centro para la Seguridad en Internet (CIS)** y automatiza `trivy config` y `trivy image` en cada cambio."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "En una auditoría defensiva, **Trivy** detecta tanto paquetes vulnerables en la imagen (`trivy image`) como malas prácticas en `Dockerfile` y **Terraform** (`trivy config`). `compose.yml` revísalo a mano."
+            },
+            {
+              "t": "aviso",
+              "x": "Realiza estas pruebas solo sobre `tareas` en tu laboratorio aislado (`ubuntu` o `kali`). Nunca intentes escapar de contenedores ni inspeccionar imágenes ajenas sin permiso."
+            }
+          ],
+          "practica": {
+            "titulo": "Endurecer y analizar el contenedor de tareas",
+            "pasos": [
+              "En la máquina virtual `ubuntu`, guarda en la carpeta de `tareas` el `Dockerfile` vulnerable y un `Dockerfile.seguro` con la versión corregida.",
+              "Ejecuta `trivy config .` y revisa las alertas sobre `latest`, secretos en `ENV` y ausencia de `USER`.",
+              "Construye la imagen con `docker build -f Dockerfile.seguro -t tareas:segura .` y analízala con `trivy image tareas:segura`.",
+              "Comprueba el usuario efectivo con `docker run --rm tareas:segura id` para confirmar que no corre como `root`.",
+              "Lanza el contenedor con `docker run --rm --cap-drop=ALL --security-opt=no-new-privileges:true -p 127.0.0.1:5000:5000 tareas:segura` y verifica el acceso en `127.0.0.1:5000`."
+            ],
+            "comprobacion": "El escaneo con `trivy config` no señala `root` ni secretos en `Dockerfile.seguro`, `id` muestra `appuser` y `tareas` responde en `127.0.0.1:5000`."
+          },
+          "recursos": [
+            "docker-docs",
+            "trivy",
+            "cis"
+          ]
+        },
+        {
+          "id": "f04-m9-l3",
+          "igual": "cyber:f09-m3-l2"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "En una política de permisos en la nube en formato JSON, ¿qué ocurre si un usuario tiene a la vez una regla `Allow` y una regla `Deny` explícita para la misma acción sobre el mismo recurso?",
+          "o": [
+            "Se permite la acción siempre que la regla `Allow` aparezca escrita al final del archivo.",
+            "Se deniega la acción porque un `Deny` explícito prevalece siempre.",
+            "El proveedor solicita autenticación multifactor adicional antes de decidir si la aprueba.",
+            "Se concede acceso de solo lectura de forma temporal hasta que un administrador revise."
+          ],
+          "c": 1,
+          "e": "En la evaluación de políticas de **IAM**, cualquier denegación explícita (`Deny`) tiene prioridad sobre cualquier permiso (`Allow`), sin importar el orden en el documento."
+        },
+        {
+          "p": "¿Por qué es riesgoso definir una clave secreta mediante una instrucción `ENV` dentro de un `Dockerfile`?",
+          "o": [
+            "Porque impide que Python 3.12 lea la variable de entorno al ejecutar la app con Flask.",
+            "Porque obliga al motor de contenedores a abrir el puerto 5000 hacia toda la red externa.",
+            "Porque desactiva de forma automática la directiva `USER` y fuerza la ejecución como `root`.",
+            "Porque queda guardada en el historial de capas de la imagen creada."
+          ],
+          "c": 3,
+          "e": "Las instrucciones `ENV` se incrustan en las capas de la imagen y pueden leerse con `docker history`. Los secretos deben inyectarse en tiempo de ejecución desde un gestor seguro."
+        },
+        {
+          "p": "¿Qué combinación de comprobaciones con Trivy cubre tanto fallos de configuración en un `Dockerfile` como vulnerabilidades conocidas en los paquetes de la imagen?",
+          "o": [
+            "Ejecutar `trivy config` sobre los archivos y `trivy image` sobre la imagen.",
+            "Ejecutar únicamente `docker history` sobre la imagen ya publicada y revisar los puertos abiertos.",
+            "Activar la opción `--privileged` durante la compilación para que el núcleo valide las capas.",
+            "Sustituir la etiqueta fija por `latest` para que el registro descargue parches en vivo."
+          ],
+          "c": 0,
+          "e": "`trivy config` revisa malas prácticas en el `Dockerfile` y archivos de **IaC** como Terraform, mientras que `trivy image` detecta **CVE** conocidos en los paquetes incluidos en la imagen."
+        },
+        {
+          "p": "Dentro de un flujo de integración continua (`CI/CD`), ¿qué tipo de análisis inspecciona las bibliotecas de terceros para detectar paquetes con vulnerabilidades conocidas?",
+          "o": [
+            "**DAST**, porque analiza únicamente el archivo `requirements.txt` antes de compilar el proyecto.",
+            "**SAST**, porque envía peticiones HTTP a la aplicación en ejecución para probar cabeceras.",
+            "**SCA**, centrado en la composición de dependencias externas del proyecto.",
+            "El escáner de secretos, porque sustituye al gestor de paquetes y reescribe las versiones."
+          ],
+          "c": 2,
+          "e": "El análisis de composición (**SCA**) evalúa bibliotecas de terceros en busca de **CVE** conocidos, como hace `pip-audit -r requirements.txt`; **SAST** revisa código propio y **DAST** prueba la app en ejecución."
+        },
+        {
+          "p": "¿Qué medida ayuda a reducir el impacto de un ataque a la cadena de suministro sobre tu flujo automático de `CI/CD`?",
+          "o": [
+            "Conceder permisos de escritura total al token automático para evitar errores de despliegue.",
+            "Limitar los permisos del token automático y exigir revisión de cambios.",
+            "Sustituir por completo las revisiones humanas de código por herramientas de análisis estático.",
+            "Guardar las claves de despliegue en el archivo `YAML` para no depender de gestores externos."
+          ],
+          "c": 1,
+          "e": "Aplicar mínimo privilegio en el flujo (como `permissions: contents: read`), almacenar secretos cifrados y exigir revisión antes de fusionar en la rama principal protegen el paquete final."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "¿Qué diferencia hay entre la cuenta raíz y los roles temporales en la nube?",
+          "r": "La **cuenta raíz** tiene control absoluto y debe protegerse con autenticación multifactor (**MFA**) solo para tareas excepcionales; los **roles temporales** otorgan permisos limitados y caducables a aplicaciones o máquinas sin guardar claves fijas en el código."
+        },
+        {
+          "f": "¿Por qué debe evitarse el comodín `*` en `Action` o `Resource` dentro de una política de **IAM**?",
+          "r": "Porque concede acceso amplio que viola el principio de mínimo privilegio; restringir acciones concretas (como `s3:GetObject`) a recursos específicos limita el daño si las credenciales se filtran."
+        },
+        {
+          "f": "¿Qué cuatro ajustes básicos endurecen un `Dockerfile` para una app Python como `tareas`?",
+          "r": "Fijar una imagen base mínima (como `python:3.12-slim`), copiar solo los archivos necesarios usando `.dockerignore`, no guardar secretos con `ENV` y ejecutar el proceso con un usuario no privilegiado mediante `USER`."
+        },
+        {
+          "f": "¿Qué riesgos graves conviene evitar en archivos de **IaC** y al arrancar contenedores?",
+          "r": "Evita el modo `--privileged`, montar `/var/run/docker.sock` y publicar puertos en `0.0.0.0` sin necesidad; usa `--cap-drop=ALL`, `--security-opt=no-new-privileges:true` y revisa el `Dockerfile` con `trivy config`."
+        },
+        {
+          "f": "¿Qué distingue a **SAST**, **SCA** y **DAST** dentro de un flujo de **DevSecOps**?",
+          "r": "**SAST** revisa el código fuente sin ejecutarlo, **SCA** busca vulnerabilidades conocidas en bibliotecas de terceros y **DAST** prueba la aplicación en ejecución mediante peticiones HTTP."
+        },
+        {
+          "f": "¿Para qué sirve un **SBOM** y por qué los escáneres de `CI/CD` no sustituyen la revisión manual?",
+          "r": "Una **lista de materiales de software (SBOM)** inventaría cada biblioteca y versión para saber en minutos si un **CVE** nuevo te afecta; las herramientas automáticas generan falsos positivos y no comprenden reglas de negocio ni fallos complejos de autorización."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Revisión completa de una app con LLM",
+    "descripcion": "Revisa una app propia o autorizada que use un modelo de lenguaje: modelo de amenazas, lectura de código, pruebas y un artículo que explique lo aprendido.",
+    "criterios": [
+      "El modelo de amenazas incluye diagrama de flujo de datos, STRIDE y casos de abuso.",
+      "La revisión de código sigue las entradas hasta las operaciones delicadas e incluye los permisos de las herramientas y del RAG.",
+      "Las pruebas cubren los riesgos aplicables del OWASP Top 10 para LLM y quedan documentadas.",
+      "Hallaste leyendo código tres fallos de lógica o autorización, con su corrección.",
+      "Completaste la selección de laboratorios Practitioner y un examen de práctica de BSCP.",
+      "Publicaste tres artículos sin datos sensibles, uno de ellos sobre esta revisión."
+    ]
+  }
+}

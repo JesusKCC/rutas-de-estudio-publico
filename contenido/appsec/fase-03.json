@@ -1,0 +1,2542 @@
+{
+  "id": "f03",
+  "numero": 3,
+  "titulo": "Revisar apps reales y vender",
+  "resumen": "Al terminar sabrás revisar con autorización una app web en caja gris, explicar sus riesgos en un informe claro, comprobar las correcciones y ofrecer ese trabajo como servicio.",
+  "modulos": [
+    {
+      "id": "f03-m1",
+      "titulo": "Método de revisión",
+      "lecciones": [
+        {
+          "id": "f03-m1-l1",
+          "igual": "cyber:f08-m1-l1"
+        },
+        {
+          "id": "f03-m1-l2",
+          "titulo": "Lista de revisión con ASVS 5.0 y WSTG 4.2",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás armar una lista de revisión propia que una cada requisito verificable con la forma de probarlo y con su evidencia.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una revisión sin lista depende de tu memoria y de tu ánimo del día: miras lo que te gusta y olvidas el resto. Una lista escrita antes de empezar permite decirle al cliente **qué se revisó, qué no y con qué resultado**, y repetir la revisión meses después."
+            },
+            {
+              "t": "h",
+              "x": "Dos guías que se complementan"
+            },
+            {
+              "t": "p",
+              "x": "El **OWASP** (Open Worldwide Application Security Project) publica dos documentos que responden preguntas distintas. El **ASVS** (Application Security Verification Standard, estándar de verificación de seguridad de aplicaciones) dice **qué debe cumplir** la app. El **WSTG** (Web Security Testing Guide, guía de pruebas de seguridad web) explica **cómo comprobarlo**. Este curso usa ASVS 5.0 y WSTG 4.2, las versiones estables."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Nivel ASVS",
+                "Qué cubre",
+                "Cuándo usarlo"
+              ],
+              "filas": [
+                [
+                  "1",
+                  "Lo básico y prioritario, cerca del 20 % de los requisitos",
+                  "Primera revisión de una app pequeña"
+                ],
+                [
+                  "2",
+                  "Suma cerca del 50 %; cumplirlo exige también el nivel 1",
+                  "Objetivo de la mayoría de las apps"
+                ],
+                [
+                  "3",
+                  "El resto, con defensa en profundidad",
+                  "Apps que exigen la máxima garantía"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "ASVS 5.0 tiene 17 capítulos. Algunos que usarás mucho: V6 autenticación, V7 sesiones, V8 autorización, V13 configuración y V14 protección de datos. Cada requisito se identifica como capítulo, sección y número; al citarlo, añade la versión, por ejemplo `v5.0.0-8.2.2`, porque los números cambian entre versiones mayores."
+            },
+            {
+              "t": "p",
+              "x": "En WSTG 4.2 las pruebas se agrupan por categorías con códigos: `ATHN` autenticación, `ATHZ` autorización, `SESS` sesiones, `INPV` validación de entradas, `CONF` configuración. Así, `WSTG-v42-ATHZ-04` es la prueba de referencias directas inseguras a objetos."
+            },
+            {
+              "t": "h",
+              "x": "Cómo se ve una fila útil"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Requisito",
+                "Cómo probarlo",
+                "Estado",
+                "Evidencia"
+              ],
+              "filas": [
+                [
+                  "`v5.0.0-8.2.2`: solo accede a un dato quien tiene permiso sobre él",
+                  "`ATHZ-04`: pedir con la cuenta B una tarea de la cuenta A",
+                  "Falla",
+                  "E-03: petición y respuesta"
+                ],
+                [
+                  "`v5.0.0-8.2.1`: las funciones se limitan a quien tiene permiso",
+                  "Pedir una ruta de administrador con un usuario normal",
+                  "Cumple",
+                  "E-04: respuesta 403"
+                ],
+                [
+                  "Carga de archivos",
+                  "No aplica: la app no sube archivos",
+                  "No aplica",
+                  "Confirmado con el dueño"
+                ]
+              ]
+            },
+            {
+              "t": "ul",
+              "x": [
+                "**Cumple**: lo probaste y hay evidencia.",
+                "**Falla**: hay un hallazgo con pasos para reproducirlo.",
+                "**No aplica**: explica por qué.",
+                "**No revisado**: dilo con franqueza; nunca lo cuentes como cumplido."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "No entregues los cientos de requisitos sin filtrar. Para una app pequeña, parte del nivel 1, añade los de autorización que correspondan y declara en el informe el recorte que hiciste."
+            },
+            {
+              "t": "aviso",
+              "x": "Marcar la lista no convierte tu revisión en una certificación. Di que usaste ASVS como referencia, no que la app «está certificada»."
+            }
+          ],
+          "practica": {
+            "titulo": "Tu primera lista de revisión para tareas",
+            "pasos": [
+              "Abre ASVS 5.0 y lee los capítulos de autenticación, sesiones y autorización.",
+              "Crea en tu repositorio el archivo `revision/lista.csv` con las columnas requisito, prueba, estado y evidencia.",
+              "Copia doce requisitos de nivel 1 o 2 que apliquen a `tareas`, cada uno con su identificador `v5.0.0-x.y.z`.",
+              "Para cada fila escribe en tus palabras cómo la probarías y enlaza el código de la prueba WSTG cuando exista.",
+              "Marca todas como «No revisado» y añade una fila que no aplique con su motivo."
+            ],
+            "comprobacion": "Otra persona puede leer una fila cualquiera y ejecutar la prueba sin preguntarte nada."
+          },
+          "recursos": [
+            "owasp-asvs",
+            "owasp-wstg",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f03-m1-l3",
+          "titulo": "Mapear la app y revisar en caja gris",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás construir el mapa de rutas, roles y datos de una app autorizada y usarlo para probar permisos con dos cuentas de prueba.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "No puedes revisar lo que no sabes que existe. Antes de buscar fallos, **mapea**: qué pantallas y rutas hay, quién puede usarlas, qué datos manejan y de qué servicios externos dependen."
+            },
+            {
+              "t": "h",
+              "x": "Caja gris"
+            },
+            {
+              "t": "p",
+              "x": "En **caja gris** el dueño te entrega información parcial: cuentas de cada rol, una descripción de la app y a veces parte del código. Es el enfoque que más rinde en una app pequeña, porque no gastas horas adivinando lo que te pueden contar. Pide al menos **dos cuentas del mismo rol** y una de cada rol superior, con datos inventados."
+            },
+            {
+              "t": "h",
+              "x": "Fuentes para el mapa"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "La navegación normal con el proxy activo (ZAP o Burp Suite), usando cada función una vez.",
+                "La pestaña de red del navegador, para ver las llamadas a la **API** (Application Programming Interface, interfaz de programación).",
+                "El código de rutas, si está en el alcance. En Flask, `flask routes` las lista todas.",
+                "La documentación y lo que te cuente el dueño."
+              ]
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# En la carpeta de tu app, con el entorno virtual activo\nflask --app app routes"
+            },
+            {
+              "t": "h",
+              "x": "La matriz de acceso"
+            },
+            {
+              "t": "p",
+              "x": "Con el mapa, escribe qué **debería** pasar antes de probar qué pasa. Cada casilla es una prueba concreta:"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Ruta",
+                "Sin sesión",
+                "Usuario A",
+                "Usuario B",
+                "Administrador"
+              ],
+              "filas": [
+                [
+                  "`GET /api/tareas/1` (tarea de A)",
+                  "401",
+                  "200",
+                  "403 o 404",
+                  "Según la regla acordada"
+                ],
+                [
+                  "`DELETE /api/tareas/1`",
+                  "401",
+                  "204",
+                  "403 o 404",
+                  "Según la regla acordada"
+                ],
+                [
+                  "`GET /admin/usuarios`",
+                  "401",
+                  "403",
+                  "403",
+                  "200"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Para probarlo, inicia sesión como A, crea un dato y anota su identificador. Luego, con la sesión de B, repite **la misma petición** cambiando solo la cookie o el token. Si B recibe el dato de A, tienes un fallo de control de acceso. La causa habitual es que el servidor comprueba que hay sesión, pero no que el dato sea tuyo."
+            },
+            {
+              "t": "h",
+              "x": "Cuida el entorno"
+            },
+            {
+              "t": "p",
+              "x": "Prefiere una copia de pruebas con datos inventados. Si solo existe producción, el permiso escrito debe decirlo: usa únicamente tus cuentas de prueba, no borres nada que no hayas creado y detente si ves datos de personas reales."
+            },
+            {
+              "t": "nota",
+              "x": "Anota cada prueba con fecha y hora. Si algo falla en el servidor, podrás demostrar qué hiciste y qué no."
+            },
+            {
+              "t": "aviso",
+              "x": "Solo mapea y prueba apps tuyas, de laboratorio o con autorización escrita. Explorar una web ajena «para ver qué hay» ya puede ser un acceso no autorizado."
+            }
+          ],
+          "practica": {
+            "titulo": "Mapa y matriz de acceso de tareas",
+            "pasos": [
+              "Arranca tu app `tareas` en `127.0.0.1:5000` y crea dos usuarios normales y un administrador con datos inventados.",
+              "Ejecuta `flask --app app routes` y copia las rutas a `revision/mapa.md`.",
+              "Recorre la app con ZAP como proxy y añade las llamadas que no hayas previsto.",
+              "Construye la matriz de acceso con el resultado esperado de al menos seis rutas.",
+              "Prueba cada casilla con la cuenta correspondiente y anota el código de respuesta obtenido."
+            ],
+            "comprobacion": "Tienes una matriz con resultado esperado y obtenido en cada casilla, y cada diferencia quedó marcada como posible hallazgo."
+          },
+          "recursos": [
+            "owasp-wstg",
+            "zap",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un conocido te pide «de palabra» que revises su web. ¿Qué haces primero?",
+          "o": [
+            "Empezar solo con pruebas pasivas",
+            "Pedir autorización escrita con alcance y reglas",
+            "Probar fuera del horario de uso para no molestar",
+            "Revisar y avisarle después"
+          ],
+          "c": 1,
+          "e": "Sin permiso escrito, alcance y reglas no tienes respaldo, aunque la intención sea buena."
+        },
+        {
+          "p": "¿Qué diferencia principal hay entre ASVS y WSTG?",
+          "o": [
+            "ASVS es para móviles y WSTG para la web",
+            "WSTG reemplazó a ASVS y ahora reúne requisitos y pruebas",
+            "ASVS fija requisitos; WSTG explica cómo probar",
+            "ASVS lista herramientas; WSTG lista leyes"
+          ],
+          "c": 2,
+          "e": "Son complementarios: uno dice qué cumplir y el otro cómo comprobarlo."
+        },
+        {
+          "p": "No llegaste a probar un requisito. ¿Cómo lo registras?",
+          "o": [
+            "Como «Cumple», si no hay quejas de usuarios",
+            "Lo borras de la lista para no confundir",
+            "Como «No aplica»",
+            "Como «No revisado»"
+          ],
+          "c": 3,
+          "e": "Lo no probado se declara; contarlo como cumplido o borrarlo engaña al cliente."
+        },
+        {
+          "p": "¿Qué caracteriza una revisión en caja gris?",
+          "o": [
+            "Recibes información parcial y cuentas de prueba",
+            "No sabes nada de la app de antemano",
+            "Tienes acceso completo al código y a toda la infraestructura",
+            "Solo miras el código, sin ejecutar nada"
+          ],
+          "c": 0,
+          "e": "Caja gris significa información parcial pactada."
+        },
+        {
+          "p": "¿Para qué sirven dos cuentas del mismo rol?",
+          "o": [
+            "Para duplicar la velocidad del escáner",
+            "Para comprobar si una accede a datos de la otra",
+            "Para evitar que se bloquee la sesión",
+            "Para tener una cuenta de repuesto"
+          ],
+          "c": 1,
+          "e": "El control de acceso por objeto se prueba pidiendo con B los datos de A."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Alcance",
+          "r": "Lista escrita de activos incluidos y excluidos en una revisión."
+        },
+        {
+          "f": "RoE (reglas de enfrentamiento)",
+          "r": "Horarios, técnicas permitidas y criterio de parada pactados antes de probar."
+        },
+        {
+          "f": "ASVS 5.0",
+          "r": "Estándar de OWASP con requisitos verificables, en tres niveles y 17 capítulos."
+        },
+        {
+          "f": "WSTG 4.2",
+          "r": "Guía de OWASP que explica cómo probar cada área de una app web."
+        },
+        {
+          "f": "Matriz de acceso",
+          "r": "Tabla de rutas por rol con el resultado esperado, usada para probar permisos."
+        },
+        {
+          "f": "Caja gris",
+          "r": "Revisión con información parcial pactada, como cuentas de prueba y diagramas."
+        }
+      ]
+    },
+    {
+      "id": "f03-m2",
+      "titulo": "Secretos y dependencias",
+      "lecciones": [
+        {
+          "id": "f03-m2-l1",
+          "titulo": "Secretos en el código y en el historial",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás encontrar secretos en un repositorio y en su historial con Gitleaks, y responder correctamente cuando aparece uno.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **secreto** es cualquier dato que da acceso por sí solo: contraseñas de base de datos, claves de API, la clave que firma las sesiones o claves privadas. Si está en el código, lo tiene cualquiera que lea el repositorio, una copia de respaldo o el portátil de un excolaborador."
+            },
+            {
+              "t": "h",
+              "x": "El historial no olvida"
+            },
+            {
+              "t": "p",
+              "x": "Borrar la línea en un nuevo cambio no basta. Git conserva las versiones anteriores, y `git log -p` las muestra. Por eso se revisa **todo el historial**, no solo los archivos actuales."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import os\n\n# Vulnerable: la clave viaja con el repositorio\nCLAVE_SESION = \"cambia-esto-123\"\n\n# Corregido: la clave vive fuera del código\nCLAVE_SESION = os.environ[\"TAREAS_SECRET_KEY\"]"
+            },
+            {
+              "t": "p",
+              "x": "En la versión corregida, la app falla al arrancar si falta la variable, y eso es preferible a usar una clave conocida. Genera valores largos y aleatorios con `python -c \"import secrets; print(secrets.token_hex(32))\"`, guárdalos en un archivo `.env` incluido en `.gitignore` y publica solo un `.env.example` sin valores."
+            },
+            {
+              "t": "h",
+              "x": "Buscar con Gitleaks"
+            },
+            {
+              "t": "p",
+              "x": "**Gitleaks** busca patrones de secretos. El modo `git` revisa el historial de un repositorio y el modo `dir` revisa archivos de una carpeta, estén o no confirmados."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "gitleaks git -v --redact .\ngitleaks dir -v --redact .\ngitleaks git --redact --report-path informe-gitleaks.json ."
+            },
+            {
+              "t": "p",
+              "x": "La opción `--redact` oculta el secreto en la salida para que no termine en tus capturas ni en el informe. Los comandos antiguos `detect` y `protect` están en desuso."
+            },
+            {
+              "t": "h",
+              "x": "Si encuentras uno"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "**Rótalo**: crea una clave nueva y anula la anterior. Es lo único que corta el acceso.",
+                "Revisa los registros del servicio por si alguien la usó.",
+                "Sácalo del código y, si conviene, limpia el historial; esto no sustituye la rotación.",
+                "Evita la repetición con una revisión automática antes de cada cambio."
+              ]
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Qué aparece",
+                "¿Es un secreto?"
+              ],
+              "filas": [
+                [
+                  "Contraseña de la base de datos",
+                  "Sí: rótala"
+                ],
+                [
+                  "Clave publicable de Supabase o clave web de Firebase",
+                  "Está pensada para ser pública, pero exige reglas de acceso correctas"
+                ],
+                [
+                  "Valor de ejemplo `TU_CLAVE_AQUI`",
+                  "No: es un falso positivo"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Gitleaks reconoce patrones, así que puede fallar en ambos sentidos. Complementa con una búsqueda manual de nombres como `password`, `secret` o `token`."
+            },
+            {
+              "t": "aviso",
+              "x": "No pruebes una clave hallada en un cliente «para ver si funciona» sin que el permiso escrito lo incluya. Reporta su ubicación, nunca su valor completo."
+            }
+          ],
+          "practica": {
+            "titulo": "Plantar y cazar un secreto falso",
+            "pasos": [
+              "En una carpeta nueva de `kali`, crea un repositorio con `git init` e instala Gitleaks siguiendo su documentación.",
+              "Genera una clave privada de juguete, sin usarla en nada, con `ssh-keygen -t ed25519 -f clave_prueba -N \"\"` y confírmala en Git.",
+              "Bórrala con `git rm clave_prueba` y confirma el borrado.",
+              "Ejecuta `gitleaks dir -v --redact .` y después `gitleaks git -v --redact .` y compara los resultados.",
+              "Escribe en tus notas los pasos de rotación que seguirías si la clave fuera real."
+            ],
+            "comprobacion": "El modo `dir` no encuentra la clave borrada y el modo `git` sí la señala en el primer cambio."
+          },
+          "recursos": [
+            "gitleaks",
+            "github-docs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f03-m2-l2",
+          "titulo": "Dependencias, SBOM y auditoría",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás inventariar las dependencias de una app, buscar vulnerabilidades conocidas y decidir qué actualizar primero.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Tu app ejecuta mucho código que no escribiste. Cada paquete trae otros (**dependencias transitivas**), y un fallo en cualquiera puede ser un fallo tuyo. OWASP Top 10:2025 lo recoge como fallos de la **cadena de suministro** de software."
+            },
+            {
+              "t": "h",
+              "x": "Saber qué tienes"
+            },
+            {
+              "t": "p",
+              "x": "Un **SBOM** (Software Bill of Materials, inventario de componentes de software) es la lista de paquetes y versiones de una app, en formato estándar como CycloneDX o SPDX. Cuando se publica un fallo grave, el inventario responde en minutos «¿lo usamos?»."
+            },
+            {
+              "t": "p",
+              "x": "El punto de partida es fijar versiones: en Node.js, el archivo `package-lock.json`; en Python, un `requirements.txt` con versiones exactas como `flask==X.Y.Z`."
+            },
+            {
+              "t": "h",
+              "x": "Auditar en Node.js y en Python"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "# Node.js (necesita package-lock.json)\nnpm audit\nnpm audit --omit=dev\nnpm audit fix\nnpm sbom --sbom-format cyclonedx > sbom-node.json\n\n# Python, con pip-audit instalado en un entorno virtual\npip install pip-audit\npip-audit -r requirements.txt\npip-audit -r requirements.txt -f cyclonedx-json -o sbom-python.json"
+            },
+            {
+              "t": "p",
+              "x": "`npm audit fix` actualiza dentro de los rangos permitidos. La opción `--force` puede saltar a versiones mayores incompatibles: no la uses sin leer los cambios y ejecutar tus pruebas. Además, `pip-audit -r` puede instalar paquetes para resolver dependencias, así que no lo apuntes a un archivo en el que no confiarías para `pip install`."
+            },
+            {
+              "t": "h",
+              "x": "Decidir con criterio"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Pregunta",
+                "Por qué importa"
+              ],
+              "filas": [
+                [
+                  "¿Llega a producción o es solo de desarrollo?",
+                  "Cambia la exposición, aunque el equipo de desarrollo también es un objetivo"
+                ],
+                [
+                  "¿Tu app usa la función vulnerable?",
+                  "Un fallo en una función no usada urge menos"
+                ],
+                [
+                  "¿Figura en el catálogo KEV o tiene EPSS alto?",
+                  "Señala explotación real o probable"
+                ],
+                [
+                  "¿Hay versión corregida?",
+                  "Si no, hay que mitigar o sustituir"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Un resultado limpio solo significa que no hay vulnerabilidades **conocidas** en los paquetes revisados. No detecta un paquete malicioso recién publicado ni errores de tu propio código. Antes de añadir una dependencia, comprueba el nombre exacto, quién la mantiene y si la necesitas de verdad."
+            },
+            {
+              "t": "h",
+              "x": "Cuándo auditar"
+            },
+            {
+              "t": "p",
+              "x": "Audita al empezar la revisión, antes de cada publicación y de forma periódica, porque una app que no cambia puede volverse vulnerable cuando se descubre un fallo en algo que ya usaba. Automatízalo en tu repositorio cuando puedas."
+            },
+            {
+              "t": "nota",
+              "x": "En el informe anota la fecha de la auditoría: la base de vulnerabilidades cambia a diario."
+            },
+            {
+              "t": "aviso",
+              "x": "No ejecutes `npm install` sobre un proyecto desconocido en tu equipo principal: un paquete puede ejecutar guiones al instalarse. Usa una máquina virtual desechable."
+            }
+          ],
+          "practica": {
+            "titulo": "Auditar tareas y un proyecto de juguete",
+            "pasos": [
+              "Activa el entorno virtual de `tareas`, ejecuta `pip freeze > requirements.txt` y revisa las versiones.",
+              "Instala `pip-audit` en ese entorno y ejecútalo con `pip-audit -r requirements.txt`.",
+              "En una carpeta vacía ejecuta `npm init -y` y `npm install lodash@4.17.15 --package-lock-only`.",
+              "Ejecuta `npm audit` y anota gravedad y versión corregida de cada aviso.",
+              "Aplica `npm audit fix`, repite la auditoría y genera el SBOM con `npm sbom --sbom-format cyclonedx --package-lock-only`."
+            ],
+            "comprobacion": "La primera auditoría de npm muestra avisos, la segunda muestra menos o ninguno, y tienes un archivo SBOM con nombres y versiones."
+          },
+          "recursos": [
+            "npm-audit",
+            "osv",
+            "trivy"
+          ]
+        },
+        {
+          "id": "f03-m2-l3",
+          "igual": "cyber:f08-m2-l1"
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Una clave real aparece en un cambio antiguo de Git. ¿Qué es lo primero?",
+          "o": [
+            "Borrar la línea y confirmar",
+            "Rotar la clave y anular la anterior",
+            "Hacer privado el repositorio",
+            "Añadir el archivo a `.gitignore` y volver a subirlo"
+          ],
+          "c": 1,
+          "e": "La clave ya pudo copiarse; solo anularla corta el acceso."
+        },
+        {
+          "p": "¿Qué revisa `gitleaks git` que `gitleaks dir` no revisa?",
+          "o": [
+            "El historial de cambios del repositorio",
+            "Las variables de entorno del servidor",
+            "Los paquetes instalados con pip",
+            "El tráfico entre navegador y servidor"
+          ],
+          "c": 0,
+          "e": "El modo `git` recorre el historial; `dir` mira los archivos actuales de una carpeta."
+        },
+        {
+          "p": "¿Para qué sirve un SBOM?",
+          "o": [
+            "Para cifrar las dependencias antes de publicar",
+            "Para bloquear automáticamente los paquetes maliciosos al instalarlos",
+            "Para saber qué componentes y versiones usa la app",
+            "Para sustituir las pruebas automatizadas"
+          ],
+          "c": 2,
+          "e": "Es un inventario: permite saber pronto si un fallo publicado te afecta."
+        },
+        {
+          "p": "¿Qué riesgo tiene `npm audit fix --force`?",
+          "o": [
+            "Borra el repositorio de Git",
+            "Publica tu lista de paquetes",
+            "Desactiva las auditorías futuras",
+            "Puede instalar versiones mayores incompatibles"
+          ],
+          "c": 3,
+          "e": "Puede saltar fuera de los rangos declarados y romper la app."
+        },
+        {
+          "p": "Dos fallos tienen CVSS parecido. ¿Cuál priorizas?",
+          "o": [
+            "El que figura en el catálogo KEV",
+            "El que tiene el identificador más antiguo",
+            "El que afecta al paquete con más líneas de código",
+            "El que aparece primero en la salida"
+          ],
+          "c": 0,
+          "e": "KEV indica explotación conocida en ataques reales."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Rotar un secreto",
+          "r": "Sustituirlo por uno nuevo y anular el anterior."
+        },
+        {
+          "f": "Gitleaks",
+          "r": "Herramienta que busca secretos en el historial de Git, en carpetas o en la entrada estándar."
+        },
+        {
+          "f": "SBOM",
+          "r": "Inventario de componentes y versiones de un software."
+        },
+        {
+          "f": "Dependencia transitiva",
+          "r": "Paquete que llega porque otro paquete lo necesita."
+        },
+        {
+          "f": "CVE y CVSS",
+          "r": "CVE identifica un fallo público; CVSS puntúa su gravedad de 0.0 a 10.0."
+        },
+        {
+          "f": "KEV y EPSS",
+          "r": "KEV lista fallos ya explotados; EPSS estima la probabilidad de explotación en 30 días."
+        }
+      ]
+    },
+    {
+      "id": "f03-m3",
+      "titulo": "Seguridad de APIs",
+      "lecciones": [
+        {
+          "id": "f03-m3-l1",
+          "titulo": "Autorización por objeto y por función",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás detectar y corregir accesos a objetos ajenos y a funciones de otro rol en una API, y demostrarlo con una prueba.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Una **API** (Application Programming Interface, interfaz de programación) expone tus datos directamente: quien la llama no está limitado por los botones de tu pantalla. El OWASP API Security Top 10 (2023) pone en primer lugar **BOLA** (Broken Object Level Authorization, autorización rota por objeto) y también incluye **BFLA** (Broken Function Level Authorization, autorización rota por función)."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Fallo",
+                "Pregunta que el servidor olvidó",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Por objeto",
+                  "¿Este dato es tuyo?",
+                  "Leer `/api/tareas/7` de otra persona"
+                ],
+                [
+                  "Por función",
+                  "¿Tu rol puede hacer esto?",
+                  "Un usuario normal llama a `/api/usuarios`"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El código común a los dos ejemplos identifica a la persona a partir de la sesión, nunca de un dato que ella envíe:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\nfrom flask import Flask, abort, g, jsonify, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"solo-para-pruebas\"\napp.config[\"BD\"] = \"tareas.db\"\n\ndef bd():\n    if \"bd\" not in g:\n        g.bd = sqlite3.connect(app.config[\"BD\"])\n        g.bd.row_factory = sqlite3.Row\n    return g.bd\n\ndef usuario_actual():\n    uid = session.get(\"usuario_id\")\n    if uid is None:\n        abort(401)\n    fila = bd().execute(\"SELECT * FROM usuarios WHERE id = ?\", (uid,)).fetchone()\n    if fila is None:\n        abort(401)\n    return fila"
+            },
+            {
+              "t": "h",
+              "x": "Vulnerable y corregido"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "# VULNERABLE: hay sesión, pero no se mira de quién es la tarea\n@app.get(\"/api/inseguro/tareas/<int:tid>\")\ndef ver_insegura(tid):\n    usuario_actual()\n    fila = bd().execute(\"SELECT * FROM tareas WHERE id = ?\", (tid,)).fetchone()\n    return jsonify(dict(fila)) if fila else abort(404)\n\n# CORREGIDO: el dueño forma parte de la consulta\n@app.get(\"/api/tareas/<int:tid>\")\ndef ver_tarea(tid):\n    u = usuario_actual()\n    fila = bd().execute(\n        \"SELECT * FROM tareas WHERE id = ? AND usuario_id = ?\", (tid, u[\"id\"])\n    ).fetchone()\n    return jsonify(dict(fila)) if fila else abort(404)\n\n# CORREGIDO: la función exige el rol\n@app.get(\"/api/usuarios\")\ndef listar_usuarios():\n    if usuario_actual()[\"rol\"] != \"admin\":\n        abort(403)\n    filas = bd().execute(\"SELECT id, nombre, rol FROM usuarios\").fetchall()\n    return jsonify([dict(f) for f in filas])"
+            },
+            {
+              "t": "p",
+              "x": "Responder 404 ante un objeto ajeno evita confirmar que existe. Cambiar números por identificadores difíciles de adivinar ayuda poco: se filtran en enlaces y registros, y **no sustituyen** la comprobación."
+            },
+            {
+              "t": "h",
+              "x": "Detectar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Repite cada petición con una segunda cuenta, cambiando solo la cookie.",
+                "Prueba todos los métodos: leer puede estar protegido y borrar no.",
+                "En el código, busca consultas que filtran solo por `id`.",
+                "En los registros, vigila una cuenta que pide muchos identificadores seguidos."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Aplica la comprobación en un solo lugar reutilizable y niega por defecto. Cada ruta nueva sin permiso explícito debería fallar."
+            },
+            {
+              "t": "aviso",
+              "x": "Prueba solo con tus cuentas y datos inventados. Recorrer identificadores en un servicio ajeno es acceder a datos de otras personas."
+            }
+          ],
+          "practica": {
+            "titulo": "Romper y arreglar el acceso en tareas",
+            "pasos": [
+              "En tu app, crea dos usuarios y una tarea para cada uno.",
+              "Añade temporalmente la versión sin filtro de dueño y, con la sesión de B, pide la tarea de A desde ZAP.",
+              "Sustitúyela por la consulta que incluye `usuario_id` y repite la petición.",
+              "Escribe una prueba con pytest que inicie sesión como B, pida la tarea de A y espere 404.",
+              "Añade otra que pida `/api/usuarios` con un usuario normal y espere 403, y borra la ruta insegura."
+            ],
+            "comprobacion": "Las dos pruebas pasan, y fallan si quitas a propósito la condición `usuario_id` o la comprobación de rol."
+          },
+          "recursos": [
+            "owasp-api",
+            "portswigger",
+            "pytest"
+          ]
+        },
+        {
+          "id": "f03-m3-l2",
+          "titulo": "Exposición de datos y asignación masiva",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás limitar qué campos devuelve y acepta una API usando listas de permitidos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Aunque el acceso al objeto esté bien, puede fallar el acceso a sus **propiedades**. OWASP lo llama autorización rota a nivel de propiedad, y tiene dos caras: devolver de más y aceptar de más."
+            },
+            {
+              "t": "h",
+              "x": "Devolver de más"
+            },
+            {
+              "t": "p",
+              "x": "Si la API responde con la fila completa, envía campos que la pantalla no muestra, pero que cualquiera ve en la pestaña de red: el resumen de la contraseña, el rol, notas internas."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "fila = {\"id\": 1, \"nombre\": \"ana\", \"rol\": \"usuario\", \"clave_hash\": \"scrypt:...\"}\n\n# Vulnerable: sale todo lo que haya en la tabla\nsalida_insegura = dict(fila)\n\n# Corregido: solo lo que la pantalla necesita\ndef perfil_publico(u):\n    return {\"id\": u[\"id\"], \"nombre\": u[\"nombre\"]}"
+            },
+            {
+              "t": "p",
+              "x": "Filtrar en el navegador no sirve: el dato ya salió del servidor. Tampoco sirve excluir campos prohibidos, porque la columna que añadas mañana se publicará sola."
+            },
+            {
+              "t": "h",
+              "x": "Aceptar de más (asignación masiva)"
+            },
+            {
+              "t": "p",
+              "x": "La **asignación masiva** ocurre cuando el servidor copia todo lo que llega en el **JSON** (JavaScript Object Notation) al registro. Quien llama añade un campo que tu formulario no tiene, como `rol`."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\ndef actualizar(bd, uid, datos):\n    permitidos = {\"nombre\", \"email\"}\n    sobran = set(datos) - permitidos\n    if sobran or not datos:\n        raise ValueError(f\"campos no permitidos: {sorted(sobran)}\")\n    # los nombres de columna salen de la lista fija, los valores van como parámetros\n    columnas = \", \".join(f\"{c} = ?\" for c in datos)\n    bd.execute(f\"UPDATE usuarios SET {columnas} WHERE id = ?\", (*datos.values(), uid))"
+            },
+            {
+              "t": "p",
+              "x": "La versión vulnerable construiría las columnas a partir de todas las claves recibidas, lo que permite cambiar el rol y, además, inyectar texto en la consulta. La corregida compara con una **lista de permitidos** y rechaza el resto. Valida también el tipo y la longitud de cada valor. El correo se guarda en una columna extra: `ALTER TABLE usuarios ADD COLUMN email TEXT;`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Señal al revisar",
+                "Riesgo"
+              ],
+              "filas": [
+                [
+                  "`SELECT *` seguido de `jsonify`",
+                  "Fuga de campos internos"
+                ],
+                [
+                  "`datos.items()` directo a la consulta",
+                  "Cambio de `rol`, `usuario_id` o `saldo`"
+                ],
+                [
+                  "Modelo que se crea con `**request.json`",
+                  "Lo mismo, en frameworks con ORM, el mapeador de objetos"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Detectar"
+            },
+            {
+              "t": "p",
+              "x": "Compara cada respuesta JSON con lo que se ve en pantalla. En peticiones de creación o edición de tu propia app, añade un campo como `rol` y comprueba en la base de datos que no cambió; mirar solo el código de respuesta no basta."
+            },
+            {
+              "t": "nota",
+              "x": "Los mensajes de error también exponen datos. Devuelve un texto genérico y guarda el detalle en el registro del servidor."
+            },
+            {
+              "t": "aviso",
+              "x": "No guardes en capturas ni informes datos personales reales que aparezcan en una respuesta: tápalos."
+            }
+          ],
+          "practica": {
+            "titulo": "Lista de campos para la API de tareas",
+            "pasos": [
+              "Guarda las respuestas de tres rutas de `tareas` y marca cada campo como necesario o sobrante.",
+              "Crea una función de serialización que devuelva solo los campos necesarios.",
+              "En la ruta de edición, acepta únicamente los campos de una lista de permitidos.",
+              "Con la sesión de un usuario normal, envía un `rol` con valor `admin` y revisa la tabla `usuarios`.",
+              "Escribe una prueba que verifique el rechazo y que ninguna respuesta incluya `clave_hash`."
+            ],
+            "comprobacion": "La petición con `rol` recibe 400, el rol en la base sigue igual y la prueba sobre `clave_hash` pasa."
+          },
+          "recursos": [
+            "owasp-api",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f03-m3-l3",
+          "titulo": "Límites de uso y GraphQL",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás poner límites a las operaciones costosas o sensibles de una API y revisar los riesgos propios de GraphQL.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Sin límites, una API permite probar contraseñas sin descanso, vaciar una tabla página a página o disparar tu factura de correo. OWASP lo recoge como **consumo de recursos sin restricciones**."
+            },
+            {
+              "t": "h",
+              "x": "Qué limitar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Operación",
+                "Límite razonable de pensar"
+              ],
+              "filas": [
+                [
+                  "Inicio de sesión y recuperación",
+                  "Intentos por cuenta y por dirección de origen"
+                ],
+                [
+                  "Listados",
+                  "Tamaño máximo de página"
+                ],
+                [
+                  "Subidas y cuerpos",
+                  "Tamaño máximo en bytes"
+                ],
+                [
+                  "Envío de correo o llamadas de pago",
+                  "Cuota diaria y alerta de gasto"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Este limitador cuenta intentos en una ventana de tiempo. Sirve para entender la idea:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import time\nfrom collections import defaultdict, deque\n\nintentos = defaultdict(deque)\n\ndef permitido(clave, maximo=5, ventana=60, ahora=None):\n    ahora = time.monotonic() if ahora is None else ahora\n    cola = intentos[clave]\n    while cola and ahora - cola[0] >= ventana:\n        cola.popleft()\n    if len(cola) >= maximo:\n        return False          # responde 429 Too Many Requests\n    cola.append(ahora)\n    return True\n\ndef tamano_pagina(pedido):\n    return max(1, min(pedido, 100))"
+            },
+            {
+              "t": "p",
+              "x": "Vive en la memoria de un solo proceso y se vacía al reiniciar. En producción usa un almacén compartido, una librería mantenida o la función de tu proveedor. Limitar solo por dirección castiga a quienes comparten red y no frena a quien usa muchas: combina cuenta y origen. En Flask, `MAX_CONTENT_LENGTH` corta los cuerpos demasiado grandes."
+            },
+            {
+              "t": "h",
+              "x": "GraphQL"
+            },
+            {
+              "t": "p",
+              "x": "**GraphQL** es un lenguaje de consultas para API en el que el cliente elige los campos, normalmente por una sola ruta. Eso cambia la revisión: una petición puede anidar relaciones hasta saturar el servidor, o repetir una operación muchas veces con alias dentro del mismo envío, de modo que contar peticiones no alcanza."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Limita la profundidad y el costo de cada consulta.",
+                "Comprueba la autorización en cada resolutor (la función que obtiene un campo), no solo en la entrada.",
+                "Restringe la introspección en producción si el esquema no es público; ocultarlo no sustituye los permisos.",
+                "Limita también las operaciones por petición."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Detectar"
+            },
+            {
+              "t": "p",
+              "x": "Vigila en los registros los picos de 401 y 429, las respuestas enormes y el tiempo de respuesta. Prueba el límite en tu app y comprueba que después de superarlo el usuario legítimo puede volver a entrar."
+            },
+            {
+              "t": "aviso",
+              "x": "Las pruebas de límites pueden tumbar un servicio. Contra terceros, hazlas solo si el permiso escrito lo incluye, con volumen acordado. En este curso, solo contra tu app."
+            }
+          ],
+          "practica": {
+            "titulo": "Frenar los intentos en el inicio de sesión",
+            "pasos": [
+              "Añade a `tareas` la función limitadora y llámala antes de comprobar la contraseña, con la clave formada por usuario y dirección.",
+              "Devuelve 429 cuando no se permita el intento.",
+              "Escribe un bucle de seis intentos fallidos contra `127.0.0.1:5000` e imprime los códigos.",
+              "Limita el tamaño de página de tu listado y fija `MAX_CONTENT_LENGTH`.",
+              "Escribe una prueba que use el parámetro `ahora` para comprobar que el bloqueo expira."
+            ],
+            "comprobacion": "Con los valores por defecto, los cinco primeros intentos responden como fallo de acceso, el sexto da 429 y pasada la ventana vuelve a permitirse."
+          },
+          "recursos": [
+            "owasp-api",
+            "owasp-cheatsheets",
+            "portswigger"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Una API exige sesión, pero devuelve la tarea de cualquier usuario al cambiar el número. ¿Qué falla?",
+          "o": [
+            "El cifrado del canal",
+            "La autorización por objeto",
+            "La autenticación con contraseña",
+            "La política de caché"
+          ],
+          "c": 1,
+          "e": "Hay identidad comprobada, pero no se verifica que el objeto sea de esa persona."
+        },
+        {
+          "p": "¿Cuál es la mejor corrección de ese fallo?",
+          "o": [
+            "Filtrar la consulta por el identificador y por el dueño tomado de la sesión",
+            "Usar identificadores aleatorios y largos en lugar de números",
+            "Ocultar en la interfaz el botón y el enlace que llevan a las tareas de otras personas",
+            "Enviar el dueño como parámetro de la petición"
+          ],
+          "c": 0,
+          "e": "El servidor debe decidir con la identidad de la sesión."
+        },
+        {
+          "p": "¿Qué evita la asignación masiva?",
+          "o": [
+            "Guardar las contraseñas con un resumen lento",
+            "Usar HTTPS en todas las rutas",
+            "Aceptar solo los campos de una lista de permitidos",
+            "Devolver siempre el código 200"
+          ],
+          "c": 2,
+          "e": "Así `rol` y otros campos sensibles no se copian desde la petición."
+        },
+        {
+          "p": "Filtras campos sensibles en JavaScript antes de mostrarlos. ¿Qué problema queda?",
+          "o": [
+            "La pantalla carga más lenta",
+            "El servidor deja de registrar la petición",
+            "El navegador no puede leer el JSON",
+            "El dato ya viajó al cliente y puede verse"
+          ],
+          "c": 3,
+          "e": "Lo que sale del servidor está expuesto aunque no se pinte."
+        },
+        {
+          "p": "En GraphQL, ¿por qué no basta limitar peticiones por minuto?",
+          "o": [
+            "Porque GraphQL no usa HTTP",
+            "Una sola petición puede agrupar muchas operaciones",
+            "Porque nunca devuelve errores",
+            "Porque las consultas van sin sesión"
+          ],
+          "c": 1,
+          "e": "Los alias y el anidamiento multiplican el trabajo de un solo envío."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "BOLA",
+          "r": "Autorización rota por objeto: acceder a datos ajenos cambiando un identificador."
+        },
+        {
+          "f": "BFLA",
+          "r": "Autorización rota por función: usar operaciones reservadas a otro rol."
+        },
+        {
+          "f": "Asignación masiva",
+          "r": "Copiar al registro campos que el cliente no debía poder fijar."
+        },
+        {
+          "f": "Lista de permitidos",
+          "r": "Enumerar lo aceptado y rechazar todo lo demás."
+        },
+        {
+          "f": "429",
+          "r": "Código HTTP que indica demasiadas peticiones."
+        },
+        {
+          "f": "Resolutor",
+          "r": "Función de GraphQL que obtiene un campo; ahí también se comprueba el permiso."
+        }
+      ]
+    },
+    {
+      "id": "f03-m4",
+      "titulo": "Supabase y Firebase",
+      "lecciones": [
+        {
+          "id": "f03-m4-l1",
+          "titulo": "Backend como servicio y claves públicas",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás distinguir qué claves de Supabase y Firebase pueden estar en el navegador y cuáles no, y explicar qué protege realmente los datos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **BaaS** (Backend as a Service, servidor como servicio) como Supabase o Firebase te da base de datos, autenticación y archivos listos para usar. A menudo el navegador consulta la base de datos directamente, sin un servidor tuyo en medio. Por eso las **reglas de acceso** de la plataforma son tu control de autorización."
+            },
+            {
+              "t": "h",
+              "x": "Claves públicas y secretas"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Clave",
+                "Dónde puede estar",
+                "Qué permite"
+              ],
+              "filas": [
+                [
+                  "Supabase publicable (`sb_publishable_`)",
+                  "Navegador y apps móviles",
+                  "Lo que permitan las políticas de seguridad"
+                ],
+                [
+                  "Supabase secreta (`sb_secret_`)",
+                  "Solo en servidores que controlas",
+                  "Salta todas las políticas"
+                ],
+                [
+                  "`anon` (antigua)",
+                  "Equivale a la publicable",
+                  "Sujeta a las políticas"
+                ],
+                [
+                  "`service_role` (antigua)",
+                  "Solo en servidores",
+                  "Salta todas las políticas"
+                ],
+                [
+                  "Clave web de API de Firebase",
+                  "Puede ir en el código",
+                  "Identifica el proyecto; no autoriza datos"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Las claves `anon` y `service_role` son las antiguas, en formato **JWT** (JSON Web Token), y Supabase ha anunciado su retirada. En una revisión encontrarás ambos sistemas, así que comprueba también que las antiguas estén desactivadas si ya no se usan."
+            },
+            {
+              "t": "p",
+              "x": "Que una clave sea pública no significa que todo esté bien. Cualquiera puede copiarla y llamar a la API sin tu interfaz. Si la base no tiene reglas, esa clave basta para leerlo todo."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "// Vulnerable: la clave secreta termina en el navegador de cualquiera\nconst inseguro = createClient(SUPABASE_URL, \"sb_secret_EJEMPLO\");\n\n// Corregido: en el navegador, solo la publicable\nconst supabase = createClient(SUPABASE_URL, \"sb_publishable_EJEMPLO\");"
+            },
+            {
+              "t": "p",
+              "x": "El fragmento supone la librería `@supabase/supabase-js`. La corrección de una clave secreta expuesta tiene dos partes: crear una nueva y revocar la anterior, y mover la operación privilegiada a una función de servidor que compruebe quién la pide."
+            },
+            {
+              "t": "h",
+              "x": "La autenticación no es autorización"
+            },
+            {
+              "t": "p",
+              "x": "Que una persona haya iniciado sesión solo prueba quién es. Si la app permite registrarse libremente, cualquiera puede conseguir una cuenta, así que una regla que se limite a exigir sesión protege muy poco. Revisa también si el registro abierto es de verdad lo que quiere el dueño del producto."
+            },
+            {
+              "t": "h",
+              "x": "Detectar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Busca en el código publicado y en el repositorio los textos `sb_secret_` y `service_role`.",
+                "Revisa las variables de entorno: en muchos frameworks, un prefijo como `NEXT_PUBLIC_` o `VITE_` mete el valor en el paquete del navegador.",
+                "Mira en la pestaña de red qué clave viaja en las peticiones."
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Las claves de otros servicios, por ejemplo de un modelo de inteligencia artificial, no se vuelven públicas por vivir en un proyecto de Firebase."
+            },
+            {
+              "t": "aviso",
+              "x": "Encontrar una clave secreta en una app ajena no te autoriza a usarla. Avisa de dónde está y detente."
+            }
+          ],
+          "practica": {
+            "titulo": "Separar claves en un proyecto de prueba",
+            "pasos": [
+              "Crea un proyecto de prueba propio en Supabase, sin datos reales, y localiza en su panel la clave publicable y la secreta.",
+              "Guarda la secreta en un archivo `.env` incluido en `.gitignore`.",
+              "Escribe en `revision/claves.md` una tabla con cada clave de tu app, dónde vive y quién puede verla.",
+              "Construye tu interfaz y busca en los archivos generados con `grep -rE 'sb_secret_|service_role' .`."
+            ],
+            "comprobacion": "La búsqueda no devuelve ninguna clave secreta en los archivos que llegan al navegador y tu tabla explica cada clave."
+          },
+          "recursos": [
+            "supabase-claves",
+            "firebase-reglas",
+            "gitleaks"
+          ]
+        },
+        {
+          "id": "f03-m4-l2",
+          "titulo": "Seguridad por filas (RLS) en Supabase",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás activar la seguridad por filas, escribir políticas para cada operación y comprobarlas con dos usuarios.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**RLS** (Row Level Security, seguridad por filas) es una función de PostgreSQL que decide, fila por fila, qué puede leer o cambiar cada usuario. En Supabase es la barrera entre la clave publicable y tus datos. En una tabla creada con SQL debes activarla tú."
+            },
+            {
+              "t": "p",
+              "x": "Sin RLS, los permisos de tabla pueden dejar todo abierto. Con RLS activada y sin políticas, las claves publicables no ven ninguna fila: se niega por defecto."
+            },
+            {
+              "t": "h",
+              "x": "Un ejemplo completo"
+            },
+            {
+              "t": "code",
+              "lang": "sql",
+              "x": "create table public.tareas (\n  id bigint generated always as identity primary key,\n  usuario_id uuid not null default auth.uid() references auth.users (id),\n  titulo text not null\n);\n\nalter table public.tareas enable row level security;\n\nrevoke all on table public.tareas from anon, authenticated;\ngrant select, insert, update, delete on table public.tareas to authenticated;\n\ncreate policy \"leer propias\" on public.tareas for select\n  to authenticated using ((select auth.uid()) = usuario_id);\n\ncreate policy \"crear propias\" on public.tareas for insert\n  to authenticated with check ((select auth.uid()) = usuario_id);\n\ncreate policy \"editar propias\" on public.tareas for update\n  to authenticated\n  using ((select auth.uid()) = usuario_id)\n  with check ((select auth.uid()) = usuario_id);\n\ncreate policy \"borrar propias\" on public.tareas for delete\n  to authenticated using ((select auth.uid()) = usuario_id);"
+            },
+            {
+              "t": "p",
+              "x": "`using` filtra las filas **existentes** sobre las que se puede actuar; `with check` valida la fila **nueva**. Sin la segunda parte en la edición, o con una condición floja, alguien podría reasignar su fila a otra persona. `auth.uid()` devuelve el identificador de quien hace la petición."
+            },
+            {
+              "t": "h",
+              "x": "Errores que verás al revisar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Error",
+                "Corrección"
+              ],
+              "filas": [
+                [
+                  "`using (true)` en datos privados",
+                  "Condicionar por el dueño"
+                ],
+                [
+                  "Política sin `to`",
+                  "Nombrar el rol, por ejemplo `authenticated`"
+                ],
+                [
+                  "Decidir el rol con `user_metadata`",
+                  "Usar `app_metadata`: la primera la puede editar el usuario"
+                ],
+                [
+                  "Vista que salta las políticas",
+                  "Crearla con `security_invoker = true`"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Las políticas filtran sin avisar: leer la tarea de otro devuelve una lista vacía, no un error. Por eso las pruebas deben comprobar el resultado, no solo que no haya fallos. El editor SQL del panel trabaja con un rol privilegiado, así que no sirve como prueba."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecuta este SQL solo en un proyecto de prueba tuyo. En el de un cliente, cambiar políticas puede dejar la app sin servicio o abrir datos."
+            }
+          ],
+          "practica": {
+            "titulo": "Dos usuarios contra tus políticas",
+            "pasos": [
+              "En tu proyecto de prueba, ejecuta el SQL de la lección en el editor SQL.",
+              "Crea dos usuarios de prueba en la sección de autenticación.",
+              "Con `@supabase/supabase-js` y la clave publicable, inicia sesión como el primero e inserta una tarea.",
+              "Inicia sesión como el segundo e intenta leerla, editarla y borrarla.",
+              "Repite la lectura sin iniciar sesión y revisa los avisos de seguridad del panel."
+            ],
+            "comprobacion": "El dueño ve su tarea; el segundo usuario obtiene cero filas al leer, editar y borrar, y sin sesión la petición no devuelve datos."
+          },
+          "recursos": [
+            "supabase-rls",
+            "postgres-rls",
+            "supabase-claves"
+          ]
+        },
+        {
+          "id": "f03-m4-l3",
+          "titulo": "Reglas de Firebase y cómo probarlas",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás escribir reglas de Firestore que restrinjan cada documento a su dueño y probarlas automáticamente con el emulador.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "En Cloud Firestore, las **Firebase Security Rules** (reglas de seguridad) se evalúan en el servidor de Google en cada petición de las apps cliente. Las bibliotecas de administración de servidor no pasan por ellas, así que su código necesita sus propias comprobaciones."
+            },
+            {
+              "t": "h",
+              "x": "Vulnerable y corregido"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "// Vulnerable: cualquiera lee y escribe todo\nrules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} { allow read, write: if true; }\n  }\n}\n\n// Corregido: cada tarea solo para su dueño\nrules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /tareas/{id} {\n      allow read, delete: if request.auth != null\n        && resource.data.dueno == request.auth.uid;\n      allow create: if request.auth != null\n        && request.resource.data.dueno == request.auth.uid;\n      allow update: if request.auth != null\n        && resource.data.dueno == request.auth.uid\n        && request.resource.data.dueno == request.auth.uid;\n    }\n  }\n}"
+            },
+            {
+              "t": "p",
+              "x": "`resource` es el documento guardado y `request.resource` el que se quiere escribir. Lo no permitido se niega. Si varias reglas coinciden, **basta que una permita**, así que un comodín abierto anula las reglas estrictas. Además, las reglas no filtran resultados: una consulta que podría devolver documentos ajenos se rechaza entera."
+            },
+            {
+              "t": "p",
+              "x": "Ojo con `if request.auth != null`: parece seguro, pero deja que cualquier cuenta registrada acceda a todo."
+            },
+            {
+              "t": "h",
+              "x": "Probar con el emulador"
+            },
+            {
+              "t": "p",
+              "x": "El **emulador** ejecuta una copia local de la base de datos que aplica tus reglas. La librería de pruebas crea usuarios simulados sin contraseñas ni cuentas reales, de modo que puedes comprobar en segundos quién puede leer cada documento y repetirlo después de cada cambio. Prueba siempre dos cosas: que el dueño sí puede y que otra persona no."
+            },
+            {
+              "t": "code",
+              "lang": "javascript",
+              "x": "import { readFileSync } from \"node:fs\";\nimport { test, after } from \"node:test\";\nimport { initializeTestEnvironment, assertFails, assertSucceeds }\n  from \"@firebase/rules-unit-testing\";\nimport { doc, setDoc, getDoc } from \"firebase/firestore\";\n\nconst env = await initializeTestEnvironment({\n  projectId: \"demo-tareas\",\n  firestore: { rules: readFileSync(\"firestore.rules\", \"utf8\") },\n});\nafter(() => env.cleanup());\n\ntest(\"solo el dueño lee su tarea\", async () => {\n  const ana = env.authenticatedContext(\"ana\").firestore();\n  const beto = env.authenticatedContext(\"beto\").firestore();\n  await assertSucceeds(setDoc(doc(ana, \"tareas/1\"), { dueno: \"ana\" }));\n  await assertSucceeds(getDoc(doc(ana, \"tareas/1\")));\n  await assertFails(getDoc(doc(beto, \"tareas/1\")));\n});"
+            },
+            {
+              "t": "p",
+              "x": "Guárdalo como `reglas.test.mjs`. Los identificadores que empiezan por `demo-` no apuntan a ningún proyecto real, así que no hay riesgo de tocar datos."
+            },
+            {
+              "t": "nota",
+              "x": "El emulador de Firestore necesita Java además de Node.js; consulta la versión que pide la documentación actual."
+            },
+            {
+              "t": "aviso",
+              "x": "Probar reglas contra la base de datos de un cliente puede alterar sus datos. Copia las reglas y pruébalas en el emulador."
+            }
+          ],
+          "practica": {
+            "titulo": "Pruebas de reglas sin tocar la nube",
+            "pasos": [
+              "Crea una carpeta, ejecuta `npm init -y` e instala con `npm install -D firebase firebase-tools @firebase/rules-unit-testing`.",
+              "Crea `firebase.json` con `{\"firestore\": {\"rules\": \"firestore.rules\"}, \"emulators\": {\"firestore\": {\"port\": 8080}}}`.",
+              "Guarda las reglas corregidas en `firestore.rules` y la prueba en `reglas.test.mjs`.",
+              "Ejecuta `npx firebase emulators:exec --only firestore --project demo-tareas \"node --test reglas.test.mjs\"`.",
+              "Cambia las reglas por la versión vulnerable, repite y comprueba qué falla; después restaura."
+            ],
+            "comprobacion": "Con las reglas corregidas la prueba pasa, y con la versión vulnerable falla porque la lectura de `beto` sí se permite."
+          },
+          "recursos": [
+            "firebase-reglas",
+            "owasp-cheatsheets",
+            "nodejs-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué clave de Supabase puede incluirse en el código del navegador?",
+          "o": [
+            "La que empieza por `sb_publishable_`",
+            "La que empieza por `sb_secret_`",
+            "La antigua `service_role`",
+            "La contraseña de la base de datos"
+          ],
+          "c": 0,
+          "e": "Está pensada para ser pública y queda sujeta a las políticas."
+        },
+        {
+          "p": "Activas RLS en una tabla y no creas políticas. ¿Qué ve la clave publicable?",
+          "o": [
+            "Todas las filas, como antes",
+            "Ninguna fila",
+            "Solo la primera fila de cada usuario",
+            "Las filas, pero sin las columnas privadas"
+          ],
+          "c": 1,
+          "e": "Se niega por defecto hasta que una política permita."
+        },
+        {
+          "p": "En una política de actualización, ¿qué valida `with check`?",
+          "o": [
+            "Que la petición llegue por HTTPS",
+            "Las filas que existían antes del cambio",
+            "La fila tal como quedará después del cambio",
+            "Que el usuario tenga segundo factor"
+          ],
+          "c": 2,
+          "e": "`using` mira la fila actual y `with check` la nueva."
+        },
+        {
+          "p": "Tienes una regla estricta en `tareas` y un comodín global con `if true`. ¿Qué ocurre?",
+          "o": [
+            "Gana la regla estricta por ser más específica",
+            "Se rechazan todas las peticiones",
+            "Solo se aplica la primera que aparece",
+            "Se permite el acceso porque basta una regla"
+          ],
+          "c": 3,
+          "e": "Las coincidencias se combinan de forma que cualquiera que permita concede acceso."
+        },
+        {
+          "p": "¿Por qué no basta con ocultar la clave web de Firebase?",
+          "o": [
+            "Porque la protección de datos la dan las reglas",
+            "Porque la clave cambia en cada visita",
+            "Porque sin esa clave la conexión deja de ir cifrada con HTTPS",
+            "Porque el emulador la publica"
+          ],
+          "c": 0,
+          "e": "La clave identifica el proyecto; autorizar es tarea de las reglas."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Clave publicable",
+          "r": "Clave de Supabase apta para el cliente, limitada por las políticas."
+        },
+        {
+          "f": "Clave secreta",
+          "r": "Clave de servidor que salta la seguridad por filas; nunca en el navegador."
+        },
+        {
+          "f": "RLS",
+          "r": "Seguridad por filas de PostgreSQL que decide qué filas ve o cambia cada rol."
+        },
+        {
+          "f": "using y with check",
+          "r": "`using` filtra filas existentes; `with check` valida las nuevas."
+        },
+        {
+          "f": "request.resource",
+          "r": "En las reglas de Firebase, los datos que se quieren escribir."
+        },
+        {
+          "f": "Proyecto demo-",
+          "r": "Identificador del emulador sin recursos reales detrás."
+        }
+      ]
+    },
+    {
+      "id": "f03-m5",
+      "titulo": "Configuración en producción",
+      "lecciones": [
+        {
+          "id": "f03-m5-l1",
+          "titulo": "HTTPS, TLS y HSTS",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás comprobar qué versiones de TLS acepta una app, activar HSTS sin dejarla inaccesible y redactar el hallazgo cuando falte.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "**HTTPS** es HTTP viajando dentro de **TLS** (*Transport Layer Security*, seguridad de la capa de transporte). TLS aporta tres cosas: cifra el tráfico, detecta si alguien lo modificó y, mediante un **certificado**, permite al navegador comprobar que habla con el dominio que pidió. No corrige fallos de la app: una inyección SQL viaja igual de bien cifrada."
+            },
+            {
+              "t": "h",
+              "x": "Qué revisar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Comprobación",
+                "Esperado",
+                "Si falla"
+              ],
+              "filas": [
+                [
+                  "Versiones de TLS",
+                  "Solo 1.2 y 1.3",
+                  "Protocolos antiguos con debilidades conocidas"
+                ],
+                [
+                  "Certificado",
+                  "Vigente, para ese dominio y de una autoridad reconocida",
+                  "Avisos en el navegador que la gente aprende a ignorar"
+                ],
+                [
+                  "Acceso por HTTP",
+                  "Redirección permanente a HTTPS",
+                  "Datos enviados en claro"
+                ],
+                [
+                  "Cabecera HSTS",
+                  "Presente en las respuestas HTTPS",
+                  "La primera petición puede volver a ir en claro"
+                ],
+                [
+                  "Cookie de sesión",
+                  "Con el atributo `Secure`",
+                  "El navegador puede mandarla por HTTP"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La redirección sola no basta: la primera petición sale sin cifrar y alguien situado en la misma red puede interceptarla y no dejar que llegues a HTTPS. **HSTS** (*HTTP Strict Transport Security*, transporte estricto) es una cabecera con la que el servidor pide al navegador que, durante `max-age` segundos, use solo HTTPS con ese nombre."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.after_request\ndef hsts(respuesta):\n    if request.is_secure:\n        respuesta.headers[\"Strict-Transport-Security\"] = \"max-age=300\"\n    return respuesta\n\n@app.get(\"/\")\ndef inicio():\n    return \"tareas\""
+            },
+            {
+              "t": "p",
+              "x": "Se empieza con un valor corto, como 300 segundos. Cuando todo el sitio funcione por HTTPS se sube, por ejemplo a `31536000` (un año). `includeSubDomains` extiende la regla a todos los subdominios: añádelo solo tras comprobar que ninguno depende de HTTP. `preload` pide entrar en una lista integrada en los navegadores, exige un año y todos los subdominios, y deshacerlo es lento."
+            },
+            {
+              "t": "nota",
+              "x": "El navegador ignora HSTS si llega por HTTP, y no lo aplica a direcciones IP, solo a nombres. En el laboratorio con `127.0.0.1` comprobarás que la cabecera se envía, no que el navegador la obedezca."
+            },
+            {
+              "t": "p",
+              "x": "Si hay un proxy o una plataforma delante, TLS suele terminar ahí y Flask cree que la petición es HTTP. Se resuelve con `ProxyFix` de Werkzeug indicando cuántos proxies de confianza existen, o configurando la cabecera en el propio proxy."
+            },
+            {
+              "t": "aviso",
+              "x": "Revisar TLS genera conexiones contra el servidor. Hazlo solo en tu app o en sistemas incluidos por escrito en el alcance."
+            }
+          ],
+          "practica": {
+            "titulo": "Pon HTTPS y HSTS a tu app en el laboratorio",
+            "pasos": [
+              "En la VM `ubuntu`, dentro de la carpeta de `tareas`, crea un certificado autofirmado: `openssl req -x509 -newkey rsa:2048 -nodes -days 30 -keyout key.pem -out cert.pem -subj \"/CN=localhost\" -addext \"subjectAltName=DNS:localhost,IP:127.0.0.1\"`. Añade ambos archivos a `.gitignore`.",
+              "Añade la función `hsts` a tu app y arráncala con `flask --app app run --port 5443 --cert cert.pem --key key.pem` (cambia `app` por el nombre de tu módulo).",
+              "Ejecuta `curl -k -i https://127.0.0.1:5443/` y localiza la cabecera. La opción `-k` acepta el certificado autofirmado: úsala solo en el laboratorio.",
+              "Prueba `openssl s_client -connect 127.0.0.1:5443 -tls1_2` y luego con `-tls1_3`, y anota el protocolo y el cifrado de cada conexión.",
+              "Escribe el hallazgo que redactarías si un sitio respondiera por HTTP sin redirigir: riesgo, evidencia y corrección."
+            ],
+            "comprobacion": "La respuesta HTTPS incluye `Strict-Transport-Security: max-age=300`, las dos conexiones se establecen y `key.pem` no aparece en `git status`."
+          },
+          "recursos": [
+            "mozilla-tls",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f03-m5-l2",
+          "titulo": "CORS bien configurado",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás distinguir qué protege y qué no protege CORS, detectar una configuración que confía en cualquier origen y sustituirla por una lista exacta.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **origen** es la suma de esquema, dominio y puerto. Por la **política del mismo origen**, el JavaScript de una página no puede leer respuestas de otro origen. **CORS** (*Cross-Origin Resource Sharing*, intercambio de recursos entre orígenes) es la forma en que un servidor relaja esa regla para orígenes concretos mediante cabeceras."
+            },
+            {
+              "t": "p",
+              "x": "CORS **no es control de acceso**: lo aplica el navegador. Con `curl` o un script cualquiera puede llamar a tu API, así que cada ruta necesita autenticación y autorización igual. Lo que CORS mal puesto permite es que un sitio ajeno, abierto por tu usuario, lea datos usando la sesión de ese usuario."
+            },
+            {
+              "t": "h",
+              "x": "El error habitual"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, request\n\napp = Flask(__name__)\n\n# VULNERABLE: devuelve el origen que llegue y permite cookies\n@app.after_request\ndef cors(respuesta):\n    origen = request.headers.get(\"Origin\")\n    if origen:\n        respuesta.headers[\"Access-Control-Allow-Origin\"] = origen\n        respuesta.headers[\"Access-Control-Allow-Credentials\"] = \"true\"\n    return respuesta"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, request\n\napp = Flask(__name__)\nORIGENES = {\"https://panel.tareas.lab\"}\n\n# CORREGIDO: coincidencia exacta con una lista\n@app.after_request\ndef cors(respuesta):\n    origen = request.headers.get(\"Origin\")\n    if origen in ORIGENES:\n        respuesta.headers[\"Access-Control-Allow-Origin\"] = origen\n        respuesta.headers[\"Access-Control-Allow-Credentials\"] = \"true\"\n        if request.method == \"OPTIONS\":\n            respuesta.headers[\"Access-Control-Allow-Methods\"] = \"GET, POST\"\n            respuesta.headers[\"Access-Control-Allow-Headers\"] = \"Content-Type\"\n    respuesta.vary.add(\"Origin\")\n    return respuesta"
+            },
+            {
+              "t": "p",
+              "x": "`Vary: Origin` avisa a las cachés de que la respuesta cambia según quién pregunta. Antes de ciertas peticiones, por ejemplo un `POST` con JSON, el navegador envía un **preflight**: una petición `OPTIONS` que pregunta si se permite. Responder bien el preflight no autoriza nada por sí solo."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Patrón",
+                "Problema"
+              ],
+              "filas": [
+                [
+                  "Reflejar cualquier origen con credenciales",
+                  "Cualquier sitio puede leer datos del usuario"
+                ],
+                [
+                  "Comprobar que el origen termina en `tareas.lab`",
+                  "También pasa `malotareas.lab`"
+                ],
+                [
+                  "Aceptar el origen `null`",
+                  "Lo producen documentos aislados que un atacante puede crear"
+                ],
+                [
+                  "`*` en datos que no son públicos",
+                  "Cualquier página puede leerlos sin credenciales"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "El navegador rechaza `*` combinado con credenciales; por eso algunos equipos lo “arreglan” reflejando el origen, que es peor. Si la app y la API comparten origen, la mejor configuración es no enviar ninguna cabecera CORS."
+            },
+            {
+              "t": "nota",
+              "x": "El atributo `SameSite` de la cookie reduce el daño, pero no lo elimina: un subdominio cuenta como el mismo sitio y sigue enviando la cookie."
+            },
+            {
+              "t": "aviso",
+              "x": "Demuestra el fallo cambiando la cabecera `Origin` con una cuenta de prueba en una app autorizada. No necesitas publicar ninguna página que robe datos."
+            }
+          ],
+          "practica": {
+            "titulo": "Compara la versión vulnerable con la corregida",
+            "pasos": [
+              "Añade la versión vulnerable a una copia de tu app y arráncala en `127.0.0.1:5000`.",
+              "Ejecuta `curl -i -H \"Origin: https://otro.example.com\" http://127.0.0.1:5000/` y comprueba que la respuesta devuelve ese origen y permite credenciales.",
+              "Sustituye la función por la corregida, reinicia y repite la petición.",
+              "Repite con `Origin: https://panel.tareas.lab` y con `Origin: https://malotareas.lab`.",
+              "Simula el preflight: `curl -i -X OPTIONS -H \"Origin: https://panel.tareas.lab\" -H \"Access-Control-Request-Method: POST\" http://127.0.0.1:5000/` y anota las cabeceras."
+            ],
+            "comprobacion": "Tras la corrección solo el origen de la lista recibe `Access-Control-Allow-Origin`, y todas las respuestas incluyen `Vary: Origin`."
+          },
+          "recursos": [
+            "mdn-cors",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        },
+        {
+          "id": "f03-m5-l3",
+          "titulo": "Cookies, caché y archivos expuestos",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás revisar los atributos de una cookie de sesión, impedir que se almacenen respuestas privadas y detectar archivos que no deberían publicarse.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Muchos hallazgos de una revisión no están en la lógica de la app, sino en cómo se publica. Se ven en las cabeceras y en unas pocas rutas."
+            },
+            {
+              "t": "h",
+              "x": "Atributos de la cookie de sesión"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Atributo",
+                "Efecto"
+              ],
+              "filas": [
+                [
+                  "`Secure`",
+                  "Solo se envía por HTTPS"
+                ],
+                [
+                  "`HttpOnly`",
+                  "JavaScript no puede leerla"
+                ],
+                [
+                  "`SameSite=Lax` o `Strict`",
+                  "Limita su envío en peticiones que nacen en otros sitios"
+                ],
+                [
+                  "Sin `Domain`",
+                  "No se comparte con subdominios"
+                ],
+                [
+                  "`Max-Age` o `Expires`",
+                  "Fija cuánto dura en el navegador"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Los **prefijos** son parte del nombre y obligan al navegador a exigir condiciones. `__Secure-` requiere `Secure`. `__Host-` requiere además `Path=/` y ningún `Domain`, así que un subdominio no puede sobrescribir la cookie. Los navegadores que no los conozcan los ignoran."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "from flask import Flask, request\n\napp = Flask(__name__)\napp.config.update(\n    SESSION_COOKIE_NAME=\"__Host-tareas\",\n    SESSION_COOKIE_SECURE=True,\n    SESSION_COOKIE_HTTPONLY=True,\n    SESSION_COOKIE_SAMESITE=\"Lax\",\n)\n\n@app.after_request\ndef sin_cache(respuesta):\n    if request.path.startswith(\"/api/\"):\n        respuesta.headers[\"Cache-Control\"] = \"no-store\"\n    return respuesta"
+            },
+            {
+              "t": "p",
+              "x": "Una cookie sin `Max-Age` ni `Expires` es de sesión del navegador, pero no confíes en eso para cerrar sesiones: la caducidad debe comprobarla también el servidor. Al cerrar sesión, además de borrar la cookie, invalida lo que el servidor guarde de ella. Recuerda que la cookie de sesión de Flask va firmada, no cifrada: quien la tenga puede leer su contenido, así que no metas secretos."
+            },
+            {
+              "t": "h",
+              "x": "Caché"
+            },
+            {
+              "t": "p",
+              "x": "El navegador, un proxy o una **CDN** (*Content Delivery Network*, red de distribución de contenido) pueden guardar respuestas. Si guardan una página con datos personales, otra persona puede recibirla o verla en un equipo compartido. `Cache-Control: no-store` pide no guardar nada. `private` solo prohíbe las cachés compartidas."
+            },
+            {
+              "t": "h",
+              "x": "Archivos que no deben estar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "`.env` y otros archivos de configuración con claves.",
+                "La carpeta `.git`, que permite reconstruir el código y su historial.",
+                "Copias como `app.py.bak`, volcados de la base o el archivo SQLite dentro de la carpeta pública.",
+                "El modo de depuración de Flask: muestra trazas y ofrece una consola que ejecuta código."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "La causa suele ser publicar la carpeta entera del proyecto. La corrección es servir solo una carpeta de archivos públicos, excluir lo demás del despliegue y arrancar sin depuración. Si un secreto estuvo expuesto, borrar el archivo no basta: hay que **rotarlo**, es decir, sustituirlo y anular el antiguo."
+            },
+            {
+              "t": "aviso",
+              "x": "Si una ruta devuelve un secreto en un sistema autorizado, anota que existe y avisa de inmediato. No descargues la base de datos ni uses la clave para “comprobar” su alcance."
+            }
+          ],
+          "practica": {
+            "titulo": "Audita cabeceras y rutas de tu app",
+            "pasos": [
+              "Aplica la configuración de cookies y arranca `tareas` por HTTPS en el puerto 5443, como en la primera lección de este módulo.",
+              "Inicia sesión y observa en las herramientas del navegador, o en el proxy, el nombre y los atributos de la cookie.",
+              "Pide una ruta privada de la API y comprueba que responde con `Cache-Control: no-store`.",
+              "Comprueba rutas sensibles con `curl -k -s -o /dev/null -w \"%{http_code}\\n\" https://127.0.0.1:5443/.env` y repite con `/.git/config` y `/app.py.bak`.",
+              "Busca `debug=True` y `--debug` en tu código y en los comandos de arranque."
+            ],
+            "comprobacion": "La cookie se llama `__Host-tareas` con `Secure`, `HttpOnly`, `SameSite=Lax` y `Path=/`, las tres rutas devuelven 404 y la depuración está desactivada."
+          },
+          "recursos": [
+            "mdn",
+            "owasp-cheatsheets",
+            "flask-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Un sitio redirige de HTTP a HTTPS pero no envía HSTS. ¿Qué riesgo queda?",
+          "o": [
+            "Las respuestas HTTPS viajan sin cifrar",
+            "La primera petición en claro puede ser interceptada",
+            "El certificado deja de validarse",
+            "La cookie de sesión pierde automáticamente el atributo `HttpOnly`"
+          ],
+          "c": 1,
+          "e": "La redirección llega después de una petición sin cifrar; HSTS hace que el navegador ni siquiera la envíe en visitas posteriores."
+        },
+        {
+          "p": "¿Qué protege realmente una política CORS estricta?",
+          "o": [
+            "Impide que `curl` o cualquier otro programa externo llegue a llamar a la API",
+            "Sustituye a la autorización en cada ruta",
+            "Cifra las respuestas entre orígenes",
+            "Evita que otro sitio lea respuestas desde el navegador del usuario"
+          ],
+          "c": 3,
+          "e": "CORS lo aplica el navegador; las herramientas fuera de él lo ignoran."
+        },
+        {
+          "p": "¿Qué comprobación del origen es segura?",
+          "o": [
+            "Coincidencia exacta con una lista de orígenes",
+            "Ver si el texto contiene el dominio propio",
+            "Ver si termina con el nombre del dominio",
+            "Devolver el que llegue si no está vacío"
+          ],
+          "c": 0,
+          "e": "Las comparaciones parciales aceptan dominios parecidos que otra persona puede registrar."
+        },
+        {
+          "p": "¿Cuál de estas cookies aceptará un navegador que aplica el prefijo `__Host-`?",
+          "o": [
+            "`__Host-id=1; Secure`",
+            "`__Host-id=1; Secure; Path=/; Domain=example.com`",
+            "`__Host-id=1; Secure; Path=/`",
+            "`__Host-id=1; Path=/; HttpOnly`"
+          ],
+          "c": 2,
+          "e": "El prefijo exige `Secure`, `Path=/` y ausencia de `Domain`."
+        },
+        {
+          "p": "Encuentras un `.env` descargable en una app autorizada. ¿Qué recomiendas?",
+          "o": [
+            "Borrar el archivo y cerrar el hallazgo",
+            "Quitarlo de la web y rotar las claves que contenía",
+            "Cambiarle el nombre por uno difícil de adivinar",
+            "Añadirlo a `.gitignore` y esperar al próximo despliegue"
+          ],
+          "c": 1,
+          "e": "Un secreto expuesto debe considerarse conocido: hay que retirarlo y sustituirlo."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "HSTS",
+          "r": "Cabecera que ordena al navegador usar solo HTTPS con un nombre durante `max-age` segundos."
+        },
+        {
+          "f": "Versiones de TLS aceptables",
+          "r": "TLS 1.2 y 1.3; las anteriores deben desactivarse."
+        },
+        {
+          "f": "CORS",
+          "r": "Mecanismo que permite a orígenes concretos leer respuestas; no es control de acceso."
+        },
+        {
+          "f": "Preflight",
+          "r": "Petición `OPTIONS` con la que el navegador pregunta si se permite la petición real."
+        },
+        {
+          "f": "Requisitos de `__Host-`",
+          "r": "`Secure`, `Path=/` y sin `Domain`."
+        },
+        {
+          "f": "`Cache-Control: no-store`",
+          "r": "Pide que ninguna caché guarde la respuesta."
+        }
+      ]
+    },
+    {
+      "id": "f03-m6",
+      "titulo": "Herramientas",
+      "lecciones": [
+        {
+          "id": "f03-m6-l1",
+          "titulo": "Análisis estático con Semgrep",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás analizar tu código con Semgrep, escribir una regla sencilla y leer cada resultado como una pista que hay que confirmar.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "El análisis estático, o **SAST** (*Static Application Security Testing*, pruebas estáticas de seguridad), examina el código sin ejecutarlo. **Semgrep** busca patrones que entienden la estructura del lenguaje: no se confunde con espacios o saltos de línea como una búsqueda de texto. Encuentra bien errores repetibles; entiende mal las reglas de negocio, como quién puede ver cada tarea."
+            },
+            {
+              "t": "h",
+              "x": "Código con dos problemas"
+            },
+            {
+              "t": "p",
+              "x": "Guarda esto como `buscar.py` en una carpeta vacía:"
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\nfrom flask import Flask, request\n\napp = Flask(__name__)\n\n@app.get(\"/buscar\")\ndef buscar():\n    texto = request.args.get(\"q\", \"\")\n    db = sqlite3.connect(\"tareas.db\")\n    sql = f\"SELECT titulo FROM tareas WHERE titulo LIKE '%{texto}%'\"\n    return {\"tareas\": [fila[0] for fila in db.execute(sql)]}\n\nif __name__ == \"__main__\":\n    app.run(debug=True)"
+            },
+            {
+              "t": "h",
+              "x": "Una regla propia"
+            },
+            {
+              "t": "p",
+              "x": "Las reglas se escriben en **YAML**, un formato de texto basado en sangrías. Guarda esta como `reglas.yml`. `$DB` y `$SQL` son metavariables que representan cualquier nombre, y `...` cualquier código intermedio."
+            },
+            {
+              "t": "code",
+              "lang": "yaml",
+              "x": "rules:\n  - id: sql-con-fstring\n    languages: [python]\n    severity: ERROR\n    message: Consulta SQL construida con una f-string. Usa parámetros.\n    patterns:\n      - pattern-either:\n          - pattern: $DB.execute(f\"...\", ...)\n          - pattern: |\n              $SQL = f\"...\"\n              ...\n              $DB.execute($SQL, ...)\n  - id: flask-modo-depuracion\n    languages: [python]\n    severity: WARNING\n    message: Modo de depuración activado. No debe llegar a producción.\n    pattern: $APP.run(..., debug=True, ...)"
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "semgrep scan --config reglas.yml --metrics=off .\nsemgrep scan --config p/python --config p/flask --metrics=off .\nsemgrep scan --config reglas.yml --metrics=off --json -o resultados.json ."
+            },
+            {
+              "t": "p",
+              "x": "La primera orden usa solo tus reglas. La segunda descarga conjuntos publicados en el registro de Semgrep. `--metrics=off` evita el envío de métricas de uso. Por defecto el comando termina con código 0 aunque haya resultados; añade `--error` para que un flujo automático falle."
+            },
+            {
+              "t": "p",
+              "x": "La corrección separa la consulta de los datos: `sql = \"SELECT titulo FROM tareas WHERE titulo LIKE ?\"` y `db.execute(sql, (f\"%{texto}%\",))`. La f-string que queda construye el **valor**, no la instrucción. Además, arranca sin `debug=True`."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Resultado",
+                "Qué significa"
+              ],
+              "filas": [
+                [
+                  "Aparece un hallazgo",
+                  "Hay un patrón sospechoso; falta confirmar que se pueda alcanzar"
+                ],
+                [
+                  "No aparece nada",
+                  "Ninguna regla coincidió; no demuestra que el código sea seguro"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Para silenciar un caso revisado existe el comentario `nosemgrep`. Úsalo con el identificador de la regla y el motivo, nunca para limpiar el informe."
+            },
+            {
+              "t": "aviso",
+              "x": "Ejecutado en tu equipo, el análisis lee el código localmente. No subas código de un cliente a un servicio en la nube sin su permiso escrito."
+            }
+          ],
+          "practica": {
+            "titulo": "Encuentra, corrige y vuelve a analizar",
+            "pasos": [
+              "En `ubuntu` o `kali`, instala Semgrep en un entorno aislado: `sudo apt install pipx`, `pipx ensurepath`, abre una terminal nueva y ejecuta `pipx install semgrep`.",
+              "Crea la carpeta `practica-semgrep` con `buscar.py` y `reglas.yml`, y ejecuta la primera orden.",
+              "Ejecuta los conjuntos `p/python` y `p/flask` y compara qué señala cada uno que los tuyos no.",
+              "Corrige la consulta y el modo de depuración y repite el análisis con tus reglas.",
+              "Analiza tu app `tareas` y apunta cada resultado como pendiente de confirmar."
+            ],
+            "comprobacion": "Antes de corregir tus reglas dan dos resultados, uno por regla, y después ninguno."
+          },
+          "recursos": [
+            "semgrep-docs",
+            "owasp-cheatsheets"
+          ]
+        },
+        {
+          "id": "f03-m6-l2",
+          "titulo": "Agentes de IA para pruebas: Strix, aislamiento y confidencialidad",
+          "minutos": 60,
+          "objetivo": "Al terminar podrás decidir cuándo es legítimo usar un agente de pruebas con IA, ejecutarlo sobre una copia de tu propia app y limitar los datos que salen de tu equipo.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **agente** es un programa que usa un modelo de **IA** (inteligencia artificial) para decidir qué acciones ejecutar, ver el resultado y decidir la siguiente. **Strix** es un agente de pruebas de seguridad de código abierto (licencia Apache-2.0): explora, lanza peticiones y órdenes e intenta demostrar fallos. Necesita **Docker** en marcha para crear su entorno aislado y acceso a un modelo."
+            },
+            {
+              "t": "h",
+              "x": "Antes de ejecutarlo"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "El objetivo es tu app. Con código o sistemas de clientes, solo con **permiso escrito** que mencione la herramienta y el proveedor del modelo.",
+                "Strix envía contexto al proveedor del modelo: fragmentos de código, respuestas y configuración que vaya leyendo.",
+                "Las carpetas locales se montan en el entorno aislado **con permiso de escritura**: trabaja sobre una copia.",
+                "Retira de la copia claves, `.env`, bases de datos y datos personales.",
+                "El contenedor limita el daño, pero no es una garantía: usa una VM de laboratorio."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Instalación y ejecución"
+            },
+            {
+              "t": "p",
+              "x": "La documentación oficial propone un instalador que se canaliza desde internet a la shell. No ejecutes código que no has leído: instala el paquete con `pipx` (requiere Python 3.12 o posterior) o descarga el instalador a un archivo y revísalo antes."
+            },
+            {
+              "t": "code",
+              "lang": "bash",
+              "x": "pipx install strix-agent\n\ngit clone tareas tareas-copia\n\nexport STRIX_TELEMETRY=0\nexport STRIX_LLM=\"proveedor/modelo\"\nread -rsp \"Clave del modelo: \" LLM_API_KEY; export LLM_API_KEY\n\nstrix --target ./tareas-copia --scan-mode quick"
+            },
+            {
+              "t": "p",
+              "x": "Sustituye `proveedor/modelo` por el que hayas contratado. `git clone` deja fuera los archivos sin confirmar, como `.env`, pero conserva el historial: si allí hubo un secreto, seguirá en la copia. `read -rs` evita que la clave quede en el historial de la terminal; revisa también `~/.strix/cli-config.json`, donde la herramienta guarda configuración."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Opción",
+                "Para qué"
+              ],
+              "filas": [
+                [
+                  "`--scan-mode quick`, `standard` o `deep`",
+                  "Profundidad; si no la indicas usa `deep`"
+                ],
+                [
+                  "`-n`",
+                  "Sin interfaz interactiva"
+                ],
+                [
+                  "`--instruction`",
+                  "Acotar el enfoque o dar una cuenta de prueba"
+                ],
+                [
+                  "`--max-budget`",
+                  "Tope de gasto en dólares"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Los resultados quedan en `strix_runs/`. Trátalos como evidencia sensible: pueden contener peticiones y datos. `STRIX_TELEMETRY=0` desactiva la telemetría de la herramienta, pero no lo que recibe el modelo. Con un modelo local, indicado en `LLM_API_BASE`, el contexto no va a un proveedor externo, aunque la calidad puede bajar."
+            },
+            {
+              "t": "nota",
+              "x": "Usar un modelo de pago cuesta dinero en cada ejecución. Lee las condiciones de retención de datos del proveedor antes de decidir."
+            },
+            {
+              "t": "aviso",
+              "x": "Nunca apuntes un agente a un sitio de terceros “para ver qué sale”. Ejecuta acciones reales: puede modificar datos, saturar un servicio y convertir una curiosidad en un delito."
+            }
+          ],
+          "practica": {
+            "titulo": "Prepara una ejecución segura sobre tu app",
+            "pasos": [
+              "Crea la copia `tareas-copia` y busca en ella claves, bases de datos y datos reales; elimínalos.",
+              "Escribe en media página qué saldrá de tu equipo, a qué proveedor, qué dice sobre retención y cuánto aceptas gastar.",
+              "Instala el paquete y lee `strix --help` para confirmar las opciones de tu versión.",
+              "Si tienes un modelo disponible y Docker en marcha, ejecuta el modo `quick` sobre la copia; si no, deja escrito el comando y el motivo.",
+              "Si ejecutaste el análisis, abre `strix_runs/`, anota cada hallazgo como sin confirmar y comprueba con `git status` que tu repositorio original no cambió."
+            ],
+            "comprobacion": "Tienes una copia sin secretos, una nota sobre los datos que salen y, si hubo ejecución, resultados guardados sin cambios en el original."
+          },
+          "recursos": [
+            "strix",
+            "docker-docs",
+            "owasp-llm"
+          ]
+        },
+        {
+          "id": "f03-m6-l3",
+          "titulo": "Validar hallazgos y descartar falsos positivos",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás confirmar o descartar un resultado automático con una prueba reproducible y registrar la decisión con su evidencia.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Un **falso positivo** es un aviso de un fallo que no existe o no se puede explotar en ese contexto. Un **falso negativo** es un fallo real que nadie avisó. Las herramientas, con o sin IA, producen ambos. Entregar un informe lleno de avisos sin comprobar quema tu reputación y hace perder tiempo al cliente."
+            },
+            {
+              "t": "h",
+              "x": "Cinco preguntas"
+            },
+            {
+              "t": "ol",
+              "x": [
+                "¿El código o la ruta existe y está desplegado?",
+                "¿Puede llegar hasta ahí un dato controlado por el usuario?",
+                "¿Hay una protección que la herramienta no vio?",
+                "¿Puedes reproducirlo tú, con pasos escritos, en un entorno autorizado?",
+                "¿Qué consigue realmente quien lo aprovecha?"
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Una prueba automática con **pytest** convierte la sospecha en evidencia. Esta comprueba el buscador de la lección de Semgrep: una comilla debe tratarse como texto. Guárdala como `prueba_buscar.py` junto a `buscar.py`."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "import sqlite3\n\nimport pytest\n\nfrom buscar import app\n\n\n@pytest.fixture\ndef cliente(tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    db = sqlite3.connect(\"tareas.db\")\n    db.execute(\"CREATE TABLE tareas (titulo TEXT)\")\n    db.execute(\"INSERT INTO tareas VALUES ('comprar pan')\")\n    db.commit()\n    db.close()\n    return app.test_client()\n\n\ndef test_la_comilla_es_un_dato(cliente):\n    respuesta = cliente.get(\"/buscar\", query_string={\"q\": \"'\"})\n    assert respuesta.status_code == 200\n    assert respuesta.json == {\"tareas\": []}"
+            },
+            {
+              "t": "p",
+              "x": "Con la versión vulnerable falla con un error 500, porque la comilla rompe la sentencia: la entrada altera la estructura de la consulta. Con la consulta parametrizada pasa. La prueba usa una base temporal, así que no toca datos reales, y queda como protección contra regresiones."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Estado",
+                "Criterio",
+                "Va al informe"
+              ],
+              "filas": [
+                [
+                  "Confirmado",
+                  "Lo reprodujiste",
+                  "Sí, como hallazgo"
+                ],
+                [
+                  "Probable",
+                  "El código es inseguro, pero no pudiste probarlo",
+                  "Aparte, diciendo qué falta"
+                ],
+                [
+                  "Descartado",
+                  "Hay una razón demostrable",
+                  "Solo en tus notas"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Anota para cada descarte la razón concreta, por ejemplo: la variable viene de una lista fija del servidor. “Parece que no pasa nada” no es una razón. Une también los duplicados: diez avisos con la misma causa son un hallazgo con diez ubicaciones."
+            },
+            {
+              "t": "p",
+              "x": "No confíes en la severidad ni en la explicación que escribe un agente: puede inventar archivos, respuestas o impactos. Comprueba cada dato contra el código y la respuesta real."
+            },
+            {
+              "t": "nota",
+              "x": "Para confirmar basta el mínimo: dos cuentas de prueba propias demuestran un fallo de autorización sin tocar datos de nadie."
+            },
+            {
+              "t": "aviso",
+              "x": "Validar no significa explotar hasta el final. Si la prueba pudiera borrar, saturar o exponer datos reales, detente y acuerda con el cliente un entorno de pruebas."
+            }
+          ],
+          "practica": {
+            "titulo": "Clasifica los resultados de tus herramientas",
+            "pasos": [
+              "Instala en un entorno virtual `flask` y `pytest` y ejecuta `pytest -q prueba_buscar.py` sobre la versión vulnerable.",
+              "Corrige la consulta y repite la prueba.",
+              "Reúne tres resultados de Semgrep o Strix sobre tu app y aplica las cinco preguntas a cada uno.",
+              "Clasifícalos como confirmado, probable o descartado, con la evidencia o la razón.",
+              "Escribe una prueba para uno de los confirmados antes de corregirlo."
+            ],
+            "comprobacion": "La prueba falla antes de la corrección y pasa después, y cada resultado tiene un estado con una razón que otra persona puede verificar."
+          },
+          "recursos": [
+            "pytest",
+            "owasp-wstg",
+            "semgrep-docs"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "Semgrep no muestra resultados en un proyecto. ¿Qué puedes afirmar?",
+          "o": [
+            "Que el código es seguro",
+            "Que ninguna de las reglas usadas coincidió",
+            "Que la app no tiene ningún fallo de autorización entre sus roles",
+            "Que las dependencias están al día"
+          ],
+          "c": 1,
+          "e": "El análisis solo cubre lo que describen sus reglas."
+        },
+        {
+          "p": "¿Qué opción hace que `semgrep scan` termine con código 1 si hay resultados?",
+          "o": [
+            "`--metrics=off`",
+            "`--json`",
+            "`--error`",
+            "`--config auto`"
+          ],
+          "c": 2,
+          "e": "Sin `--error` el comando termina con código 0 aunque encuentre algo."
+        },
+        {
+          "p": "¿Qué necesitas antes de pasar Strix sobre el código de un cliente?",
+          "o": [
+            "Que el cliente haya aprobado el precio",
+            "Una copia del repositorio en tu equipo",
+            "Haber desactivado la telemetría",
+            "Permiso escrito que cubra el envío de contexto al proveedor del modelo"
+          ],
+          "c": 3,
+          "e": "Desactivar la telemetría no impide que el modelo reciba código y respuestas."
+        },
+        {
+          "p": "¿Por qué se ejecuta Strix sobre una copia de la carpeta?",
+          "o": [
+            "Porque la monta con permiso de escritura y puede modificarla",
+            "Porque no admite como objetivo ninguna carpeta que sea un repositorio con historial de Git",
+            "Porque así el proveedor no recibe el código",
+            "Porque la copia consume menos presupuesto"
+          ],
+          "c": 0,
+          "e": "Las acciones del agente pueden cambiar archivos del objetivo local."
+        },
+        {
+          "p": "Un agente describe una inyección que no logras reproducir, aunque el código concatena la entrada. ¿Cómo la registras?",
+          "o": [
+            "Como confirmada, con la severidad del agente",
+            "Como descartada, sin más notas",
+            "Como probable, indicando qué falta comprobar",
+            "Fuera de tus notas, para no confundir"
+          ],
+          "c": 2,
+          "e": "Separar lo demostrado de lo probable mantiene el informe fiable."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "SAST",
+          "r": "Análisis del código sin ejecutarlo en busca de patrones inseguros."
+        },
+        {
+          "f": "Falso positivo y falso negativo",
+          "r": "Aviso de un fallo inexistente, y fallo real del que nadie avisó."
+        },
+        {
+          "f": "`--metrics=off` en Semgrep",
+          "r": "Desactiva el envío de métricas de uso."
+        },
+        {
+          "f": "Qué necesita Strix",
+          "r": "Docker en marcha y acceso a un modelo, indicado con `STRIX_LLM` y, si es remoto, `LLM_API_KEY`."
+        },
+        {
+          "f": "Dónde guarda Strix sus resultados",
+          "r": "En la carpeta `strix_runs/`."
+        },
+        {
+          "f": "Hallazgo confirmado",
+          "r": "El que reprodujiste tú con pasos y evidencia verificables."
+        }
+      ]
+    },
+    {
+      "id": "f03-m7",
+      "igual": "cyber:f08-m4"
+    },
+    {
+      "id": "f03-m8",
+      "titulo": "Vender el servicio",
+      "lecciones": [
+        {
+          "id": "f03-m8-l1",
+          "titulo": "Definir el servicio y su precio",
+          "minutos": 50,
+          "objetivo": "Al terminar podrás describir por escrito qué incluye tu revisión y qué no, y calcular un precio a partir de tus horas y gastos.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Quien compra necesita saber qué recibirá. “Te reviso la seguridad” promete demasiado. Un servicio bien definido tiene un objeto, un método, un entregable y límites. Para empezar conviene uno solo y pequeño: una revisión en **caja gris** (con cuentas de prueba y algo de información interna) de una aplicación web, con informe y un re-test."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Campo",
+                "Ejemplo"
+              ],
+              "filas": [
+                [
+                  "Objeto",
+                  "Una app web, dos roles, en un entorno de pruebas"
+                ],
+                [
+                  "Método",
+                  "Lista basada en ASVS y WSTG, las guías de revisión de OWASP"
+                ],
+                [
+                  "Entregable",
+                  "Informe, reunión de cierre y un re-test"
+                ],
+                [
+                  "No incluye",
+                  "Denegación de servicio, ingeniería social, infraestructura, corregir el código"
+                ],
+                [
+                  "Necesita del cliente",
+                  "Autorización escrita, cuentas de prueba y un contacto"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Lo que sí puedes prometer"
+            },
+            {
+              "t": "p",
+              "x": "Una revisión es una **evaluación puntual**: describe lo que se encontró en un alcance, una versión y unas fechas. No es una certificación ni garantiza que no queden fallos. Escríbelo así: “No se observaron otros problemas en lo revisado” en lugar de “la aplicación es segura”. No emitas sellos ni afirmes que el cliente cumple una ley o una norma."
+            },
+            {
+              "t": "h",
+              "x": "Cómo calcular el precio"
+            },
+            {
+              "t": "p",
+              "x": "Suma las horas de todo el trabajo, no solo de las pruebas; añade un margen para imprevistos; multiplica por lo que necesitas cobrar la hora y suma los gastos directos, como el uso de un modelo de IA. Las cifras de este ejemplo son **ficticias**, en unidades inventadas: no son una tarifa ni una referencia de mercado."
+            },
+            {
+              "t": "code",
+              "lang": "python",
+              "x": "horas = {\"preparacion\": 3, \"pruebas\": 16, \"informe\": 7,\n         \"reunion\": 2, \"re-test\": 4}\nmargen = 0.20\nvalor_hora = 20        # ficticio\ngastos_directos = 32   # ficticio\n\nhoras_totales = sum(horas.values())\nhoras_con_margen = horas_totales * (1 + margen)\nprecio = horas_con_margen * valor_hora + gastos_directos\nprint(horas_totales, round(horas_con_margen, 1), round(precio, 2))"
+            },
+            {
+              "t": "p",
+              "x": "El resultado es `32 38.4 800.0`. Tu valor por hora debe cubrir impuestos, equipo, suscripciones, tiempo de formación y las horas que dedicas a vender y no cobras. Consulta a un contador cuánto apartar."
+            },
+            {
+              "t": "p",
+              "x": "Si el presupuesto del cliente no alcanza, reduce el **alcance** (menos rutas, un solo rol) y dilo; no reduzcas en silencio la calidad. Después de cada encargo compara las horas reales con las estimadas y ajusta."
+            },
+            {
+              "t": "nota",
+              "x": "Un precio fijo exige un alcance fijo. Si aparecen un panel o una API que nadie mencionó, se presupuestan aparte y se autorizan por escrito."
+            },
+            {
+              "t": "aviso",
+              "x": "Nadie puede asegurarte ingresos ni un número de clientes. Antes de cobrar, infórmate de las obligaciones fiscales y legales de actividades como esta en tu país."
+            }
+          ],
+          "practica": {
+            "titulo": "Escribe tu ficha de servicio y calcula su precio",
+            "pasos": [
+              "Escribe una ficha de una página con objeto, método, entregable, exclusiones y lo que necesitas del cliente.",
+              "Redacta el párrafo de límites sin las palabras “certificado” ni “garantizado”.",
+              "Anota las horas reales de tus prácticas de revisión e informe y estima las de cada fase.",
+              "Guarda el cálculo en `precio.py` con tus propias cifras y ejecútalo con `python3 precio.py`.",
+              "Recalcula con el doble de horas de pruebas y decide qué recortarías del alcance si el cliente no llega."
+            ],
+            "comprobacion": "Otra persona lee la ficha y sabe decir qué recibirá y qué no, y tu cálculo incluye informe, re-test y margen."
+          },
+          "recursos": [
+            "owasp-asvs",
+            "owasp-wstg",
+            "nist-800-115"
+          ]
+        },
+        {
+          "id": "f03-m8-l2",
+          "titulo": "Propuesta, custodia de evidencias y re-test",
+          "minutos": 55,
+          "objetivo": "Al terminar podrás redactar una propuesta con autorización y condiciones claras, proteger las evidencias hasta borrarlas y acotar el re-test.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "La **propuesta** convierte la ficha de servicio en un acuerdo para un cliente concreto. Aceptarla no basta: las pruebas necesitan además una **autorización** firmada por quien puede darla sobre esos sistemas. Si la app está en un hosting o usa servicios de terceros, revisa también qué permiten sus condiciones."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Apartado",
+                "Debe responder"
+              ],
+              "filas": [
+                [
+                  "Alcance",
+                  "Direcciones, repositorios, cuentas y exclusiones"
+                ],
+                [
+                  "Fechas y horario",
+                  "Cuándo se prueba y a quién llamar si algo falla"
+                ],
+                [
+                  "Herramientas",
+                  "Cuáles se usan y si alguna envía datos a terceros, como un modelo de IA"
+                ],
+                [
+                  "Datos",
+                  "Qué se recoge, dónde se guarda y cuándo se borra"
+                ],
+                [
+                  "Entrega y pago",
+                  "Formato, plazos y condiciones"
+                ],
+                [
+                  "Límites",
+                  "Evaluación puntual, sin certificación ni garantía"
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Datos personales y evidencias"
+            },
+            {
+              "t": "p",
+              "x": "Pide un entorno con datos inventados. Si aun así ves datos de personas reales, no los copies: anota el hecho, censura la captura y avisa. Las leyes de protección de datos cambian de un país a otro y pueden obligarte a firmar un acuerdo de tratamiento."
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Una carpeta cifrada por cliente, separada de tus cosas personales.",
+                "Solo la evidencia necesaria para demostrar cada fallo.",
+                "Entrega del informe por un canal cifrado; la contraseña, por otro canal.",
+                "Una fecha de borrado acordada y una constancia escrita de que se cumplió."
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Incluye en el borrado las copias: capturas, proyectos del proxy, `strix_runs/`, instantáneas de la VM, copias de seguridad y la papelera. En discos de estado sólido sobrescribir un archivo no asegura que desaparezca; por eso conviene trabajar siempre dentro de un contenedor o disco cifrado y destruirlo al terminar."
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Registro de evidencias - Cliente ficticio\nID    Fecha       Qué es                    Dónde          Borrado\nE-01  2027-03-02  Captura censurada H-01    cifrado/h01    pendiente\nE-02  2027-03-02  Peticiones del proxy      cifrado/proxy  pendiente\nFecha de borrado acordada: 30 días tras el re-test"
+            },
+            {
+              "t": "h",
+              "x": "El re-test en la propuesta"
+            },
+            {
+              "t": "p",
+              "x": "Ya sabes cómo se ejecuta un re-test; aquí lo importante es pactarlo: cuántos incluye el precio, hasta qué fecha puede pedirse, que cubre solo los hallazgos del informe y que las funciones nuevas quedan fuera. El resultado de cada hallazgo se entrega como corregido, parcial o abierto, con su fecha y la versión probada."
+            },
+            {
+              "t": "nota",
+              "x": "Para el contrato, la autorización y el tratamiento de datos, consulta a un abogado con experiencia en tecnología. Un colegio de abogados, un consultorio jurídico universitario o la autoridad de protección de datos de tu país pueden orientarte."
+            },
+            {
+              "t": "aviso",
+              "x": "Una plantilla copiada de internet no te protege por sí sola. Que la revise un profesional antes de usarla con un cliente, y no empieces a probar sin la autorización firmada."
+            }
+          ],
+          "practica": {
+            "titulo": "Arma la carpeta de un encargo ficticio",
+            "pasos": [
+              "Inventa un cliente y redacta una propuesta de dos páginas con los apartados de la tabla.",
+              "Redacta aparte la autorización: quién la da, sistemas, fechas, técnicas excluidas y contacto de emergencia.",
+              "Crea el registro de evidencias y una carpeta cifrada con la herramienta que ya uses; comprueba que sin la clave no se abre.",
+              "Escribe el procedimiento de borrado enumerando todos los lugares donde quedan copias.",
+              "Añade las condiciones del re-test y una lista de preguntas para llevar a un abogado."
+            ],
+            "comprobacion": "La propuesta y la autorización nombran los mismos sistemas y fechas, y el registro indica para cada evidencia cuándo se borra."
+          },
+          "recursos": [
+            "nist-800-115",
+            "convenio-budapest",
+            "incibe"
+          ]
+        },
+        {
+          "id": "f03-m8-l3",
+          "titulo": "Primeros clientes y revisión por un profesional",
+          "minutos": 45,
+          "objetivo": "Al terminar podrás preparar un informe de muestra, ofrecer el servicio sin probar sistemas ajenos y organizar la revisión de tus primeros informes.",
+          "contenido": [
+            {
+              "t": "p",
+              "x": "Los primeros encargos se ganan con confianza. Todavía no tienes historial, así que necesitas mostrar cómo trabajas sin exponer a nadie."
+            },
+            {
+              "t": "h",
+              "x": "Qué enseñar"
+            },
+            {
+              "t": "ul",
+              "x": [
+                "Un **informe de muestra** sobre tu app `tareas`, con datos inventados y marcado como ejemplo.",
+                "Tu ficha de servicio y sus límites.",
+                "Pruebas verificables de tu práctica: laboratorios resueltos y correcciones en tu propio código."
+              ]
+            },
+            {
+              "t": "h",
+              "x": "Dónde empezar"
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "Vía",
+                "Ventaja",
+                "Cuidado"
+              ],
+              "filas": [
+                [
+                  "Conocidos con una app propia",
+                  "Ya confían en ti",
+                  "Autorización escrita igual"
+                ],
+                [
+                  "Organizaciones sin ánimo de lucro",
+                  "Necesidad real y experiencia",
+                  "Gratis no significa sin contrato"
+                ],
+                [
+                  "Desarrolladores y agencias pequeñas",
+                  "Pueden repetir",
+                  "Que el dueño de la app autorice"
+                ],
+                [
+                  "Programas de recompensas",
+                  "Sistemas autorizados con reglas",
+                  "El pago no está asegurado"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "Nunca pruebes un sitio para luego ofrecer arreglar lo que encontraste: es acceso no autorizado y puede parecer una extorsión. Ofrece primero y prueba solo después de firmar. Un mensaje honesto sería este:"
+            },
+            {
+              "t": "code",
+              "lang": "text",
+              "x": "Hola, hago revisiones de seguridad de aplicaciones web pequeñas.\nReviso, con su permiso escrito, el inicio de sesión, los roles y\nla API, y entrego un informe con correcciones y un re-test.\nNo es una certificación. Si le interesa, puedo enviarle un\ninforme de ejemplo."
+            },
+            {
+              "t": "p",
+              "x": "Antes de aceptar, haz una llamada corta y pregunta qué hace la app, qué datos guarda, cuántos roles tiene, si existe un entorno de pruebas y quién puede autorizar. Con eso decides si el encargo está a tu alcance. Si maneja datos de salud, pagos u otra materia que no dominas, dilo y recomienda a alguien con esa experiencia: rechazar a tiempo también da confianza."
+            },
+            {
+              "t": "h",
+              "x": "Que alguien revise tu trabajo"
+            },
+            {
+              "t": "p",
+              "x": "La meta del nivel son tres informes de apps autorizadas validados por un profesional con experiencia. Busca mentoría en comunidades de seguridad, antiguos docentes o un revisor pagado, y cuenta ese costo en tu precio. Pide permiso al cliente antes de compartir nada, o entrega una versión sin nombres, direcciones, datos ni secretos."
+            },
+            {
+              "t": "tabla",
+              "cab": [
+                "El revisor comprueba",
+                "Pregunta"
+              ],
+              "filas": [
+                [
+                  "Reproducción",
+                  "¿Puedo repetir cada hallazgo con los pasos?"
+                ],
+                [
+                  "Falsos positivos",
+                  "¿Hay algo afirmado y no demostrado?"
+                ],
+                [
+                  "Severidad",
+                  "¿El impacto está justificado?"
+                ],
+                [
+                  "Cobertura",
+                  "¿Qué parte del alcance no se probó y está declarada?"
+                ],
+                [
+                  "Claridad",
+                  "¿Alguien no técnico entiende qué hacer?"
+                ]
+              ]
+            },
+            {
+              "t": "nota",
+              "x": "Anota cada corrección del revisor en tu lista de revisión. Es la forma más rápida de no repetir un error."
+            },
+            {
+              "t": "aviso",
+              "x": "No publiques el nombre de un cliente, sus fallos ni capturas sin permiso escrito, aunque ya estén corregidos. No hay garantía de cuántos contactos acabarán en encargos."
+            }
+          ],
+          "practica": {
+            "titulo": "Prepara tu material y pide una revisión",
+            "pasos": [
+              "Redacta el informe de muestra con dos hallazgos de tu app `tareas` y márcalo como ejemplo.",
+              "Revísalo con las cinco preguntas de la tabla y corrige lo que falle.",
+              "Haz una lista de cinco contactos que tengan una app o conozcan a alguien, sin probar ninguno de sus sitios.",
+              "Adapta el mensaje con tus palabras, sin prometer resultados.",
+              "Identifica a dos posibles revisores y escribe qué les pedirás y qué datos quitarás antes."
+            ],
+            "comprobacion": "Tienes un informe de muestra sin datos reales, un mensaje que declara los límites y un plan concreto de revisión externa."
+          },
+          "recursos": [
+            "security-txt",
+            "hackerone",
+            "acm-etica"
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué frase describe correctamente el resultado de una revisión?",
+          "o": [
+            "La aplicación queda certificada como segura para sus usuarios y sus clientes durante un año",
+            "No se observaron otros problemas en el alcance y fechas revisados",
+            "La aplicación cumple la ley de datos",
+            "No quedan vulnerabilidades en la aplicación"
+          ],
+          "c": 1,
+          "e": "Una revisión es una evaluación puntual y no puede demostrar la ausencia de fallos."
+        },
+        {
+          "p": "Con las cifras ficticias de la lección, ¿qué falta si solo cobras las 16 horas de pruebas?",
+          "o": [
+            "Nada, las demás tareas no se facturan",
+            "Únicamente los gastos directos",
+            "Preparación, informe, reunión, re-test, margen y gastos",
+            "Solo el margen de imprevistos"
+          ],
+          "c": 2,
+          "e": "El precio debe cubrir todo el trabajo, no solo las pruebas."
+        },
+        {
+          "p": "El cliente aceptó la propuesta por correo, pero no firmó la autorización. ¿Qué haces?",
+          "o": [
+            "Empiezas solo con pruebas automáticas, que no necesitan autorización",
+            "Pruebas fuera de horario para no molestar",
+            "Revisas solo las pantallas públicas con un escáner",
+            "Esperas la autorización firmada antes de probar"
+          ],
+          "c": 3,
+          "e": "Sin autorización escrita de quien puede darla no se prueba nada."
+        },
+        {
+          "p": "¿Cómo tratas las evidencias al terminar el plazo acordado?",
+          "o": [
+            "Las borras de todos los sitios donde haya copias y dejas constancia",
+            "Las guardas indefinidamente en tu equipo por si el cliente vuelve a pedirte otra revisión",
+            "Borras el informe y conservas las capturas",
+            "Las mueves a tu portafolio sin el nombre"
+          ],
+          "c": 0,
+          "e": "El borrado incluye proyectos del proxy, instantáneas y copias de seguridad, y debe quedar registrado."
+        },
+        {
+          "p": "Ves un posible fallo en la web de un negocio que no te contrató. ¿Cómo lo manejas?",
+          "o": [
+            "Lo explotas lo justo para demostrarlo y pasas presupuesto",
+            "No pruebas más y, si avisas, lo haces sin condicionar nada a un pago",
+            "Lo publicas en redes sociales con capturas para que el negocio se vea obligado a corregirlo cuanto antes",
+            "Descargas una muestra de datos como evidencia"
+          ],
+          "c": 1,
+          "e": "Probar sin permiso es ilegal y ligar el aviso a un pago puede verse como extorsión."
+        }
+      ],
+      "tarjetas": [
+        {
+          "f": "Evaluación puntual",
+          "r": "Describe lo hallado en un alcance, versión y fechas; no certifica ni garantiza."
+        },
+        {
+          "f": "Cómo se calcula el precio",
+          "r": "Horas de todo el trabajo más margen, por tu valor hora, más gastos directos."
+        },
+        {
+          "f": "Autorización",
+          "r": "Permiso escrito de quien puede darlo, con sistemas, fechas y exclusiones, previo a cualquier prueba."
+        },
+        {
+          "f": "Custodia de evidencias",
+          "r": "Mínimo necesario, cifrado, registro y borrado en la fecha pactada."
+        },
+        {
+          "f": "Re-test pactado",
+          "r": "Número, plazo y alcance definidos; solo los hallazgos del informe."
+        },
+        {
+          "f": "Informe de muestra",
+          "r": "Informe sobre tu propia app, con datos inventados y marcado como ejemplo."
+        }
+      ]
+    }
+  ],
+  "proyecto": {
+    "titulo": "Tres revisiones autorizadas con informe y re-test",
+    "descripcion": "Revisa en caja gris tres apps con autorización escrita de sus dueños, entrega un informe de cada una, haz que un profesional los valide y cierra un re-test sobre las correcciones. Publica en tu portafolio solo una versión anónima y con permiso.",
+    "criterios": [
+      "Cada revisión tiene autorización escrita con alcance, exclusiones y fechas, firmada antes de la primera prueba.",
+      "Cada informe incluye la lista de revisión con estado y evidencia de cada requisito, también los no revisados.",
+      "Un profesional valida los tres informes y no queda ningún falso positivo.",
+      "Cada hallazgo trae causa, pasos para reproducirlo, gravedad y corrección propuesta.",
+      "Al menos un re-test queda cerrado, con el estado final de cada hallazgo y su evidencia.",
+      "Una persona sin perfil técnico lee un resumen ejecutivo y explica con sus palabras los riesgos principales.",
+      "No hay secretos ni datos personales sin tapar en los informes ni en tu portafolio."
+    ]
+  }
+}

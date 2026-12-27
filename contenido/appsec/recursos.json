@@ -1,0 +1,289 @@
+{
+  "owasp-top10-2025": {
+    "nombre": "OWASP Top 10:2025",
+    "url": "https://top10.owasp.org/2025/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Las diez categorías, con causas y prevención."
+  },
+  "owasp-asvs": {
+    "nombre": "OWASP ASVS 5.0",
+    "url": "https://asvs.owasp.org/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Requisitos verificables para revisar una app."
+  },
+  "owasp-api": {
+    "nombre": "OWASP API Security Top 10",
+    "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Riesgos propios de las APIs, edición 2023."
+  },
+  "owasp-llm-2026": {
+    "nombre": "OWASP Top 10 para LLM, edición 2026",
+    "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Riesgos de las apps que usan modelos de lenguaje."
+  },
+  "owasp-agentes": {
+    "nombre": "OWASP Top 10 para aplicaciones agénticas",
+    "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Riesgos de los agentes que usan herramientas."
+  },
+  "flask-docs": {
+    "nombre": "Documentación de Flask",
+    "url": "https://flask.palletsprojects.com/en/stable/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Incluye un tutorial y una sección de seguridad."
+  },
+  "sqlite-docs": {
+    "nombre": "SQL en SQLite",
+    "url": "https://www.sqlite.org/lang.html",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Sintaxis que admite SQLite."
+  },
+  "postgres-rls": {
+    "nombre": "Seguridad por filas en PostgreSQL",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "La base de las políticas de Supabase."
+  },
+  "npm-audit": {
+    "nombre": "npm audit",
+    "url": "https://docs.npmjs.com/cli/commands/npm-audit/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Qué revisa y cómo leer su salida."
+  },
+  "nodejs-docs": {
+    "nombre": "Introducción a Node.js",
+    "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+    "tipo": "Curso",
+    "idioma": "en",
+    "nota": "Guía oficial para empezar."
+  },
+  "jwt-rfc": {
+    "nombre": "Buenas prácticas de JWT (RFC 8725)",
+    "url": "https://www.rfc-editor.org/info/rfc8725/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Errores conocidos y cómo evitarlos."
+  },
+  "zap": {
+    "nombre": "ZAP: primeros pasos",
+    "url": "https://www.zaproxy.org/getting-started/",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Proxy y escáner web libre."
+  },
+  "gitleaks": {
+    "nombre": "Gitleaks",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Busca secretos en repositorios."
+  },
+  "osv": {
+    "nombre": "OSV",
+    "url": "https://osv.dev/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Vulnerabilidades de paquetes de código abierto."
+  },
+  "supabase-rls": {
+    "nombre": "RLS en Supabase",
+    "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Cómo escribir políticas por usuario."
+  },
+  "supabase-claves": {
+    "nombre": "Claves de API de Supabase",
+    "url": "https://supabase.com/docs/guides/getting-started/api-keys",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Qué clave puede ser pública y cuál no."
+  },
+  "firebase-reglas": {
+    "nombre": "Reglas de seguridad de Firebase",
+    "url": "https://firebase.google.com/docs/rules",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Escribir y probar reglas."
+  },
+  "mozilla-tls": {
+    "nombre": "Generador de configuración TLS de Mozilla",
+    "url": "https://ssl-config.mozilla.org/",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Configuraciones TLS recomendadas por servidor."
+  },
+  "mdn-cors": {
+    "nombre": "CORS en MDN",
+    "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS",
+    "tipo": "Referencia",
+    "idioma": "es",
+    "nota": "Explicación completa con ejemplos."
+  },
+  "semgrep-docs": {
+    "nombre": "Documentación de Semgrep",
+    "url": "https://docs.semgrep.dev/",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Uso y escritura de reglas."
+  },
+  "codeql-docs": {
+    "nombre": "Documentación de CodeQL",
+    "url": "https://codeql.github.com/docs/",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Consultas sobre el código y su flujo de datos."
+  },
+  "strix": {
+    "nombre": "Strix",
+    "url": "https://github.com/usestrix/strix",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Agentes de IA para pruebas; necesita Docker y un modelo."
+  },
+  "threat-modeling": {
+    "nombre": "Modelado de amenazas (OWASP)",
+    "url": "https://community.owasp.org/Threat_Modeling",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Proceso y preguntas clave."
+  },
+  "threat-dragon": {
+    "nombre": "OWASP Threat Dragon",
+    "url": "https://owasp.org/projects/threat-dragon",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Dibuja diagramas y anota amenazas."
+  },
+  "oauth-bcp": {
+    "nombre": "Buenas prácticas de seguridad de OAuth 2.0 (RFC 9700)",
+    "url": "https://www.rfc-editor.org/info/rfc9700/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Recomendaciones vigentes para OAuth."
+  },
+  "mcp": {
+    "nombre": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Cómo se conectan herramientas a un modelo."
+  },
+  "trivy": {
+    "nombre": "Trivy",
+    "url": "https://trivy.dev/",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Revisa imágenes, dependencias y configuración."
+  },
+  "hackerone": {
+    "nombre": "Documentación de HackerOne",
+    "url": "https://docs.hackerone.com/en/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Cómo funcionan los programas y los reportes."
+  },
+  "bugcrowd": {
+    "nombre": "Lista de programas de Bugcrowd",
+    "url": "https://www.bugcrowd.com/bug-bounty-list/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Programas públicos y sus políticas."
+  },
+  "cve-programa": {
+    "nombre": "Solicitar un CVE",
+    "url": "https://www.cve.org/ResourcesSupport/ReportRequest",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "A quién se pide un identificador."
+  },
+  "cert-cvd": {
+    "nombre": "Guía de divulgación coordinada del CERT/CC",
+    "url": "https://certcc.github.io/CERT-Guide-to-CVD/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Roles, plazos y problemas habituales."
+  },
+  "github-advisories": {
+    "nombre": "Avisos de seguridad de GitHub",
+    "url": "https://github.com/advisories",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Vulnerabilidades con enlace a su corrección."
+  },
+  "bscp": {
+    "nombre": "Burp Suite Certified Practitioner",
+    "url": "https://portswigger.net/web-security/certification",
+    "tipo": "Certificación",
+    "idioma": "en",
+    "nota": "Requisitos, examen y examen de práctica."
+  },
+  "oswe": {
+    "nombre": "OSWE (WEB-300)",
+    "url": "https://www.offsec.com/courses/web-300/",
+    "tipo": "Certificación",
+    "idioma": "en",
+    "nota": "Pruebas web avanzadas en caja blanca."
+  },
+  "ejpt": {
+    "nombre": "eJPT",
+    "url": "https://ine.com/security/certifications/ejpt-certification",
+    "tipo": "Certificación",
+    "idioma": "en",
+    "nota": "Pentest general de nivel inicial."
+  },
+  "portswigger-research": {
+    "nombre": "Investigación de PortSwigger",
+    "url": "https://portswigger.net/research",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Técnicas nuevas explicadas por sus autores."
+  },
+  "portswigger-labs": {
+    "nombre": "Todos los laboratorios de Web Security Academy",
+    "url": "https://portswigger.net/web-security/all-labs",
+    "tipo": "Laboratorio",
+    "idioma": "en",
+    "nota": "Lista por tema y dificultad."
+  },
+  "ffuf": {
+    "nombre": "ffuf",
+    "url": "https://github.com/ffuf/ffuf",
+    "tipo": "Herramienta",
+    "idioma": "en",
+    "nota": "Fuzzing web de rutas y parámetros."
+  },
+  "devtools": {
+    "nombre": "Chrome DevTools",
+    "url": "https://developer.chrome.com/docs/devtools",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Guía de las herramientas del navegador."
+  },
+  "pytest": {
+    "nombre": "Documentación de pytest",
+    "url": "https://docs.pytest.org/en/stable/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Escribir y ejecutar pruebas en Python."
+  },
+  "security-txt": {
+    "nombre": "security.txt",
+    "url": "https://securitytxt.org/",
+    "tipo": "Referencia",
+    "idioma": "en",
+    "nota": "Publicar un contacto para avisos de seguridad."
+  }
+}
