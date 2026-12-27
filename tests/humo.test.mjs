@@ -213,9 +213,12 @@ test('todos los cursos: se pintan las vistas, lecciones, quizzes y proyectos', (
       const actual = app.$('menu').children.filter(a => a.getAttribute('aria-current') === 'page');
       assert.deepEqual(actual.map(a => a.getAttribute('href')), [`#/${curso.id}/${v}`]);
     }
-    visitar('/cajas/1');
     visitar('/practica');
     for (const f of curso.fases) {
+      for (const destino of ['cajas/', 'repaso/', 'practica/']) visitar('/' + destino + f.id);
+      visitar(`/cajas/${f.id}-c1`);
+      visitar(`/practica/${f.id}-c1`);
+      for (const m of f.modulos) for (const destino of ['repaso/', 'practica/']) visitar('/' + destino + m.id);
       visitar('/ruta/' + f.id);
       visitar('/quizfase/' + f.id);
       assert.equal(app.todos('button').length, 4);
@@ -238,7 +241,8 @@ test('rutas desconocidas: curso o vista que no existen', () => {
   assert.ok(app.texto().includes('Ese curso no existe'));
   assert.equal(app.$('menu').hidden, true);
   assert.equal(app.$('ir-cursos').hidden, false);
-  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/quizfase/f99', '#/cyber/constructor', '#/cyber/cajas/6', '#/cyber/cajas/x', '#/cyber/practica/9']) {
+  for (const hash of ['#/cyber/nada', '#/cyber/inicio', '#/cyber/leccion/f99-m1-l1', '#/cyber/quiz/x', '#/cyber/quizfase/f99', '#/cyber/constructor', '#/cyber/cajas/6', '#/cyber/cajas/x', '#/cyber/practica/9',
+    '#/cyber/cajas/3', '#/cyber/cajas/f99', '#/cyber/cajas/f00-c6', '#/cyber/cajas/f00-m1', '#/cyber/repaso/x', '#/cyber/repaso/f00-c1', '#/cyber/repaso/todas', '#/cyber/cajas/todas-c6', '#/cyber/practica/f00-m99']) {
     app.ir(hash);
     assert.ok(app.texto().includes('Esa página no existe'), hash);
     revisarEnlaces(app, 'cyber');
@@ -647,7 +651,7 @@ const botonPresente = (app, texto) => app.contenido().todos().some(n => n.etique
 test('cajas: una lección terminada mete todo el módulo en la caja 1; acertar en repaso sube a la 2', () => {
   const app = ejemplar();
   app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3');
-  app.arrancar('#/cyber/cajas/1');
+  app.arrancar('#/cyber/cajas/f00-c1');
   const total = app.ventana.CURSOS[0].fases[0].modulos[0].tarjetas.length;
   assert.equal(app.todos('details').length, total);
 
@@ -659,9 +663,9 @@ test('cajas: una lección terminada mete todo el módulo en la caja 1; acertar e
   assert.equal(claves.length, 1);
   assert.equal(tarjetas[claves[0]].caja, 2);
 
-  app.ir('#/cyber/cajas/2');
+  app.ir('#/cyber/cajas/f00-c2');
   assert.equal(app.todos('details').length, 1);
-  app.ir('#/cyber/cajas/1');
+  app.ir('#/cyber/cajas/f00-c1');
   assert.equal(app.todos('details').length, total - 1);
 });
 
@@ -688,4 +692,101 @@ test('cajas y práctica: sin lecciones terminadas, mensaje de vacío y nada guar
   app.ir('#/cyber/practica');
   assert.ok(app.texto().includes('Aún no hay tarjetas'));
   assert.deepEqual(Object.keys(app.almacen), []);
+});
+
+/* ---------- Cajas separadas por fase ---------- */
+// Un módulo empezado en cada una de las dos primeras fases
+function dosFases() {
+  const app = ejemplar();
+  app.almacen['ciberruta.v1'] = terminadas('f00-m1-l3', 'f01-m1-l1');
+  app.arrancar();
+  const [a, b] = app.ventana.CURSOS[0].fases;
+  return { app, a, b, na: a.modulos[0].tarjetas.length, nb: b.modulos[0].tarjetas.length };
+}
+function acertarTodo(app) {
+  let n = 0;
+  while (botonPresente(app, 'Mostrar respuesta (espacio)')) {
+    app.pulsar('Mostrar respuesta (espacio)');
+    app.pulsar('Acerté (2)');
+    n++;
+  }
+  return n;
+}
+const enlaces = app => app.todos('a').map(n => n.getAttribute('href'));
+
+test('cajas por fase: cada una cuenta solo sus tarjetas', () => {
+  const { app, b, na, nb } = dosFases();
+  app.ir('#/cyber/cajas');
+  assert.ok(app.texto().includes(`${na} tarjetas tocan hoy`));
+  assert.ok(enlaces(app).includes('#/cyber/repaso/f00'));
+  assert.ok(enlaces(app).includes('#/cyber/repaso/f00-m1'));
+
+  app.ir('#/cyber/cajas/f01');
+  assert.ok(app.texto().includes(`${nb} tarjetas tocan hoy`));
+  assert.ok(app.texto().includes(b.titulo));
+  assert.ok(!enlaces(app).includes('#/cyber/repaso/f00-m1'));
+  const actual = app.todos('a').filter(n => n.getAttribute('aria-current') === 'page');
+  assert.deepEqual(actual.map(n => n.getAttribute('href')), ['#/cyber/cajas/f01']);
+  app.ir('#/cyber/cajas/f01-c1');
+  assert.equal(app.todos('details').length, nb);
+
+  app.ir('#/cyber/cajas/f02');
+  assert.ok(app.texto().includes('Las tarjetas de esta fase entran al terminar la primera lección de cada módulo.'));
+  assert.ok(enlaces(app).includes('#/cyber/ruta/f02'));
+});
+
+test('cajas de todas las fases: reúnen el curso y se repasan juntas', () => {
+  const { app, na, nb } = dosFases();
+  app.ir('#/cyber/cajas/todas');
+  assert.ok(app.texto().includes(`${na + nb} tarjetas tocan hoy`));
+  for (const destino of ['repaso', 'practica/todas', 'cajas/f00', 'cajas/f01', 'repaso/f01', 'cajas/todas-c1'])
+    assert.ok(enlaces(app).includes('#/cyber/' + destino), destino);
+  const actual = app.todos('a').filter(n => n.getAttribute('aria-current') === 'page');
+  assert.deepEqual(actual.map(n => n.getAttribute('href')), ['#/cyber/cajas/todas']);
+  app.ir('#/cyber/practica/todas-c1');
+  assert.ok(app.texto().includes(`Quedan ${na + nb}`));
+  app.ir('#/cyber/repaso');
+  assert.equal(acertarTodo(app), na + nb);
+  app.ir('#/cyber/cajas/todas-c2');
+  assert.equal(app.todos('details').length, na + nb);
+});
+
+test('repaso de una fase: no toca la otra y ofrece seguir con ella', () => {
+  const { app, na, nb } = dosFases();
+  app.ir('#/cyber/repaso/f01');
+  assert.equal(acertarTodo(app), nb);
+  const claves = Object.keys(datosDe(app, 'ciberruta.v1').tarjetas);
+  assert.equal(claves.length, nb);
+  assert.ok(claves.every(id => id.startsWith('f01-')));
+  assert.ok(enlaces(app).includes('#/cyber/cajas/f01'));
+  assert.ok(enlaces(app).includes('#/cyber/repaso/f00'));
+
+  app.ir('#/cyber/repaso/f00');
+  assert.equal(acertarTodo(app), na);
+  assert.ok(!app.texto().includes('Seguir con la fase'));
+});
+
+test('repaso de un módulo: solo sus tarjetas', () => {
+  const { app, na } = dosFases();
+  app.ir('#/cyber/repaso/f00-m1');
+  assert.equal(acertarTodo(app), na);
+  assert.ok(Object.keys(datosDe(app, 'ciberruta.v1').tarjetas).every(id => id.startsWith('f00-m1#')));
+  assert.ok(app.texto().includes('Seguir con la fase 1'));
+  app.ir('#/cyber/repaso/f00-m2');
+  assert.ok(app.texto().includes('Las tarjetas de este módulo entran al terminar su primera lección.'));
+});
+
+test('práctica de una fase: solo las suyas y sin escribir nada', () => {
+  const { app, nb } = dosFases();
+  const antes = { ...app.almacen };
+  app.ir('#/cyber/practica/f01');
+  for (let i = 0; i < nb; i++) {
+    app.pulsar('Mostrar respuesta (espacio)');
+    app.pulsar('La sabía (2)');
+  }
+  assert.ok(app.texto().includes(`Sabías ${nb} de ${nb}`));
+  assert.ok(enlaces(app).includes('#/cyber/cajas/f01'));
+  app.ir('#/cyber/practica/f01-c3');
+  assert.ok(app.texto().includes('Esta caja está vacía.'));
+  assert.deepEqual({ ...app.almacen }, antes);
 });

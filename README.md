@@ -74,7 +74,7 @@ En **Ajustes**, «Exportar copia» descarga un archivo JSON. Para recuperarlo (o
 
 ## Cajas de Leitner
 
-La vista **Cajas** muestra en qué caja está cada tarjeta del curso. Hay cinco cajas que se repasan cada 1, 3, 7, 14 y 30 días. Las tarjetas de un módulo entran en la caja 1 al terminar su primera lección. Un acierto en **Repaso** sube la tarjeta de caja y un fallo la devuelve a la 1. La práctica libre no cambia cajas ni fechas.
+La vista **Cajas** muestra, fase por fase, en qué caja está cada tarjeta; un selector cambia de fase, y «Todas» reúne el curso entero. Hay cinco cajas que se repasan cada 1, 3, 7, 14 y 30 días. Las tarjetas de un módulo entran en la caja 1 al terminar su primera lección. Un acierto en **Repaso** sube la tarjeta de caja y un fallo la devuelve a la 1. Desde Cajas puedes repasar o practicar solo una fase, repasar solo un módulo o practicar solo una caja, sin mezclar temas; para repasarlo todo junto, usa «Repasar todo» en «Todas» o **Repaso**, en el menú. La práctica libre no cambia cajas ni fechas.
 
 ## Quizzes
 

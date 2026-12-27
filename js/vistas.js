@@ -511,97 +511,152 @@
     if (v === 'repaso' || v === 'practica') A.temporal[v]?.tecla(ev);
   });
 
+  /* ---------- Ámbito de estudio: todo, una fase, un módulo o una caja ---------- */
+  // El arg es 'todas', 'todas-c3', 'f01', 'f01-m2' o 'f01-c3'; cualquier otra cosa da null. Sin fase = todas
+  function ambito(arg) {
+    const enCaja = n => c => (A.estado().tarjetas[c.id]?.caja || 1) === n;
+    const cajaDe = id => [1, 2, 3, 4, 5].find(n => arg === `${id}-c${n}`);
+    if (arg === 'todas') return { filtro: () => true };
+    const global = cajaDe('todas');
+    if (global) return { caja: global, filtro: enCaja(global) };
+    for (const fase of A.plan.fases) {
+      if (arg === fase.id) return { fase, filtro: c => c.fase === fase };
+      const modulo = fase.modulos.find(m => m.id === arg);
+      if (modulo) return { fase, modulo, filtro: c => c.modulo === modulo };
+      const caja = cajaDe(fase.id);
+      if (caja) return { fase, caja, filtro: c => c.fase === fase && enCaja(caja)(c) };
+    }
+    return null;
+  }
+  const tituloFase = f => (f ? `Fase ${f.numero}: ${f.titulo}` : 'Todas las fases');
+  const idAmbito = fase => (fase ? fase.id : 'todas');
+  const migasCajas = fase => h('p', { class: 'migas' }, enlace(deCurso('cajas/' + idAmbito(fase)), `Cajas · ${tituloFase(fase)}`));
+  const sinDelAmbito = a => a.modulo
+    ? 'Las tarjetas de este módulo entran al terminar su primera lección.'
+    : 'Las tarjetas de esta fase entran al terminar la primera lección de cada módulo.';
+  const proximaDe = tarjetas => tarjetas.map(c => A.estado().tarjetas[c.id]?.proxima).filter(Boolean).sort()[0];
+
   /* ---------- Repaso ---------- */
-  V.repaso = () => {
-    const t = A.temporal.repaso || (A.temporal.repaso = nuevaSesion(pendientesRepaso().map(x => x.id)));
-    return vista('lectura', h('h1', null, 'Repaso'), sesionTarjetas({
-      t, textos: ['Fallé (1)', 'Acerté (2)'],
-      sigue: registro => L.tocaRepasar(registro, hoy()),
-      calificar: (id, acierto) => {
-        mutar(s => {
-          s.tarjetas[id] = L.calificar(s.tarjetas[id], acierto, hoy());
-          s.repasos[hoy()] = (s.repasos[hoy()] || 0) + 1;
-        });
-        anunciar(acierto ? 'Acierto anotado' : 'Fallo anotado');
-      },
-      final: activas => {
-        if (!activas.size) return sinTarjetas();
-        const proximas = [...activas.keys()].map(id => A.estado().tarjetas[id]?.proxima).filter(Boolean).sort();
-        return [h('h2', { id: 'foco', tabindex: -1 }, t.hechas ? `Repaso terminado: ${plural(t.hechas, 'tarjeta', 'tarjetas')}` : 'Nada pendiente hoy'),
-          h('p', null, proximas.length ? `La próxima toca el ${fechaCorta(proximas[0])}.` : ''),
-          h('p', null, enlace(deCurso(), 'Volver a Hoy'), ' · ', enlace(deCurso('cajas'), 'Ver las cajas'))];
-      }
-    }));
+  V.repaso = r => {
+    const a = r.arg ? ambito(r.arg) : null;
+    // El repaso global es el del menú, sin argumento
+    if (r.arg && (!a || !a.fase || a.caja)) return V.noencontrada();
+    const t = A.temporal.repaso || (A.temporal.repaso = nuevaSesion(pendientesRepaso().filter(a ? a.filtro : () => true).map(x => x.id)));
+    return vista('lectura', a ? migasCajas(a.fase) : null, h('h1', null, 'Repaso'),
+      a ? h('p', { class: 'menor' }, a.modulo ? `Solo el módulo «${a.modulo.titulo}» (Fase ${a.fase.numero}).` : `Solo la ${tituloFase(a.fase)}.`) : null,
+      sesionTarjetas({
+        t, textos: ['Fallé (1)', 'Acerté (2)'],
+        sigue: registro => L.tocaRepasar(registro, hoy()),
+        calificar: (id, acierto) => {
+          mutar(s => {
+            s.tarjetas[id] = L.calificar(s.tarjetas[id], acierto, hoy());
+            s.repasos[hoy()] = (s.repasos[hoy()] || 0) + 1;
+          });
+          anunciar(acierto ? 'Acierto anotado' : 'Fallo anotado');
+        },
+        final: activas => {
+          if (!activas.size) return sinTarjetas();
+          const suyas = [...activas.values()].filter(a ? a.filtro : () => true);
+          if (a && !suyas.length) return [h('p', null, sinDelAmbito(a)), h('p', null, enlace(deCurso('cajas/' + a.fase.id), 'Volver a las cajas'))];
+          const proxima = proximaDe(suyas);
+          const otra = a && pendientesRepaso().find(c => c.fase !== a.fase)?.fase;
+          return [h('h2', { id: 'foco', tabindex: -1 }, t.hechas ? `Repaso terminado: ${plural(t.hechas, 'tarjeta', 'tarjetas')}` : 'Nada pendiente hoy'),
+            h('p', null, proxima ? `La próxima toca el ${fechaCorta(proxima)}.` : ''),
+            a ? h('p', null, enlace(deCurso('cajas/' + a.fase.id), 'Volver a las cajas'),
+              otra ? [' · ', enlace(deCurso('repaso/' + otra.id), `Seguir con la fase ${otra.numero}: ${otra.titulo}`)] : null)
+              : h('p', null, enlace(deCurso(), 'Volver a Hoy'), ' · ', enlace(deCurso('cajas'), 'Ver las cajas'))];
+        }
+      }));
   };
 
   /* ---------- Cajas de Leitner ---------- */
   const SIGNIFICADOS = ['Todavía no la dominas', 'La recuerdas con esfuerzo', 'La recuerdas bien', 'La recuerdas casi siempre', 'La dominas'];
-  const esCaja = arg => /^[1-5]$/.test(arg);
   const cada = dias => `cada ${plural(dias, 'día', 'días')}`;
-  const enCajas = () => L.repartirEnCajas(activasAhora(), A.estado(), hoy());
+  const enCajas = filtro => L.repartirEnCajas(activasAhora().filter(filtro), A.estado(), hoy());
+  const oculto = texto => h('span', { class: 'solo-lector' }, texto);
 
-  function detalleCaja(n) {
+  function detalleCaja({ fase, caja }) {
     const e = A.estado();
-    const { dias, tarjetas } = enCajas()[n - 1];
-    return vista('lectura',
-      h('p', { class: 'migas' }, enlace(deCurso('cajas'), 'Cajas')),
-      h('h1', null, `Caja ${n}`),
-      h('p', null, `Se repasa ${cada(dias)}. ${SIGNIFICADOS[n - 1]}.`),
+    const { dias, tarjetas } = enCajas(c => !fase || c.fase === fase)[caja - 1];
+    return vista('lectura', migasCajas(fase),
+      h('h1', null, `Caja ${caja}`),
+      h('p', null, `Se repasa ${cada(dias)}. ${SIGNIFICADOS[caja - 1]}.`),
       tarjetas.length ? [
-        h('p', null, enlace(deCurso('practica/' + n), 'Practicar esta caja', 'boton principal')),
+        h('p', null, enlace(deCurso(`practica/${idAmbito(fase)}-c${caja}`), 'Practicar esta caja', 'boton principal')),
         h('ul', { class: 'caja-lista' }, tarjetas.map(c => {
           const registro = e.tarjetas[c.id];
           return h('li', null,
             h('details', null, h('summary', null, rico(c.f)), h('p', null, rico(c.r))),
-            h('p', { class: 'menor' }, `${c.modulo.titulo} · ${L.tocaRepasar(registro, hoy()) ? 'Toca hoy' : `Toca el ${fechaCorta(registro.proxima)}`}`));
+            h('p', { class: 'menor' }, `${fase ? '' : `Fase ${c.fase.numero} · `}${c.modulo.titulo} · ${L.tocaRepasar(registro, hoy()) ? 'Toca hoy' : `Toca el ${fechaCorta(registro.proxima)}`}`));
         }))
       ] : h('p', null, 'Esta caja está vacía.'));
   }
 
   V.cajas = r => {
-    if (r.arg) return esCaja(r.arg) ? detalleCaja(Number(r.arg)) : V.noencontrada();
+    const a = r.arg ? ambito(r.arg) : null;
+    if (r.arg && (!a || a.modulo)) return V.noencontrada();
+    if (a?.caja) return detalleCaja(a);
     const cabecera = [h('h1', null, 'Cajas de Leitner'),
       h('p', null, 'Cada acierto sube la tarjeta una caja y se repasa con menos frecuencia; un fallo la devuelve a la 1.')];
     const activas = activasAhora();
     if (!activas.length) return vista('', cabecera, sinTarjetas());
-    const cajas = enCajas();
-    const pendientes = cajas.reduce((n, c) => n + c.pendientes, 0);
-    const proxima = cajas.map(c => c.proxima).filter(Boolean).sort()[0];
-    const total = A.plan.fases.flatMap(f => f.modulos).reduce((n, m) => n + m.tarjetas.length, 0);
-    const oculto = texto => h('span', { class: 'solo-lector' }, texto);
-    const casillero = c => h('li', null, h('a', { href: deCurso('cajas/' + c.caja), id: 'caja-' + c.caja, class: c.pendientes ? 'con-pendientes' : null },
+    const pendientes = pendientesRepaso();
+    const nPendientes = f => (f ? pendientes.filter(c => c.fase === f) : pendientes).length;
+    const conTarjetas = A.plan.fases.filter(f => activas.some(c => c.fase === f));
+    const fase = a ? a.fase : conTarjetas.find(nPendientes) || conTarjetas[0]; // undefined: todas
+    const selector = h('nav', { 'aria-label': 'Fases' }, h('ul', { class: 'fases-cajas' }, [undefined, ...conTarjetas].map(f => {
+      const n = nPendientes(f);
+      return h('li', null, h('a', { href: deCurso('cajas/' + idAmbito(f)), 'aria-current': f === fase ? 'page' : null },
+        f ? [`Fase ${f.numero}`, oculto(`: ${f.titulo}`)] : ['Todas', oculto(' las fases')], n ? [oculto(', '), h('span', { class: 'menor' }, `${n} hoy`)] : null));
+    })));
+    const suyas = fase ? activas.filter(c => c.fase === fase) : activas;
+    if (!suyas.length) return vista('', cabecera, selector,
+      h('p', null, sinDelAmbito({ fase })),
+      h('p', null, enlace(deCurso('ruta/' + fase.id), 'Ver la fase')));
+
+    const hoyFase = nPendientes(fase);
+    const total = (fase ? fase.modulos : A.plan.fases.flatMap(f => f.modulos)).reduce((n, m) => n + m.tarjetas.length, 0);
+    const casillero = c => h('li', null, h('a', { href: deCurso(`cajas/${idAmbito(fase)}-c${c.caja}`), id: 'caja-' + c.caja, class: c.pendientes ? 'con-pendientes' : null },
       h('span', { class: 'caja-nombre' }, `Caja ${c.caja}`), oculto(': '),
       h('span', { class: 'caja-numero' }, String(c.tarjetas.length)), oculto(c.tarjetas.length === 1 ? ' tarjeta, ' : ' tarjetas, '),
       h('span', { class: 'menor' }, cada(c.dias)), oculto(', '),
       h('span', { class: 'caja-hoy menor' }, c.pendientes ? `${c.pendientes} hoy` : c.proxima ? `Toca el ${fechaCorta(c.proxima)}` : 'Vacía')));
-    return vista('', cabecera,
-      h('p', null, pendientes ? `${plural(pendientes, 'tarjeta toca', 'tarjetas tocan')} hoy` : `Nada pendiente hoy. La próxima toca el ${fechaCorta(proxima)}.`),
+    return vista('', cabecera, selector,
+      h('h2', null, tituloFase(fase)),
+      h('p', null, hoyFase ? `${plural(hoyFase, 'tarjeta toca', 'tarjetas tocan')} hoy` : `Nada pendiente hoy. La próxima toca el ${fechaCorta(proximaDe(suyas))}.`),
       h('div', { class: 'acciones' },
-        pendientes ? enlace(deCurso('repaso'), 'Repasar lo de hoy', 'boton principal') : null,
-        enlace(deCurso('practica'), 'Practicar todas', 'boton secundario')),
-      h('ol', { class: 'cajas' }, cajas.map(casillero)),
-      h('section', null, h('h2', null, 'Avance por módulo'),
+        hoyFase ? enlace(deCurso(fase ? 'repaso/' + fase.id : 'repaso'), fase ? 'Repasar esta fase' : 'Repasar todo', 'boton principal') : null,
+        enlace(deCurso('practica/' + idAmbito(fase)), fase ? 'Practicar esta fase' : 'Practicar todo', 'boton secundario')),
+      h('ol', { class: 'cajas' }, enCajas(c => !fase || c.fase === fase).map(casillero)),
+      h('section', { class: 'cajas-avance' }, h('h3', null, fase ? 'Avance por módulo' : 'Avance por fase'),
         h('p', { class: 'menor' }, 'Cuenta las tarjetas dominadas: las de las cajas 4 y 5.'),
-        h('ul', { class: 'avances' }, [...new Set(activas.map(c => c.modulo))].map(m => {
-          const suyas = activas.filter(c => c.modulo === m);
-          const dominadas = suyas.filter(c => (A.estado().tarjetas[c.id]?.caja || 1) >= 4).length;
-          return fila(enlace(deCurso('leccion/' + m.lecciones[0].id), m.titulo), dominadas, suyas.length, `${dominadas} de ${suyas.length}`);
+        h('ul', { class: 'avances' }, [...new Set(suyas.map(c => (fase ? c.modulo : c.fase)))].map(x => {
+          const es = c => c.modulo === x || c.fase === x;
+          const delGrupo = suyas.filter(es);
+          const dominadas = delGrupo.filter(c => (A.estado().tarjetas[c.id]?.caja || 1) >= 4).length;
+          const tocan = pendientes.filter(es).length;
+          return fila([enlace(deCurso(fase ? 'leccion/' + x.lecciones[0].id : 'cajas/' + x.id), fase ? x.titulo : tituloFase(x)),
+            tocan ? h('a', { href: deCurso('repaso/' + x.id), class: 'repasar-modulo' }, `Repasar ${tocan}`, oculto(`: ${x.titulo}`)) : null],
+            dominadas, delGrupo.length, `${dominadas} de ${delGrupo.length}`);
         }))),
-      h('p', { class: 'menor' }, activas.length < total
-        ? `${activas.length} de ${total} tarjetas del curso en tus cajas. Las demás entran al terminar la primera lección de su módulo.`
-        : 'Todas las tarjetas del curso están en tus cajas.'));
+      h('p', { class: 'menor' }, suyas.length < total
+        ? `${suyas.length} de ${total} tarjetas ${fase ? 'de esta fase' : 'del curso'} en tus cajas. Las demás entran al terminar la primera lección de su módulo.`
+        : `Todas las tarjetas ${fase ? 'de esta fase' : 'del curso'} están en tus cajas.`));
   };
 
   /* ---------- Práctica libre: no escribe nada en el estado ---------- */
   V.practica = r => {
-    if (r.arg && !esCaja(r.arg)) return V.noencontrada();
-    const nueva = () => nuevaSesion(L.barajar((r.arg ? enCajas()[r.arg - 1].tarjetas : activasAhora()).map(x => x.id)));
+    const a = r.arg ? ambito(r.arg) : null;
+    if (r.arg && !a) return V.noencontrada();
+    const volver = deCurso('cajas/' + idAmbito(a?.fase));
+    const nueva = () => nuevaSesion(L.barajar(activasAhora().filter(a ? a.filtro : () => true).map(x => x.id)));
     let t = A.temporal.practica;
     // Una cola que nunca tuvo tarjetas se vuelve a armar: otra pestaña pudo añadirlas
     if (!t || (!t.cola.length && !t.hechas)) t = A.temporal.practica = nueva();
     return vista('lectura',
-      h('p', { class: 'migas' }, enlace(deCurso('cajas'), 'Cajas')),
+      migasCajas(a?.fase),
       h('h1', null, 'Práctica libre'),
+      a ? h('p', null, tituloFase(a.fase), a.modulo ? ` · Módulo: ${a.modulo.titulo}` : a.caja ? ` · Caja ${a.caja}` : '') : null,
       h('p', { class: 'menor' }, 'No cambia las cajas ni las fechas.'),
       sesionTarjetas({
         t, textos: ['No la sabía (1)', 'La sabía (2)'],
@@ -609,11 +664,12 @@
         calificar: () => {},
         final: (activas, repintar) => {
           if (!activas.size) return sinTarjetas();
-          if (!t.hechas) return [h('p', null, 'Esta caja está vacía.')];
+          if (!t.hechas) return [h('p', null, a?.caja ? 'Esta caja está vacía.' : a ? sinDelAmbito(a) : 'No hay tarjetas que practicar.'),
+            h('p', null, enlace(volver, 'Volver a las cajas'))];
           return [h('h2', { id: 'foco', tabindex: -1 }, `Sabías ${t.aciertos} de ${t.hechas}`),
             h('div', { class: 'acciones' },
               boton('Practicar otra vez', () => { Object.assign(t, nueva()); repintar(); }, 'principal'),
-              enlace(deCurso('cajas'), 'Volver a las cajas', 'boton secundario'))];
+              enlace(volver, 'Volver a las cajas', 'boton secundario'))];
         }
       }));
   };
