@@ -22,6 +22,7 @@ Los principios que guían el proyecto:
 - Una infografía por cada módulo y lección de Ciberruta (172).
 - **Ruta de inglés:** 11 fases, desde cero hasta un nivel intermedio (A1 a B1-B2 del MCER).
 - **Seguridad de Apps:** 6 niveles, de cómo se construye una app web a revisar apps reales, vender el servicio y especializarse en apps con IA. De sus 129 lecciones (43 módulos), 53 se comparten con Ciberruta y 76 son nuevas. La app de prácticas está en [laboratorio/tareas](laboratorio/tareas/README.md).
+- Una infografía por cada módulo y lección de Seguridad de Apps: 111 propias y, en los temas compartidos, las de Ciberruta.
 - Quizzes por módulo y por fase, progreso y copia de seguridad por curso.
 
 **No incluye**
@@ -30,7 +31,6 @@ Los principios que guían el proyecto:
 - Certificaciones oficiales ni garantía de empleo.
 - Laboratorios alojados: las máquinas virtuales las monta cada persona.
 - Infografías en la Ruta de inglés.
-- Infografías propias de Seguridad de Apps: por ahora solo se muestran las de Ciberruta en sus temas compartidos.
 
 **Estado y límites**
 
@@ -100,16 +100,16 @@ Necesitas Node.js.
 Cada tema y subtema puede llevar una imagen en `img/<curso>/<id>.jpg`. Para generarlas con Antigravity (usa tu cuenta y necesita internet):
 
 ```powershell
-node scripts/generar-imagenes.mjs
+node scripts/generar-imagenes.mjs --curso appsec
 ```
 
-Las que no tengan `.jpg` se pueden dibujar en SVG a partir de fichas de texto en `infografias/cyber/*.json`, sin cuota de imágenes:
+Las que no tengan `.jpg` se pueden dibujar en SVG a partir de fichas de texto en `infografias/<curso>/*.json`, sin cuota de imágenes:
 
 ```powershell
 node scripts/dibujar-infografias.mjs
 ```
 
-Las lecciones de Seguridad de Apps que son compartidas usan las de Ciberruta; las nuevas aún no tienen infografía.
+Los temas compartidos usan la imagen de su curso de origen. Sin `--curso`, se generan las de Ciberruta.
 
 Si existen las dos, la plataforma usa el `.jpg`. El script de Antigravity salta las que ya tienen `.jpg`, así que si se agota la cuota se puede repetir más tarde. Para rehacer una, bórrala. Después ejecuta `npm run construir`. Las genera una IA: revisa que el texto y los datos coincidan con la lección.
 

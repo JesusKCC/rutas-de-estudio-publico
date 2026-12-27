@@ -1,8 +1,8 @@
 // Dibuja en SVG las infografías descritas en infografias/<curso>/*.json y las guarda en img/<curso>/.
-// Uso: node scripts/dibujar-infografias.mjs [archivo.json ...]  (sin argumentos: todos los de cyber)
+// Uso: node scripts/dibujar-infografias.mjs [archivo.json ...]  (sin argumentos: todos los cursos)
 // Si un texto no cabe o una ficha está mal formada lo dice y no escribe esa imagen.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
@@ -123,7 +123,8 @@ const bloque = (lineas, x, y, w, h, { max = 19, min = 13, color = C.tinta, centr
   throw new Error(`texto demasiado largo: "${lineas.join(' / ')}"`);
 };
 
-const tarjeta = (n, x, y, w, h, i) => {
+// `letra` (opcional en el diagrama) sube el tamaño máximo del texto cuando hay poco contenido.
+const tarjeta = (n, x, y, w, h, i, letra = 20) => {
   const color = n.rojo ? C.rojo : TONOS[i % TONOS.length];
   const conIcono = n.icono && h >= 170;
   let s = caja(x, y, w, h, { borde: n.rojo ? C.rojo : C.borde, relleno: n.rojo ? C.rojoFondo : C.blanco });
@@ -133,7 +134,7 @@ const tarjeta = (n, x, y, w, h, i) => {
   const altoTitulo = 52;
   s += bloque([n.titulo], x + 10, cy, w - 20, altoTitulo, { max: 22, min: 14, peso: 700, color, vcentrado: true });
   cy += altoTitulo + 10;
-  if (n.lineas?.length) s += bloque(n.lineas, x + 14, cy, w - 28, y + h - cy - 10, { max: 20, color: C.tinta });
+  if (n.lineas?.length) s += bloque(n.lineas, x + 14, cy, w - 28, y + h - cy - 10, { max: letra, color: C.tinta });
   return s;
 };
 
@@ -145,7 +146,7 @@ const DIAGRAMAS = {
     const h = Math.min(390, a.h), y = a.y + (a.h - h) / 2;
     return d.nodos.map((nodo, i) => {
       const x = x0 + i * (w + hueco);
-      return tarjeta(nodo, x, y, w, h, i) + (i < n - 1 ? flecha(x + w + 6, y + h / 2, x + w + hueco - 6, y + h / 2) : '');
+      return tarjeta(nodo, x, y, w, h, i, d.letra) + (i < n - 1 ? flecha(x + w + 6, y + h / 2, x + w + hueco - 6, y + h / 2) : '');
     }).join('');
   },
   // Comparación de 2 a 4 columnas.
@@ -153,7 +154,7 @@ const DIAGRAMAS = {
     const n = d.nodos.length, hueco = 22, w = Math.min(520, (a.w - hueco * (n - 1)) / n);
     const x0 = a.x + (a.w - (w * n + hueco * (n - 1))) / 2;
     const h = Math.min(400, a.h), y = a.y + (a.h - h) / 2;
-    return d.nodos.map((nodo, i) => tarjeta(nodo, x0 + i * (w + hueco), y, w, h, i)).join('');
+    return d.nodos.map((nodo, i) => tarjeta(nodo, x0 + i * (w + hueco), y, w, h, i, d.letra)).join('');
   },
   // Niveles o lista ordenada de 3 a 7 filas.
   capas(d, a) {
@@ -184,7 +185,7 @@ const DIAGRAMAS = {
       const margen = nodo.icono ? 72 : 16;
       if (nodo.icono) cajas += icono(nodo.icono, x + 16, y + h / 2 - 22, 44, color);
       cajas += bloque([nodo.titulo], x + margen, y + 8, w - margen - 12, 26, { max: 20, min: 13, peso: 700, color, centrado: false });
-      cajas += bloque(nodo.lineas || [], x + margen, y + 40, w - margen - 12, h - 46, { max: 17, min: 12, centrado: false });
+      cajas += bloque(nodo.lineas || [], x + margen, y + 40, w - margen - 12, h - 46, { max: d.letra ?? 17, min: 12, centrado: false });
     });
     return lineas + cajas +
       caja(cx - rw / 2, cy - rh / 2, rw, rh, { relleno: C.tinta, borde: C.tinta, radio: 18 }) +
@@ -265,14 +266,14 @@ export const dibujar = f => {
   return s + '</svg>\n';
 };
 
-const curso = 'cyber';
-const fichas = join(RAIZ, 'infografias', curso);
-const archivos = process.argv.slice(2).length ? process.argv.slice(2)
-  : readdirSync(fichas).filter(a => a.endsWith('.json')).map(a => join(fichas, a));
-const destino = join(RAIZ, 'img', curso);
-mkdirSync(destino, { recursive: true });
+// El curso es la carpeta que contiene el archivo de fichas.
+const FICHAS = join(RAIZ, 'infografias');
+const archivos = process.argv.slice(2).length ? process.argv.slice(2).map(a => resolve(a))
+  : readdirSync(FICHAS).flatMap(c => readdirSync(join(FICHAS, c)).filter(a => a.endsWith('.json')).map(a => join(FICHAS, c, a)));
 let hechas = 0, fallos = 0;
 for (const archivo of archivos) {
+  const destino = join(RAIZ, 'img', basename(dirname(archivo)));
+  mkdirSync(destino, { recursive: true });
   let lista;
   try { lista = JSON.parse(readFileSync(archivo, 'utf8')); }
   catch (e) { console.error(`${basename(archivo)}: JSON no válido: ${e.message}`); fallos++; continue; }
