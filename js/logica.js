@@ -430,6 +430,79 @@
       : { ok: true, errores, estado: limpio, descartados };
   }
 
+  /* ---------- Sincronización: unir lo hecho en dos dispositivos ---------- */
+  // JSON con las claves ordenadas: compara contenido sin importar en qué orden se escribió
+  const canon = v => Array.isArray(v) ? `[${v.map(canon).join()}]`
+    : esObjeto(v) ? `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join()}}`
+      : JSON.stringify(v) ?? 'null';
+  const mismoContenido = (a, b) => canon(a) === canon(b);
+
+  // "base" es la última copia que ambos tenían en común: distingue lo añadido en un lado de lo borrado en el otro.
+  // Sin base (la primera vez) no se borra nada. El tema y el cronómetro son siempre los de aquí.
+  function fusionar(base, aqui, alli) {
+    const b = base || estadoInicial(aqui.config.inicio);
+    const elegir = (vb, va, vr, conflicto) =>
+      mismoContenido(va, vr) || mismoContenido(vr, vb) ? va : mismoContenido(va, vb) ? vr : conflicto(va, vr);
+    const conjunto = (vb, va, vr) => [...new Set([...va, ...vr])]
+      .filter(x => (va.includes(x) && vr.includes(x)) || !vb.includes(x)).sort((x, y) => x - y);
+    // Como un conjunto, pero dos elementos idénticos cuentan como dos
+    const lista = (vb, va, vr) => {
+      const contar = v => { const n = {}; return new Map(v.map(x => { const k = canon(x); n[k] = (n[k] || 0) + 1; return [`${k} ${n[k]}`, x]; })); };
+      const [mb, ma, mr] = [vb, va, vr].map(contar);
+      return [...new Map([...ma, ...mr])].filter(([k]) => (ma.has(k) && mr.has(k)) || !mb.has(k))
+        .sort(([k1, x], [k2, y]) => x.ts - y.ts || (k1 < k2 ? -1 : 1)).map(([, x]) => x);
+    };
+    // Si se escribió en los dos, se conservan ambos textos
+    const texto = (vb = '', va = '', vr = '') => elegir(vb, va, vr, () =>
+      va.includes(vr) ? va : vr.includes(va) ? vr : `${va}\n\n— Del otro dispositivo —\n${vr}`);
+    const porClave = (seccion, unir) => {
+      const r = {};
+      for (const k of new Set([...Object.keys(aqui[seccion]), ...Object.keys(alli[seccion])])) {
+        const v = unir(b[seccion][k], aqui[seccion][k], alli[seccion][k]);
+        if (v !== undefined) r[k] = v;
+      }
+      return r;
+    };
+
+    const marca = l => (l && l.hecha ? { hecha: l.hecha, ts: l.ts } : null);
+    const lecciones = porClave('lecciones', (vb, va, vr) => ({
+      pasos: conjunto(vb?.pasos || [], va?.pasos || [], vr?.pasos || []),
+      nota: texto(vb?.nota, va?.nota, vr?.nota),
+      ...elegir(marca(vb), marca(va), marca(vr), (x, y) => (!x ? y : !y ? x : x.ts <= y.ts ? x : y))
+    }));
+
+    // Terminar la misma lección en los dos solo registra una vez los minutos previstos
+    const conAuto = new Set();
+    const sesiones = lista(b.sesiones, aqui.sesiones, alli.sesiones).filter(s => {
+      if (s.origen !== 'auto') return true;
+      if (conAuto.has(s.leccion)) return false;
+      return conAuto.add(s.leccion);
+    });
+
+    // Repasada en los dos: vale el repaso más reciente y, si son del mismo día, la caja más baja
+    const repasada = t => sumarDias(t.proxima, -INTERVALOS[t.caja - 1]);
+    const tarjetas = porClave('tarjetas', (vb, va, vr) => elegir(vb, va, vr, (x, y) =>
+      !x ? y : !y ? x : repasada(x) !== repasada(y) ? (repasada(x) > repasada(y) ? x : y) : x.caja <= y.caja ? x : y));
+
+    const quizzes = (vb, va, vr) => lista(vb || [], va || [], vr || []);
+    const configBase = base ? b.config : { ...(aqui.config.configurado && !alli.config.configurado ? alli : aqui).config };
+    const config = {};
+    for (const k of Object.keys(aqui.config)) config[k] = elegir(configBase[k], aqui.config[k], alli.config[k], x => x);
+    config.tema = aqui.config.tema;
+
+    return copiar({
+      version: VERSION, config, lecciones, sesiones, tarjetas,
+      repasos: porClave('repasos', (vb = 0, va = 0, vr = 0) => (base ? Math.max(0, va + vr - vb) : Math.max(va, vr))),
+      quizzes: porClave('quizzes', quizzes), quizzesFase: porClave('quizzesFase', quizzes),
+      proyectos: porClave('proyectos', (vb, va, vr) => ({
+        criterios: conjunto(vb?.criterios || [], va?.criterios || [], vr?.criterios || []),
+        enlace: elegir(vb?.enlace || '', va?.enlace || '', vr?.enlace || '', (x, y) => x || y),
+        notas: texto(vb?.notas, va?.notas, vr?.notas)
+      })),
+      crono: aqui.crono
+    });
+  }
+
   globalThis.Logica = {
     VERSION, INTERVALOS, LIMITE_CRONO_MS,
     fechaLocal, aDate, fechaValida, sumarDias, diaSemana, lunesDe,
@@ -441,6 +514,7 @@
     barajar, preguntasDeFase,
     normalizar, coincide, extracto, tramos, urlSegura,
     transcurrido, resumenCrono,
-    estadoInicial, idsDelPlan, limpiarEstado
+    estadoInicial, idsDelPlan, limpiarEstado,
+    mismoContenido, fusionar
   };
 })();

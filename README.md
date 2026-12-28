@@ -12,7 +12,7 @@ Los principios que guían el proyecto:
 
 - **Aprender haciendo:** cada curso combina lecciones con práctica, quizzes, proyectos y repaso espaciado. En Ciberruta las prácticas se hacen en máquinas virtuales propias.
 - **Ética y legalidad:** las técnicas ofensivas se practican solo en un laboratorio aislado o en sistemas con autorización.
-- **Privacidad y sencillez:** sin cuentas, sin servidor y sin dependencias; el progreso no sale del equipo.
+- **Privacidad y sencillez:** sin cuentas, sin servidor y sin dependencias; el progreso no sale del equipo, salvo que actives la sincronización con tu propio GitHub.
 
 ## Alcance
 
@@ -27,7 +27,7 @@ Los principios que guían el proyecto:
 
 **No incluye**
 
-- Cuentas, sincronización entre equipos ni seguimiento de varios alumnos.
+- Cuentas ni seguimiento de varios alumnos.
 - Certificaciones oficiales ni garantía de empleo.
 - Laboratorios alojados: las máquinas virtuales las monta cada persona.
 - Infografías en la Ruta de inglés.
@@ -58,9 +58,23 @@ La plataforma se puede instalar en el celular como una aplicación, con su icono
 
 La primera vez descarga todo el contenido (unos 7 MB). Cuando se publica una versión nueva, se descarga al abrir la aplicación y se ve la siguiente vez que se abre.
 
-El progreso del celular y el del equipo son independientes. Para llevarlo de uno a otro, usa «Exportar copia» e «Importar una copia» en los Ajustes de cada curso.
+El progreso del celular y el del equipo son independientes, salvo que los [sincronices](#sincronizar-dispositivos). Sin sincronizar, se puede llevar de uno a otro con «Exportar copia» e «Importar una copia», en los Ajustes de cada curso.
 
 Si cambias cualquier archivo de la aplicación, ejecuta `npm run construir` antes de publicar: así el celular detecta la versión nueva. `npm test` avisa si falta.
+
+## Sincronizar dispositivos
+
+Opcional. En **Ajustes**, «Sincronizar dispositivos» guarda el progreso de todos los cursos en `progreso.json`, dentro de un repositorio **privado** de tu cuenta de GitHub. Se conecta una vez en cada dispositivo:
+
+1. Crea un repositorio privado vacío, por ejemplo `progreso-estudio`.
+2. Crea una clave (*fine-grained personal access token*) con acceso solo a ese repositorio y el permiso «Contents: Read and write». Cuando caduque habrá que crear otra.
+3. Pega los dos datos en Ajustes y pulsa «Conectar».
+
+- Sincroniza al abrir, al volver a la aplicación y unos segundos después de cada cambio. Sin conexión se sigue estudiando y se sube después.
+- Une lo hecho en ambos lados. Si la misma nota cambió en los dos, conserva los dos textos.
+- El tema y el cronómetro en marcha son de cada dispositivo.
+- «Borrar todos mis datos» e importar una copia también se aplican en los demás dispositivos. Las versiones anteriores quedan en el historial del repositorio.
+- La clave se guarda sin cifrar en el navegador de cada dispositivo y no se incluye en las copias. Si pierdes uno, revócala en GitHub.
 
 ## Cronómetro y ventana flotante
 
@@ -76,7 +90,7 @@ El navegador solo permite abrirla tras un clic, por eso aparece al iniciar el cr
 
 ## Dónde se guardan los datos
 
-En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su propia clave (`ciberruta.v1` para Ciberruta, `ingles.v1` para la Ruta de inglés y `appsec.v1` para Seguridad de Apps), así que sus progresos se guardan por separado (salvo los [temas compartidos](#temas-compartidos-entre-cursos), que se completan en todos). No salen de tu equipo.
+En el almacenamiento local (`localStorage`) de tu navegador. Cada curso usa su propia clave (`ciberruta.v1` para Ciberruta, `ingles.v1` para la Ruta de inglés y `appsec.v1` para Seguridad de Apps), así que sus progresos se guardan por separado (salvo los [temas compartidos](#temas-compartidos-entre-cursos), que se completan en todos). No salen de tu equipo, salvo que actives la [sincronización](#sincronizar-dispositivos).
 
 - Cada navegador guarda lo suyo, y abrir con doble clic o por `http://127.0.0.1:4173` cuenta como dos sitios distintos.
 - Borrar los datos de navegación también borra tu progreso. Mover la carpeta puede hacer que algunos navegadores no lo encuentren.

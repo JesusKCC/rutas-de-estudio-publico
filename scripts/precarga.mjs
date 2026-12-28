@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const url = ruta => new URL('../' + ruta, import.meta.url);
 const NUCLEO = ['index.html', 'manifest.webmanifest', 'css/app.css', 'js/datos.js', 'js/logica.js',
-  'js/instalar.js', 'js/app.js', 'js/vistas.js'];
+  'js/instalar.js', 'js/app.js', 'js/sincronizar.js', 'js/vistas.js'];
 const DESTINO = 'js/precarga.js';
 
 const carpeta = ruta => readdirSync(url(ruta), { withFileTypes: true })

@@ -825,7 +825,7 @@
       }
       const n = Object.values(r.estado.lecciones).filter(l => l.hecha).length;
       dialogo('¿Reemplazar tus datos?', h('div', null,
-        h('p', null, `La copia tiene ${plural(n, 'lección terminada', 'lecciones terminadas')}. Sustituirá todo lo que hay ahora en «${curso.titulo}».`),
+        h('p', null, `La copia tiene ${plural(n, 'lección terminada', 'lecciones terminadas')}. Sustituirá todo lo que hay ahora en «${curso.titulo}».${globalThis.Sincronizacion?.conexion() ? ' También se aplicará en tus otros dispositivos sincronizados.' : ''}`),
         r.descartados ? h('p', null, `Se descartarán ${plural(r.descartados, 'entrada desconocida', 'entradas desconocidas')}.`) : null), [
         { texto: 'Reemplazar', clase: 'principal', al: () => {
           r.estado.crono = null;
@@ -837,6 +837,41 @@
         { texto: 'Cancelar' }
       ]);
     }, () => fallo('No se pudo leer el archivo.'));
+  }
+
+  // Es común a todos los cursos: se conecta una vez por dispositivo
+  function sincronizacion() {
+    const S = globalThis.Sincronizacion;
+    if (!S) return null;
+    const con = S.conexion();
+    const externo = (href, texto) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, texto);
+    const estado = h('p', { id: 'sinc-estado', role: 'status' }, S.texto());
+    const titulo = h('h2', null, 'Sincronizar dispositivos');
+    if (con) return h('section', null, titulo,
+      h('p', null, 'El progreso de todos los cursos se guarda en ', externo('https://github.com/' + con.repo, con.repo), '. Se sincroniza solo al abrir la aplicación y poco después de cada cambio.'),
+      estado,
+      h('div', { class: 'acciones' }, boton('Sincronizar ahora', () => S.sincronizar(), 'principal'),
+        boton('Desconectar', () => dialogo('¿Desconectar este dispositivo?',
+          h('p', null, 'Se borrará la clave de este dispositivo. Tu progreso se queda aquí y en GitHub, pero dejará de sincronizarse.'),
+          [{ texto: 'Desconectar', clase: 'principal', al: () => { S.desconectar(); setTimeout(A.repintar); } }, { texto: 'Cancelar' }]))));
+
+    const repo = h('input', { type: 'text', id: 'sinc-repo', placeholder: 'tu-usuario/progreso-estudio', autocapitalize: 'none', autocomplete: 'off', spellcheck: 'false' });
+    const clave = h('input', { type: 'password', id: 'sinc-clave', placeholder: 'github_pat_…', autocomplete: 'off' });
+    const conectar = h('button', { type: 'button', class: 'boton principal', onclick: async () => {
+      conectar.disabled = true;
+      const bien = await S.conectar(repo.value, clave.value);
+      conectar.disabled = false;
+      if (bien && A.ruta().vista === 'ajustes') { anunciar('Dispositivo conectado'); A.repintar(); }
+    } }, 'Conectar');
+    return h('section', null, titulo,
+      h('p', null, 'Lleva el progreso de todos los cursos entre tu computadora y tu celular con un repositorio privado de tu cuenta de GitHub. Conecta cada dispositivo una vez.'),
+      h('ol', null,
+        h('li', null, externo('https://github.com/new?name=progreso-estudio&visibility=private', 'Crea un repositorio privado'), ' (solo la primera vez).'),
+        h('li', null, externo('https://github.com/settings/personal-access-tokens/new?name=Rutas+de+estudio&contents=write', 'Crea una clave'),
+          '. En «Repository access» elige «Only select repositories» y ese repositorio; en «Permissions», «Contents» con «Read and write».'),
+        h('li', null, 'Pega aquí los dos datos. Quien tenga la clave puede leer y cambiar tu progreso: no la compartas.')),
+      h('label', null, 'Repositorio', repo), h('label', null, 'Clave de acceso', clave),
+      estado, h('div', { class: 'acciones' }, conectar));
   }
 
   V.ajustes = () => {
@@ -851,13 +886,16 @@
     let danadas = [];
     try { danadas = Object.keys(localStorage).filter(k => k.startsWith(A.claveDanada() + '.')); } catch { /* sin acceso */ }
     const curso = A.curso;
+    const conectado = Boolean(globalThis.Sincronizacion?.conexion());
+    const enTodos = conectado ? ' También se aplicará en tus otros dispositivos sincronizados.' : '';
     const vuelven = A.tieneCompartidos() ? ' Los temas compartidos que estén terminados en otro curso volverán a aparecer aquí.' : '';
 
     return vista('lectura', h('h1', null, 'Ajustes'),
       h('section', null, h('h2', null, 'Plan semanal'), formPlan(() => A.repintar())),
       h('section', null, h('h2', null, 'Apariencia'), h('label', null, 'Tema', tema)),
+      sincronizacion(),
       h('section', null, h('h2', null, 'Copia de seguridad'),
-        h('p', null, `Tus datos viven solo en este navegador. La copia incluye solo «${curso.titulo}»: guárdala de vez en cuando.`),
+        h('p', null, `${conectado ? '' : 'Tus datos viven solo en este navegador. '}La copia incluye solo «${curso.titulo}»: guárdala de vez en cuando.`),
         h('div', { class: 'acciones' }, boton('Exportar copia', () => {
           A.volcar();
           descargar(`${curso.id}-${hoy()}.json`, JSON.stringify({ curso: curso.id, ...A.estado() }, null, 2));
@@ -866,9 +904,9 @@
         danadas.length ? h('div', { class: 'acciones' }, boton('Descargar datos dañados apartados', () =>
           descargar(`${curso.id}-danado-${hoy()}.txt`, danadas.map(k => localStorage.getItem(k)).join('\n')))) : null),
       h('section', null, h('h2', null, 'Borrar todo'),
-        h('p', null, `Elimina el progreso, las notas y los ajustes de «${curso.titulo}» en este navegador. El progreso de los demás cursos se conserva.${vuelven} No se puede deshacer.`),
+        h('p', null, `Elimina el progreso, las notas y los ajustes de «${curso.titulo}» en este navegador. El progreso de los demás cursos se conserva.${vuelven}${enTodos} No se puede deshacer.`),
         boton('Borrar todos mis datos', () => dialogo(`¿Borrar tus datos de «${curso.titulo}»?`,
-          h('p', null, 'Se perderán el progreso, las notas y el repaso. Exporta una copia antes si los quieres conservar.' + vuelven), [
+          h('p', null, 'Se perderán el progreso, las notas y el repaso. Exporta una copia antes si los quieres conservar.' + vuelven + enTodos), [
             { texto: 'Borrar todo', clase: 'peligro', al: () => {
               try { danadas.forEach(k => localStorage.removeItem(k)); } catch { /* sin acceso */ }
               A.reemplazarEstado(L.estadoInicial(hoy()));

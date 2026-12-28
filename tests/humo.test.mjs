@@ -8,7 +8,7 @@ import { resolver } from '../scripts/validar.mjs';
 
 const leer = ruta => readFileSync(new URL('../' + ruta, import.meta.url), 'utf8');
 const html = leer('index.html');
-const guiones = ['js/datos.js', 'js/logica.js', 'js/app.js', 'js/vistas.js'].map(r => new vm.Script(leer(r), { filename: r }));
+const guiones = ['js/datos.js', 'js/logica.js', 'js/app.js', 'js/sincronizar.js', 'js/vistas.js'].map(r => new vm.Script(leer(r), { filename: r }));
 
 /* ---------- DOM mínimo ---------- */
 class Nodo {

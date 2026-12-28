@@ -73,6 +73,8 @@
     }
     const marca = A.curso.id + '\n' + r.crudo;
     if (apartados.has(marca)) return;
+    // Empezar de cero aquí no debe borrar lo sincronizado
+    globalThis.Sincronizacion?.olvidarBase(A.curso.id);
     let apartado = false;
     try { localStorage.setItem(`${claveDanada()}.${Date.now()}`, r.crudo); apartado = true; apartados.add(marca); } catch { /* sin espacio */ }
     bloqueado = r.futura || !apartado;
@@ -89,6 +91,7 @@
     try {
       localStorage.setItem(A.curso.clave, JSON.stringify(estado));
       sinGuardar = false;
+      globalThis.Sincronizacion?.avisar();
     } catch {
       sinGuardar = true;
       alerta('No se pudo guardar. Exporta una copia desde Ajustes antes de cerrar.', 'guardar');
@@ -173,6 +176,38 @@
   }
   function volcar() {
     for (const [clave, p] of [...pendientes]) { clearTimeout(p.t); pendientes.delete(clave); p.fn(); }
+  }
+
+  /* ---------- Sincronización: lo usa sincronizar.js ---------- */
+  const editando = () => Boolean(document.activeElement && document.activeElement.matches('textarea, input:not([type=checkbox])'));
+
+  // Id de curso -> estado, o null si aquí no se ha empezado. Falla si algo no se puede leer o guardar.
+  function leerTodos() {
+    volcar();
+    const todos = new Map();
+    for (const c of A.cursos) {
+      const activo = c === A.curso;
+      const s = activo ? { bloqueado, sinGuardar } : sesiones.get(c.id);
+      const ilegible = () => new Error(`No se puede leer el progreso de «${c.titulo}» en este dispositivo.`);
+      if (s && s.sinGuardar) throw new Error('Este navegador no está guardando los datos.');
+      if (activo && bloqueado) throw ilegible();
+      const crudo = localStorage.getItem(c.clave);
+      if (crudo === null) { todos.set(c.id, null); continue; }
+      let r = null;
+      try { r = L.limpiarEstado(JSON.parse(crudo), hoy(), null); } catch { /* dañado */ }
+      if (r && r.ok) todos.set(c.id, r.estado);
+      else if (activo) todos.set(c.id, estado);
+      else throw ilegible();
+    }
+    return todos;
+  }
+
+  function recibir(nuevos) {
+    for (const [id, nuevo] of nuevos) {
+      localStorage.setItem(A.cursos.find(c => c.id === id).clave, JSON.stringify(nuevo));
+      if (A.curso && A.curso.id === id) estado = nuevo;
+    }
+    if (editando() || $('dialogo').open) pendienteDeRepintar = true; else pintar(false);
   }
 
   /* ---------- Curso activo ---------- */
@@ -483,6 +518,7 @@
     $, h, rico, anunciar, plural, fechaCorta, hoy, barra, mutar, diferir, volcar, dialogo, alerta,
     iniciarCrono, detenerCrono, sincronizarFlotante, ruta, pintar, resumenDe, claveDanada, href: (destino = '') => enCurso(destino),
     repintar: () => pintar(false),
+    leerTodos, recibir, editando,
     estado: () => estado,
     compartidoCon: id => compartidos.get(A.curso.id)?.lecciones.get(id)?.map(o => A.cursos.find(c => c.id === o.curso).titulo) ?? [],
     tieneCompartidos: () => compartidos.has(A.curso.id),
@@ -519,7 +555,6 @@
     // "Saltar al contenido" no debe cambiar la ruta
     $('saltar').addEventListener('click', ev => { ev.preventDefault(); $('contenido').focus(); });
 
-    const editando = () => document.activeElement && document.activeElement.matches('textarea, input:not([type=checkbox])');
     addEventListener('storage', ev => {
       // En el inicio interesa cualquier curso: solo hay que volver a leer su avance
       if (!A.curso) { if (ev.key === null || A.cursos.some(c => c.clave === ev.key)) pintar(false); return; }
@@ -543,5 +578,6 @@
       if (hoy() !== dia) { dia = hoy(); A.temporal = {}; pintar(false); }
     });
     addEventListener('pagehide', volcar);
+    globalThis.Sincronizacion?.arrancar();
   };
 })();
