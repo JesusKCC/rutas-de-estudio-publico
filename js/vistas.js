@@ -35,8 +35,17 @@
     h('p', null, A.curso ? enlace(deCurso(), 'Volver a Hoy') : enlace('#/', 'Ver los cursos')));
 
   /* ---------- Inicio: selector de cursos ---------- */
+  function instalar() {
+    const modo = globalThis.Instalacion ? globalThis.Instalacion.modo() : '';
+    if (modo === 'boton') return h('p', null, boton('Instalar en este dispositivo', () => globalThis.Instalacion.pedir()));
+    if (modo === 'ios') return h('p', { class: 'nota' }, 'Para instalarla en tu iPhone o iPad, ábrela en Safari, pulsa ',
+      h('strong', null, 'Compartir'), ' y elige ', h('strong', null, 'Añadir a pantalla de inicio'), '.');
+    return null;
+  }
+
   V.inicio = () => vista('inicio', h('h1', null, 'Rutas de estudio'),
     h('p', null, 'Elige un curso. Cada uno guarda sus notas, sus minutos y sus ajustes por separado; los temas compartidos que termines cuentan en todos.'),
+    instalar(),
     h('ul', { class: 'cursos' }, A.cursos.map(c => {
       const r = A.resumenDe(c);
       const avance = `${r.hechas} de ${plural(r.total, 'lección', 'lecciones')}`;
@@ -284,7 +293,7 @@
     let controlCrono;
     if (!e.crono) controlCrono = boton('Iniciar cronómetro', () => { A.iniciarCrono(id); A.repintar(); }, 'secundario', { id: 'iniciar-crono' });
     else controlCrono = h('span', { class: 'menor' }, e.crono.leccion === id
-      ? 'El cronómetro está contando esta lección. Contrólalo en la barra superior.'
+      ? 'El cronómetro está contando esta lección. Contrólalo en la barra del cronómetro.'
       : 'Hay un cronómetro activo en otra lección. Guárdalo para iniciar uno aquí.');
 
     const minutos = h('input', { type: 'number', id: 'minutos', min: 0, max: 1440, step: 1, value: A.temporal.minutos ?? leccion.minutos,
@@ -779,6 +788,16 @@
 
   /* ---------- Ajustes ---------- */
   function descargar(nombre, texto) {
+    // Instalada en iPhone o iPad no hay descargas: se ofrece el menú Compartir (Guardar en Archivos)
+    if (navigator.standalone === true && navigator.canShare) {
+      const files = [new File([texto], nombre, { type: 'application/json' })];
+      if (navigator.canShare({ files })) {
+        navigator.share({ files }).catch(e => {
+          if (e.name !== 'AbortError') dialogo('No se pudo exportar', h('p', null, 'Vuelve a intentarlo.'), [{ texto: 'Cerrar' }]);
+        });
+        return;
+      }
+    }
     const url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
     const a = h('a', { href: url, download: nombre });
     document.body.append(a);

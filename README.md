@@ -49,6 +49,19 @@ Haz doble clic en «Ciberruta», en el escritorio. Se abre en una ventana propia
 powershell -ExecutionPolicy Bypass -File scripts\crear-acceso.ps1
 ```
 
+## En el celular
+
+La plataforma se puede instalar en el celular como una aplicación, con su icono, y funciona sin conexión. Para eso tiene que estar publicada en una dirección **https** (por ejemplo, GitHub Pages sirviendo la rama `main`).
+
+- **Android (Chrome):** abre la dirección y pulsa «Instalar en este dispositivo».
+- **iPhone o iPad (Safari):** pulsa Compartir y «Añadir a pantalla de inicio».
+
+La primera vez descarga todo el contenido (unos 7 MB). Cuando se publica una versión nueva, se descarga al abrir la aplicación y se ve la siguiente vez que se abre.
+
+El progreso del celular y el del equipo son independientes. Para llevarlo de uno a otro, usa «Exportar copia» e «Importar una copia» en los Ajustes de cada curso.
+
+Si cambias cualquier archivo de la aplicación, ejecuta `npm run construir` antes de publicar: así el celular detecta la versión nueva. `npm test` avisa si falta.
+
 ## Cronómetro y ventana flotante
 
 Al pulsar «Iniciar cronómetro» en una lección se abre una ventana flotante con el contenido de la lección, incluido el código y los pasos de la práctica. Se queda siempre encima de las demás ventanas, y se puede mover y cambiar de tamaño arrastrando sus bordes.
@@ -96,7 +109,7 @@ Necesitas Node.js.
 
 1. Edita el contenido del curso: Ciberruta en `contenido/fase-NN.json` y `contenido/recursos.json` (formato en `docs/PLAN.md`); Ruta de inglés en `contenido/ingles/fase-NN.json` y `contenido/ingles/recursos.json` (formato en `docs/PLAN-INGLES.md`); Seguridad de Apps en `contenido/appsec/fase-NN.json` y `contenido/appsec/recursos.json` (formato en `docs/PLAN-APPSEC.md`). Los cursos se registran en `contenido/cursos.json`.
 2. `npm run validar` comprueba el formato. Para un solo curso: `node scripts/validar.mjs appsec`.
-3. `npm run construir` genera `js/datos.js`. Si hay errores no escribe nada.
+3. `npm run construir` genera `js/datos.js` y `js/precarga.js`. Si hay errores no escribe nada.
 4. Recarga la página.
 
 ## Infografías

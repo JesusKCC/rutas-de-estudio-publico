@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Rutas de estudio",
+  "short_name": "Rutas",
+  "description": "Cursos de ciberseguridad, inglés y seguridad de apps, también sin conexión.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121A19",
+  "theme_color": "#0B5D5E",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-relleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

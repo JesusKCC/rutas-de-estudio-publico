@@ -1,7 +1,8 @@
-// Valida todos los cursos y genera js/datos.js. Si hay errores no escribe nada.
+// Valida todos los cursos y genera js/datos.js y js/precarga.js. Si hay errores no escribe nada.
 import { existsSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CURSOS, cargar } from './validar.mjs';
+import { escribirPrecarga } from './precarga.mjs';
 
 // Sin argumentos: todos los cursos. Con ids: solo esos (útil mientras un curso está a medias).
 const filtro = process.argv.slice(2);
@@ -42,4 +43,5 @@ const json = JSON.stringify(cursos)
   .replace(/\u2029/g, '\\u2029');
 const destino = fileURLToPath(new URL('../js/datos.js', import.meta.url));
 writeFileSync(destino, `// GENERADO por scripts/construir.mjs. No editar a mano.\nwindow.CURSOS = ${json};\n`, 'utf8');
+escribirPrecarga();
 console.log(`js/datos.js generado: ${cursos.length} cursos (${cursos.map(c => `${c.id}: ${c.fases.length} fases`).join(', ')})`);
